@@ -39,6 +39,20 @@ GROUP_HUES: dict[str, tuple[str, str, str]] = {
     # It points at another Portolan catalog. A neutral hue separates such a
     # pointer from the data that this catalog hosts.
     "reference": ("#252525", "#636363", "#d9d9d9"),
+    # all-conflict-events has no group (AGENTS.md "Catalog shape": the
+    # featured entry point sits at the catalog root). osint_styles.hues()
+    # keys on coll_path(cid).split("/")[0], which for a groupless id is the
+    # id itself, so this entry is keyed by the collection id, not a group
+    # slug. A derived collection should not borrow a source group's hue
+    # (tools/derived_common.py SLATE), so its own styles get this one:
+    # neutral slate/graphite, matching derived_common.SLATE so every
+    # derived collection in this catalog (this one, and sanctioned-vessels
+    # once built) reads as "computed here" at a glance. The one style that
+    # deliberately breaks this rule is `all-conflict-events`'s own "source"
+    # style, which re-exposes each INPUT collection's hue instead (see
+    # build_all-conflict-events.py), so a reader can see which producer
+    # reported each event.
+    "all-conflict-events": ("#22262b", "#4a4f57", "#c7ccd1"),
 }
 
 # Red, for fatalities and destruction only. 5 steps, light to dark.

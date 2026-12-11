@@ -3,20 +3,49 @@
   {
    "id": "all-conflict-events",
    "group": null,
-   "built": false,
+   "built": true,
    "tier": 3,
    "mode": "mirror",
    "geometry": "point",
    "derived": true,
-   "license_class": "share-alike",
+   "license_class": "open",
+   "source_name": "All conflict events: UCDP GED & Candidate, GDELT conflict events, Crowd Counting Consortium, merged",
+   "source_page": "https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/collections/build_all-conflict-events.py",
+   "license": "other",
+   "license_url": "https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/all-conflict-events/README.md#licences-of-the-four-inputs",
+   "license_title": "Open licences of the four inputs (see this collection's README)",
+   "license_note": "CORRECTED 2026-12-11 (this build pass). This entry read license_class share-alike, which is wrong: AGENTS.md 'Licenses: prominent, not structural' makes a derived collection carry the most restrictive class of its inputs, and defines open as 'public domain, CC0, CC BY, OGL, GDELT's own terms' and share-alike as 'ODbL or CC BY-SA'. The 4 inputs are CC BY 4.0 (ucdp-ged, ucdp-candidate), GDELT's own terms (gdelt-conflict-events) and CC0 1.0 (crowd-counting-consortium); none is ODbL or CC BY-SA, so none is share-alike and the correct class is open. tools/derived_common.py derived_license_class(), called from the builder, computes this from the registry and would raise if a future input widened it past open. The STAC `license` field itself is 'other' because no single SPDX id covers a CC-BY-plus-CC0-plus-GDELT-terms mix; `license_class` (not `license`) is what AGENTS.md's Licenses section and the license:<class> keyword read.",
+   "providers": [
+    {
+     "name": "Uppsala Conflict Data Program (UCDP), Uppsala University",
+     "url": "https://ucdp.uu.se/",
+     "roles": ["producer", "licensor"]
+    },
+    {
+     "name": "The GDELT Project",
+     "url": "https://www.gdeltproject.org/",
+     "roles": ["producer", "licensor"]
+    },
+    {
+     "name": "Crowd Counting Consortium (Harvard Kennedy School / UConn)",
+     "url": "https://ash.harvard.edu/programs/crowd-counting-consortium/",
+     "roles": ["producer", "licensor"]
+    }
+   ],
+   "source_assets": [],
    "inputs": [
     "ucdp-ged",
     "ucdp-candidate",
     "gdelt-conflict-events",
     "crowd-counting-consortium"
    ],
-   "notes": "Featured, at the catalog root. Open and share-alike inputs only. Common event core per BUILDER_BRIEF.",
-   "inputs_note": "AGENTS.md restricts this collection to open and share-alike inputs, so the featured layer stays usable by anyone. POLECAT was dropped on 2026-12-11. Its Harvard Dataverse record contradicts itself: the license field says CC0 1.0 and the record's own notesText restricts use to research and education, under Leidos copyright. The registry now classes it noncommercial. See HANDOFF open decision 2. If the maintainer resolves POLECAT as open, add it back here."
+   "release": "Merged at build time from each input's current release; see collection.json `input_versions` and `derived_at` for exactly which release of each",
+   "attribution": "Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se; The GDELT Project, gdeltproject.org; Crowd Counting Consortium, crowdcounting.org. This catalog merged the four; it did not produce the underlying data.",
+   "citation": "Cite the input collection a row's `source` column names, not this collection: UCDP GED/Candidate (conflict-events/ucdp-ged, conflict-events/ucdp-candidate in this catalog; Shawn Davies, Thérése Pettersson, Magnus Öberg, Organized violence 1989–2025, Journal of Peace Research, 2026, and Sundberg & Melander 2013), GDELT (gdelt/gdelt-conflict-events; The GDELT Project, gdeltproject.org), Crowd Counting Consortium (conflict-events/crowd-counting-consortium; Crowd Counting Consortium, crowdcounting.org).",
+   "changes_note": "This collection is not a format conversion of one producer's file. It is this catalog's own merge of 4 already-built collections onto one shared schema (AGENTS.md 'The shared event core'): event_id (re-namespaced per source so it is unique across the merge), event_date, iso3, geo_precision, fatalities, source_url, geometry, plus `source` (which input the row came from) and `event_class`/`event_class_detail` (this catalog's normalized vocabulary, mapped from each input's own coding; see the README). No row's own fields are reinterpreted beyond that mapping.",
+   "verified": "2026-12-11",
+   "notes": "Featured, at the catalog root. Open and share-alike inputs only, per AGENTS.md so the featured layer stays usable by anyone; in practice all 4 inputs are `open` (see license_note), so this collection's own class is `open`, not share-alike. Common event core per BUILDER_BRIEF. Built 2026-12-11: see tools/collections/build_all-conflict-events.py and the collection's own README/AGENTS.md for row counts, the event_class mapping and the join recipe.",
+   "inputs_note": "AGENTS.md restricts this collection to open and share-alike inputs, so the featured layer stays usable by anyone. POLECAT was dropped on 2026-12-11. Its Harvard Dataverse record contradicts itself: the license field says CC0 1.0 and the record's own notesText restricts use to research and education, under Leidos copyright. The registry now classes it noncommercial. See HANDOFF open decision 2. If the maintainer resolves POLECAT as open, add it back here. `ucdp-violent-political-protest` is also open and built, but AGENTS.md names exactly 4 inputs for this collection and widening that set is a maintainer decision, not a builder's; it is an obvious future candidate (see the collection README)."
   }
  ]
 }

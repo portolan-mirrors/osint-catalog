@@ -26,7 +26,16 @@ import osintcommon as mc  # noqa: E402
 
 def main() -> int:
     changed = 0
-    for cj in sorted(mc.CATALOG.glob("*/*/collection.json")):
+    # Most collections live 2 levels down (catalog/<group>/<id>/). The
+    # featured entry point, all-conflict-events, has no group (AGENTS.md
+    # "Catalog shape") and lives 1 level down (catalog/<id>/), which
+    # "*/*/collection.json" alone never matches, so its thumbnail silently
+    # never got refreshed. Union both depths; no group dir holds a
+    # collection.json of its own (only catalog.json), so the 1-level glob
+    # adds no false positive.
+    paths = sorted(set(mc.CATALOG.glob("*/collection.json"))
+                   | set(mc.CATALOG.glob("*/*/collection.json")))
+    for cj in paths:
         doc = json.loads(cj.read_text())
         assets = doc.get("assets", {})
         hit = False

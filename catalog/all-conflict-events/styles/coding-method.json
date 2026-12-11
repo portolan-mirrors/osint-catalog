@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Curated vs machine-coded",
+  "metadata": {
+    "portolan:collection": "all-conflict-events"
+  },
+  "sources": {
+    "all-conflict-events": {
+      "type": "vector",
+      "url": "pmtiles://../all-conflict-events.pmtiles",
+      "attribution": "UCDP; The GDELT Project; Crowd Counting Consortium"
+    }
+  },
+  "layers": [
+    {
+      "id": "coding-method",
+      "type": "circle",
+      "source": "all-conflict-events",
+      "source-layer": "all-conflict-events",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "source"
+          ],
+          "conflict-events/ucdp-ged",
+          "#22262b",
+          "conflict-events/crowd-counting-consortium",
+          "#22262b",
+          "conflict-events/ucdp-candidate",
+          "#22262b",
+          "gdelt/gdelt-conflict-events",
+          "#c7ccd1",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "source"
+          ],
+          "conflict-events/ucdp-ged",
+          "rgba(255,255,255,0.85)",
+          "conflict-events/crowd-counting-consortium",
+          "rgba(255,255,255,0.85)",
+          "conflict-events/ucdp-candidate",
+          "rgba(255,255,255,0.85)",
+          "gdelt/gdelt-conflict-events",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -11,10 +11,11 @@ Root: `https://data.source.coop/portolan-mirrors/osint-catalog/catalog.json`
 One subcatalog per theme (`conflict-events`, `gdelt`, `shadow-fleet-sanctions`, `damage-assessments`, `investigations`, `signals`, `reference`), and every
 collection under its theme, except the featured entry point, which has no group and
 sits at the catalog root. A collection id is its path from the root, for example
-`conflict-events/ucdp-ged`.
+`all-conflict-events`.
 
 | id | Collection | License | Class | Mode | Rows | Data file |
 |---|---|---|---|---|---:|---|
+| `all-conflict-events` | All Conflict Events | other | `open` | `mirror` | 952,348 | `https://data.source.coop/portolan-mirrors/osint-catalog/all-conflict-events/all-conflict-events.parquet` |
 | `conflict-events/ucdp-ged` | UCDP Georeferenced Event Dataset (GED) | CC-BY-4.0 | `open` | `mirror` | 417,968 | `https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.parquet` |
 | `conflict-events/ucdp-candidate` | UCDP Candidate Events Dataset | CC-BY-4.0 | `open` | `mirror` | 2,418 | `https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/ucdp-candidate.parquet` |
 | `conflict-events/ucdp-violent-political-protest` | UCDP Violent Political Protest (VPP) GED | CC-BY-4.0 | `open` | `mirror` | 1,429 | `https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-violent-political-protest/ucdp-violent-political-protest.parquet` |
@@ -57,7 +58,7 @@ place over HTTP range requests:
 
 ```sql
 SELECT *
-FROM read_parquet('https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.parquet')
+FROM read_parquet('https://data.source.coop/portolan-mirrors/osint-catalog/all-conflict-events/all-conflict-events.parquet')
 LIMIT 10;
 ```
 

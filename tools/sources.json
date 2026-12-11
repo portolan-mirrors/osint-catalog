@@ -6,7 +6,7 @@
  "featured": [
   {
    "id": "all-conflict-events",
-   "when": "one merged table of conflict events from UCDP GED and Candidate, the GDELT conflict slice, POLECAT and the Crowd Counting Consortium, with a common event core. It is the entry point for the catalog's founding question: what happened here, when, and who reported it. It carries open and share-alike input only, so the featured layer stays usable by anyone."
+   "when": "one merged table of conflict events from UCDP GED and Candidate, the GDELT conflict slice and the Crowd Counting Consortium, with a common event core and a normalized event_class. It is the entry point for the catalog's founding question: what happened here, when, and who reported it. All 4 inputs are open (CC BY 4.0, GDELT's own terms, CC0 1.0), so the featured layer stays usable by anyone; POLECAT was considered and dropped (see this collection's README)."
   },
   {
    "id": "ucdp-ged",

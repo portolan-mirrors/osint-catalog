@@ -1,0 +1,105 @@
+{
+  "version": 8,
+  "name": "Events by fatalities",
+  "metadata": {
+    "portolan:collection": "all-conflict-events"
+  },
+  "sources": {
+    "all-conflict-events": {
+      "type": "vector",
+      "url": "pmtiles://../all-conflict-events.pmtiles",
+      "attribution": "UCDP; The GDELT Project; Crowd Counting Consortium"
+    }
+  },
+  "layers": [
+    {
+      "id": "fatalities",
+      "type": "circle",
+      "source": "all-conflict-events",
+      "source-layer": "all-conflict-events",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "fatalities"
+          ],
+          "#fee5d9",
+          1,
+          "#fcae91",
+          10,
+          "#fb6a4a",
+          100,
+          "#de2d26",
+          1000,
+          "#a50f15"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "sqrt",
+            [
+              "max",
+              [
+                "to-number",
+                [
+                  "get",
+                  "fatalities"
+                ],
+                0
+              ],
+              0
+            ]
+          ],
+          0.0,
+          1.4,
+          3.1622776601683795,
+          3,
+          10.0,
+          6,
+          31.622776601683793,
+          10,
+          349.0673287490538,
+          20
+        ],
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "fatalities"
+          ],
+          "rgba(20,20,20,0.6)",
+          1,
+          "rgba(20,20,20,0.6)",
+          10,
+          "rgba(20,20,20,0.6)",
+          100,
+          "rgba(255,255,255,0.85)",
+          1000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

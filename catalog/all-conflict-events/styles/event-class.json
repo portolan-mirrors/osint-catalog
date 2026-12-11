@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Events by class",
+  "metadata": {
+    "portolan:collection": "all-conflict-events"
+  },
+  "sources": {
+    "all-conflict-events": {
+      "type": "vector",
+      "url": "pmtiles://../all-conflict-events.pmtiles",
+      "attribution": "UCDP; The GDELT Project; Crowd Counting Consortium"
+    }
+  },
+  "layers": [
+    {
+      "id": "event-class",
+      "type": "circle",
+      "source": "all-conflict-events",
+      "source-layer": "all-conflict-events",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "event_class"
+          ],
+          "armed_conflict",
+          "#c7ccd1",
+          "coercion_repression",
+          "#747980",
+          "one_sided_violence",
+          "#3d4148",
+          "protest_demonstration",
+          "#22262b",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "event_class"
+          ],
+          "armed_conflict",
+          "rgba(20,20,20,0.6)",
+          "coercion_repression",
+          "rgba(20,20,20,0.6)",
+          "one_sided_violence",
+          "rgba(255,255,255,0.85)",
+          "protest_demonstration",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

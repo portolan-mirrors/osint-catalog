@@ -1073,7 +1073,12 @@ def write_collection(
     if is_link_only(collection_id) and data_path is not None:
         raise ValueError(f"{collection_id} is link-only: it must carry no data asset")
     cpath = coll_path(collection_id)
-    g = group(collection_id)
+    # A registry entry with no `group` (the featured `all-conflict-events`
+    # root entry point; AGENTS.md "Catalog shape") has no group to look up:
+    # group() raises on it (make_catalog.py documents the same gap for its
+    # own call sites). Its parent IS the root catalog, so the parent link's
+    # title falls back to ROOT_TITLE instead of a group's title.
+    g = group(collection_id) if t.get("group") else None
     coll_dir = CATALOG / cpath
     coll_dir.mkdir(parents=True, exist_ok=True)
     rel = f"{cpath}/collection.json"
@@ -1145,7 +1150,8 @@ def write_collection(
 
     links = [
         {"rel": "root", "href": f"{up}catalog.json", "type": "application/json", "title": ROOT_TITLE},
-        {"rel": "parent", "href": "../catalog.json", "type": "application/json", "title": g["title"]},
+        {"rel": "parent", "href": "../catalog.json", "type": "application/json",
+         "title": g["title"] if g else ROOT_TITLE},
         {"rel": "self", "href": json_url(rel), "type": "application/json", "title": title},
         icon_link(up, collection_id, f"{title} icon"),
         {"rel": "describedby", "href": "./README.md", "type": "text/markdown", "title": "Collection README"},

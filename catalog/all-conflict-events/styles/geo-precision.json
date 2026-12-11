@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Events by location precision",
+  "metadata": {
+    "portolan:collection": "all-conflict-events"
+  },
+  "sources": {
+    "all-conflict-events": {
+      "type": "vector",
+      "url": "pmtiles://../all-conflict-events.pmtiles",
+      "attribution": "UCDP; The GDELT Project; Crowd Counting Consortium"
+    }
+  },
+  "layers": [
+    {
+      "id": "geo-precision",
+      "type": "circle",
+      "source": "all-conflict-events",
+      "source-layer": "all-conflict-events",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "geo_precision"
+          ],
+          "locality",
+          "#3d4148",
+          "exact",
+          "#22262b",
+          "adm1",
+          "#c7ccd1",
+          "country",
+          "#969696",
+          "adm2",
+          "#747980",
+          "#969696"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "geo_precision"
+          ],
+          "locality",
+          "rgba(255,255,255,0.85)",
+          "exact",
+          "rgba(255,255,255,0.85)",
+          "adm1",
+          "rgba(20,20,20,0.6)",
+          "country",
+          "rgba(20,20,20,0.6)",
+          "adm2",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "all-conflict-events",
+  "title": "All Conflict Events",
+  "description": "License: [Open licences of the four inputs (see this collection's README)](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/all-conflict-events/README.md#licences-of-the-four-inputs).\n\nThis catalog's featured entry point: 952,348 conflict events merged from 4 collections already in this catalog -- UCDP GED, UCDP Candidate, GDELT conflict events and the Crowd Counting Consortium -- onto 1 shared schema, 1989-01-01 to 2026-12-11, across 231 countries, with 4,271,316 total fatalities recorded (GDELT rows carry no fatality count). Every row keeps a `source` column naming which input reported it, and an `event_class` this catalog normalizes across all 4 (armed_conflict, one_sided_violence, coercion_repression, protest_demonstration). Positions are as each producer reported them and this catalog has not verified any of them.",
+  "license": "other",
+  "keywords": [
+    "conflict",
+    "political violence",
+    "fatalities",
+    "merged",
+    "UCDP",
+    "GDELT",
+    "Crowd Counting Consortium",
+    "featured",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Uppsala Conflict Data Program (UCDP), Uppsala University",
+      "url": "https://ucdp.uu.se/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "The GDELT Project",
+      "url": "https://www.gdeltproject.org/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Crowd Counting Consortium (Harvard Kennedy School / UConn)",
+      "url": "https://ash.harvard.edu/programs/crowd-counting-consortium/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se; The GDELT Project, gdeltproject.org; Crowd Counting Consortium, crowdcounting.org. This catalog merged the four; it did not produce the underlying data.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -177.917,
+          -85.6221,
+          180.0,
+          85.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1989-01-01T00:00:00Z",
+          "2026-12-11T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T21:42:11Z",
+  "assets": {
+    "data": {
+      "href": "./all-conflict-events.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "All conflict events, merged (952,348 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 18694243,
+      "file:checksum": "1220ccc409596ae71dbf93ca55063128de4e41e129a6571c3fea7f94f65011fe9471",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 952,348 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 952348
+    },
+    "pmtiles": {
+      "href": "./all-conflict-events.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "All conflict events, vector tiles (z0-9)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 31530266,
+      "file:checksum": "1220005fd7c933b94f5bb08d72dad1d7fcb82214b8271e63e2bc28f43b55537dd1e4",
+      "pmtiles:layers": [
+        "all-conflict-events"
+      ]
+    },
+    "style-source": {
+      "href": "./styles/source.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Source collection",
+      "description": "Colour by `source`: which of the 4 input collections reported the event. The default, because this collection exists to show that these 4 producers can sit on 1 map.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1965,
+      "file:checksum": "12207751d2da419fbc188ff19bf903cac89cf65107cd797dfc276cf0c93382ca2b15"
+    },
+    "style-event-class": {
+      "href": "./styles/event-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Event class",
+      "description": "Colour by `event_class`, this catalog's normalized vocabulary across all 4 inputs. See the README for the mapping from each input's own coding.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1868,
+      "file:checksum": "1220bc7c38616e725b0585721faf84aa3eb17050c7aa0f2b9fd0e748d4b2b375b853"
+    },
+    "style-fatalities": {
+      "href": "./styles/fatalities.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fatalities",
+      "description": "Colour and radius by `fatalities`, square-root scaled. Always NULL (fallback colour, no radius scaling beyond the minimum) for `gdelt/gdelt-conflict-events` rows, which carry no casualty count.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2048,
+      "file:checksum": "122069089a9a283985621ec5e58436f5af612ee0cfc0d17a2991e63d823fff6151c6"
+    },
+    "style-geo-precision": {
+      "href": "./styles/geo-precision.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Location precision",
+      "description": "Colour by `geo_precision`. Gray marks `country` (a producer's own country centroid) and also a NULL row: neither is a located point.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1880,
+      "file:checksum": "12205e3db17e0604d10ef7b1e183e13a03768248b5238ad3ce28f34c91c98077b0da"
+    },
+    "style-year-band": {
+      "href": "./styles/year-band.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Year",
+      "description": "Colour by `year`, in decade-scale bands.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1636,
+      "file:checksum": "1220e95d6adcf0e634227196bdb2d19c9f0cc2620adc04d441f7ff86e1243392fc48"
+    },
+    "style-coding-method": {
+      "href": "./styles/coding-method.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Curated vs machine-coded",
+      "description": "Colour by `source`, grouped to 2 classes: UCDP GED/Candidate and Crowd Counting Consortium are each coded by a research team against a documented protocol; GDELT is coded automatically by its own NLP pipeline.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1973,
+      "file:checksum": "1220a2e0432f11261d628194bf4fce46d70bb39f4762cc01369c89efba48134e3ce7"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 374674,
+      "file:checksum": "1220fac2e2f7b34777f52792fbc34c6f999c6edf22d194e7d23dfe505282a06b02b5"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/all-conflict-events/collection.json",
+      "type": "application/json",
+      "title": "All Conflict Events"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/all-conflict-events.png",
+      "type": "image/png",
+      "title": "All Conflict Events icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/collections/build_all-conflict-events.py",
+      "type": "text/html",
+      "title": "All conflict events: UCDP GED & Candidate, GDELT conflict events, Crowd Counting Consortium, merged (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/all-conflict-events/README.md#licences-of-the-four-inputs",
+      "type": "text/html",
+      "title": "Open licences of the four inputs (see this collection's README)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./all-conflict-events.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "All conflict events, vector tiles (z0-9)",
+      "pmtiles:layers": [
+        "all-conflict-events"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/all-conflict-events/collection.json",
+      "type": "text/html",
+      "title": "All Conflict Events in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 952348,
+  "table:columns": [
+    {
+      "name": "event_id",
+      "type": "varchar",
+      "description": "Derived. This collection's cross-source event key. Carried through unchanged from ucdp-ged, ucdp-candidate and crowd-counting-consortium, each of which already namespaces its own key with its own collection id ('<collection-id>-' || <that collection's own id>); for gdelt-conflict-events (whose own event_id is GDELT's bare GlobalEventID, not namespaced) this collection prepends 'gdelt-conflict-events-'. Globally unique across the whole merge; verified by the builder at build time (count(*) = count(DISTINCT event_id))."
+    },
+    {
+      "name": "event_date",
+      "type": "date",
+      "description": "Derived. Alias of the input's own event_date. See that input's own AGENTS.md for exactly what it aliases: UCDP's date_start, GDELT's Day, or CCC's date."
+    },
+    {
+      "name": "year",
+      "type": "bigint",
+      "description": "Derived. extract(year FROM event_date). Not present in any input; added here for the year-band style and quick filtering."
+    },
+    {
+      "name": "iso3",
+      "type": "varchar",
+      "description": "Derived. Alias of the input's own iso3. NULL where the input's own iso3 is NULL (gdelt-conflict-events: no FIPS-to-ISO3 match for the row's ActionGeo_CountryCode)."
+    },
+    {
+      "name": "geo_precision",
+      "type": "varchar",
+      "description": "Derived. Alias of the input's own geo_precision (AGENTS.md 'The shared event core': exact, locality, adm2, adm1 or country), or NULL. See that input's own README for its exact mapping from the producer's own precision code."
+    },
+    {
+      "name": "fatalities",
+      "type": "bigint",
+      "description": "Derived. Alias of the input's own fatalities. Always NULL for gdelt-conflict-events rows: GDELT carries no casualty count."
+    },
+    {
+      "name": "source_url",
+      "type": "varchar",
+      "description": "Derived. Alias of the input's own source_url. Always NULL for ucdp-ged and ucdp-candidate rows: UCDP cites a source by name and date, not a URL."
+    },
+    {
+      "name": "source",
+      "type": "varchar",
+      "description": "Derived. Which input collection this row came from, as this catalog's own '<group>/<id>' path: one of 'conflict-events/ucdp-ged', 'conflict-events/ucdp-candidate', 'gdelt/gdelt-conflict-events', 'conflict-events/crowd-counting-consortium'."
+    },
+    {
+      "name": "event_class",
+      "type": "varchar",
+      "description": "Derived. This catalog's normalized vocabulary across all 4 inputs: armed_conflict, one_sided_violence, coercion_repression, protest_demonstration. Mapped from each input's own coding (UCDP's type_of_violence, GDELT's CAMEO event_root_code, CCC's event_type); see the README's mapping table for the exact rule and the cited code list per input."
+    },
+    {
+      "name": "event_class_detail",
+      "type": "varchar",
+      "description": "Derived. Each input's own label for the row, kept verbatim: UCDP's type_of_violence_desc, GDELT's event_root_desc, or CCC's event_type."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Alias of the input's own geometry, already a CRS84 point in every input; this collection's own gpio_sort pass re-sorts and re-bboxes the merged table. NULL where an input has no position (none in this release; see Quirks)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:source_release": "Merged at build time from each input's current release; see collection.json `input_versions` and `derived_at` for exactly which release of each",
+  "inputs": [
+    "conflict-events/ucdp-ged",
+    "conflict-events/ucdp-candidate",
+    "gdelt/gdelt-conflict-events",
+    "conflict-events/crowd-counting-consortium"
+  ],
+  "input_versions": {
+    "conflict-events/ucdp-ged": "26.1 (1989-2025)",
+    "conflict-events/ucdp-candidate": "26.0.10, monthly",
+    "gdelt/gdelt-conflict-events": "",
+    "conflict-events/crowd-counting-consortium": "Phase 3, 2025-"
+  },
+  "derived_at": "2026-12-11T21:42:11Z",
+  "osint:mode": "mirror"
+}

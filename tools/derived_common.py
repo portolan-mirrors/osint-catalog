@@ -116,16 +116,22 @@ def input_provenance(input_ids: list[str]) -> dict:
     }
 
 
-def input_link(cid: str, file: str = "README.md") -> str:
-    """A markdown link from a derived collection's docs to an input's docs.
+def input_link(from_cid: str, input_cid: str, file: str = "README.md") -> str:
+    """A markdown link from `from_cid`'s docs to `input_cid`'s docs.
 
     Relative, like the links the source collections use between themselves, so it
     resolves in the repository, on the hosting page and in the data browser alike.
+    The "up" count comes from `from_cid`'s own depth under `catalog/`: 1 for a
+    derived collection that lives in a group (e.g. `sanctioned-vessels`, under
+    `shadow-fleet-sanctions/`), 0 for the root entry point `all-conflict-events`,
+    which has no group and lives directly under `catalog/`. An earlier version
+    hardcoded 2 levels ("../../"), which is wrong for a groupless caller.
     """
-    return f"[`{mc.coll_path(cid)}`](../../{mc.coll_path(cid)}/{file})"
+    up = "../" * (mc.coll_path(from_cid).count("/") + 1)
+    return f"[`{mc.coll_path(input_cid)}`]({up}{mc.coll_path(input_cid)}/{file})"
 
 
-def inputs_table(input_ids: list[str], rows: dict[str, int] | None = None) -> str:
+def inputs_table(from_cid: str, input_ids: list[str], rows: dict[str, int] | None = None) -> str:
     """The README's inputs-and-licenses table: one row per input collection."""
     head = ["Input collection", "Producer", "License", "Class"]
     if rows is not None:
@@ -135,8 +141,12 @@ def inputs_table(input_ids: list[str], rows: dict[str, int] | None = None) -> st
     for cid in input_ids:
         t = mc.entry(cid)
         producers = ", ".join(p["name"] for p in t["providers"] if "producer" in p["roles"])
-        cells = [input_link(cid), producers,
-                 f"[{t['license_title']}]({t['license_url']})",
+        # Not every input sets its own `license_title` (e.g. ucdp-ged,
+        # ucdp-candidate carry only `license_url`): fall back the same way
+        # osintcommon.license_line() does, rather than a raw KeyError.
+        title = t.get("license_title") or t.get("license") or "License"
+        cells = [input_link(from_cid, cid), producers,
+                 f"[{title}]({t['license_url']})",
                  f"`{t['license_class']}`"]
         if rows is not None:
             cells.insert(1, f"{rows.get(cid, 0):,}")

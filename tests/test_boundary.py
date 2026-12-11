@@ -231,7 +231,13 @@ for cp in collections:
           f"{len(styles):>6} {len(coll['assets']):>6}  {status}")
     problems += [f"{full_id}: {m}" for m in local]
 
-# Every collection reachable from the root through exactly one theme catalog.
+# Every collection reachable from the root: through exactly one theme
+# catalog, or (AGENTS.md "Catalog shape") directly, for the one registry
+# entry with no group, the featured all-conflict-events. coll_path() docs
+# this: "The root holds it as a `child`, which the Portolan spec requires
+# of a structural link (rashid PTL-LNK-006)." A root "child" link can
+# therefore point straight at a collection.json, not only at a theme
+# catalog.json; count that case as reached rather than as an orphan.
 root = json.loads((CAT / "catalog.json").read_text())
 theme_links = [link for link in root["links"] if link["rel"] == "child"]
 reachable: set[str] = set()
@@ -239,6 +245,9 @@ for link in theme_links:
     sub_path = (CAT / link["href"]).resolve()
     if not sub_path.exists():
         problems.append(f"catalog.json: child -> {link['href']} does not exist")
+        continue
+    if sub_path.name == "collection.json":
+        reachable.add(sub_path.as_posix())
         continue
     sub = json.loads(sub_path.read_text())
     for child in (c for c in sub["links"] if c["rel"] == "child"):
