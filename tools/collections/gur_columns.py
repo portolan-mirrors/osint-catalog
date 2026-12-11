@@ -117,23 +117,27 @@ _VESSELS = [
     {"name": "length_m", "type": "double",
      "description": "Vessel length in meters. From GUR's 'Length (m)' field."},
     {"name": "gross_tonnage", "type": "double",
-     "description": "Gross tonnage. From GUR's 'Gross tonnage' field."},
+     "description": ("Gross tonnage in tonnes. From GUR's 'Gross tonnage (t)' "
+                      "field. 1323 of 1488 vessels carry a value. The range "
+                      "is 103 to 164680.")},
     {"name": "dwt", "type": "double",
-     "description": "Deadweight tonnage. From GUR's 'DWT' field."},
+     "description": ("Deadweight tonnage in tonnes. From GUR's 'DWT (t)' "
+                      "field. 1372 of 1488 vessels carry a value. The range "
+                      "is 20 to 320472.")},
     {"name": "build_year", "type": "bigint",
-     "description": "Year the vessel was built. From GUR's 'Build year' field."},
+     "description": ("Year the vessel was built. From GUR's 'Build year' "
+                      "field. GUR gives several years when a vessel was "
+                      "rebuilt, as in '2011 / 2015 / 2020'. This column "
+                      "holds the first year. One vessel's page shows 2800, "
+                      "which is GUR's own error, so that row is null. 1487 "
+                      "of 1488 vessels carry a year, from 1965 to 2027.")},
     {"name": "builder", "type": "varchar",
      "description": ("Shipyard that built the vessel. From GUR's "
-                      "'Builder (country)' field. GUR's label pairs the "
-                      "builder with a country, but the parser stores the "
-                      "whole value here and does not split out the country. "
-                      "See builder_country.")},
-    {"name": "builder_country", "type": "integer",
-     "description": ("Country where the vessel was built. The current parser "
-                      "never fills this column: it always holds null. GUR's "
-                      "builder-and-country value is kept whole in `builder` "
-                      "instead. Re-check whether a later parser should split "
-                      "it out and populate this column.")},
+                      "'Builder (country)' field. GUR's label names a "
+                      "country, but the value is the yard's name, as in "
+                      "'Koyo Dockyard Co. Ltd'. All 1488 vessels carry a "
+                      "value. This collection holds no builder country, "
+                      "because GUR publishes none.")},
     {"name": "former_names", "type": "varchar",
      "description": ("Previous vessel names, as a JSON array of strings. "
                       "From GUR's 'Former ship names' field, split on '/'.")},

@@ -3,8 +3,79 @@ import re
 from .extract import (text_lines, value_after, collect_between,
                       geodata_ports, external_links)
 
-_INT = lambda s: int(re.sub(r"[^\d]", "", s)) if s and re.search(r"\d", s) else None
-_FLOAT = lambda s: float(re.sub(r"[^\d.]", "", s)) if s and re.search(r"\d", s) else None
+# One number, taken from the start of the value.
+#
+# The first build of this catalog found three vessels with a wrong build
+# year. The old helpers removed every non-digit character and joined what
+# was left. GUR gives "2011 / 2015 / 2020" when a vessel was rebuilt, and
+# that became the year 201120152020. GUR also appends a code to a year, as
+# in "2007HQZS3". So take the first number and stop.
+#
+# A comma or a period can group thousands, so the pattern accepts a group
+# of exactly 3 digits after a separator. "2011 / 2015 / 2020" gives 2011,
+# because " / " is not a thousands separator.
+_NUM = re.compile(r"\d+(?:[,.]\d{3})*(?:\.\d+)?")
+
+
+def _first_match(s):
+    if not s:
+        return None
+    m = _NUM.search(s)
+    return m.group(0) if m else None
+
+
+def first_int(s):
+    """The first whole number in the value, or None."""
+    m = _first_match(s)
+    if m is None:
+        return None
+    digits = m.split(".")[0].replace(",", "")
+    return int(digits) if digits else None
+
+
+def first_float(s):
+    """The first number in the value, or None."""
+    m = _first_match(s)
+    if m is None:
+        return None
+    # A period before a group of 3 digits groups thousands. A period before
+    # any other count of digits is a decimal point.
+    parts = m.replace(",", "")
+    return float(parts) if parts else None
+
+
+# The first year a vessel in this data could have been built, and the last.
+# A value outside the range is GUR's own error. One vessel's page shows
+# 2800. The field is left empty rather than carrying a year that is wrong.
+YEAR_MIN = 1850
+YEAR_MAX = datetime.date.today().year + 2
+
+
+def build_year(s):
+    """The first plausible 4-digit year in the value, or None."""
+    y = first_int(s)
+    if y is None or not (YEAR_MIN <= y <= YEAR_MAX):
+        return None
+    return y
+
+
+_INT = first_int
+_FLOAT = first_float
+
+
+def value_after_any(lines, *labels):
+    """The value after the first label that is present.
+
+    GUR added the unit to some labels. A page saved before that change
+    reads "DWT", and a page served now reads "DWT (t)". value_after
+    matches a label exactly, so the parser tries each spelling. Put the
+    current spelling first.
+    """
+    for label in labels:
+        v = value_after(lines, label)
+        if v is not None:
+            return v
+    return None
 
 # Labels that follow blank fields — if value_after returns one of these, the field is blank
 _BLANK_GUARDS = {
@@ -193,12 +264,11 @@ def parse_vessel(html: str, gur_id: str) -> dict:
         "mmsi": mmsi,
         "call_sign": call_sign,
         "vessel_type": value_after(lines, "Vessel Type"),
-        "length_m": _FLOAT(value_after(lines, "Length (m)")),
-        "gross_tonnage": _INT(value_after(lines, "Gross tonnage")),
-        "dwt": _INT(value_after(lines, "DWT")),
-        "build_year": _INT(value_after(lines, "Build year")),
+        "length_m": _FLOAT(value_after_any(lines, "Length (m)", "Length")),
+        "gross_tonnage": _INT(value_after_any(lines, "Gross tonnage (t)", "Gross tonnage")),
+        "dwt": _INT(value_after_any(lines, "DWT (t)", "DWT")),
+        "build_year": build_year(value_after(lines, "Build year")),
         "builder": value_after(lines, "Builder (country)"),
-        "builder_country": None,
         "former_names": [
             part.strip() for item in collect_between(
                 lines, "Former ship names", ("Flags (former)", "Build year"), skip=("/",))

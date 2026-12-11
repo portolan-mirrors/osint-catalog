@@ -98,8 +98,23 @@ last, `all-conflict-events`, the featured entry point.
    Overture/OSM data, ODbL), to match only the country, or to skip
    geometry. The share-alike terms (ODbL, CC BY-SA) carry through to any
    derivative.
-2. **POLECAT size and noise.** It is machine-coded like GDELT. Check the
-   size and the duplication rate before mirroring.
+2. **POLECAT license and size. This decision now blocks the build.** A
+   live check on 2026-12-11 found that the Harvard Dataverse record
+   contradicts itself. The `license` field says CC0 1.0. The record's own
+   `notesText` field says, verbatim: "THESE MATERIALS ARE SUBJECT TO
+   COPYRIGHT PROTECTION AND MAY ONLY BE USED AND COPIED FOR RESEARCH AND
+   EDUCATIONAL PURPOSES", with "Copyright (c) 2023 Leidos". The registry
+   now carries `license_class: noncommercial`, which is the cautious
+   reading, pending your call. Three more facts for that call:
+   - The record is stale. Its last update was 2024-08-16, version 62,
+     with 7 annual files for 2018 to 2024. It holds no 2025 or 2026 data,
+     although it is described as weekly.
+   - It is CIA-funded, per its own metadata.
+   - The duplication rate is still unmeasured. A formal check needs a
+     bulk download.
+   POLECAT is tier 2, so it does not block the first publish. If the
+   class stays `noncommercial`, POLECAT can never feed
+   `all-conflict-events`, which takes open and share-alike inputs only.
 3. **VIEWS share-alike.** VIEWS is CC BY-SA 4.0, which makes any
    collection derived from it share-alike. Keep it out of
    `all-conflict-events`, which takes no forecasts anyway.
@@ -110,7 +125,15 @@ last, `all-conflict-events`, the featured entry point.
    so the ops-sync blocks stay current. The siblings' `.claude/hooks/`
    writing checker was not copied at scaffold time. Bring it in through
    ops sync, or copy it by hand from maritime-data-catalog.
-6. **Refresh cadence.** UCDP Candidate is monthly, GDELT every 15 minutes,
+6. **GKG size. The measured number is about twice the dossier's guess.**
+   A count over `masterfilelist.txt` on 2026-12-11 found 406,825 GKG
+   files, 2.90 TB zipped. The dossier estimated about 1.5 TB. The
+   `gdelt-gkg` link-only entry now records 2.9 TB. The CSV-to-Parquet
+   compression ratio is still unmeasured, because the GKG zips return
+   0-byte responses from the maintainer's network. This number is
+   stronger than the one-day sample that decision 5 asked for, so treat
+   the one-day measurement as done.
+7. **Refresh cadence.** UCDP Candidate is monthly, GDELT every 15 minutes,
    and GUR is irregular. Use the `automated-catalog-updates` skill after
    the first publish, and pick a cadence per collection.
 

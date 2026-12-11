@@ -54,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:00:46Z",
+          "2026-12-11T15:11:15Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:00:46Z",
+  "updated": "2026-12-11T15:11:15Z",
   "assets": {
     "data": {
       "href": "./gur-port-visits.parquet",
@@ -69,8 +69,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 305428,
-      "file:checksum": "12204ef3f821d28a22606f3235fad02a0e1e546efd99b96cc88ec2ce843258c13c79",
+      "file:size": 305466,
+      "file:checksum": "1220508e55c93933a39501891186ac6688c340255f765a659c17567a96d094871d8f",
       "table:primary_geometry": "geometry",
       "table:row_count": 20987
     }
@@ -219,9 +219,8 @@
     {
       "name": "vessel_build_year",
       "type": "bigint",
-      "description": "Derived. Copied from gur-vessels.build_year at build time, joined on the vessel's gur_id, so a map style can read it without a join. Year the vessel was built. From GUR's 'Build year' field. The record in gur-vessels is authoritative; a value here is only a copy taken when this collection was last built."
+      "description": "Derived. Copied from gur-vessels.build_year at build time, joined on the vessel's gur_id, so a map style can read it without a join. Year the vessel was built. From GUR's 'Build year' field. GUR gives several years when a vessel was rebuilt, as in '2011 / 2015 / 2020'. This column holds the first year. One vessel's page shows 2800, which is GUR's own error, so that row is null. 1487 of 1488 vessels carry a year, from 1965 to 2027. The record in gur-vessels is authoritative; a value here is only a copy taken when this collection was last built."
     }
   ],
-  "table:primary_geometry": "geometry",
-  "osint:mode": "mirror"
+  "table:primary_geometry": "geometry"
 }

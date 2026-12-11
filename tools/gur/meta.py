@@ -216,7 +216,6 @@ COLUMN_DESCRIPTIONS = {
     "dwt": "Deadweight tonnage",
     "build_year": "Year the vessel was built",
     "builder": "Shipyard that built the vessel",
-    "builder_country": "Country where the vessel was built",
     "former_names": "Previous vessel names (JSON array)",
     "former_flags": "Previous flag states (JSON array)",
     "category": "GUR risk category (JSON)",

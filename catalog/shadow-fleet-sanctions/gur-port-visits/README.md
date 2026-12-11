@@ -19,8 +19,8 @@ One row per vessel-port pair taken from a vessel's 'Visited ports' list on GUR. 
 | Distinct ports | 1286 |
 | With a vessel type | 20987 |
 | Recorded an AIS shutdown | 18962 |
-| With a vessel build year | 20987 |
-| Vessel build year range | 1965 to 201120152020 |
+| With a vessel build year | 20961 |
+| Vessel build year range | 1965.0 to 2026.0 |
 
 Vessel types with the most pairs: Crude Oil Tanker (10184), Chemical/Oil Products Tanker (3522), General cargo ship (2857), Oil Products Tanker (2327), Bulk Carrier (564).
 

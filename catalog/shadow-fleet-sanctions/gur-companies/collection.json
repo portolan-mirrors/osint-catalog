@@ -55,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:00:47Z",
+          "2026-12-11T15:11:16Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:00:47Z",
+  "updated": "2026-12-11T15:11:16Z",
   "assets": {
     "data": {
       "href": "./gur-companies.parquet",
@@ -181,6 +181,5 @@
       "type": "varchar",
       "description": "Derived. IMO numbers of every vessel linked to this company in any role, as a JSON array of strings."
     }
-  ],
-  "osint:mode": "mirror"
+  ]
 }

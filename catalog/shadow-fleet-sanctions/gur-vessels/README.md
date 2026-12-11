@@ -24,7 +24,7 @@ One row per tanker GUR has flagged as part of Russia's sanctions-evasion shadow 
 | Sanctioned by Canada | 0 |
 | Recorded an AIS shutdown | 1297 |
 | Calling at Russian ports | 1286 |
-| Build year range | 1965 to 201120152020 |
+| Build year range | 1965.0 to 2027.0 |
 
 Vessel types with the most vessels: Crude Oil Tanker (629), Chemical/Oil Products Tanker (220), General cargo ship (220), Oil Products Tanker (176), LNG Tanker (45).
 
@@ -47,8 +47,13 @@ published Parquet. See AGENTS.md for the queries.
   `sanctioned_us`, `sanctioned_uk`, `sanctioned_ua`, `sanctioned_ch` and
   `sanctioned_ca` come from a text match against `sanctioned_by`. GUR does
   not publish a separate field per authority.
-- **`builder_country` is always null.** The parser keeps the
-  builder-and-country text whole in `builder` and never splits it.
+- **`builder` holds a yard, not a country.** GUR labels the field
+  'Builder (country)', but the value is the yard's name, as in 'Koyo
+  Dockyard Co. Ltd'. This collection holds no builder country, because
+  GUR publishes none.
+- **`build_year` holds the first of several years.** GUR gives '2011 /
+  2015 / 2020' when a vessel was rebuilt. One vessel's page shows 2800,
+  which is GUR's own error, so that row is null.
 
 ## What this must not be used for
 

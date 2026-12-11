@@ -54,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:00:43Z",
+          "2026-12-11T15:11:12Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:00:43Z",
+  "updated": "2026-12-11T15:11:12Z",
   "assets": {
     "data": {
       "href": "./gur-ports.parquet",
@@ -197,6 +197,5 @@
       "description": "Derived. Point in WGS84 at this port's lat and lng. This catalog builds it from the vessel page's embedded map data. Null when no vessel page geocoded this port."
     }
   ],
-  "table:primary_geometry": "geometry",
-  "osint:mode": "mirror"
+  "table:primary_geometry": "geometry"
 }
