@@ -17,24 +17,54 @@ WHERE type = 'Collection'
 
 ## Used as slices (this catalog hosts a filtered subset)
 
-| Upstream catalog | Upstream collection | Slice here | Filter |
-|---|---|---|---|
-| [UNOSAT Rapid Mapping Archive](https://source.coop/portolan-mirrors/unosat) (`unosat`, 1,215 collections) | `combined/damage-sites` (one table of damage points from 119 events; CC BY-NC-SA rows already left out) and the event subcatalogs under `complex-emergencies/` | `damage-assessments/unosat-gaza-damage`, `unosat-ukraine-damage`, `unosat-sudan-damage`, `unosat-syria-damage` | `event_code` in the conflict's events, such as `CE20231007PSE` and `CE20140715PSE` for Gaza, `CE20220223UKR` for Ukraine, `CE20230415SDN` for Sudan, `CE20130604SYR` for Syria. Add damage-area polygons from the event subcatalogs |
-| [NASA FIRMS Active Fire Detections](https://source.coop/portolan-mirrors/firms-catalog) (`nasa-firms-active-fire`) | `detections` (MODIS and VIIRS since 2000, partitioned `year=`, CC0) | `signals/firms-conflict-fires` | the conflict-zone bboxes in `tools/sources.d/signals.json`, from the start of each conflict. Add `conflict_zone`, plus `near_frontline` once a frontline geometry is available |
+Re-verified 2026-12-11 against the live upstream STAC. See
+[research/signals-damage.md](research/signals-damage.md) for full detail
+and how each fact was checked.
 
-The upstream UNOSAT collection `combined/damage-sites` has 13 columns:
-`event`, `event_code`, `collection`, `source_layer`, `source_file`,
-`license`, `damage_class`, `damage_class_code`, `sensor_date`, `sensor`,
-`confidence`, `assessment_epoch`, `geometry`. The 106 collections under
-`complex-emergencies/` carry each source's original columns and license.
-Many events have both a CC BY-NC-SA 3.0 layer and a CC BY-SA layer. The
-slice takes the open and share-alike layers only, as the combined
-collection does.
+| Upstream catalog | Upstream collection (exact URL) | `updated` | Slice here | Derives from |
+|---|---|---|---|---|
+| [UNOSAT Rapid Mapping Archive](https://source.coop/portolan-mirrors/unosat) | [`combined/damage-sites`](https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json) | 2026-11-22T09:39:07Z | `damage-assessments/unosat-gaza-damage` | CE20231007PSE and CE20210515PSE point rows from `combined/damage-sites`, plus polygons from `complex-emergencies/ce20231007pse/ce20231007pse-other-polygons/collection.json`. CE20140715PSE (2014 Gaza war) is CC-BY-NC-SA-3.0 only and must stay excluded |
+| same | same | same | `damage-assessments/unosat-ukraine-damage` | CE20220223UKR point rows from `combined/damage-sites`, plus polygons from `complex-emergencies/ce20220223ukr/ce20220223ukr-damage-areas-cc_by_igo_3_0/collection.json` and `.../ce20220223ukr-damage-areas-cc_by_sa/collection.json` |
+| [UNOSAT Rapid Mapping Archive](https://source.coop/portolan-mirrors/unosat) | [`complex-emergencies/ce20230415sdn/ce20230415sdn-other-polygons`](https://data.source.coop/portolan-mirrors/unosat/complex-emergencies/ce20230415sdn/ce20230415sdn-other-polygons/collection.json) | 2026-11-22T09:20:02Z | `damage-assessments/unosat-sudan-damage` | **Not** `combined/damage-sites`: CE20230415SDN has zero rows there (confirmed by query). The only Sudan layer is this polygon collection (23,646 damaged structures, El Fasher) |
+| [UNOSAT Rapid Mapping Archive](https://source.coop/portolan-mirrors/unosat) | [`combined/damage-sites`](https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json) | 2026-11-22T09:39:07Z | `damage-assessments/unosat-syria-damage` | CE20130604SYR point rows from `combined/damage-sites`, plus polygons from `complex-emergencies/ce20130604syr/ce20130604syr-damage-areas-cc_by_4_0/collection.json` and `.../ce20130604syr-damage-areas-cc_by_sa/collection.json` |
+| [NASA FIRMS Active Fire Detections](https://source.coop/portolan-mirrors/firms-catalog) | [`detections`](https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json) | 2026-12-11T12:07:47Z | `signals/firms-conflict-fires` | VIIRS-only rows (375 m), `type = 0 OR type IS NULL` (vegetation fire, not dropping NRT rows which carry no `type`), inside the conflict-zone bboxes in `tools/sources.d/signals.json`, from the start of each conflict. Add `conflict_zone`, plus `near_frontline` once a frontline geometry is available |
 
-The upstream FIRMS collection has 19 columns: `acq_datetime`, `sensor`,
-`frp`, `confidence`, `daynight` and others. It also publishes H3
-aggregates at resolutions 5, 8 and 10, and a PMTiles file. Read its
-AGENTS.md before writing the slice.
+The upstream UNOSAT collection `combined/damage-sites` has 14
+`table:columns` entries (confirmed by fetching the collection JSON and by a
+`DESCRIBE` against the live parquet): `event`, `event_code`, `collection`,
+`source_layer`, `source_file`, `license`, `damage_class`,
+`damage_class_code`, `sensor_date`, `sensor`, `confidence`,
+`assessment_epoch`, `geometry`, and a `bbox` struct column that an earlier
+pass of this file omitted. The `complex-emergencies/` catalog has 17 event
+subcatalogs (not a flat count of 106 "collections": each subcatalog holds
+several per-layer-family collections, so the true count of leaf
+collections is higher than the event count). Many events have both a CC
+BY-NC-SA 3.0 layer and a CC BY-SA (or CC BY, or CC BY-3.0-IGO) layer under
+the same family. The combined table and the slices here take the open and
+share-alike layers only, as the combined collection does.
+
+**Per-row license, confirmed by query.** Ran
+`SELECT license, count(*) FROM read_parquet('.../combined/damage-sites/damage-sites.parquet') GROUP BY license`
+on 2026-12-11. Distinct values present: `CC-BY-SA` (5,904,391 rows),
+`CC-BY-4.0` (6,580 rows), `CC-BY-IGO-3.0` (5,034 rows). No `CC-BY-NC-SA`
+rows are present, confirming the upstream's own claim that NC-SA
+collections are left out. This supports the `share-alike` `license_class`
+on all four UNOSAT slice entries (CC-BY-SA is the most restrictive of the
+three licenses actually present).
+
+The upstream FIRMS collection has 19 `table:columns` entries: `geometry`,
+`acq_datetime`, `acq_date`, `sensor`, `satellite`, `instrument`, `quality`,
+`version`, `brightness`, `bright_t31`, `bright_ti4`, `bright_ti5`, `scan`,
+`track`, `frp`, `daynight`, `confidence`, `confidence_pct`, `type`. It also
+publishes **A5** hexagonal-grid aggregates at resolutions 5, 8 and 10 (an
+earlier pass of this file said H3; the upstream's own AGENTS.md names the
+A5 grid, not H3), plus a rolling `fire-latest.pmtiles`. It is partitioned
+Hive-style by `year` only (27 items, `year=2000` to `year=2026`, href
+pattern `./year=<YYYY>/<YYYY>.json` pointing at
+`detections/year=<YYYY>/detections.parquet`), one row per detection,
+Hilbert-sorted within each year file. Read its AGENTS.md before writing
+the slice: a date filter alone does not prune row groups, only `year=`
+does.
 
 ## Used as references (no data here, a join recipe instead)
 

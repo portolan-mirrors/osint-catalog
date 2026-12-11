@@ -97,8 +97,11 @@
     }
    ],
    "source_assets": [],
-   "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
-   "slice_filter": "event_code IN ['CE20230415SDN']; plus damage-area polygons from complex-emergencies/<event>/ (open and share-alike layers only)"
+   "upstream": "https://data.source.coop/portolan-mirrors/unosat/complex-emergencies/ce20230415sdn/ce20230415sdn-other-polygons/collection.json",
+   "verified": "2026-12-11",
+   "upstream_notes": "CORRECTED 2026-12-11: CE20230415SDN is NOT in combined/damage-sites. A direct DuckDB query against damage-sites.parquet (GROUP BY event_code) returned zero rows for this event_code, and the only Sudan row present is the unrelated flood event FL20240826SDN. The 'upstream' field above was changed from combined/damage-sites/collection.json to the correct source: complex-emergencies/ce20230415sdn/ce20230415sdn-other-polygons/collection.json, 23,646 polygon features of damaged structures in El Fasher, North Darfur (from the El Fasher Damage Assessment Overview HDX dataset). Its collection.json 'license' field reads 'other', but its 'license' link resolves to https://opendefinition.org/licenses/cc-by-sa/, i.e. CC BY-SA, which is open enough for this slice. `geometry: polygon` on this registry entry was already correct.",
+   "slice_filter": "No row filter. The whole upstream collection is this event, so the slice takes every row. Read complex-emergencies/ce20230415sdn/ce20230415sdn-other-polygons/collection.json and follow its item links. Do not read combined/damage-sites: it holds no row for this event_code.",
+   "schema_note": "Verified 2026-12-11 against the live collection.json. This upstream carries 7 columns: latitude, longitude, Date, geometry, source_layer, source_file, bbox. It has NO event_code column, so a filter on event_code fails. It also has NO damage_class column and NO per-row license column, so this slice differs in shape from the Gaza, Ukraine and Syria slices, which read combined/damage-sites. The slice therefore publishes no damage classification for Sudan. State that in the README and name Date as the only temporal column."
   },
   {
    "id": "unosat-syria-damage",
@@ -130,7 +133,9 @@
    ],
    "source_assets": [],
    "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
-   "slice_filter": "event_code IN ['CE20130604SYR']; plus damage-area polygons from complex-emergencies/<event>/ (open and share-alike layers only)"
+   "verified": "2026-12-11",
+   "upstream_notes": "Verified 2026-12-11. combined/damage-sites carries CE20130604SYR as 315,025 point rows, all CC-BY-SA; its CC-BY-NC-SA-3.0 damage-sites variant (complex-emergencies/ce20130604syr/ce20130604syr-damage-sites-cc_by_nc_sa_3_0-epsg_4326) is correctly excluded from the combined table. The subcatalog also publishes two open damage-area polygon collections, confirmed by fetching each collection.json directly: ce20130604syr-damage-areas-cc_by_4_0 (license CC-BY-4.0) and ce20130604syr-damage-areas-cc_by_sa (license CC-BY-SA); there is no NC-SA damage-areas variant. The subcatalog also has shelters and shelter-areas layers under both CC-BY-SA and CC-BY-NC-SA-3.0; only the CC-BY-SA shelter layers would be open enough to add, and none are in scope for a damage slice, so leave them out.",
+   "slice_filter": "event_code = 'CE20130604SYR' read from combined/damage-sites (points; already CC-BY-SA only); plus damage-area polygons from complex-emergencies/ce20130604syr/ce20130604syr-damage-areas-cc_by_4_0/collection.json and complex-emergencies/ce20130604syr/ce20130604syr-damage-areas-cc_by_sa/collection.json. Do not add the shelters, shelter-areas, or the CC-BY-NC-SA-3.0 damage-sites variant."
   },
   {
    "id": "copernicus-ems-conflict",
@@ -154,7 +159,7 @@
     }
    ],
    "source_assets": [],
-   "license_note": "Credit '(c) European Union, EMSRnnn'; some activations restricted (Art. 53 Reg. 2021/696). Terms page UNVERIFIED."
+   "license_note": "Credit '(c) European Union, EMSRnnn'; some activations restricted (Art. 53 Reg. 2021/696). Attempted 2026-12-11 to verify the Copernicus EMS terms-of-use page directly (https://emergency.copernicus.eu/mapping/ems/term-use-service-copernicus-ems-rapid-mapping-services); the URL returned HTTP 404. Still could not verify the exact redistribution terms from a live page. Out of scope for this verification pass (tier 3, mirror, not a slice of an existing Portolan catalog); a future pass should locate the current terms URL on emergency.copernicus.eu before building this collection."
   }
  ]
 }
