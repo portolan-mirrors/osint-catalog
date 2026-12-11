@@ -7,7 +7,7 @@
   ],
   "id": "reference/ref-fieldmaps-admin",
   "title": "Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1)",
-  "description": "License: [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nNo data is mirrored here. This collection points at [FieldMaps](https://fieldmaps.io)'s edge-matched Ukraine subnational boundaries, already published as a Portolan catalog at [https://data.source.coop/fieldmaps/subnational/iso3/ukr/collection.json](https://data.source.coop/fieldmaps/subnational/iso3/ukr/collection.json), and documents a tested DuckDB recipe that joins its 27 ADM1 (oblast) polygons to this catalog's own `conflict-events/ucdp-ged` collection, giving every Ukrainian conflict event an oblast name. The recipe ran in 17.5 seconds against the live upstream file.",
+  "description": "License: [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nNo data is mirrored here. This collection points at [FieldMaps](https://fieldmaps.io)'s edge-matched Ukraine subnational boundaries, already published as a Portolan catalog at [https://data.source.coop/fieldmaps/subnational/iso3/ukr/collection.json](https://data.source.coop/fieldmaps/subnational/iso3/ukr/collection.json), and documents a tested DuckDB recipe that joins its 27 ADM1 (oblast) polygons to this catalog's own `conflict-events/ucdp-ged` collection, giving every Ukrainian conflict event an oblast name. The recipe ran in 3.7 seconds against the live upstream file.",
   "license": "ODbL-1.0",
   "keywords": [
     "reference",
@@ -52,14 +52,24 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T16:24:08Z",
+          "2026-12-11T20:18:34Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T16:24:08Z",
+  "updated": "2026-12-11T20:18:34Z",
   "assets": {
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 192610,
+      "file:checksum": "1220422b8f985102717c47ef00c326ed9ae57ee7e1354009ad3888e682be2304403c"
+    },
     "upstream-data": {
       "href": "https://data.source.coop/fieldmaps/subnational/iso3/ukr/adm1_polygons.parquet",
       "type": "application/vnd.apache.parquet",

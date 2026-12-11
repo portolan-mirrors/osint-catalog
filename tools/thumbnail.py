@@ -1,5 +1,17 @@
 #!/usr/bin/env python3
-"""Render a collection's thumbnail from its own default style.
+"""Colour helpers, and a matplotlib fallback renderer.
+
+NOT the thumbnail path. tools/thumbnail_render.py draws every published
+thumbnail with chiitiler, which runs the real MapLibre style over the
+collection's own PMTiles and over the Protomaps basemap. A matplotlib
+render carries no basemap, and a point size is only an approximation.
+
+This file stays because tools/style_sheet.py imports `colour_for` and
+`land` from it, and because a machine with no working Node still gets an
+image from it. Do not run its main() to refresh a published thumbnail. It
+will overwrite a chiitiler render with a worse one.
+
+Render a collection's thumbnail from its own default style.
 
     python3 tools/thumbnail.py <collection-id> [--window minx,miny,maxx,maxy]
 

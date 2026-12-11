@@ -163,8 +163,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 157019,
-      "file:checksum": "1220cd4d5f196db871ba7a1ae549bcf81785a0ed0c9dbf868cdc81b099893548a778"
+      "file:size": 362056,
+      "file:checksum": "1220e4b5f30579f86aca95a8cc5fc54bd3209fbdc54515f3f0daab38b8a17d3729c0"
     },
     "csv": {
       "href": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
@@ -569,5 +569,6 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "osint:source_release": "26.1 (1989-2025)"
+  "osint:source_release": "26.1 (1989-2025)",
+  "osint:mode": "mirror"
 }

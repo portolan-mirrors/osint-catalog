@@ -18,7 +18,7 @@ per cell); the world file is a coarser resolution 5 (about 250 km2).
 
 Computing the H3 resolution 7 cell for every
 `conflict-events/ucdp-ged` event in Ukraine and joining it to WorldPop's
-own `h3` column, in 1.4 seconds:
+own `h3` column, in 1.3 seconds:
 
 | H3 cell | Events | Deaths (`best`) | Cell population |
 |---|---|---|---|

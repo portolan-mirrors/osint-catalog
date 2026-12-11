@@ -8,7 +8,7 @@ Near-real-time indicators that something is happening on the ground, short of a 
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
-| [FIRMS conflict-zone fire detections (VIIRS slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json) | [NASA FIRMS VIIRS detections in conflict zones](https://firms.modaps.eosdis.nasa.gov/) | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | `open` | 7,231,852 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/AGENTS.md) |
+| [FIRMS conflict-zone fire detections (VIIRS slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json) | [NASA FIRMS VIIRS detections in conflict zones](https://firms.modaps.eosdis.nasa.gov/) | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | `open` | 117,135 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/AGENTS.md) |
 
 ### Planned, not yet built
 

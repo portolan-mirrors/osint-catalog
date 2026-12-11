@@ -30,7 +30,7 @@ shadow-fleet data: a port identifier, independent of GUR's own naming.
 ## What the recipe found
 
 The nearest UN/LOCODE port to each of this catalog's 126
-Russian `shadow-fleet-sanctions/gur-ports` rows, in 7.4
+Russian `shadow-fleet-sanctions/gur-ports` rows, in 5.3
 seconds:
 
 | GUR port | UN/LOCODE | LOCODE name | Distance (m) |

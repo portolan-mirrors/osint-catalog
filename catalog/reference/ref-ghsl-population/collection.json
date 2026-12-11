@@ -7,7 +7,7 @@
   ],
   "id": "reference/ref-ghsl-population",
   "title": "Reference: GHSL population 2025 (100 m, Mollweide)",
-  "description": "License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).\n\nNo data is mirrored here. This collection points at the GHSL population 2025 epoch (100 m, Mollweide), already published as a Portolan catalog at [https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json](https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json), and documents a tested DuckDB recipe that resolves the one 100 m Cloud-Optimized GeoTIFF tile (of 332 that make up this epoch) covering an area of interest in this catalog, here the Gaza damage-assessment slice's own bounding box. The lookup ran in 2.23 seconds against the live tile index.",
+  "description": "License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).\n\nNo data is mirrored here. This collection points at the GHSL population 2025 epoch (100 m, Mollweide), already published as a Portolan catalog at [https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json](https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json), and documents a tested DuckDB recipe that resolves the one 100 m Cloud-Optimized GeoTIFF tile (of 332 that make up this epoch) covering an area of interest in this catalog, here the Gaza damage-assessment slice's own bounding box. The lookup ran in 2.60 seconds against the live tile index.",
   "license": "CC-BY-4.0",
   "keywords": [
     "reference",
@@ -51,14 +51,24 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T16:28:46Z",
+          "2026-12-11T20:18:57Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T16:28:46Z",
+  "updated": "2026-12-11T20:18:57Z",
   "assets": {
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 393411,
+      "file:checksum": "122049dc32618269a04d643dc1153267ab7ae44dc932e2773acbb5c9eaad09e4965a"
+    },
     "upstream-data": {
       "href": "https://data.source.coop/nlebovits/ghsl/pop-2025/pop-2025-R4_C21/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C21.tif",
       "type": "image/tiff; application=geotiff; profile=cloud-optimized",

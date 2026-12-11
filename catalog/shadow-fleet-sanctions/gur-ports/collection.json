@@ -152,8 +152,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 80989,
-      "file:checksum": "122071010031299bcf9b9f5ceea9451c6df6b75a26606ec298b06b64cb7cbb7dd9dc"
+      "file:size": 188360,
+      "file:checksum": "1220e1cb2948c53a5a15690c28b2efa5ad78feb688a7966f5ea02186c1b0ab069edc"
     }
   },
   "links": [
@@ -287,5 +287,6 @@
       "description": "Derived. Point in WGS84 at this port's lat and lng. This catalog builds it from the vessel page's embedded map data. Null when no vessel page geocoded this port."
     }
   ],
-  "table:primary_geometry": "geometry"
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
 }

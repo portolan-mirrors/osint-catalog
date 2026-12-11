@@ -29,7 +29,7 @@ rasterio outside DuckDB.
 Looking up which tile(s) of the 100 m population grid cover the bounding
 box of this catalog's own `damage-assessments/unosat-gaza-damage` slice
 (34.220, 31.227, 34.565, 31.592),
-in 2.23 seconds:
+in 2.60 seconds:
 
 | Tile | COG href | Band | Statistics |
 |---|---|---|---|

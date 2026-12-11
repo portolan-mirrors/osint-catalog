@@ -29,7 +29,7 @@ below.
 
 Joining 27 Ukrainian oblast polygons to every
 `conflict-events/ucdp-ged` event inside Ukraine's bounding box, by
-`ST_Within`, in 17.5 seconds:
+`ST_Within`, in 3.7 seconds:
 
 | Oblast | Events | Deaths (`best`) |
 |---|---|---|

@@ -152,8 +152,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 79252,
-      "file:checksum": "1220eaec0e47cfcd6cfcc54850130a7149dbfbc4a135ff9ae9d4f58c8b807bcee1d4"
+      "file:size": 195416,
+      "file:checksum": "1220f29d7f6868b074e328f32ff528eab253fc3f3f495709906020f1659c4a88862c"
     }
   },
   "links": [
@@ -317,5 +317,6 @@
       "description": "Derived. Count of rows in this table that share this row's port_id. 20,987 rows sit at only 1,286 distinct positions (every row sits exactly on its port's coordinate), so this is what the default map style's circle radius reads: a bigger circle marks more vessels recorded at that one position. Equal to the matching row's vessel_count in gur-ports. Computed by this catalog for the map style."
     }
   ],
-  "table:primary_geometry": "geometry"
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
 }

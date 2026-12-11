@@ -18,7 +18,7 @@ pipelines, extraction fields and oil/gas power plants, not used here.
 ## What the recipe found
 
 For every Russian port in `shadow-fleet-sanctions/gur-ports`, the nearest
-LNG terminal within 150 km, in 3.1 seconds:
+LNG terminal within 150 km, in 3.2 seconds:
 
 | GUR port | Country | LNG terminal | Status | Distance (km) |
 |---|---|---|---|---|

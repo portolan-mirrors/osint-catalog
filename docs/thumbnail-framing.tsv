@@ -1,0 +1,14 @@
+collection	strategy	zoom	note
+conflict-events/ucdp-ged	A	2.26	full extent, global
+conflict-events/ucdp-candidate	A	2.26	full extent, global
+gdelt/gdelt-conflict-events	A-world	2.00	world window -180,-75.959,180,75.959; the declared bbox spans the world, so frame.py clamps both axes and the frame never reaches 3:2
+shadow-fleet-sanctions/gur-vessels	A-world	2.00	world window, same reason
+shadow-fleet-sanctions/gur-ports	A-world	2.00	world window, same reason
+shadow-fleet-sanctions/gur-port-visits	A-world	2.00	world window, same reason
+investigations/bellingcat-ukraine-civilian-harm	A	5.49	full extent after 3 records at (0,0) got NULL geometry; before that the frame reached the equator
+damage-assessments/unosat-gaza-damage	A	10.99	full extent
+damage-assessments/unosat-ukraine-damage	A	6.99	full extent
+signals/firms-conflict-fires	A	4.04	--max-context 99. The 4 zones run from 8.7N to 52.4N, so the capped frame was portrait. fill falls to 0.26, and the 3 clusters stay legible
+reference/*	A	varies	--max-context 99, upstream archive over the Portolan basemap
+reference/ref-worldpop-h3	A	5.5	Known weak. A uniform H3 grid drawn flat shows the grid and not the people. A step ramp on `population` did not read either, because a tile at this zoom aggregates the cells and the breaks from the Parquet do not apply. Left flat. The collection is a pointer, and the upstream catalog renders its own data properly.
+reference/ref-ghsl-population	raster	-	Mollweide COG, drawn with matplotlib. The upstream ships no PMTiles, so chiitiler cannot draw it.

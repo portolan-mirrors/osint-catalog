@@ -164,8 +164,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 130090,
-      "file:checksum": "1220ae71f39b62149eef1c9ef0c8b8a4ed73eabc2862635372e6b7c62eae17fa5d18"
+      "file:size": 338664,
+      "file:checksum": "12205e717b2cd229a648f0c0c3350a4caf44ee833fe314f1ea1072d119fc717e07f0"
     },
     "event_codebook": {
       "href": "https://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf",
@@ -429,5 +429,6 @@
       "description": "GDELT's `SOURCEURL`: the URL of the first news report GDELT found this event in. Not always the true first report, by GDELT's own note (Event Codebook V2.0)."
     }
   ],
-  "table:primary_geometry": "geometry"
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
 }

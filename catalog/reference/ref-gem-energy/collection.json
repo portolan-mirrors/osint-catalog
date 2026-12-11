@@ -7,7 +7,7 @@
   ],
   "id": "reference/ref-gem-energy",
   "title": "Reference: Global Energy Monitor LNG terminals",
-  "description": "License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).\n\nNo data is mirrored here. This collection points at Global Energy Monitor's LNG terminals (units), part of the Global Gas Infrastructure Tracker and already published as a Portolan catalog at [https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json), and documents a tested DuckDB recipe that finds, for every Russian port in this catalog's own `shadow-fleet-sanctions/gur-ports`, the LNG terminals of 1273 worldwide within 150 km. The recipe ran in 3.1 seconds against the live upstream file.",
+  "description": "License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).\n\nNo data is mirrored here. This collection points at Global Energy Monitor's LNG terminals (units), part of the Global Gas Infrastructure Tracker and already published as a Portolan catalog at [https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json), and documents a tested DuckDB recipe that finds, for every Russian port in this catalog's own `shadow-fleet-sanctions/gur-ports`, the LNG terminals of 1273 worldwide within 150 km. The recipe ran in 3.2 seconds against the live upstream file.",
   "license": "CC-BY-4.0",
   "keywords": [
     "reference",
@@ -52,14 +52,24 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T16:24:31Z",
+          "2026-12-11T20:18:54Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T16:24:31Z",
+  "updated": "2026-12-11T20:18:54Z",
   "assets": {
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 151488,
+      "file:checksum": "12200907423790239c9ba0496e395330238e055efb7eb70f521cc7d2342a1e224aa3"
+    },
     "upstream-data": {
       "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/lng-terminals.parquet",
       "type": "application/vnd.apache.parquet",

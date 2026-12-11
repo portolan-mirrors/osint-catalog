@@ -160,8 +160,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 36521,
-      "file:checksum": "122015793520f1e1ab2aac61d02dd60959d6a0aada43069a451179ec7d41ad091e62"
+      "file:size": 494018,
+      "file:checksum": "1220df05140f0f4dd348979efacc559e7037bd80d865e6400b97a7eb2e7d23ac49e9"
     }
   },
   "links": [
@@ -327,5 +327,6 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "processing_notes": "Slice of the upstream Portolan collection https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json (upstream id 'combined/damage-sites', upstream `updated` 2026-11-22T09:39:07Z). Filter: WHERE event_code IN ('CE20231007PSE', 'CE20210515PSE') against the upstream's combined/damage-sites GeoParquet, read over HTTP; no other row, column or value change, except that the upstream's own covering `bbox` struct column is dropped and replaced by this file's own Hilbert-sort bbox column. The whole upstream table (5,916,005 rows catalog-wide) was never downloaded: only the matching row groups were read."
+  "processing_notes": "Slice of the upstream Portolan collection https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json (upstream id 'combined/damage-sites', upstream `updated` 2026-11-22T09:39:07Z). Filter: WHERE event_code IN ('CE20231007PSE', 'CE20210515PSE') against the upstream's combined/damage-sites GeoParquet, read over HTTP; no other row, column or value change, except that the upstream's own covering `bbox` struct column is dropped and replaced by this file's own Hilbert-sort bbox column. The whole upstream table (5,916,005 rows catalog-wide) was never downloaded: only the matching row groups were read.",
+  "osint:mode": "slice"
 }

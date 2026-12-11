@@ -153,8 +153,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 80053,
-      "file:checksum": "12205a9d423d13dff2ec6b689aa32aa20ab0aeb1d1c2e412f05849da7521686df169"
+      "file:size": 191111,
+      "file:checksum": "1220350a720bc485ded054be9093b7465eff7147ab00463ef551f2ab87e0884eee05"
     }
   },
   "links": [
@@ -453,5 +453,6 @@
       "description": "Derived. Count of sanctioned_eu, sanctioned_us, sanctioned_uk, sanctioned_ua, sanctioned_ch and sanctioned_ca that are true for this vessel, from 0 to 6. 1,049 of 1,488 vessels score 0, 433 score 1, and 6 score 2; no vessel scores higher. Computed by this catalog for the map style. GUR publishes no single sanctioning-bodies count."
     }
   ],
-  "table:primary_geometry": "geometry"
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
 }

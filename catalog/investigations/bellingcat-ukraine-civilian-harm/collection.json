@@ -151,8 +151,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 227153,
-      "file:checksum": "1220a4874dbeb93c1b8bcb41eb650c99e269e7efebd362f2003ebd16a3cc4dde937b"
+      "file:size": 227155,
+      "file:checksum": "12207ac1a9b6aca4824737eaf98fd40f0d1fda17fd0fdf9cb0261522b2e2ff345478"
     },
     "api": {
       "href": "https://bellingcat-embeds.ams3.cdn.digitaloceanspaces.com/production/ukr/timemap/api.json",
@@ -326,5 +326,6 @@
       "description": "Point in WGS84 at latitude/longitude, as geolocated by Bellingcat."
     }
   ],
-  "table:primary_geometry": "geometry"
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
 }

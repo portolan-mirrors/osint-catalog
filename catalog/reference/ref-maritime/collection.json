@@ -7,7 +7,7 @@
   ],
   "id": "reference/ref-maritime",
   "title": "Reference: UN/LOCODE port locations (maritime-data-catalog)",
-  "description": "License: [Mixed: UN/LOCODE itself CC BY 4.0, most coordinates ODbL via OpenStreetMap/Nominatim (the more restrictive of the two, so this entry carries the ODbL link and the share-alike class)](https://opendatacommons.org/licenses/odbl/1-0/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nNo data is mirrored here. This collection points at the sibling [maritime-data-catalog](https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json)'s `ports/un-locode` collection, and documents a tested DuckDB recipe that resolves each of this catalog's 126 Russian `shadow-fleet-sanctions/gur-ports` rows to the nearest UN/LOCODE port, giving an identifier and an independently sourced position for every match. The recipe ran in 7.4 seconds against the live upstream file.",
+  "description": "License: [Mixed: UN/LOCODE itself CC BY 4.0, most coordinates ODbL via OpenStreetMap/Nominatim (the more restrictive of the two, so this entry carries the ODbL link and the share-alike class)](https://opendatacommons.org/licenses/odbl/1-0/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nNo data is mirrored here. This collection points at the sibling [maritime-data-catalog](https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json)'s `ports/un-locode` collection, and documents a tested DuckDB recipe that resolves each of this catalog's 126 Russian `shadow-fleet-sanctions/gur-ports` rows to the nearest UN/LOCODE port, giving an identifier and an independently sourced position for every match. The recipe ran in 5.3 seconds against the live upstream file.",
   "license": "other",
   "keywords": [
     "reference",
@@ -59,14 +59,24 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T16:24:43Z",
+          "2026-12-11T20:19:03Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T16:24:43Z",
+  "updated": "2026-12-11T20:19:03Z",
   "assets": {
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 161626,
+      "file:checksum": "1220afc7c1b55799291d2abd72b8c974a01332dbf87562303ef545fbe8165cccc00b"
+    },
     "upstream-data": {
       "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/un-locode.parquet",
       "type": "application/vnd.apache.parquet",

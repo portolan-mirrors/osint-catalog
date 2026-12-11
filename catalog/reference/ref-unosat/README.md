@@ -18,7 +18,7 @@ what else UNOSAT has mapped without this catalog mirroring it.
 ## What the recipe found
 
 Every event in the archive other than the three this catalog has already
-sliced (CE20231007PSE, CE20210515PSE, CE20220223UKR), by row count, in 9.9
+sliced (CE20231007PSE, CE20210515PSE, CE20220223UKR), by row count, in 11.5
 seconds:
 
 | Event code | Event | License | Rows |

@@ -8,7 +8,7 @@ The [GDELT Project](https://www.gdeltproject.org/)'s machine-coded event stream,
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
-| [GDELT: conflict and political-violence events (CAMEO slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json) | [GDELT 2.0 events, CAMEO roots 14, 17-20, geolocated](https://www.gdeltproject.org/data.html) | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` | 468,487 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/AGENTS.md) |
+| [GDELT: conflict and political-violence events (CAMEO slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json) | [GDELT 2.0 events, CAMEO roots 14, 17-20, geolocated](https://www.gdeltproject.org/data.html) | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` | 468,815 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/AGENTS.md) |
 
 ### Planned, not yet built
 

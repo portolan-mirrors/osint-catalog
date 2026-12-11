@@ -152,8 +152,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 106896,
-      "file:checksum": "1220118c0971e19fdb838149929fcaaeccbb29058cae2b10722213bfbe5d9b32ccdd"
+      "file:size": 199774,
+      "file:checksum": "12206cc739d4f9023d4e3f473b3e45637b1735401c64aed0b5488d60c973ce4d6b0e"
     },
     "csv": {
       "href": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
@@ -558,5 +558,6 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "osint:source_release": "26.0.10, monthly"
+  "osint:source_release": "26.0.10, monthly",
+  "osint:mode": "mirror"
 }

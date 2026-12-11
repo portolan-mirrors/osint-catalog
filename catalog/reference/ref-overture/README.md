@@ -46,7 +46,7 @@ Overture's global release.
 ## What the recipe found
 
 Nearest-point join from every `conflict-events/ucdp-ged` Ukraine event to
-one of 27 named oblast points, in 14.6 seconds:
+one of 27 named oblast points, in 9.1 seconds:
 
 | Oblast (nearest point) | Population | Events | Deaths (`best`) |
 |---|---|---|---|
