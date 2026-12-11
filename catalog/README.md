@@ -1,0 +1,224 @@
+# OSINT catalog
+
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/catalog.json) · [Source repository](https://github.com/portolan-mirrors/osint-catalog) · [Report a problem](https://github.com/portolan-mirrors/osint-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/osint-catalog)
+
+Open-source-intelligence geodata for conflict and political violence, converted to cloud-native GeoParquet, PMTiles and Cloud-Optimized GeoTIFF, so a reported event can be joined to everything else that happened near it. The groups: conflict events (UCDP GED and Candidate, POLECAT, the Crowd Counting Consortium, VIEWS forecasts), the GDELT 2.0 event archive, the shadow fleet and sanctions lists (GUR, OFAC, the UK), satellite damage assessments (UNOSAT slices), OSINT investigations (Bellingcat, CIR Sudan Witness, GeoConfirmed, ICIJ Offshore Leaks), frontlines (DeepStateMap, ISW, both link-only), and conflict signals (a FIRMS fire-detection slice, Ukraine air-raid alerts). A reference group holds no data of its own: it points at the upstream Portolan catalogs this one joins to. Four collection modes state how a collection got here: `mirror`, `slice` of an upstream Portolan catalog, `reference` to one, or `link-only` when a producer's terms forbid mirroring. Licenses differ by collection, from public domain to a producer's own rights-reserved terms; the Licenses section below tabulates every one. The [agent guide](AGENTS.md) documents the join patterns and the rules every collection follows.
+
+0 of 46 planned collections built, 0 rows, across
+8 groups.
+
+## Which collection do I want?
+
+| Collection | Group | Mode | Class | Use it for |
+|---|---|---|---|---|
+| `all-conflict-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/_featured.json)) | — (root) | `mirror` | `share-alike` | one merged table of conflict events from UCDP GED and Candidate, the GDELT conflict slice, POLECAT and the Crowd Counting Consortium, with a common event core. It is the entry point for the catalog's founding question: what happened here, when, and who reported it. It carries open and share-alike input only, so the featured layer stays usable by anyone. |
+| `conflict-events/ucdp-ged` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | `mirror` | `open` | the curated conflict-event anchor: UCDP's hand-coded Georeferenced Event Dataset, with a location-precision code and a fatality count by actor type on every row. Open under CC BY 4.0, and the base table the other conflict-events collections compare against. |
+| `conflict-events/ucdp-candidate` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | `mirror` | `open` | UCDP Candidate Events Dataset 26.0.x (monthly); point geometry; release 26.0.10, monthly |
+| `conflict-events/ucdp-violent-political-protest` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | `mirror` | `open` | UCDP Violent Political Protest GED; point geometry |
+| `conflict-events/polecat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | `mirror` | `open` | POLECAT weekly event data (PLOVER); point geometry |
+| `conflict-events/crowd-counting-consortium` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | `mirror` | `open` | Crowd Counting Consortium protest events (US, 2017-); point geometry |
+| `conflict-events/priogrid-cells` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | `mirror` | `open` | PRIO-GRID 0.5 degree cells; polygon geometry |
+| `conflict-events/views-forecasts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | `mirror` | `share-alike` | VIEWS fatality forecasts, PRIO-GRID-month; joined to priogrid-cells on priogrid_gid; polygon geometry |
+| `gdelt/gdelt-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT 2.0 Event Database (full, 2015-); point geometry |
+| `gdelt/gdelt-conflict-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | the GDELT 2.0 event stream filtered to the CAMEO root codes for protest, political violence and conflict, with geolocated rows only. The closest thing to a global, near-real-time feed on the question this catalog asks. |
+| `gdelt/gdelt-event-grid` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT events aggregated to H3 r4/r6 per month; joins worldpop-h3 on the H3 cell; polygon geometry |
+| `gdelt/gdelt-mentions` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT 2.0 Mentions for conflict events; none geometry |
+| `gdelt/gdelt-gkg-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT GKG 2.1 (slim, no GCAM) for conflict-event articles; none geometry |
+| `gdelt/gdelt-gkg-locations` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT GKG place mentions for conflict-event articles; point geometry |
+| `gdelt/gdelt-gkg` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `link-only` | `open` | GDELT GKG 2.1, full (link-only for size); none geometry |
+| `shadow-fleet-sanctions/gur-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: shadow-fleet vessels; none geometry |
+| `shadow-fleet-sanctions/gur-ports` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: ports called at by listed vessels; point geometry |
+| `shadow-fleet-sanctions/gur-port-visits` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | the record of a sanctioned or shadow-fleet vessel calling at a named port, with a date and a position. It carries GUR's rights-reserved sanctions designation and is the table the catalog's founding join runs against: which ships called near a conflict event. |
+| `shadow-fleet-sanctions/gur-companies` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: owners, managers and operators; none geometry |
+| `shadow-fleet-sanctions/gur-masters` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: ship masters (dob and tin dropped); none geometry |
+| `shadow-fleet-sanctions/ofac-sdn-vessels-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `open` | OFAC SDN and Consolidated lists: vessels and aircraft; IMO join to gur-vessels; none geometry |
+| `shadow-fleet-sanctions/uk-sanctions-list` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `open` | UK Sanctions List (FCDO): designated ships and entities; none geometry |
+| `shadow-fleet-sanctions/sanctioned-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | Sanctioned vessels crosswalk (GUR, OFAC, UK) by IMO; point geometry |
+| `shadow-fleet-sanctions/gur-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: aircraft (lead); none geometry |
+| `shadow-fleet-sanctions/gur-weapon-components` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: foreign components in Russian weapons (lead); none geometry |
+| `damage-assessments/unosat-gaza-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | `slice` | `share-alike` | UNOSAT's own satellite damage assessment for Gaza, sliced from the Portolan UNOSAT Rapid Mapping Archive down to this conflict's event codes. Share-alike, and the clearest answer to was there damage here. |
+| `damage-assessments/unosat-ukraine-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | `slice` | `share-alike` | UNOSAT damage assessments: Ukraine; point geometry |
+| `damage-assessments/unosat-sudan-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | `slice` | `share-alike` | UNOSAT damage assessments: Sudan; polygon geometry |
+| `damage-assessments/unosat-syria-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | `slice` | `share-alike` | UNOSAT damage assessments: Syria; point geometry |
+| `damage-assessments/copernicus-ems-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | `mirror` | `open` | Copernicus EMS rapid mapping, conflict activations; polygon geometry |
+| `investigations/bellingcat-ukraine-civilian-harm` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | `mirror` | `rights-reserved` | Bellingcat's geolocated record of civilian harm in Ukraine, each incident tied to footage its team verified. Bellingcat grants no license for this export, so the catalog mirrors it rights-reserved, with attribution and a takedown contact, for research and journalism use. |
+| `investigations/cir-sudan-witness` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | `mirror` | `rights-reserved` | CIR Sudan Witness incidents; point geometry |
+| `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | `mirror` | `rights-reserved` | GeoConfirmed geolocated footage; point geometry |
+| `investigations/icij-offshore-leaks` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | `mirror` | `share-alike` | ICIJ Offshore Leaks Database; point geometry |
+| `frontlines/deepstatemap` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/frontlines.json)) | Frontlines | `link-only` | `link-only` | the day-by-day assessed frontline and occupied-territory polygon for Ukraine, the layer most conflict-event positions are read against. DeepState's terms forbid redistribution and proxying, so this is a link-only pointer to DeepStateMap's own map, not a mirrored layer. |
+| `frontlines/isw-control-of-terrain` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/frontlines.json)) | Frontlines | `link-only` | `link-only` | ISW/CTP assessed control of terrain in Ukraine; polygon geometry |
+| `signals/firms-conflict-fires` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)) | Conflict signals | `slice` | `open` | NASA FIRMS VIIRS fire detections, sliced from the Portolan FIRMS catalog down to four conflict-zone bounding boxes. CC0, and the fastest way to check whether there was a fire near an event on the day it was reported. |
+| `signals/ukraine-air-raid-alerts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)) | Conflict signals | `mirror` | `open` | Ukraine air-raid alert history (official and volunteer); names joined to Fieldmaps subnational UKR ADM1-3; polygon geometry |
+| `reference/ref-fieldmaps-admin` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: fieldmaps-subnational (ADM1-ADM4); various geometry |
+| `reference/ref-ghsl-population` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: ghsl (pop-2025); various geometry |
+| `reference/ref-worldpop-h3` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: worldpop-h3 (worldpop_2025); various geometry |
+| `reference/ref-gem-energy` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: global-energy-monitor-catalog (power plants, LNG terminals, pipelines); various geometry |
+| `reference/ref-overture` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: overture-portolan (building, place, division); various geometry |
+| `reference/ref-unosat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: unosat (all events); various geometry |
+| `reference/ref-firms` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: nasa-firms-active-fire (detections); various geometry |
+| `reference/ref-maritime` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: maritime-data-catalog (ports, maritime-zones-lookup); various geometry |
+
+An unbuilt collection is linked to its registry entry rather than to a README or
+collection.json that does not exist yet (`tools/sources.d/*.json`). The tables below,
+one per group, list what is actually built today.
+
+## Collections
+
+### [Conflict events](conflict-events/README.md)
+
+| Collection | Source | License | Class | Rows | Docs |
+|---|---|---|---|---:|---|
+| *none built yet* | — | — | — | — | — |
+
+### [GDELT event archive](gdelt/README.md)
+
+| Collection | Source | License | Class | Rows | Docs |
+|---|---|---|---|---:|---|
+| *none built yet* | — | — | — | — | — |
+
+### [Shadow fleet and sanctions](shadow-fleet-sanctions/README.md)
+
+| Collection | Source | License | Class | Rows | Docs |
+|---|---|---|---|---:|---|
+| *none built yet* | — | — | — | — | — |
+
+### [Damage assessments](damage-assessments/README.md)
+
+| Collection | Source | License | Class | Rows | Docs |
+|---|---|---|---|---:|---|
+| *none built yet* | — | — | — | — | — |
+
+### [OSINT investigations](investigations/README.md)
+
+| Collection | Source | License | Class | Rows | Docs |
+|---|---|---|---|---:|---|
+| *none built yet* | — | — | — | — | — |
+
+### [Frontlines](frontlines/README.md)
+
+| Collection | Source | License | Class | Rows | Docs |
+|---|---|---|---|---:|---|
+| *none built yet* | — | — | — | — | — |
+
+### [Conflict signals](signals/README.md)
+
+| Collection | Source | License | Class | Rows | Docs |
+|---|---|---|---|---:|---|
+| *none built yet* | — | — | — | — | — |
+
+### [Reference layers](reference/README.md)
+
+| Collection | Source | License | Class | Rows | Docs |
+|---|---|---|---|---:|---|
+| *none built yet* | — | — | — | — | — |
+
+## Licenses
+
+There is no single license. A collection's own terms govern its use, and combining
+collections combines their obligations. Every built collection states its license in
+`license`, in its README, in a `rel: license` link, and as a `license:<class>` keyword:
+
+| Keyword | What it means |
+|---|---|
+| `license:open` | Public domain, CC0, CC BY or OGL. GDELT's own terms count as open too. Use it for anything, with attribution where the producer asks for it. |
+| `license:share-alike` | ODbL or CC BY-SA. Attribution, and a derived database must be released under the same terms. |
+| `license:noncommercial` | Any non-commercial term. Not usable in a commercial product. |
+| `license:rights-reserved` | The producer has granted no license. This catalog hosts the data anyway, for research, journalism and sanctions-compliance use, with the producer's attribution and a takedown contact. All rights remain with the producer. |
+| `license:link-only` | The producer's terms forbid redistribution, so no data is mirrored here. The collection holds the metadata and links to the producer's own download. |
+
+A `link-only` collection carries no data at all: it holds the metadata, a link to the
+producer's own page, and a link to the open alternative in this catalog, if there is one.
+An entry not yet built still carries its `license_class` in the registry, so the table
+below lists every planned collection, not only what exists today.
+
+| Collection | Group | License | Class |
+|---|---|---|---|
+| `all-conflict-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/_featured.json)) | — (root) | — | `share-alike` |
+| `conflict-events/ucdp-ged` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | [license](https://creativecommons.org/licenses/by/4.0/) | `open` |
+| `conflict-events/ucdp-candidate` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC-BY-4.0 | `open` |
+| `conflict-events/ucdp-violent-political-protest` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC-BY-4.0 | `open` |
+| `conflict-events/polecat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC0-1.0 | `open` |
+| `conflict-events/crowd-counting-consortium` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC0-1.0 | `open` |
+| `conflict-events/priogrid-cells` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | ODC-By-1.0 | `open` |
+| `conflict-events/views-forecasts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC-BY-SA-4.0 | `share-alike` |
+| `damage-assessments/unosat-gaza-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | various | `share-alike` |
+| `damage-assessments/unosat-ukraine-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | various | `share-alike` |
+| `damage-assessments/unosat-sudan-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | various | `share-alike` |
+| `damage-assessments/unosat-syria-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | various | `share-alike` |
+| `damage-assessments/copernicus-ems-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `open` |
+| `frontlines/deepstatemap` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/frontlines.json)) | Frontlines | [license](https://deepstatemap.live/license-en.html) | `link-only` |
+| `frontlines/isw-control-of-terrain` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/frontlines.json)) | Frontlines | [license](https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb) | `link-only` |
+| `gdelt/gdelt-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
+| `gdelt/gdelt-conflict-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
+| `gdelt/gdelt-event-grid` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
+| `gdelt/gdelt-mentions` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
+| `gdelt/gdelt-gkg-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
+| `gdelt/gdelt-gkg-locations` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
+| `gdelt/gdelt-gkg` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
+| `investigations/bellingcat-ukraine-civilian-harm` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | proprietary | `rights-reserved` |
+| `investigations/cir-sudan-witness` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | proprietary | `rights-reserved` |
+| `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | proprietary | `rights-reserved` |
+| `investigations/icij-offshore-leaks` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | ODbL-1.0 | `share-alike` |
+| `reference/ref-fieldmaps-admin` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | various | `open` |
+| `reference/ref-ghsl-population` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | various | `open` |
+| `reference/ref-worldpop-h3` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | various | `open` |
+| `reference/ref-gem-energy` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | various | `open` |
+| `reference/ref-overture` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | various | `open` |
+| `reference/ref-unosat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | various | `open` |
+| `reference/ref-firms` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | various | `open` |
+| `reference/ref-maritime` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | various | `open` |
+| `shadow-fleet-sanctions/gur-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
+| `shadow-fleet-sanctions/gur-ports` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
+| `shadow-fleet-sanctions/gur-port-visits` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
+| `shadow-fleet-sanctions/gur-companies` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
+| `shadow-fleet-sanctions/gur-masters` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
+| `shadow-fleet-sanctions/ofac-sdn-vessels-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `open` |
+| `shadow-fleet-sanctions/uk-sanctions-list` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | OGL-UK-3.0 | `open` |
+| `shadow-fleet-sanctions/sanctioned-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
+| `shadow-fleet-sanctions/gur-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
+| `shadow-fleet-sanctions/gur-weapon-components` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
+| `signals/firms-conflict-fires` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)) | Conflict signals | CC0-1.0 | `open` |
+| `signals/ukraine-air-raid-alerts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)) | Conflict signals | MIT | `open` |
+
+## Collection modes
+
+Every collection has a mode, stated in the registry and carried on its built
+`collection.json` as `osint:mode`. Only `mirror` and `slice` carry data assets
+(`osintcommon.has_data`); `reference` and `link-only` are metadata and links only.
+
+| Mode | What it means |
+|---|---|
+| `mirror` | This catalog downloads the producer's data, converts it and hosts it. |
+| `slice` | The upstream data already exists as a Portolan catalog. This catalog hosts a filtered subset, with OSINT-specific columns, styles and docs, and links back to the upstream collection. |
+| `reference` | No data here. The collection points at the upstream Portolan collection and gives a tested DuckDB recipe that joins it to this catalog's collections. |
+| `link-only` | No data here, because the producer's terms forbid mirroring. The collection holds metadata and a link to the producer's own download. |
+
+Of the 46 collections this catalog's registry currently plans: `mirror` (30), `slice` (5), `reference` (8), `link-only` (3).
+## Sources assessed
+
+Every open source considered for this catalog, and what was decided. The research
+behind each verdict, with citations, is in
+[docs/research](https://github.com/portolan-mirrors/osint-catalog/tree/main/docs/research) in the source repository.
+
+| Source | Verdict | Reason |
+|---|---|---|
+| [ACLED](https://acleddata.com/eula) | rejected | EULA §3.1: only transformative non-commercial outputs that cannot be reverse-engineered; no functional substitute. |
+| [Global Terrorism Database](https://www.start.umd.edu/gtd-terms) | rejected | Revocable non-transferable license; commercial use needs an agreement. |
+| [Airwars](https://github.com/Airwars-org/codebook) | rejected | Data by email request only. |
+| [ICEWS](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/28075) | not planned | Discontinued April 2023; superseded by POLECAT. |
+| [Mass Mobilization](https://dataverse.harvard.edu/dataverse/MMdata) | not planned | No coordinates; ends 2020. |
+| [SCAD](https://www.strausscenter.org/ccaps-research-areas/social-conflict/database/) | not planned | No license; stalled 2017. |
+| [OpenSanctions](https://www.opensanctions.org/licensing/) | rejected | CC BY-NC 4.0; use the primary lists. |
+| [KSE Institute shadow fleet tracker](https://sanctions.kse.ua/) | rejected | PDF only; Kpler and Equasis inputs. |
+| [EU Financial Sanctions Files](https://data.europa.eu/) | not planned | No vessels in the FSF; persons and entities only. |
+| [GPSJam](https://gpsjam.org/) | rejected | No license; ADS-B Exchange upstream restricted. |
+
+## Attribution
+
+Each built collection names its producer in `providers` and states how it asks to be
+cited. No producer endorses this catalog.
+
+Catalog metadata, styles and tooling: Apache-2.0, maintained in
+[github.com/portolan-mirrors/osint-catalog](https://github.com/portolan-mirrors/osint-catalog). Report a problem with the mirror in the
+[issue tracker](https://github.com/portolan-mirrors/osint-catalog/issues); report a problem with a record to its producer, as
+each collection's README explains.

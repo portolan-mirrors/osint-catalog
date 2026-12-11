@@ -30,6 +30,8 @@
    ],
    "source_assets": [],
    "upstream": "https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json",
+   "verified": "2026-12-11",
+   "upstream_notes": "Verified 2026-12-11 against the upstream collection.json and its AGENTS.md. Upstream id 'detections', updated 2026-12-11T12:07:47Z, license CC0-1.0 (stated directly on the collection, producer NASA LANCE FIRMS as producer/licensor). Partitioned Hive-style by year only: 27 STAC items, href pattern './year=<YYYY>/<YYYY>.json' -> asset 'detections/year=<YYYY>/detections.parquet', one file per year from 2000 to 2026, one row per detection, Hilbert-sorted. table:columns has 19 entries (geometry, acq_datetime, acq_date, sensor, satellite, instrument, quality, version, brightness, bright_t31, bright_ti4, bright_ti5, scan, track, frp, daynight, confidence, confidence_pct, type), confirmed from the collection JSON's table:columns and cross-checked on the 2024 item. The upstream also publishes 'a5' hexagonal-grid aggregates at resolutions 5, 8 and 10 (not H3; registry-reuse.md said H3 and has been corrected) and a rolling fire-latest.pmtiles. `type` is 0 vegetation fire, 1 active volcano, 2 other static land source, 3 offshore, and NULL for every NRT row (attested in the upstream AGENTS.md and its own FAQ citation), so a vegetation-fire filter must read `type = 0 OR type IS NULL`, never `type = 0` alone.",
    "zones": [
     {
      "zone": "ukraine",
@@ -72,7 +74,8 @@
      ]
     }
    ],
-   "slice_filter": "sensor VIIRS; within the zone bbox (refine to the admin boundary); acq_date >= zone start"
+   "slice_filter": "instrument = 'VIIRS' (sensor IN ('VIIRS_SNPP','VIIRS_NOAA20','VIIRS_NOAA21'), 375 m); (type = 0 OR type IS NULL) to keep vegetation fire and drop known static sources (1 volcano, 2 other static, 3 offshore) while not dropping NRT rows, which carry no type; ST_Within(geometry, zone bbox) using read_parquet('.../year=*/detections.parquet', hive_partitioning=true) filtered first on year >= the zone start year for file pruning, then acq_date >= zone start for the exact cutoff",
+   "bbox_note": "The 4 zone bboxes are hand-drawn rectangles around each conflict area, not sourced from an admin-boundary file; no citation exists for them beyond the dossier draft. Verified 2026-12-11: they are precise lon/lat numbers (reproducible), but a builder should refine them against Fieldmaps ADM0/ADM1 polygons (docs/registry-reuse.md reference entry) before the first build, and record that refinement in this collection's AGENTS.md as the brief requires."
   },
   {
    "id": "ukraine-air-raid-alerts",

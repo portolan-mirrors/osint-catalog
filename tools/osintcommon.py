@@ -165,8 +165,17 @@ def group(slug_or_collection_id: str) -> dict[str, Any]:
 
 
 def coll_path(collection_id: str) -> str:
-    """Published path of a collection, which is also its STAC id (group/id)."""
-    return f"{entry(collection_id)['group']}/{collection_id}"
+    """Published path of a collection, which is also its STAC id.
+
+    The path is `<group>/<id>` for a collection in a group subcatalog. A
+    registry entry with no `group` sits directly under the root catalog, and
+    its path is its id alone. This catalog holds one of those:
+    `all-conflict-events`, the featured entry point (AGENTS.md "Catalog
+    shape"). The root holds it as a `child`, which the Portolan spec requires
+    of a structural link (rashid PTL-LNK-006).
+    """
+    g = entry(collection_id).get("group")
+    return f"{g}/{collection_id}" if g else collection_id
 
 
 def tile_stats(pmtiles: Path, build_fn, skip: bool) -> dict[str, Any]:

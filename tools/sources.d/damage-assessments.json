@@ -30,7 +30,9 @@
    ],
    "source_assets": [],
    "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
-   "slice_filter": "event_code IN ['CE20231007PSE', 'CE20210515PSE']; plus damage-area polygons from complex-emergencies/<event>/ (open and share-alike layers only)"
+   "verified": "2026-12-11",
+   "upstream_notes": "Verified 2026-12-11 by fetching combined/damage-sites/collection.json (updated 2026-11-22T09:39:07Z, license field 'other' but per-row license column confirmed by DuckDB query against damage-sites.parquet: distinct values CC-BY-SA, CC-BY-4.0, CC-BY-IGO-3.0 catalog-wide, no CC-BY-NC-SA rows present) and by querying the parquet directly. CE20231007PSE: 801,187 point rows, all CC-BY-SA. CE20210515PSE: 3,375 point rows, all CC-BY-SA. CE20140715PSE (the 2014 Gaza war) is correctly left out of this slice: its subcatalog complex-emergencies/ce20140715pse has only CC-BY-NC-SA-3.0 collections (checked ce20140715pse-damage-sites and ce20140715pse-damage-areas directly), so it must never be added here. For damage-area polygons: CE20231007PSE has no 'damage-areas' family; its polygon layer is complex-emergencies/ce20231007pse/ce20231007pse-other-polygons/collection.json (license field 'other', but its 'license' link resolves to https://opendefinition.org/licenses/cc-by-sa/, i.e. CC BY-SA, open to include). CE20210515PSE's subcatalog has only a damage-sites collection, no separate polygon layer to add.",
+   "slice_filter": "event_code IN ('CE20231007PSE', 'CE20210515PSE') read from combined/damage-sites (points; both events are already CC-BY-SA only in that table); plus polygons from complex-emergencies/ce20231007pse/ce20231007pse-other-polygons/collection.json (CC BY-SA via its license link). Never add CE20140715PSE: its entire subcatalog is CC-BY-NC-SA-3.0."
   },
   {
    "id": "unosat-ukraine-damage",
@@ -62,7 +64,9 @@
    ],
    "source_assets": [],
    "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
-   "slice_filter": "event_code IN ['CE20220223UKR']; plus damage-area polygons from complex-emergencies/<event>/ (open and share-alike layers only)"
+   "verified": "2026-12-11",
+   "upstream_notes": "Verified 2026-12-11. combined/damage-sites carries CE20220223UKR as 15,754 point rows: 10,720 CC-BY-SA and 5,034 CC-BY-3.0-IGO, already merged in the combined table (both open enough to include). The subcatalog complex-emergencies/ce20220223ukr/ separately publishes damage-area polygons as two per-license collections, confirmed by fetching each collection.json directly: ce20220223ukr-damage-areas-cc_by_igo_3_0 (license CC-BY-3.0-IGO) and ce20220223ukr-damage-areas-cc_by_sa (license CC-BY-SA). Both are open enough for this slice; there is no NC-SA damage-areas variant for this event.",
+   "slice_filter": "event_code = 'CE20220223UKR' read from combined/damage-sites (points; both its CC-BY-SA and CC-BY-3.0-IGO layers are already merged in); plus damage-area polygons from complex-emergencies/ce20220223ukr/ce20220223ukr-damage-areas-cc_by_igo_3_0/collection.json and complex-emergencies/ce20220223ukr/ce20220223ukr-damage-areas-cc_by_sa/collection.json."
   },
   {
    "id": "unosat-sudan-damage",

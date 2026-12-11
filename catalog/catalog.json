@@ -1,0 +1,115 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "osint-catalog",
+  "title": "OSINT catalog",
+  "description": "Open-source-intelligence geodata for conflict and political violence, converted to cloud-native GeoParquet, PMTiles and Cloud-Optimized GeoTIFF, so a reported event can be joined to everything else that happened near it. The groups: conflict events (UCDP GED and Candidate, POLECAT, the Crowd Counting Consortium, VIEWS forecasts), the GDELT 2.0 event archive, the shadow fleet and sanctions lists (GUR, OFAC, the UK), satellite damage assessments (UNOSAT slices), OSINT investigations (Bellingcat, CIR Sudan Witness, GeoConfirmed, ICIJ Offshore Leaks), frontlines (DeepStateMap, ISW, both link-only), and conflict signals (a FIRMS fire-detection slice, Ukraine air-raid alerts). A reference group holds no data of its own: it points at the upstream Portolan catalogs this one joins to. Four collection modes state how a collection got here: `mirror`, `slice` of an upstream Portolan catalog, `reference` to one, or `link-only` when a producer's terms forbid mirroring. Licenses differ by collection, from public domain to a producer's own rights-reserved terms; the Licenses section below tabulates every one. The [agent guide](AGENTS.md) documents the join patterns and the rules every collection follows.\n\n### Licenses and collection modes\n\nNo collection is built yet. The [catalog README](README.md) tables every collection this catalog's registry plans, with its license class and its mode.",
+  "updated": "2026-12-11T14:16:47Z",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icons/catalog.png",
+      "type": "image/png",
+      "title": "OSINT catalog catalog icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/catalog.json",
+      "type": "text/html",
+      "title": "OSINT catalog in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./conflict-events/catalog.json",
+      "type": "application/json",
+      "title": "Conflict events"
+    },
+    {
+      "rel": "child",
+      "href": "./gdelt/catalog.json",
+      "type": "application/json",
+      "title": "GDELT event archive"
+    },
+    {
+      "rel": "child",
+      "href": "./shadow-fleet-sanctions/catalog.json",
+      "type": "application/json",
+      "title": "Shadow fleet and sanctions"
+    },
+    {
+      "rel": "child",
+      "href": "./damage-assessments/catalog.json",
+      "type": "application/json",
+      "title": "Damage assessments"
+    },
+    {
+      "rel": "child",
+      "href": "./investigations/catalog.json",
+      "type": "application/json",
+      "title": "OSINT investigations"
+    },
+    {
+      "rel": "child",
+      "href": "./frontlines/catalog.json",
+      "type": "application/json",
+      "title": "Frontlines"
+    },
+    {
+      "rel": "child",
+      "href": "./signals/catalog.json",
+      "type": "application/json",
+      "title": "Conflict signals"
+    },
+    {
+      "rel": "child",
+      "href": "./reference/catalog.json",
+      "type": "application/json",
+      "title": "Reference layers"
+    }
+  ]
+}
