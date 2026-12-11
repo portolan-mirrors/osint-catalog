@@ -96,6 +96,23 @@ COLUMNS = [
                       "of the matching UNOSAT damage-assessment event in "
                       "tools/sources.d/damage-assessments.json. Every row in the file has "
                       "acq_date >= zone_start_date by construction.")},
+    {"name": "anchor_collection", "type": "varchar",
+     "description": ("Derived by this builder, not published upstream. The collection that holds "
+                      "the reported event nearest this fire in space and time. One of ucdp-ged, "
+                      "ucdp-candidate, gdelt-conflict-events, "
+                      "bellingcat-ukraine-civilian-harm. This column states why the row is in "
+                      "this collection. A fire with no such event near it is not in the file.")},
+    {"name": "anchor_date", "type": "date",
+     "description": ("Derived. The date of that reported event. Compare it with acq_date, or "
+                      "read anchor_days_offset.")},
+    {"name": "anchor_distance_m", "type": "int",
+     "description": ("Derived. Metres from the fire to that event, on the sphere. 0 to 5000. "
+                      "VIIRS resolves 375 m, so a value below about 400 means the same pixel.")},
+    {"name": "anchor_days_offset", "type": "int",
+     "description": ("Derived. acq_date minus anchor_date, in days, from -7 to 7. A negative "
+                      "value means the satellite saw the fire before the event was reported "
+                      "for that date. Nearness in space and time is not proof of cause. A "
+                      "farm fire can sit beside a reported event by chance.")},
     {"name": "sensor", "type": "varchar",
      "description": ("VIIRS_SNPP, VIIRS_NOAA20 or VIIRS_NOAA21 (MODIS rows are dropped from this "
                       "slice). 375 m pixel. Confidence encoding and the brightness columns "
@@ -151,6 +168,119 @@ def year_files() -> list[str]:
     current_year = int(mc.now_iso()[:4])
     years = range(MIN_YEAR, current_year + 1)
     return [f"{UPSTREAM_BASE}/year={y}/detections.parquet" for y in years]
+
+
+# How near, and how soon, a fire must be to a reported event.
+# VIIRS resolves 375 m, so 5 km is the same place for this purpose. The
+# satellite passes twice a day, and a report carries its own lag, so a
+# window of 7 days each way holds the fire that belongs to an event
+# without reaching the next week's farming.
+RADIUS_M = 5000
+WINDOW_DAYS = 7
+# About 11 km. A 5 km radius then needs only the 3x3 neighbourhood. An
+# equality join on the cell is a hash join. A join on 2 coordinate ranges
+# is a nested loop, and it does not finish on 7.2 million rows.
+CELL_DEG = 0.1
+
+# The events this catalog documents, with a date and a position that names
+# a place. A country or a province centroid is not a place, so it cannot
+# anchor a fire. UCDP calls that geo_precision, and so does the GDELT
+# slice. Bellingcat geolocates each incident, and publishes no such field.
+# UNOSAT is absent on purpose. Its sensor_date says when the satellite took
+# the image, and not when the damage happened. A 7-day window around it
+# measures nothing.
+ANCHORS = [
+    ("conflict-events/ucdp-ged", "event_date",
+     "geo_precision IN ('exact', 'locality')"),
+    ("conflict-events/ucdp-candidate", "event_date",
+     "geo_precision IN ('exact', 'locality')"),
+    ("gdelt/gdelt-conflict-events", "event_date",
+     "geo_precision = 'locality'"),
+    ("investigations/bellingcat-ukraine-civilian-harm", "date", "TRUE"),
+]
+
+
+def anchor_sql() -> str:
+    """A SELECT over every dated, well-placed event in this catalog."""
+    parts = []
+    for cpath, date_col, where in ANCHORS:
+        cid = cpath.split("/")[-1]
+        src = mc.PUBLISH / cpath / f"{cid}.parquet"
+        if not src.exists():
+            raise SystemExit(
+                f"{CID}: this collection now filters by nearness to a reported "
+                f"event, so it needs {cpath}. Build that first. Missing: {src}")
+        parts.append(
+            f"SELECT '{cid}' AS anchor_collection, {date_col} AS anchor_date, "
+            f"ST_X(geometry) AS alon, ST_Y(geometry) AS alat "
+            f"FROM read_parquet('{src}') "
+            f"WHERE geometry IS NOT NULL AND {date_col} IS NOT NULL AND {where}")
+    return "\nUNION ALL ".join(parts)
+
+
+def proximity_query(source: str) -> str:
+    """Keep a fire that sits near a reported event, and say which one.
+
+    Before this, the filter was a bounding box, a start date and the VIIRS
+    sensor. Nothing in it was about conflict. The zones are whole countries,
+    so the Sudan zone held every vegetation fire in Sudan, and 76% of the
+    collection was seasonal farm burning. A thumbnail of it showed 3
+    rectangles, because the rectangles were the filter.
+
+    A fire now stays when a documented event sits within RADIUS_M metres and
+    WINDOW_DAYS days of it. The 4 output columns say which event, how far
+    and how many days, so a reader can judge each row and not trust the
+    filter. The zone columns stay, because a zone still says which conflict
+    the row belongs to.
+
+    The zone boxes stay as the coarse first pass. They bound what this
+    builder downloads. They no longer decide what it keeps.
+    """
+    return f"""
+    WITH a AS ({anchor_sql()}),
+    -- 1 anchor per place and day. Many reports repeat a place on a day.
+    ad AS (
+        SELECT round(alon, 2) AS alon, round(alat, 2) AS alat, anchor_date,
+               min(anchor_collection) AS anchor_collection
+        FROM a GROUP BY 1, 2, 3
+    ),
+    ax AS (
+        SELECT ad.*,
+               CAST(floor(ad.alon / {CELL_DEG}) AS INTEGER) + dx AS cx,
+               CAST(floor(ad.alat / {CELL_DEG}) AS INTEGER) + dy AS cy,
+               ad.anchor_date + CAST(dd AS INTEGER) AS fdate
+        FROM ad,
+             (SELECT unnest([-1, 0, 1]) AS dx),
+             (SELECT unnest([-1, 0, 1]) AS dy),
+             (SELECT unnest(range(-{WINDOW_DAYS}, {WINDOW_DAYS} + 1)) AS dd)
+    ),
+    f AS (
+        -- A CTE over read_parquet has no rowid, so number the rows here. A
+        -- fire can sit near several events, and the window below keeps the
+        -- nearest one. Without a per-row key it would keep several copies.
+        SELECT *, row_number() OVER () AS fid,
+                  CAST(floor(ST_X(geometry) / {CELL_DEG}) AS INTEGER) AS cx,
+                  CAST(floor(ST_Y(geometry) / {CELL_DEG}) AS INTEGER) AS cy
+        FROM read_parquet('{source}')
+    ),
+    joined AS (
+        SELECT f.*, ax.anchor_collection, ax.anchor_date,
+               ST_Distance_Sphere(f.geometry, ST_Point(ax.alon, ax.alat)) AS dist,
+               date_diff('day', ax.anchor_date, f.acq_date) AS days_off,
+               row_number() OVER (
+                   PARTITION BY f.fid
+                   ORDER BY ST_Distance_Sphere(f.geometry, ST_Point(ax.alon, ax.alat)),
+                            abs(date_diff('day', ax.anchor_date, f.acq_date))
+               ) AS rk
+        FROM f JOIN ax
+          ON f.cx = ax.cx AND f.cy = ax.cy AND f.acq_date = ax.fdate
+        WHERE ST_Distance_Sphere(f.geometry, ST_Point(ax.alon, ax.alat)) <= {RADIUS_M}
+    )
+    SELECT * EXCLUDE (fid, cx, cy, rk, dist, days_off),
+                      CAST(round(dist) AS INTEGER) AS anchor_distance_m,
+           CAST(days_off AS INTEGER) AS anchor_days_offset
+    FROM joined WHERE rk = 1
+    """
 
 
 def filtered_query(source: str) -> str:
@@ -334,12 +464,13 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
 
     titles = {
         "zone.json": ("Conflict zone", True,
-                       "Colour by `zone`. The default. **Sudan holds 76% of this "
-                       "slice's rows, mostly ordinary seasonal savanna and cropland "
-                       "burning, not the war** (see the README \"A fire is not a "
-                       "conflict event\"). Do not read this style's size as a measure "
-                       "of conflict intensity; it mostly shows where fires are common, "
-                       "which in Sudan is unrelated to the fighting."),
+                       "Colour by `zone`. The default. Every row sits near an event "
+                       "that this catalog reports, so the pattern follows the fighting "
+                       "and not the farming (see the README \"A fire is not a conflict "
+                       "event\"). Nearness to a reported event is not proof that the "
+                       "event started the fire. Do not read a count as a measure of "
+                       "conflict intensity. A zone with more reported events keeps "
+                       "more fires."),
         "frp.json": ("Fire radiative power", False,
                       "Step by `frp` in megawatts, bands "
                       f"{', '.join(str(e) for e in frp_bands)}. frp is heavily "
@@ -427,8 +558,20 @@ def main() -> int:
     # year files, rather than as a separate pass over 7.2 million rows. A map
     # style paints by a real column, not by a SQL expression, so the year
     # style below needs this rather than year(acq_date) computed on the fly.
+    merged = tmp / f"{CID}.merged.parquet"
     con.execute(f"COPY (SELECT *, year(acq_date)::INTEGER AS acq_year "
-                f"FROM read_parquet([{file_list}])) TO '{unsorted}' (FORMAT parquet)")
+                f"FROM read_parquet([{file_list}])) TO '{merged}' (FORMAT parquet)")
+    before = con.execute(
+        f"SELECT count(*) FROM read_parquet('{merged}')").fetchone()[0]
+    # Keep only a fire that sits near a reported event. See proximity_query.
+    con.execute(f"COPY ({proximity_query(merged)}) TO '{unsorted}' "
+                f"(FORMAT parquet)")
+    after = con.execute(
+        f"SELECT count(*) FROM read_parquet('{unsorted}')").fetchone()[0]
+    mc.log(CID, f"event proximity: kept {after:,} of {before:,} fires "
+                f"({100.0 * after / before:.2f}%), within {RADIUS_M} m and "
+                f"{WINDOW_DAYS} days of a reported event")
+    merged.unlink(missing_ok=True)
     con.close()
 
     # Data goes to staging/publish, not into catalog/. catalog/ holds metadata
@@ -563,20 +706,26 @@ with the first match in that table's order.
 ## A fire is not a conflict event
 
 **A detection is a thermal signal, nothing more.** Agriculture, industry and
-wildfire all register on this sensor, and crop or savanna burning in
-particular can dwarf conflict-related fire counts in some of these zones.
-**{top_zone} is the largest zone in this slice, {top_zone_n:,} of
-{p['n']:,} rows ({top_zone_pct}%)**, mostly ordinary seasonal savanna and
-cropland burning that runs at a scale dwarfing VIIRS counts across most of
-the rest of the world, independent of that zone's conflict. Row counts in
-this slice are not a count of war-related fires anywhere, and are not
-comparable across zones as a measure of conflict intensity. This catalog has
-not verified any individual detection as conflict-related, struck, or
-connected to any reported event in `conflict-events` or
-`damage-assessments`. The filter that built this slice is geographic and
-temporal only, never causal: a row in the Ukraine zone after 2022-02-24 is
-not evidence of a strike, only evidence of heat the satellite saw in that box
-after that date.
+wildfire all register on this sensor. Every row here sits within
+{RADIUS_M} metres and {WINDOW_DAYS} days of an event that this catalog
+reports, and the `anchor_collection`, `anchor_distance_m` and
+`anchor_days_offset` columns name that event. **That is a filter, and it is
+not proof.** A farm fire can sit beside a reported event by chance, and the
+chance grows where fires are common anyway.
+
+Nearness is not cause. This catalog has verified no detection as
+conflict-related or as struck. Read a row as "the satellite saw heat near a
+place and a day that somebody reported". Read nothing more into it.
+
+An earlier version of this collection filtered by a bounding box, a start
+date and the sensor. Nothing in that filter was about conflict, so the Sudan
+box held every vegetation fire in Sudan. That version held 7,231,852 rows,
+and 76% of them were Sudanese seasonal burning. The present filter keeps
+{p['n']:,} rows. **{top_zone} is the largest zone, {top_zone_n:,} rows
+({top_zone_pct}%).**
+
+Row counts are still not a measure of conflict intensity. A zone with more
+reported events gives more anchors, so it keeps more fires.
 
 ## Coverage
 

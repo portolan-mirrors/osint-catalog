@@ -44,8 +44,8 @@
     "spatial": {
       "bbox": [
         [
-          0.0,
-          0.0,
+          23.923187,
+          44.5167,
           41.784949,
           56.742673
         ]
@@ -54,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T18:52:32Z",
+          "2026-12-11T19:57:36Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T18:52:32Z",
+  "updated": "2026-12-11T19:57:36Z",
   "assets": {
     "data": {
       "href": "./bellingcat-ukraine-civilian-harm.parquet",
@@ -69,8 +69,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 333594,
-      "file:checksum": "1220975cfde1cf77c9778fad1fd54199b5e3c559cafe2534f9d81142f05b3197d65d",
+      "file:size": 332979,
+      "file:checksum": "12208b980f50cca35ee460a566bb013930bd7dc03b5a3cd565fb221dc02536e54fba",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 2,517 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 2517
@@ -82,8 +82,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 1012771,
-      "file:checksum": "1220de5ffbad01817950cb8d0a5a53e2a943f27e06a404d854f0c0367e948a436df9",
+      "file:size": 1005674,
+      "file:checksum": "12207d925a957f6983f94b385a62781d61783b385294c2bc9484058e3b1ea23d46c9",
       "pmtiles:layers": [
         "bellingcat-ukraine-civilian-harm"
       ]
@@ -151,8 +151,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 64099,
-      "file:checksum": "1220560a44f4a7b8037e8d4a86a216758fada30627ed4d5f05ca16eaa24e7d765ed9"
+      "file:size": 227153,
+      "file:checksum": "1220a4874dbeb93c1b8bcb41eb650c99e269e7efebd362f2003ebd16a3cc4dde937b"
     },
     "api": {
       "href": "https://bellingcat-embeds.ams3.cdn.digitaloceanspaces.com/production/ukr/timemap/api.json",

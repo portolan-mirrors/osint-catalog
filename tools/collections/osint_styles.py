@@ -35,6 +35,10 @@ GROUP_HUES: dict[str, tuple[str, str, str]] = {
     "damage-assessments": ("#67000d", "#cb181d", "#fee0d2"),
     "signals": ("#993404", "#fe9929", "#ffffd4"),
     "investigations": ("#08306b", "#4292c6", "#deebf7"),
+    # Slate, for the reference group. A reference collection holds no data.
+    # It points at another Portolan catalog. A neutral hue separates such a
+    # pointer from the data that this catalog hosts.
+    "reference": ("#252525", "#636363", "#d9d9d9"),
 }
 
 # Red, for fatalities and destruction only. 5 steps, light to dark.

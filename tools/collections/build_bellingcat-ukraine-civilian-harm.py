@@ -125,11 +125,9 @@ def download(force: bool = False) -> Path:
 def build(src: Path) -> dict:
     """Read the TimeMap export, build geometry, write sorted GeoParquet.
 
-    Every source row is kept. The export carries a latitude and a longitude
-    on every record (verified below in `profile`), so no row gets a NULL
-    geometry here, but the code does not assume that stays true on a
-    re-download: a record missing either coordinate gets NULL geometry
-    rather than being dropped, per the brief's data rules.
+    Every source row is kept. A record missing either coordinate gets NULL
+    geometry rather than being dropped, per the brief's data rules. A
+    record at (0, 0) gets NULL geometry too. See the note on `point`.
     """
     records = json.loads(src.read_text(encoding="utf-8"))
     df = pd.DataFrame(records)
@@ -169,7 +167,23 @@ def build(src: Path) -> dict:
     # Keep the documented string type even if every value is missing.
     for c in ("impact_primary", "weapon_primary", "source_url"):
         df[c] = df[c].astype("string")
-    geoms = [Point(lon, lat) if lat is not None and lon is not None else None
+    # A record at latitude 0 and longitude 0 gets NULL geometry. The point
+    # (0, 0) is in the Gulf of Guinea, about 5,000 km from Ukraine. 3
+    # records carry it, and 2 of them name a real Ukrainian city, Nikopol
+    # and Kramatorsk. So the coordinate is wrong and the place name is
+    # right. A civilian-harm incident drawn in the Atlantic is a false
+    # position. It also breaks a spatial join, and it stretched this
+    # collection's declared extent to the equator. The latitude and
+    # longitude columns keep the value that Bellingcat published, so the
+    # source record stays auditable.
+    def point(lat, lon):
+        if lat is None or lon is None:
+            return None
+        if abs(lat) < 0.01 and abs(lon) < 0.01:
+            return None
+        return Point(lon, lat)
+
+    geoms = [point(lat, lon)
              for lat, lon in zip(df["latitude"], df["longitude"])]
     gdf = gpd.GeoDataFrame(df, geometry=geoms, crs="OGC:CRS84")
 

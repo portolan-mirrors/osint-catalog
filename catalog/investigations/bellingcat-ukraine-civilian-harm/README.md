@@ -17,7 +17,7 @@ independent verification by this catalog.
 | Measure | Value |
 |---|---|
 | Incidents | 2517 |
-| With a position | 2517 |
+| With a position | 2514 |
 | Date range | 2022-02-24 to 2025-07-09 |
 | Distinct ids | 2514 (3 ids repeat across more than one row) |
 | Flagged graphic | 358 (14.2%) |

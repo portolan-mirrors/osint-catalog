@@ -53,26 +53,32 @@ with the first match in that table's order.
 ## A fire is not a conflict event
 
 **A detection is a thermal signal, nothing more.** Agriculture, industry and
-wildfire all register on this sensor, and crop or savanna burning in
-particular can dwarf conflict-related fire counts in some of these zones.
-**Sudan is the largest zone in this slice, 5,517,071 of
-7,231,852 rows (76%)**, mostly ordinary seasonal savanna and
-cropland burning that runs at a scale dwarfing VIIRS counts across most of
-the rest of the world, independent of that zone's conflict. Row counts in
-this slice are not a count of war-related fires anywhere, and are not
-comparable across zones as a measure of conflict intensity. This catalog has
-not verified any individual detection as conflict-related, struck, or
-connected to any reported event in `conflict-events` or
-`damage-assessments`. The filter that built this slice is geographic and
-temporal only, never causal: a row in the Ukraine zone after 2022-02-24 is
-not evidence of a strike, only evidence of heat the satellite saw in that box
-after that date.
+wildfire all register on this sensor. Every row here sits within
+5000 metres and 7 days of an event that this catalog
+reports, and the `anchor_collection`, `anchor_distance_m` and
+`anchor_days_offset` columns name that event. **That is a filter, and it is
+not proof.** A farm fire can sit beside a reported event by chance, and the
+chance grows where fires are common anyway.
+
+Nearness is not cause. This catalog has verified no detection as
+conflict-related or as struck. Read a row as "the satellite saw heat near a
+place and a day that somebody reported". Read nothing more into it.
+
+An earlier version of this collection filtered by a bounding box, a start
+date and the sensor. Nothing in that filter was about conflict, so the Sudan
+box held every vegetation fire in Sudan. That version held 7,231,852 rows,
+and 76% of them were Sudanese seasonal burning. The present filter keeps
+117,135 rows. **Ukraine is the largest zone, 91,406 rows
+(78%).**
+
+Row counts are still not a measure of conflict intensity. A zone with more
+reported events gives more anchors, so it keeps more fires.
 
 ## Coverage
 
 | Measure | Value |
 |---|---|
-| Detections | 7,231,852 |
+| Detections | 117,135 |
 | Zones | 4 |
 | Date range | 2013-06-04 to 2026-12-10 |
 
@@ -80,12 +86,12 @@ By zone:
 
 | Zone | Detections | From | To | Mean FRP (MW) |
 |---|---|---|---|---|
-| sudan | 5,517,071 | 2023-04-15 | 2026-12-10 | 9.0 |
-| ukraine | 1,171,295 | 2022-02-24 | 2026-12-10 | 8.6 |
-| syria | 511,969 | 2013-06-04 | 2026-12-10 | 9.0 |
-| gaza-israel-lebanon | 31,517 | 2023-10-07 | 2026-12-09 | 6.1 |
+| ukraine | 91,406 | 2022-02-24 | 2026-12-08 | 6.5 |
+| syria | 16,349 | 2013-06-04 | 2026-12-10 | 9.2 |
+| sudan | 5,543 | 2023-04-15 | 2026-12-08 | 8.2 |
+| gaza-israel-lebanon | 3,837 | 2023-10-07 | 2026-12-03 | 7.3 |
 
-Sensor: VIIRS_NOAA20 (2,668,335), VIIRS_SNPP (2,584,791), VIIRS_NOAA21 (1,978,726). Quality: sp (4,664,627), nrt (2,567,225). Type: vegetation fire (4,664,627), NRT, unattributed (2,567,225).
+Sensor: VIIRS_SNPP (48,183), VIIRS_NOAA20 (41,619), VIIRS_NOAA21 (27,333). Quality: sp (88,713), nrt (28,422). Type: vegetation fire (88,713), NRT, unattributed (28,422).
 
 Every number above comes from a DuckDB query the builder runs over the
 published Parquet. See AGENTS.md for the queries.
@@ -129,10 +135,10 @@ with this slice's filter, zones or conversion belongs in
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`firms-conflict-fires.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.parquet) | 255.0 MB |
-| PMTiles | [`firms-conflict-fires.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.pmtiles) | 414.4 MB |
+| GeoParquet | [`firms-conflict-fires.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.parquet) | 4.7 MB |
+| PMTiles | [`firms-conflict-fires.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.pmtiles) | 11.8 MB |
 
-Row count: 7,231,852 (`table:row_count` in [collection.json](collection.json)).
+Row count: 117,135 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
 
@@ -140,7 +146,7 @@ Column meanings: `table:columns` in the same file, and the
 
 | Style | What it shows |
 |---|---|
-| Conflict zone (default) | Colour by `zone`. The default. **Sudan holds 76% of this slice's rows, mostly ordinary seasonal savanna and cropland burning, not the war** (see the README "A fire is not a conflict event"). Do not read this style's size as a measure of conflict intensity; it mostly shows where fires are common, which in Sudan is unrelated to the fighting. |
+| Conflict zone (default) | Colour by `zone`. The default. Every row sits near an event that this catalog reports, so the pattern follows the fighting and not the farming (see the README "A fire is not a conflict event"). Nearness to a reported event is not proof that the event started the fire. Do not read a count as a measure of conflict intensity. A zone with more reported events keeps more fires. |
 | Fire radiative power | Step by `frp` in megawatts, bands 5, 15, 30, 75, 200. frp is heavily skewed (median 5.36, max 1456.64 at build time); these bands split the data rather than using even intervals. A fire detection is a thermal anomaly, not a confirmed strike, so a high value marks a hotter fire, never a bigger attack. |
 | Confidence | Colour by `confidence`: low, nominal, high, VIIRS's own category. Meant for filtering, not for weighting a detection's severity. |
 | Day or night | Colour by `daynight`. A night detection is read against a cleaner thermal background, so day and night counts are not directly comparable. |
