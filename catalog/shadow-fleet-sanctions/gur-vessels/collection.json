@@ -56,13 +56,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T18:34:29Z",
+          "2026-12-11T18:52:37Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T18:34:29Z",
+  "updated": "2026-12-11T18:52:37Z",
   "assets": {
     "data": {
       "href": "./gur-vessels.parquet",
@@ -145,6 +145,16 @@
       ],
       "file:size": 1620,
       "file:checksum": "12207bb38310b95881217346ebc1d202da0f76d727d403557cd6a1c8231cfb7f41b8"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 80053,
+      "file:checksum": "12205a9d423d13dff2ec6b689aa32aa20ab0aeb1d1c2e412f05849da7521686df169"
     }
   },
   "links": [
@@ -443,6 +453,5 @@
       "description": "Derived. Count of sanctioned_eu, sanctioned_us, sanctioned_uk, sanctioned_ua, sanctioned_ch and sanctioned_ca that are true for this vessel, from 0 to 6. 1,049 of 1,488 vessels score 0, 433 score 1, and 6 score 2; no vessel scores higher. Computed by this catalog for the map style. GUR publishes no single sanctioning-bodies count."
     }
   ],
-  "table:primary_geometry": "geometry",
-  "osint:mode": "mirror"
+  "table:primary_geometry": "geometry"
 }

@@ -69,7 +69,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T18:30:55Z",
+  "updated": "2026-12-11T18:52:21Z",
   "assets": {
     "data": {
       "href": "./unosat-gaza-damage.parquet",
@@ -78,8 +78,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 9546074,
-      "file:checksum": "122076a0d70e28ecbbd4d5eaa1fa31279e0e6a2e73f2826add28b0ace3d4b0b167b1",
+      "file:size": 9548969,
+      "file:checksum": "1220a80586f8072815045ef893fdd18db6a18049b971bc910566892913a7d71aa3a2",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 804,562 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 804562
@@ -91,8 +91,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 4572979,
-      "file:checksum": "1220367f4ee1f473becdc1392cdcfd4508a69b2580d63c738c8f315405e4fd2c0d0c",
+      "file:size": 4570757,
+      "file:checksum": "1220a39bc3e93e53fc9a0d9f03c23977d2342bb803887d40ee92b212ce875e239baa",
       "pmtiles:layers": [
         "unosat-gaza-damage"
       ]
@@ -152,6 +152,16 @@
       ],
       "file:size": 2017,
       "file:checksum": "1220b1bedb084b94aa2b8ca0510979ae23e3869877769a8693c279e8ae63c676f154"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 36521,
+      "file:checksum": "122015793520f1e1ab2aac61d02dd60959d6a0aada43069a451179ec7d41ad091e62"
     }
   },
   "links": [
@@ -317,6 +327,5 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "processing_notes": "Slice of the upstream Portolan collection https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json (upstream id 'combined/damage-sites', upstream `updated` 2026-11-22T09:39:07Z). Filter: WHERE event_code IN ('CE20231007PSE', 'CE20210515PSE') against the upstream's combined/damage-sites GeoParquet, read over HTTP; no other row, column or value change, except that the upstream's own covering `bbox` struct column is dropped and replaced by this file's own Hilbert-sort bbox column. The whole upstream table (5,916,005 rows catalog-wide) was never downloaded: only the matching row groups were read.",
-  "osint:mode": "slice"
+  "processing_notes": "Slice of the upstream Portolan collection https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json (upstream id 'combined/damage-sites', upstream `updated` 2026-11-22T09:39:07Z). Filter: WHERE event_code IN ('CE20231007PSE', 'CE20210515PSE') against the upstream's combined/damage-sites GeoParquet, read over HTTP; no other row, column or value change, except that the upstream's own covering `bbox` struct column is dropped and replaced by this file's own Hilbert-sort bbox column. The whole upstream table (5,916,005 rows catalog-wide) was never downloaded: only the matching row groups were read."
 }

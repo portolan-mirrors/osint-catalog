@@ -9,7 +9,7 @@
   ],
   "id": "gdelt/gdelt-conflict-events",
   "title": "GDELT: conflict and political-violence events (CAMEO slice)",
-  "description": "License: [GDELT terms of use](https://www.gdeltproject.org/about.html).\n\nOne row per [GDELT 2.0 Events](https://www.gdeltproject.org/data.html) record whose CAMEO action falls under root code 14 (PROTEST), 17 (COERCE), 18 (ASSAULT), 19 (FIGHT) or 20 (USE UNCONVENTIONAL MASS VIOLENCE), and which GDELT geolocated. 468,487 events from 2016-11-05 to 2026-12-11, across 230 ISO3 countries (0.8% with no ISO3 match). GDELT is a machine-coded event stream built from news coverage in over 100 languages: **a row is a media report of an event, not a verified incident**, and its position is a GDELT-assigned landmark or administrative centroid, not a surveyed location. 35.6% of rows sit on a country or ADM1 (province/state) centroid rather than a real place; see 'Geo precision' below. This catalog has not verified any row. Built for the period 20261101000000 to 20261211183000; the full archive runs from 2015-02-18 and this collection's builder names that wider period as a widenable constant (see its module docstring).",
+  "description": "License: [GDELT terms of use](https://www.gdeltproject.org/about.html).\n\nOne row per [GDELT 2.0 Events](https://www.gdeltproject.org/data.html) record whose CAMEO action falls under root code 14 (PROTEST), 17 (COERCE), 18 (ASSAULT), 19 (FIGHT) or 20 (USE UNCONVENTIONAL MASS VIOLENCE), and which GDELT geolocated. 468,815 events from 2016-11-05 to 2026-12-11, across 230 ISO3 countries (0.8% with no ISO3 match). GDELT is a machine-coded event stream built from news coverage in over 100 languages: **a row is a media report of an event, not a verified incident**, and its position is a GDELT-assigned landmark or administrative centroid, not a surveyed location. 35.6% of rows sit on a country or ADM1 (province/state) centroid rather than a real place; see 'Geo precision' below. This catalog has not verified any row. Built for the period 20261101000000 to 20261211190000; the full archive runs from 2015-02-18 and this collection's builder names that wider period as a widenable constant (see its module docstring).",
   "license": "other",
   "keywords": [
     "conflict",
@@ -62,20 +62,20 @@
       ]
     }
   },
-  "updated": "2026-12-11T18:25:14Z",
+  "updated": "2026-12-11T18:53:52Z",
   "assets": {
     "data": {
       "href": "./gdelt-conflict-events.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "GDELT conflict events (468,487 rows)",
+      "title": "GDELT conflict events (468,815 rows)",
       "roles": [
         "data"
       ],
-      "file:size": 17022986,
-      "file:checksum": "1220bc7931512f8f420b9dda5429793b82ec8e86a25d791451db7df263e0c706305b",
-      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 468,487 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "file:size": 17028103,
+      "file:checksum": "12203e73606a77851dc5f792df9b973aef0776c3b9281b06ac3e824925ffbfaa2e57",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 468,815 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
-      "table:row_count": 468487
+      "table:row_count": 468815
     },
     "pmtiles": {
       "href": "./gdelt-conflict-events.pmtiles",
@@ -84,8 +84,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 10757009,
-      "file:checksum": "12203b87901a552184afb7e72d009eac9cf0eac1d2f71612083bb06549d456175894",
+      "file:size": 10763280,
+      "file:checksum": "12208c8f27844ef2c65d553b1095934ed66ce9f6de2c914c1d260ba18ea6492523e8",
       "pmtiles:layers": [
         "gdelt-conflict-events"
       ]
@@ -156,6 +156,16 @@
       ],
       "file:size": 1860,
       "file:checksum": "1220efef2fe3244ebd922b2d624914b65ee9785a620b521abc42d3d8bf0eeb8bb5c3"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 130090,
+      "file:checksum": "1220ae71f39b62149eef1c9ef0c8b8a4ed73eabc2862635372e6b7c62eae17fa5d18"
     },
     "event_codebook": {
       "href": "https://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf",
@@ -281,7 +291,7 @@
       "title": "Hosting page on Source Cooperative"
     }
   ],
-  "table:row_count": 468487,
+  "table:row_count": 468815,
   "table:columns": [
     {
       "name": "event_id",
@@ -419,6 +429,5 @@
       "description": "GDELT's `SOURCEURL`: the URL of the first news report GDELT found this event in. Not always the true first report, by GDELT's own note (Event Codebook V2.0)."
     }
   ],
-  "table:primary_geometry": "geometry",
-  "osint:mode": "mirror"
+  "table:primary_geometry": "geometry"
 }

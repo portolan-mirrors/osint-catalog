@@ -55,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T18:34:31Z",
+          "2026-12-11T18:52:40Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T18:34:31Z",
+  "updated": "2026-12-11T18:52:40Z",
   "assets": {
     "data": {
       "href": "./gur-ports.parquet",
@@ -132,7 +132,7 @@
         "style"
       ],
       "file:size": 2318,
-      "file:checksum": "12206c4be9abf9b31a8a57f14ed618c2dc1b01244f3d310463e9a2583b1085f4378c"
+      "file:checksum": "1220bc2e3e7ec8223ff167a23dca668b9eb998184c5f4b98cb8b5320fdfe83bb746e"
     },
     "style-backdrop": {
       "href": "./styles/backdrop.json",
@@ -144,6 +144,16 @@
       ],
       "file:size": 864,
       "file:checksum": "1220fdc1122ced2a9f9ac7780a6e6fc7f912e6e77b81206763d0b827ae830f492418"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 80989,
+      "file:checksum": "122071010031299bcf9b9f5ceea9451c6df6b75a26606ec298b06b64cb7cbb7dd9dc"
     }
   },
   "links": [
@@ -277,6 +287,5 @@
       "description": "Derived. Point in WGS84 at this port's lat and lng. This catalog builds it from the vessel page's embedded map data. Null when no vessel page geocoded this port."
     }
   ],
-  "table:primary_geometry": "geometry",
-  "osint:mode": "mirror"
+  "table:primary_geometry": "geometry"
 }

@@ -55,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T18:34:34Z",
+          "2026-12-11T18:52:44Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T18:34:34Z",
+  "updated": "2026-12-11T18:52:44Z",
   "assets": {
     "data": {
       "href": "./gur-port-visits.parquet",
@@ -144,6 +144,16 @@
       ],
       "file:size": 1646,
       "file:checksum": "1220c0c13163953cb1859dbdf7d885858871e4457b672b04d7d00a32e21de17bca1c"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 79252,
+      "file:checksum": "1220eaec0e47cfcd6cfcc54850130a7149dbfbc4a135ff9ae9d4f58c8b807bcee1d4"
     }
   },
   "links": [
@@ -307,6 +317,5 @@
       "description": "Derived. Count of rows in this table that share this row's port_id. 20,987 rows sit at only 1,286 distinct positions (every row sits exactly on its port's coordinate), so this is what the default map style's circle radius reads: a bigger circle marks more vessels recorded at that one position. Equal to the matching row's vessel_count in gur-ports. Computed by this catalog for the map style."
     }
   ],
-  "table:primary_geometry": "geometry",
-  "osint:mode": "mirror"
+  "table:primary_geometry": "geometry"
 }

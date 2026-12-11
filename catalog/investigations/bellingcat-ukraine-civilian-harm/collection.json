@@ -54,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T18:29:27Z",
+          "2026-12-11T18:52:32Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T18:29:27Z",
+  "updated": "2026-12-11T18:52:32Z",
   "assets": {
     "data": {
       "href": "./bellingcat-ukraine-civilian-harm.parquet",
@@ -143,6 +143,16 @@
       ],
       "file:size": 965,
       "file:checksum": "12207ec850b0179ed3fcaf83da05815421aa84892810e97d28a7cc9772567705dfc5"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 64099,
+      "file:checksum": "1220560a44f4a7b8037e8d4a86a216758fada30627ed4d5f05ca16eaa24e7d765ed9"
     },
     "api": {
       "href": "https://bellingcat-embeds.ams3.cdn.digitaloceanspaces.com/production/ukr/timemap/api.json",
@@ -316,6 +326,5 @@
       "description": "Point in WGS84 at latitude/longitude, as geolocated by Bellingcat."
     }
   ],
-  "table:primary_geometry": "geometry",
-  "osint:mode": "mirror"
+  "table:primary_geometry": "geometry"
 }

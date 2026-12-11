@@ -17,7 +17,7 @@ dossier's build design in docs/research/gdelt.md, not the catalog's general
 "keep every row, NULL geometry" rule). The file is GeoParquet 2.0,
 Hilbert-sorted, with a bbox covering column.
 
-`gpio check all` on the published file: `Spatial Order Analysis: | ✓ Data appears to be spatially ordered (a typical query reads 7% of the bytes, efficiency 0.96) | Spec Validation: | ✓ 40 checks passed`
+`gpio check all` on the published file: `Spatial Order Analysis: | ✓ Data appears to be spatially ordered (a typical query reads 7% of the bytes, efficiency 0.97) | Spec Validation: | ✓ 40 checks passed`
 
 ## Quirks that change a query
 
@@ -28,7 +28,7 @@ Hilbert-sorted, with a bbox covering column.
   centroid, not a surveyed point.
 - `goldstein_scale` and `quad_class_desc` are constants per CAMEO code, not
   a measure of any one event's actual severity (Event Codebook V2.0).
-- This build covers 20261101000000 to 20261211183000 only. A query against
+- This build covers 20261101000000 to 20261211190000 only. A query against
   "the GDELT archive" that assumes 2015-present coverage will silently
   under-count; check `min(event_date)`/`max(event_date)` first.
 

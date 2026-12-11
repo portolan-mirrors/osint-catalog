@@ -61,7 +61,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T18:33:28Z",
+  "updated": "2026-12-11T18:51:19Z",
   "assets": {
     "data": {
       "href": "./ucdp-candidate.parquet",
@@ -144,6 +144,16 @@
       ],
       "file:size": 1926,
       "file:checksum": "122034aa84f49ab1e1cbcf1dc32f58d964aaff11eba3b650424b3c1d489aa7432733"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 106896,
+      "file:checksum": "1220118c0971e19fdb838149929fcaaeccbb29058cae2b10722213bfbe5d9b32ccdd"
     },
     "csv": {
       "href": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
@@ -548,6 +558,5 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "osint:source_release": "26.0.10, monthly",
-  "osint:mode": "mirror"
+  "osint:source_release": "26.0.10, monthly"
 }

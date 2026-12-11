@@ -3,18 +3,32 @@
 
     python3 tools/thumbnail.py <collection-id> [--window minx,miny,maxx,maxy]
 
-Reads catalog/<id>/styles/<default>.json, takes the colour expression of its
-first circle, line or fill layer (a `match`, `step` or plain colour), and
-colours every feature in the published GeoParquet by it, over Natural Earth
-1:50m land. The image therefore agrees with the legend the browser derives
-from the same expression. It is a matplotlib render, not MapLibre: no
-basemap tiles, and point sizes and line widths are approximations.
+Reads the default style, takes the colour expression of its first circle,
+line or fill layer, and colours every feature in the published GeoParquet
+by it, over Natural Earth 1:50m land. The image therefore agrees with the
+legend that a browser derives from the same expression.
 
-Output: catalog/<id>/thumbnail.png, 3:2 to match the browser card.
+This is a matplotlib render and not MapLibre. There is no basemap, and a
+point size is an approximation.
+
+Ported from the sibling maritime-data-catalog, with 3 changes that this
+catalog needs:
+
+- The window defaults to the collection's own bbox. The sibling defaults
+  to the whole world, because its collections are global. This catalog
+  holds regional collections, and Gaza is 1 dot in a world window.
+- A large collection is sampled. firms-conflict-fires holds 7.2 million
+  rows, and the colour loop runs once a row in Python.
+- A date value becomes a string before it meets a `match`. The tiles hold
+  a date as a string, so a style matches a date with a string. A Python
+  date object never equals one.
+
+Output: catalog/<group>/<id>/thumbnail.png, 3:2 to match the browser card.
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import sys
 import zipfile
@@ -23,19 +37,16 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+import duckdb  # noqa: E402
 import geopandas as gpd  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from osintcommon import CATALOG, PUBLISH, TOOLS, coll_path  # noqa: E402
+import osintcommon as mc  # noqa: E402
 
-LAND_ZIP = TOOLS / ".cache" / "ne_land.zip"
+LAND_ZIP = mc.TOOLS / ".cache" / "ne_land.zip"
 LAND_URL = "https://naciscdn.org/naturalearth/50m/physical/ne_50m_land.zip"
-
-# The page background behind the land layer. This catalog's data is mostly land-based
-# (conflict events, satellite damage, fires, sanctioned ships at port), not open ocean,
-# so this is a neutral canvas tint, not the sibling maritime catalog's ocean blue.
-BACKGROUND = "#e8e4db"
+DEFAULT_MAX_ROWS = 400_000
 
 
 def land() -> gpd.GeoDataFrame:
@@ -43,13 +54,13 @@ def land() -> gpd.GeoDataFrame:
         import urllib.request
         LAND_ZIP.parent.mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(LAND_URL, LAND_ZIP)
-    with zipfile.ZipFile(LAND_ZIP):
-        pass
-    return gpd.read_file(f"zip://{LAND_ZIP}!ne_50m_land.shp")
+    with zipfile.ZipFile(LAND_ZIP) as z:
+        name = next(n for n in z.namelist() if n.endswith(".shp"))
+    return gpd.read_file(f"zip://{LAND_ZIP}!{name}")
 
 
 def colour_for(expr, props: dict) -> str:
-    """Evaluate the subset of MapLibre expressions the styles use."""
+    """Evaluate the subset of MapLibre expressions that the styles use."""
     if isinstance(expr, str):
         return expr
     op = expr[0]
@@ -62,7 +73,6 @@ def colour_for(expr, props: dict) -> str:
                 return pairs[i + 1]
         return expr[-1]
     if op == "step" and expr[1] == ["zoom"]:
-        # zoom-wrapped ramps: render the finest branch
         return colour_for(expr[-1], props)
     if op == "step":
         value = getter(expr[1], props)
@@ -73,6 +83,12 @@ def colour_for(expr, props: dict) -> str:
             if value >= expr[i]:
                 out = expr[i + 1]
         return out
+    if op == "interpolate":
+        # Take the middle stop. A thumbnail shows the palette, and an exact
+        # interpolation adds nothing at this size.
+        stops = expr[3:]
+        colours = [s for s in stops[1::2] if isinstance(s, str)]
+        return colours[len(colours) // 2] if colours else "#888888"
     if op == "case":
         return expr[-1] if isinstance(expr[-1], str) else "#888888"
     return "#888888"
@@ -81,7 +97,12 @@ def colour_for(expr, props: dict) -> str:
 def getter(g, props):
     if isinstance(g, list):
         if g[0] == "get":
-            return props.get(g[1])
+            v = props.get(g[1])
+            # The tiles hold a date as a string, so a style matches it with a
+            # string. Compare like the map does.
+            if isinstance(v, (dt.date, dt.datetime)):
+                return v.isoformat()[:10]
+            return v
         if g[0] == "coalesce":
             for x in g[1:]:
                 v = getter(x, props)
@@ -94,6 +115,12 @@ def getter(g, props):
                 return float(v)
             except (TypeError, ValueError):
                 return None
+        if g[0] == "sqrt":
+            v = getter(g[1], props)
+            try:
+                return float(v) ** 0.5
+            except (TypeError, ValueError):
+                return None
         return None
     return g
 
@@ -101,36 +128,63 @@ def getter(g, props):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("collection")
-    ap.add_argument("--window", default="-170,-58,190,78")
+    ap.add_argument("--window", default=None,
+                    help="minx,miny,maxx,maxy. Default: the collection's bbox.")
     ap.add_argument("--size", type=float, default=1.2, help="point size")
-    ap.add_argument("--line-width", type=float, default=0.5, help="line width in points (line collections)")
+    ap.add_argument("--line-width", type=float, default=0.5)
+    ap.add_argument("--max-rows", type=int, default=DEFAULT_MAX_ROWS)
     args = ap.parse_args()
 
-    # A builder passes the short collection id; the files live under the theme.
-    cid = args.collection if "/" in args.collection else coll_path(args.collection)
+    cid = args.collection if "/" in args.collection else mc.coll_path(args.collection)
+    short = cid.split("/")[-1]
 
-    coll = json.loads((CATALOG / cid / "collection.json").read_text())
-    default = next(a for a in coll["assets"].values() if "default" in a.get("roles", []))
-    style = json.loads((CATALOG / cid / default["href"]).read_text())
-    layer = next(lyr for lyr in style["layers"] if lyr["type"] in ("circle", "line", "fill"))
-    key = {"circle": "circle-color", "line": "line-color", "fill": "fill-color"}[layer["type"]]
+    coll = json.loads((mc.CATALOG / cid / "collection.json").read_text())
+    default = next((a for a in coll["assets"].values()
+                    if "default" in a.get("roles", [])), None)
+    if default is None:
+        raise SystemExit(f"{cid}: no default style, so there is nothing to render")
+    style = json.loads((mc.CATALOG / cid / default["href"]).read_text())
+    layer = next(lyr for lyr in style["layers"]
+                 if lyr["type"] in ("circle", "line", "fill"))
+    key = {"circle": "circle-color", "line": "line-color",
+           "fill": "fill-color"}[layer["type"]]
     expr = layer["paint"][key]
 
-    data = PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name
-    gdf = gpd.read_parquet(data)
+    data = mc.PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name
+    total = duckdb.connect().execute(
+        f"SELECT count(*) FROM read_parquet('{data}')").fetchone()[0]
+    if total > args.max_rows:
+        # Sample with a fixed seed, so a rerun draws the same picture.
+        con = duckdb.connect()
+        con.execute("INSTALL spatial; LOAD spatial;")
+        frac = 100.0 * args.max_rows / total
+        tmp = mc.tmp_dir(short) / f"{short}-thumb-sample.parquet"
+        tmp.parent.mkdir(parents=True, exist_ok=True)
+        con.execute(f"COPY (SELECT * FROM read_parquet('{data}') "
+                     f"USING SAMPLE {frac} PERCENT (bernoulli, 42)) "
+                     f"TO '{tmp}' (FORMAT parquet)")
+        con.close()
+        gdf = gpd.read_parquet(tmp)
+        print(f"sampled {len(gdf):,} of {total:,} rows for the render")
+    else:
+        gdf = gpd.read_parquet(data)
     gdf = gdf[gdf.geometry.notna() & ~gdf.geometry.is_empty]
-    if "filter" in layer:
-        pass  # thumbnails draw everything the default layer colours
-    sk = layer.get("layout", {}).get("circle-sort-key")
-    if isinstance(sk, list) and sk[:1] == ["get"] and sk[1] in gdf.columns:
-        gdf = gdf.sort_values(sk[1], na_position="first")  # drawn last = on top, as in MapLibre
-    cols = [c for c in gdf.columns if c != "geometry"]
-    gdf["_c"] = [colour_for(expr, dict(zip(cols, row))) for row in gdf[cols].itertuples(index=False)]
 
-    minx, miny, maxx, maxy = map(float, args.window.split(","))
-    fig = plt.figure(figsize=(6, 4), dpi=150, facecolor=BACKGROUND)
+    cols = [c for c in gdf.columns if c != "geometry"]
+    gdf["_c"] = [colour_for(expr, dict(zip(cols, row)))
+                 for row in gdf[cols].itertuples(index=False)]
+
+    if args.window:
+        minx, miny, maxx, maxy = map(float, args.window.split(","))
+    else:
+        minx, miny, maxx, maxy = coll["extent"]["spatial"]["bbox"][0]
+        padx = max((maxx - minx) * 0.12, 0.4)
+        pady = max((maxy - miny) * 0.12, 0.4)
+        minx, miny, maxx, maxy = minx - padx, miny - pady, maxx + padx, maxy + pady
+
+    fig = plt.figure(figsize=(6, 4), dpi=150, facecolor="#dfe6ec")
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_facecolor(BACKGROUND)
+    ax.set_facecolor("#dfe6ec")
     land().plot(ax=ax, color="#f6f4ef", edgecolor="#c9c4b8", linewidth=0.2)
     gtype = gdf.geometry.geom_type.iloc[0] if len(gdf) else "Point"
     if "Line" in gtype:
@@ -139,6 +193,8 @@ def main() -> int:
         gdf.plot(ax=ax, color=gdf["_c"], linewidth=0)
     else:
         gdf.plot(ax=ax, color=gdf["_c"], markersize=args.size, linewidth=0)
+
+    # Hold the browser card's 3:2 shape.
     w, h = maxx - minx, maxy - miny
     if w / h > 1.5:
         cy = (miny + maxy) / 2
@@ -149,7 +205,7 @@ def main() -> int:
     ax.set_xlim(minx, maxx)
     ax.set_ylim(miny, maxy)
     ax.set_axis_off()
-    out = CATALOG / cid / "thumbnail.png"
+    out = mc.CATALOG / cid / "thumbnail.png"
     fig.savefig(out, dpi=150, facecolor=fig.get_facecolor())
     print(f"wrote {out} ({out.stat().st_size // 1024} KB) from {default['href']}")
     return 0

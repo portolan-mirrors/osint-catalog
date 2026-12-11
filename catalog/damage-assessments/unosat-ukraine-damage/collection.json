@@ -68,7 +68,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T18:30:26Z",
+  "updated": "2026-12-11T18:52:29Z",
   "assets": {
     "data": {
       "href": "./unosat-ukraine-damage.parquet",
@@ -151,6 +151,16 @@
       ],
       "file:size": 1712,
       "file:checksum": "1220ac0dfa2572c97d22419cd502d5000c99806ae810683f75bb8602a12521d9dbd1"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 14244,
+      "file:checksum": "12202d4dba3d2ab2379cfd1b7a6883647bfa00a5f2de44e8abb5f710dfdc18508372"
     }
   },
   "links": [
@@ -316,6 +326,5 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "processing_notes": "Slice of the upstream Portolan collection https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json (upstream id 'combined/damage-sites', upstream `updated` 2026-11-22T09:39:07Z). Filter: WHERE event_code = 'CE20220223UKR' against the upstream's combined/damage-sites GeoParquet, read over HTTP; no other row, column or value change, except that the upstream's own covering `bbox` struct column is dropped and replaced by this file's own Hilbert-sort bbox column. The whole upstream table (5,916,005 rows catalog-wide) was never downloaded: only the matching row groups were read.",
-  "osint:mode": "slice"
+  "processing_notes": "Slice of the upstream Portolan collection https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json (upstream id 'combined/damage-sites', upstream `updated` 2026-11-22T09:39:07Z). Filter: WHERE event_code = 'CE20220223UKR' against the upstream's combined/damage-sites GeoParquet, read over HTTP; no other row, column or value change, except that the upstream's own covering `bbox` struct column is dropped and replaced by this file's own Hilbert-sort bbox column. The whole upstream table (5,916,005 rows catalog-wide) was never downloaded: only the matching row groups were read."
 }
