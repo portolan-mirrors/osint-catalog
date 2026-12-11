@@ -247,9 +247,6 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
     years = st.classes(parquet, "year")
     year_vals = sorted(int(v) for v, _ in years)
     year_pairs = list(zip(year_vals, st.ramp(CID, len(year_vals))))
-    # Number of sources, as a step. Bands verified against the file.
-    edges = st.nonempty_bands(parquet, "length(sources) - length(replace(sources, ',', ''))", [1, 2, 4])
-
     styles = {
         "impact.json": doc(
             "Civilian harm by what was hit",

@@ -159,7 +159,7 @@ def reference_style(coll: dict, flavor: str, paint_by: str = "",
     if up is None:
         raise SystemExit("no upstream PMTiles, so this one needs the raster path")
     href, layers = up
-    dark, anchor, light = "#252525", "#636363", "#d9d9d9"
+    anchor, light = "#636363", "#d9d9d9"
     src = {"type": "vector", "tiles": [f"pmtiles://{href}/{{z}}/{{x}}/{{y}}"],
            "minzoom": 0, "maxzoom": 15}
     white = {"id": "background", "type": "background",

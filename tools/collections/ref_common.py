@@ -20,9 +20,6 @@ around it with a copy of the template. The copy is gone.
 """
 from __future__ import annotations
 
-import json
-import re
-from pathlib import Path
 
 import osintcommon as mc
 

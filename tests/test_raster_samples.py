@@ -27,6 +27,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,9 +54,7 @@ if not BASE.exists():
     print(f"skip: {config['publish_dir']}/ does not exist yet; nothing built")
     raise SystemExit(0)
 
-try:
-    import rasterio  # noqa: F401
-except ImportError:
+if importlib.util.find_spec("rasterio") is None:
     print("error  rasterio is not installed: pip install rasterio")
     raise SystemExit(1)
 
