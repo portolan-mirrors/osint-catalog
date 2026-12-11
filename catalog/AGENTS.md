@@ -11,15 +11,36 @@ Root: `https://data.source.coop/portolan-mirrors/osint-catalog/catalog.json`
 One subcatalog per theme (`conflict-events`, `gdelt`, `shadow-fleet-sanctions`, `damage-assessments`, `investigations`, `frontlines`, `signals`, `reference`), and every
 collection under its theme, except the featured entry point, which has no group and
 sits at the catalog root. A collection id is its path from the root, for example
-`all-conflict-events`.
+`shadow-fleet-sanctions/gur-vessels`.
 
 | id | Collection | License | Class | Mode | Rows | Data file |
 |---|---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — | — |
+| `shadow-fleet-sanctions/gur-vessels` | GUR shadow fleet: vessels | other | `rights-reserved` | `mirror` | 1,488 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/gur-vessels.parquet` |
+| `shadow-fleet-sanctions/gur-ports` | GUR shadow fleet: ports visited | other | `rights-reserved` | `mirror` | 1,286 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/gur-ports.parquet` |
+| `shadow-fleet-sanctions/gur-port-visits` | GUR shadow fleet: port visits | other | `rights-reserved` | `mirror` | 20,987 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/gur-port-visits.parquet` |
+| `shadow-fleet-sanctions/gur-companies` | GUR shadow fleet: owners, managers and operators | other | `rights-reserved` | `mirror` | 1,529 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-companies/gur-companies.parquet` |
+| `shadow-fleet-sanctions/gur-masters` | GUR shadow fleet: ship masters | other | `rights-reserved` | `mirror` | 545 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-masters/gur-masters.parquet` |
 
 ## How to read it
 
-No queryable collection is built yet.
+GeoParquet 2.0, CRS84 (longitude, latitude), native `geometry` plus a `bbox`
+covering struct for 1.x readers, Hilbert-sorted, zstd. DuckDB reads it in
+place over HTTP range requests:
+
+```sql
+SELECT *
+FROM read_parquet('https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/gur-vessels.parquet')
+LIMIT 10;
+```
+
+The example reads whichever collection is built first, so it selects every
+column rather than naming one. A collection's own AGENTS.md carries queries
+written against its real columns.
+
+The PMTiles files are for maps and carry a subset of columns; query the GeoParquet.
+A raster asset is a Cloud-Optimized GeoTIFF: read it with GDAL or `ST_Read` and the
+spatial extension, not with `read_parquet`. A `reference` or `link-only` collection
+has no file to query at all; follow its `related`/`via` or `source` link instead.
 
 ## Rules that hold across the catalog
 

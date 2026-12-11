@@ -3,8 +3,14 @@ import time
 from pathlib import Path
 import requests
 
-UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-      "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+# This client identifies itself honestly. It names the catalog and gives a
+# contact URL, so GUR can see who fetches and can reach the maintainer.
+# The earlier value here copied a Chrome User-Agent string, which told the
+# server this was a person in a browser. The maintainer changed it on
+# 2026-12-11. If GUR refuses an honest client, report that and stop. Do not
+# restore a browser string to get past it.
+UA = ("portolan-mirrors-osint-catalog/1.0 "
+      "(+https://github.com/portolan-mirrors/osint-catalog)")
 
 def cache_path(url: str, cache_dir: Path) -> Path:
     h = hashlib.sha256(url.encode()).hexdigest()[:16]

@@ -15,7 +15,7 @@ Coded records of political violence: who did what to whom, where, and when, with
 - `conflict-events/ucdp-ged` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `open`
 - `conflict-events/ucdp-candidate` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `open`
 - `conflict-events/ucdp-violent-political-protest` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `open`
-- `conflict-events/polecat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `open`
+- `conflict-events/polecat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `noncommercial`
 - `conflict-events/crowd-counting-consortium` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `open`
 - `conflict-events/priogrid-cells` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `open`
 - `conflict-events/views-forecasts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `share-alike`
@@ -49,7 +49,7 @@ below lists every planned collection, not only what exists today.
 | `conflict-events/ucdp-ged` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | [license](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | `conflict-events/ucdp-candidate` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC-BY-4.0 | `open` |
 | `conflict-events/ucdp-violent-political-protest` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC-BY-4.0 | `open` |
-| `conflict-events/polecat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC0-1.0 | `open` |
+| `conflict-events/polecat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC0-1.0, but see license_note: the record's own notesText restricts use | `noncommercial` |
 | `conflict-events/crowd-counting-consortium` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC0-1.0 | `open` |
 | `conflict-events/priogrid-cells` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | ODC-By-1.0 | `open` |
 | `conflict-events/views-forecasts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC-BY-SA-4.0 | `share-alike` |
@@ -57,7 +57,7 @@ below lists every planned collection, not only what exists today.
 ## The other groups
 
 - [GDELT event archive](../gdelt/README.md), 0 built of 7 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 0 built of 10 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 5 built of 12 planned
 - [Damage assessments](../damage-assessments/README.md), 0 built of 5 planned
 - [OSINT investigations](../investigations/README.md), 0 built of 4 planned
 - [Frontlines](../frontlines/README.md), 0 built of 2 planned

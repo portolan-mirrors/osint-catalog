@@ -9,7 +9,7 @@
    "geometry": "point",
    "source_name": "Bellingcat: Civilian Harm in Ukraine (TimeMap)",
    "source_page": "https://ukraine.bellingcat.com/",
-   "license": "proprietary",
+   "license": "other",
    "license_class": "rights-reserved",
    "providers": [
     {
@@ -45,7 +45,7 @@
    "geometry": "point",
    "source_name": "CIR Sudan Witness incidents",
    "source_page": "https://sudanwitness.info-res.org/datasets",
-   "license": "proprietary",
+   "license": "other",
    "license_class": "rights-reserved",
    "providers": [
     {
@@ -98,7 +98,7 @@
    "geometry": "point",
    "source_name": "GeoConfirmed geolocated footage",
    "source_page": "https://geoconfirmed.org/",
-   "license": "proprietary",
+   "license": "other",
    "license_class": "rights-reserved",
    "providers": [
     {

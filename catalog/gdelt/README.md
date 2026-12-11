@@ -57,7 +57,7 @@ below lists every planned collection, not only what exists today.
 ## The other groups
 
 - [Conflict events](../conflict-events/README.md), 0 built of 7 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 0 built of 10 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 5 built of 12 planned
 - [Damage assessments](../damage-assessments/README.md), 0 built of 5 planned
 - [OSINT investigations](../investigations/README.md), 0 built of 4 planned
 - [Frontlines](../frontlines/README.md), 0 built of 2 planned

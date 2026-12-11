@@ -1,0 +1,368 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "shadow-fleet-sanctions/gur-vessels",
+  "title": "GUR shadow fleet: vessels",
+  "description": "**No license is granted.** All rights remain with Defence Intelligence of Ukraine (GUR), War & Sanctions portal. This catalog publishes the data for research, journalism and sanctions-compliance use, with the producer's attribution. The producer publishes no license and no terms of use for this data. See the producer's own page: https://war-sanctions.gur.gov.ua. Takedown on request: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\nOne row per tanker that Ukraine's Defence Intelligence (GUR) flags as part of Russia's sanctions-evasion shadow fleet, on its [War and Sanctions](https://war-sanctions.gur.gov.ua/en/transport/ships) portal. 1488 vessels. 896 of them (60.2%) also appear in GUR's separate shadow-fleet listing section. 439 are sanctioned by at least one of the EU, the USA, the UK, Ukraine, Switzerland or Canada. **GUR publishes no coordinate for a vessel itself.** Geometry here is derived: this catalog builds a MultiPoint from the ports in the vessel's own 'Visited ports' list. 1468 vessels (98.7%) have at least one geocoded visited port, so they carry a position. The rest carry a null geometry instead of being dropped. The vessel-port pairs behind that position are in [shadow-fleet-sanctions/gur-port-visits](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json), and the aggregated ports in [shadow-fleet-sanctions/gur-ports](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json). Positions are as GUR published them. This catalog has not verified them.",
+  "license": "other",
+  "keywords": [
+    "shadow fleet",
+    "sanctions",
+    "vessels",
+    "tankers",
+    "Russia",
+    "Ukraine",
+    "GUR",
+    "maritime",
+    "license:rights-reserved"
+  ],
+  "providers": [
+    {
+      "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+      "url": "https://war-sanctions.gur.gov.ua",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.11188,
+          -53.783333,
+          177.523951,
+          80.773924
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T15:00:42Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T15:00:42Z",
+  "assets": {
+    "data": {
+      "href": "./gur-vessels.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GUR vessels (1488 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 733282,
+      "file:checksum": "1220d7961b706265cfaa224b6e58a28e4e629b2f6de54635569a4fe2a853dce1d2e1",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1488
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shadow fleet and sanctions"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json",
+      "type": "application/json",
+      "title": "GUR shadow fleet: vessels"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/gur-vessels.png",
+      "type": "image/png",
+      "title": "GUR shadow fleet: vessels icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://war-sanctions.gur.gov.ua",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: shadow-fleet vessels (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://war-sanctions.gur.gov.ua",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: shadow-fleet vessels: the producer states no license and no terms of use"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json",
+      "type": "text/html",
+      "title": "GUR shadow fleet: vessels in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 1488,
+  "table:columns": [
+    {
+      "name": "imo",
+      "type": "varchar",
+      "description": "IMO vessel identification number. From GUR's 'IMO' field."
+    },
+    {
+      "name": "gur_id",
+      "type": "varchar",
+      "description": "GUR's internal vessel id. It is the number in the vessel detail page URL, .../ships/{gur_id}."
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "Vessel name. From GUR's 'Vessel name' field."
+    },
+    {
+      "name": "updated_date",
+      "type": "varchar",
+      "description": "Date GUR shows under its 'Updated:' label for this vessel record. Stored as GUR's own text. Re-check the date format against the site before parsing it as a date."
+    },
+    {
+      "name": "flag_current",
+      "type": "varchar",
+      "description": "Current flag state. From GUR's 'Flag (Current)' field."
+    },
+    {
+      "name": "mmsi",
+      "type": "varchar",
+      "description": "Maritime Mobile Service Identity number. From GUR's 'MMSI' field."
+    },
+    {
+      "name": "call_sign",
+      "type": "varchar",
+      "description": "Vessel radio call sign. From GUR's 'Call sign' field."
+    },
+    {
+      "name": "vessel_type",
+      "type": "varchar",
+      "description": "Vessel type, for example crude oil tanker or bunkering tanker. From GUR's 'Vessel Type' field."
+    },
+    {
+      "name": "length_m",
+      "type": "double",
+      "description": "Vessel length in meters. From GUR's 'Length (m)' field."
+    },
+    {
+      "name": "gross_tonnage",
+      "type": "double",
+      "description": "Gross tonnage. From GUR's 'Gross tonnage' field."
+    },
+    {
+      "name": "dwt",
+      "type": "double",
+      "description": "Deadweight tonnage. From GUR's 'DWT' field."
+    },
+    {
+      "name": "build_year",
+      "type": "bigint",
+      "description": "Year the vessel was built. From GUR's 'Build year' field."
+    },
+    {
+      "name": "builder",
+      "type": "varchar",
+      "description": "Shipyard that built the vessel. From GUR's 'Builder (country)' field. GUR's label pairs the builder with a country, but the parser stores the whole value here and does not split out the country. See builder_country."
+    },
+    {
+      "name": "builder_country",
+      "type": "integer",
+      "description": "Country where the vessel was built. The current parser never fills this column: it always holds null. GUR's builder-and-country value is kept whole in `builder` instead. Re-check whether a later parser should split it out and populate this column."
+    },
+    {
+      "name": "former_names",
+      "type": "varchar",
+      "description": "Previous vessel names, as a JSON array of strings. From GUR's 'Former ship names' field, split on '/'."
+    },
+    {
+      "name": "former_flags",
+      "type": "varchar",
+      "description": "Previous flag states, as a JSON array of strings. From GUR's 'Flags (former)' field."
+    },
+    {
+      "name": "category",
+      "type": "varchar",
+      "description": "GUR's risk category label or labels for the vessel, as a JSON array of strings. From GUR's 'Category' field."
+    },
+    {
+      "name": "p_and_i_club",
+      "type": "varchar",
+      "description": "The P&I Club, a marine liability insurer, that covers the vessel. From GUR's 'P&I Club' field."
+    },
+    {
+      "name": "sanctioned_by",
+      "type": "varchar",
+      "description": "The sanctioning authorities GUR names for this vessel, as a JSON array of strings. From the text GUR lists under its 'Sanctions' label, up to its 'Sanctions lifted' label."
+    },
+    {
+      "name": "sanctions",
+      "type": "varchar",
+      "description": "Derived. The same authorities as `sanctioned_by`, repeated as a JSON array of objects, each with one key, authority. This catalog builds it by wrapping each sanctioned_by entry. It adds no information sanctioned_by does not already have."
+    },
+    {
+      "name": "sanctions_lifted",
+      "type": "varchar",
+      "description": "The raw text GUR shows under its 'Sanctions lifted' label. Despite the column name, this is not a boolean. It holds whatever text GUR publishes there, which may be a date, 'Yes', 'No', or blank. Re-check the actual value set against the site."
+    },
+    {
+      "name": "ais_shutdown",
+      "type": "boolean",
+      "description": "True only when GUR's 'Cases of AIS shutdown' field reads exactly 'Yes'. GUR's own label suggests a count of shutdown incidents, not a yes-or-no flag. Re-check against the site whether this field ever holds a number instead of 'Yes' or 'No', which the current parser would read as false."
+    },
+    {
+      "name": "calling_at_russian_ports",
+      "type": "boolean",
+      "description": "True only when GUR's 'Calling at russian ports' field reads exactly 'Yes'. Any other text, including blank, is read as false."
+    },
+    {
+      "name": "visited_ports",
+      "type": "varchar",
+      "description": "The ports GUR lists under 'Visited ports' for this vessel, as a JSON array of objects. Each object has port_id, name, country, lat, lng, and is_russian. port_id, lat and lng are filled only when this catalog could match the port name to a coordinate in the page's embedded map data. GUR's list carries no date, so this is a list of ports the vessel is recorded as having called at, not a dated itinerary."
+    },
+    {
+      "name": "visited_port_ids",
+      "type": "varchar",
+      "description": "The port_id values from visited_ports that matched a geocoded port on the page, as a JSON array. A visited port with no matched coordinate is left out of this list even though it still appears in visited_ports."
+    },
+    {
+      "name": "false_data",
+      "type": "varchar",
+      "description": "False identity values GUR says this vessel has broadcast, as a JSON array of objects. Each object has vessel_name, flag, mmsi and call_sign. From GUR's 'False data used by the vessel' blocks."
+    },
+    {
+      "name": "ship_owner",
+      "type": "varchar",
+      "description": "The vessel's ship owner, as a JSON object with name, company_imo, country and date. From GUR's 'Ship Owner (IMO / Country / Date)' field."
+    },
+    {
+      "name": "commercial_manager",
+      "type": "varchar",
+      "description": "The vessel's commercial manager, as a JSON object with name, company_imo, country and date. From GUR's 'Commercial ship manager (IMO / Country / Date)' field."
+    },
+    {
+      "name": "safety_manager",
+      "type": "varchar",
+      "description": "The vessel's safety management manager, as a JSON object with name, company_imo, country and date. From GUR's 'Ship Safety Management Manager (IMO / Country / Date)' field."
+    },
+    {
+      "name": "description",
+      "type": "varchar",
+      "description": "Free text GUR publishes about the vessel under its 'Vessel information' heading."
+    },
+    {
+      "name": "web_links",
+      "type": "varchar",
+      "description": "External links found on the vessel's GUR page, as a JSON array of URL strings. Links back to war-sanctions.gur.gov.ua itself are excluded."
+    },
+    {
+      "name": "photo_url",
+      "type": "varchar",
+      "description": "URL of a vessel photo, when GUR's page embeds one under an uploads/Ships/ path. Null when the page has no such image."
+    },
+    {
+      "name": "source_url",
+      "type": "varchar",
+      "description": "URL of this vessel's GUR detail page, https://war-sanctions.gur.gov.ua/en/transport/ships/{gur_id}."
+    },
+    {
+      "name": "scrape_date",
+      "type": "varchar",
+      "description": "Date this catalog scraped the GUR page, in ISO 8601. This is the catalog's own record of when it fetched the page, not a date GUR publishes."
+    },
+    {
+      "name": "sanctioned_eu",
+      "type": "boolean",
+      "description": "Derived. True when sanctioned_by contains an entry matching 'EU', as a whole word or an exact match, case-insensitive. Computed by this catalog. GUR does not publish a separate EU flag."
+    },
+    {
+      "name": "sanctioned_us",
+      "type": "boolean",
+      "description": "Derived. True when sanctioned_by contains an entry matching 'USA', as a whole word or an exact match, case-insensitive. Computed by this catalog. GUR does not publish a separate US flag."
+    },
+    {
+      "name": "sanctioned_uk",
+      "type": "boolean",
+      "description": "Derived. True when sanctioned_by contains an entry matching 'UK', as a whole word or an exact match, case-insensitive. Computed by this catalog. GUR does not publish a separate UK flag."
+    },
+    {
+      "name": "sanctioned_ua",
+      "type": "boolean",
+      "description": "Derived. True when sanctioned_by contains an entry matching 'Ukraine', as a whole word or an exact match, case-insensitive. Computed by this catalog. GUR does not publish a separate Ukraine flag."
+    },
+    {
+      "name": "sanctioned_ch",
+      "type": "boolean",
+      "description": "Derived. True when sanctioned_by contains an entry matching 'Switzerland', as a whole word or an exact match, case-insensitive. Computed by this catalog. GUR does not publish a separate Switzerland flag."
+    },
+    {
+      "name": "sanctioned_ca",
+      "type": "boolean",
+      "description": "Derived. True when sanctioned_by contains an entry matching 'Canada', as a whole word or an exact match, case-insensitive. Computed by this catalog. GUR does not publish a separate Canada flag."
+    },
+    {
+      "name": "shadow_fleet",
+      "type": "boolean",
+      "description": "Derived. True when this vessel's gur_id also appears in GUR's separate shadow-fleet listing section, at https://war-sanctions.gur.gov.ua/en/transport/shadow-fleet. This catalog computes the flag by walking that listing and the full ships listing and comparing the ids. GUR does not publish this as a labeled field on the vessel's own detail page."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. GUR publishes no coordinate for a vessel itself. This catalog builds a MultiPoint from the coordinates in visited_ports. A vessel with no geocoded visited port gets a null geometry instead of being dropped."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
+}

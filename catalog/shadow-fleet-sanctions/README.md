@@ -8,20 +8,21 @@ Vessels, companies, masters and aircraft under sanction or suspected of evading 
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — |
+| [GUR shadow fleet: vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json) | [GUR War & Sanctions: shadow-fleet vessels](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 1,488 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-vessels/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-vessels/AGENTS.md) |
+| [GUR shadow fleet: ports visited](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json) | [GUR War & Sanctions: ports called at by listed vessels](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 1,286 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-ports/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-ports/AGENTS.md) |
+| [GUR shadow fleet: port visits](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json) | [GUR War & Sanctions: vessel port visits](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 20,987 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-port-visits/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-port-visits/AGENTS.md) |
+| [GUR shadow fleet: owners, managers and operators](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-companies/collection.json) | [GUR War & Sanctions: owners, managers and operators](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 1,529 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-companies/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-companies/AGENTS.md) |
+| [GUR shadow fleet: ship masters](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-masters/collection.json) | [GUR War & Sanctions: ship masters (dob and tin dropped)](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 545 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-masters/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-masters/AGENTS.md) |
 
 ### Planned, not yet built
 
-- `shadow-fleet-sanctions/gur-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
-- `shadow-fleet-sanctions/gur-ports` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
-- `shadow-fleet-sanctions/gur-port-visits` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
-- `shadow-fleet-sanctions/gur-companies` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
-- `shadow-fleet-sanctions/gur-masters` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
 - `shadow-fleet-sanctions/ofac-sdn-vessels-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `open`
 - `shadow-fleet-sanctions/uk-sanctions-list` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `open`
 - `shadow-fleet-sanctions/sanctioned-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
 - `shadow-fleet-sanctions/gur-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
 - `shadow-fleet-sanctions/gur-weapon-components` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
+- `shadow-fleet-sanctions/gur-unmanned-systems` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
+- `shadow-fleet-sanctions/gur-rostec` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
 
 Each built collection you can query in place over HTTP has a GeoParquet or COG file, a
 PMTiles file for maps, and several map styles. Open one in the
@@ -49,16 +50,18 @@ below lists every planned collection, not only what exists today.
 
 | Collection | Group | License | Class |
 |---|---|---|---|
-| `shadow-fleet-sanctions/gur-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
-| `shadow-fleet-sanctions/gur-ports` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
-| `shadow-fleet-sanctions/gur-port-visits` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
-| `shadow-fleet-sanctions/gur-companies` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
-| `shadow-fleet-sanctions/gur-masters` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
+| [GUR shadow fleet: vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
+| [GUR shadow fleet: ports visited](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
+| [GUR shadow fleet: port visits](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
+| [GUR shadow fleet: owners, managers and operators](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-companies/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
+| [GUR shadow fleet: ship masters](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-masters/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
 | `shadow-fleet-sanctions/ofac-sdn-vessels-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `open` |
 | `shadow-fleet-sanctions/uk-sanctions-list` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | OGL-UK-3.0 | `open` |
-| `shadow-fleet-sanctions/sanctioned-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
-| `shadow-fleet-sanctions/gur-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
-| `shadow-fleet-sanctions/gur-weapon-components` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | proprietary | `rights-reserved` |
+| `shadow-fleet-sanctions/sanctioned-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |
+| `shadow-fleet-sanctions/gur-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |
+| `shadow-fleet-sanctions/gur-weapon-components` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |
+| `shadow-fleet-sanctions/gur-unmanned-systems` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |
+| `shadow-fleet-sanctions/gur-rostec` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |
 
 ## The other groups
 

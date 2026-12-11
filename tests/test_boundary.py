@@ -112,9 +112,17 @@ def checksum(path: Path) -> str:
 
 
 def asset_path(coll_json: Path, href: str, cid: str) -> Path:
-    """Where an asset's bytes live: beside collection.json, or in the staging tree."""
+    """Where an asset's bytes live: beside collection.json, or in the staging tree.
+
+    The staging tree mirrors the catalog tree, because tools/upload_data.py keys
+    every object by its path relative to data_dir. So a collection in a group
+    stages at staging/publish/<group>/<id>/, which is what
+    osintcommon.publish_dir returns. Deriving the path from collection.json's own
+    position keeps the gate correct for a collection with no group, which stages
+    at the root.
+    """
     if href.endswith(DATA_SUFFIXES) and PUB:
-        return PUB / cid / Path(href).name
+        return PUB / coll_json.parent.relative_to(CAT) / Path(href).name
     return coll_json.parent / href
 
 

@@ -33,13 +33,38 @@
      "href": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
      "type": "text/plain",
      "title": "Latest files"
+    },
+    {
+     "key": "event_codebook",
+     "href": "http://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf",
+     "type": "application/pdf",
+     "title": "GDELT Event Database Data Format Codebook V2.0 (confirms 61 fields: resolves 200, 381,630 bytes)"
+    },
+    {
+     "key": "cameo_eventcodes",
+     "href": "https://www.gdeltproject.org/data/lookups/CAMEO.eventcodes.txt",
+     "type": "text/plain",
+     "title": "CAMEO event code to description lookup (resolves 200, 310 codes, GDELT's own domain)"
+    },
+    {
+     "key": "cameo_goldsteinscale",
+     "href": "https://www.gdeltproject.org/data/lookups/CAMEO.goldsteinscale.txt",
+     "type": "text/plain",
+     "title": "CAMEO event code to Goldstein scale lookup (resolves 200, 3,165 bytes)"
+    },
+    {
+     "key": "fips_iso_crosswalk",
+     "href": "https://datahub.io/core/country-codes/_r/-/data/country-codes.csv",
+     "type": "text/csv",
+     "title": "FIPS-to-ISO 3166 country code crosswalk (third-party, researched; has both FIPS and ISO3166-1-Alpha-2/3 columns, verified resolves and parses 2026-12-11)"
     }
    ],
    "heavy": true,
-   "notes": "~25 GB Parquet; partition year=/month=; tiles for the trailing 12 months only. See docs/research/gdelt.md.",
+   "notes": "Confirmed 2026-12-11 from masterfilelist.txt (130,318,932 bytes, 1,220,526 lines, read in full to compute these totals; do not re-download routinely): 406,820 Events (.export.CSV.zip) files, 2015-02-18 to present, totaling 40,411,480,873 bytes (~40.4 GB) zipped, average 99,335 bytes/file. Matches the dossier's 30-45 GB estimate. Events 2.0 table is 61 tab-delimited fields with no header, confirmed by counting every field named in the Event Codebook V2.0 PDF (EventID/date 5 + Actor1 10 + Actor2 10 + event-action 10 + Actor1Geo/Actor2Geo/ActionGeo 8 each (24) + DATEADDED/SOURCEURL 2 = 61). GDELT's own codebook states: 'Actor country codes are recorded in the FIPS 10-4 country code standard rather than the ISO 3166 standard used in GKG' and separately that GDELT 'continues to use the FIPS10-4 codes under USG guidance while GNS continues its formal transition to the successor Geopolitical Entities, Names, and Codes (GENC) Standard (the US Government profile of ISO 3166)' (GKG codebook V2.1, read 2026-12-11). ~25 GB Parquet estimate for this table not independently re-verified this pass; partition year=/month=; tiles for the trailing 12 months only. See docs/research/gdelt.md.",
    "license_title": "GDELT terms of use",
    "license_url": "https://www.gdeltproject.org/about.html",
-   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+   "license_note": "Confirmed 2026-12-11 on https://www.gdeltproject.org/about.html, exact text: 'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' ... 'any use or redistribution of the data must include a citation to the GDELT Project and a link to this website (https://www.gdeltproject.org/).' The page also states: 'all datasets released by the GDELT Project are available for unlimited and unrestricted use for any academic, commercial, or governmental use of any kind without fee.' This supports license_class 'open': no restriction found beyond attribution and a link.",
+   "verified": "2026-12-11"
   },
   {
    "id": "gdelt-conflict-events",
@@ -66,7 +91,8 @@
    "heavy": true,
    "license_title": "GDELT terms of use",
    "license_url": "https://www.gdeltproject.org/about.html",
-   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+   "license_note": "Confirmed 2026-12-11 on https://www.gdeltproject.org/about.html, exact text: 'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' ... 'any use or redistribution of the data must include a citation to the GDELT Project and a link to this website (https://www.gdeltproject.org/).' The page also states: 'all datasets released by the GDELT Project are available for unlimited and unrestricted use for any academic, commercial, or governmental use of any kind without fee.' This supports license_class 'open': no restriction found beyond attribution and a link.",
+   "verified": "2026-12-11"
   },
   {
    "id": "gdelt-event-grid",
@@ -94,7 +120,8 @@
    "join_role": "joins worldpop-h3 on the H3 cell",
    "license_title": "GDELT terms of use",
    "license_url": "https://www.gdeltproject.org/about.html",
-   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+   "license_note": "Confirmed 2026-12-11 on https://www.gdeltproject.org/about.html, exact text: 'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' ... 'any use or redistribution of the data must include a citation to the GDELT Project and a link to this website (https://www.gdeltproject.org/).' The page also states: 'all datasets released by the GDELT Project are available for unlimited and unrestricted use for any academic, commercial, or governmental use of any kind without fee.' This supports license_class 'open': no restriction found beyond attribution and a link.",
+   "verified": "2026-12-11"
   },
   {
    "id": "gdelt-mentions",
@@ -117,11 +144,20 @@
      ]
     }
    ],
-   "source_assets": [],
+   "source_assets": [
+    {
+     "key": "event_codebook",
+     "href": "http://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf",
+     "type": "application/pdf",
+     "title": "Mentions table is documented in the same Event Codebook V2.0 as the Event table (confirms 16 fields: resolves 200, 381,630 bytes)"
+    }
+   ],
    "heavy": true,
+   "notes": "Confirmed 2026-12-11 from masterfilelist.txt: 406,820 Mentions (.mentions.CSV.zip) files, 2015-02-18 to present, totaling 68,357,870,557 bytes (~68.4 GB) zipped, average 168,030 bytes/file. The Mentions table is 16 tab-delimited fields, confirmed by reading the Event Codebook V2.0 PDF's Mentions Table section: GlobalEventID, EventTimeDate, MentionTimeDate, MentionType, MentionSourceName, MentionIdentifier, SentenceID, Actor1CharOffset, Actor2CharOffset, ActionCharOffset, InRawText, Confidence, MentionDocLen, MentionDocTone, MentionDocTranslationInfo, Extras.",
    "license_title": "GDELT terms of use",
    "license_url": "https://www.gdeltproject.org/about.html",
-   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+   "license_note": "Confirmed 2026-12-11 on https://www.gdeltproject.org/about.html, exact text: 'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' ... 'any use or redistribution of the data must include a citation to the GDELT Project and a link to this website (https://www.gdeltproject.org/).' The page also states: 'all datasets released by the GDELT Project are available for unlimited and unrestricted use for any academic, commercial, or governmental use of any kind without fee.' This supports license_class 'open': no restriction found beyond attribution and a link.",
+   "verified": "2026-12-11"
   },
   {
    "id": "gdelt-gkg-conflict",
@@ -144,12 +180,20 @@
      ]
     }
    ],
-   "source_assets": [],
+   "source_assets": [
+    {
+     "key": "gkg_codebook",
+     "href": "http://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf",
+     "type": "application/pdf",
+     "title": "GKG Data Format Codebook V2.1 (confirms 27 fields: resolves 200, 434,652 bytes)"
+    }
+   ],
    "heavy": true,
-   "notes": "Measure one day first; checkpoint the projected size with the maintainer. GKG zips returned 0 bytes from the maintainer's network on 2026-12-11.",
+   "notes": "Measure one day first; checkpoint the projected size with the maintainer. GKG zips returned 0 bytes from the maintainer's network on 2026-12-11; see gdelt-gkg for the corrected manifest-derived total size (2.9 TB zipped, not the dossier's earlier 1.5 TB guess). GKG 2.1 is 27 tab-delimited fields, confirmed by reading the GKG codebook's Extracted Fields section in order: GKGRECORDID, V2.1DATE, V2SourceCollectionIdentifier, V2SourceCommonName, V2DocumentIdentifier, V1Counts, V2.1Counts, V1Themes, V2EnhancedThemes, V1Locations, V2EnhancedLocations, V1Persons, V2EnhancedPersons, V1Organizations, V2EnhancedOrganizations, V1.5Tone, V2.1EnhancedDates, V2GCAM, V2.1SharingImage, V2.1RelatedImages, V2.1SocialImageEmbeds, V2.1SocialVideoEmbeds, V2.1Quotations, V2.1AllNames, V2.1Amounts, V2.1TranslationInfo, V2ExtrasXML.",
    "license_title": "GDELT terms of use",
    "license_url": "https://www.gdeltproject.org/about.html",
-   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+   "license_note": "Confirmed 2026-12-11 on https://www.gdeltproject.org/about.html, exact text: 'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' ... 'any use or redistribution of the data must include a citation to the GDELT Project and a link to this website (https://www.gdeltproject.org/).' The page also states: 'all datasets released by the GDELT Project are available for unlimited and unrestricted use for any academic, commercial, or governmental use of any kind without fee.' This supports license_class 'open': no restriction found beyond attribution and a link.",
+   "verified": "2026-12-11"
   },
   {
    "id": "gdelt-gkg-locations",
@@ -172,11 +216,20 @@
      ]
     }
    ],
-   "source_assets": [],
+   "source_assets": [
+    {
+     "key": "gkg_codebook",
+     "href": "http://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf",
+     "type": "application/pdf",
+     "title": "GKG Data Format Codebook V2.1, V2EnhancedLocations/V2Locations field (resolves 200, 434,652 bytes)"
+    }
+   ],
    "heavy": true,
+   "notes": "Explodes the GKG's V2EnhancedLocations (V1 name: V2Locations) field, documented in the GKG codebook as semicolon-delimited location blocks with an extra trailing character-offset field versus V1Locations (type#name#country#adm1#adm2#lat#lon#featureID#offset;...). Location CountryCode in this field is 2-character FIPS10-4, per the codebook (same FIPS note as gdelt-events).",
    "license_title": "GDELT terms of use",
    "license_url": "https://www.gdeltproject.org/about.html",
-   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+   "license_note": "Confirmed 2026-12-11 on https://www.gdeltproject.org/about.html, exact text: 'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' ... 'any use or redistribution of the data must include a citation to the GDELT Project and a link to this website (https://www.gdeltproject.org/).' The page also states: 'all datasets released by the GDELT Project are available for unlimited and unrestricted use for any academic, commercial, or governmental use of any kind without fee.' This supports license_class 'open': no restriction found beyond attribution and a link.",
+   "verified": "2026-12-11"
   },
   {
    "id": "gdelt-gkg",
@@ -207,7 +260,7 @@
      "title": "BigQuery gdelt-bq.gdeltv2.gkg_partitioned"
     }
    ],
-   "notes": "Link-only because of size (~1.5 TB zipped), not terms. Document the zip URL pattern and BigQuery access.",
+   "notes": "CORRECTED 2026-12-11: link-only because of size, not terms (the terms would allow a full mirror; see license_note). Measured from masterfilelist.txt (read in full, 1,220,526 lines, 130,318,932 bytes; this is a manifest, not GKG data itself): 406,825 .gkg.csv.zip files, 2015-02-18 to present, totaling 2,902,316,475,041 bytes (about 2.9 TB zipped), average 7,134,070 bytes/file (~7.1 MB). This replaces the dossier's earlier UNVERIFIED guess of 'about 1.5 TB zipped' — the real figure is roughly double. The CSV-unzipped and Parquet-converted size estimates (over 10 TB CSV, about 1 TB Parquet) remain UNVERIFIED: GKG zips still returned 0 bytes from the maintainer's network on 2026-12-11, so no compression ratio or column profile was measured this pass. Document the zip URL pattern (http://data.gdeltproject.org/gdeltv2/YYYYMMDDHHMMSS.gkg.csv.zip, one every 15 minutes) and BigQuery access.",
    "license_title": "GDELT terms of use",
    "license_url": "https://www.gdeltproject.org/about.html",
    "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."

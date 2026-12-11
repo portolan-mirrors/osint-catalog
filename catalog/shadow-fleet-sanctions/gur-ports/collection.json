@@ -1,0 +1,202 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "shadow-fleet-sanctions/gur-ports",
+  "title": "GUR shadow fleet: ports visited",
+  "description": "**No license is granted.** All rights remain with Defence Intelligence of Ukraine (GUR), War & Sanctions portal. This catalog publishes the data for research, journalism and sanctions-compliance use, with the producer's attribution. The producer publishes no license and no terms of use for this data. See the producer's own page: https://war-sanctions.gur.gov.ua. Takedown on request: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\nOne row per port that Ukraine's Defence Intelligence (GUR) records a listed vessel visiting, on its [War and Sanctions](https://war-sanctions.gur.gov.ua/en/transport/ships) portal. 1286 ports in 125 countries, of which 126 (9.8%) are in Russia. Every port carries the number of listed vessels GUR connects to it, from 1 to 506. The table is **derived**: GUR publishes no port list, so each port is collected from the 'Visited ports' block and the embedded map data on the vessel detail pages. The vessel-port pairs behind the counts are in [shadow-fleet-sanctions/gur-port-visits](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json), and the vessels themselves in [shadow-fleet-sanctions/gur-vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json). GUR records no date for a call, so neither this collection nor the visits collection can say when a vessel was at a port. Positions are as GUR published them and this catalog has not verified them.",
+  "license": "other",
+  "keywords": [
+    "shadow fleet",
+    "sanctions",
+    "ports",
+    "Russia",
+    "Ukraine",
+    "GUR",
+    "maritime",
+    "license:rights-reserved"
+  ],
+  "providers": [
+    {
+      "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+      "url": "https://war-sanctions.gur.gov.ua",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.11188,
+          -53.783333,
+          177.523951,
+          80.773924
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T15:00:43Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T15:00:43Z",
+  "assets": {
+    "data": {
+      "href": "./gur-ports.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GUR ports (1286 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 115703,
+      "file:checksum": "12202cf48efaffd0c6ad5100ad9a1ddf399bde8c87e79f45bd944ec748641019a6ab",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1286
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shadow fleet and sanctions"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json",
+      "type": "application/json",
+      "title": "GUR shadow fleet: ports visited"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/gur-ports.png",
+      "type": "image/png",
+      "title": "GUR shadow fleet: ports visited icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://war-sanctions.gur.gov.ua",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: ports called at by listed vessels (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://war-sanctions.gur.gov.ua",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: ports called at by listed vessels: the producer states no license and no terms of use"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json",
+      "type": "text/html",
+      "title": "GUR shadow fleet: ports visited in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 1286,
+  "table:columns": [
+    {
+      "name": "port_id",
+      "type": "bigint",
+      "description": "Derived. The port's id from GUR's embedded map data on a vessel's detail page. This catalog groups every vessel's visited-ports entries by this id to build one row per port."
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "Derived. Port name, from GUR's 'Visited ports' list on a vessel detail page, matched to this port's id in the page's map data."
+    },
+    {
+      "name": "country",
+      "type": "varchar",
+      "description": "Derived. The country GUR lists for this port in a vessel's 'Visited ports' entry, for example 'Russia'."
+    },
+    {
+      "name": "is_russian",
+      "type": "boolean",
+      "description": "Derived. True when country reads 'russia', case-insensitive."
+    },
+    {
+      "name": "lat",
+      "type": "double",
+      "description": "Derived. Latitude in WGS84, from the embedded map data on a vessel's GUR page that named this port."
+    },
+    {
+      "name": "lng",
+      "type": "double",
+      "description": "Derived. Longitude in WGS84, from the same map data as lat."
+    },
+    {
+      "name": "vessel_count",
+      "type": "bigint",
+      "description": "Derived. Count of the distinct vessel IMO numbers in vessel_imos."
+    },
+    {
+      "name": "vessel_imos",
+      "type": "varchar",
+      "description": "Derived. IMO numbers of every vessel whose GUR page lists this port among its 'Visited ports', as a JSON array of strings."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point in WGS84 at this port's lat and lng. This catalog builds it from the vessel page's embedded map data. Null when no vessel page geocoded this port."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
+}

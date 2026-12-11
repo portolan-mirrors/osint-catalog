@@ -9,7 +9,7 @@
    "geometry": "polygon",
    "source_name": "DeepStateMap occupied territory and frontline",
    "source_page": "https://deepstatemap.live/",
-   "license": "proprietary",
+   "license": "other",
    "license_class": "link-only",
    "providers": [
     {
@@ -38,7 +38,7 @@
    "geometry": "polygon",
    "source_name": "ISW/CTP assessed control of terrain in Ukraine",
    "source_page": "https://www.understandingwar.org/",
-   "license": "proprietary",
+   "license": "other",
    "license_class": "link-only",
    "providers": [
     {

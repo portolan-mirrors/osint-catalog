@@ -1,0 +1,186 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "shadow-fleet-sanctions/gur-companies",
+  "title": "GUR shadow fleet: owners, managers and operators",
+  "description": "**No license is granted.** All rights remain with Defence Intelligence of Ukraine (GUR), War & Sanctions portal. This catalog publishes the data for research, journalism and sanctions-compliance use, with the producer's attribution. The producer publishes no license and no terms of use for this data. See the producer's own page: https://war-sanctions.gur.gov.ua. Takedown on request: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\nOne row per company that Ukraine's Defence Intelligence (GUR) names as a ship owner, commercial manager or safety manager of a shadow-fleet vessel, on its [War and Sanctions](https://war-sanctions.gur.gov.ua/en/transport/ships) portal. 1529 companies in 51 countries. 1042 rows carry an owner role, 848 a commercial-manager role, and 557 a safety-manager role; a company can hold more than one. The table is **derived**: GUR publishes no company list of its own. Every company comes from the ship_owner, commercial_manager and safety_manager fields on vessel detail pages. This table carries no geometry: GUR publishes a country for a company, not a position. The vessels behind the counts are in [shadow-fleet-sanctions/gur-vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json).",
+  "license": "other",
+  "keywords": [
+    "shadow fleet",
+    "sanctions",
+    "companies",
+    "ship owners",
+    "Russia",
+    "Ukraine",
+    "GUR",
+    "maritime",
+    "license:rights-reserved"
+  ],
+  "providers": [
+    {
+      "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+      "url": "https://war-sanctions.gur.gov.ua",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T15:00:47Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T15:00:47Z",
+  "assets": {
+    "data": {
+      "href": "./gur-companies.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GUR companies (1529 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 44978,
+      "file:checksum": "12209553addcc78557cb90d661192b7caddef16cb2d7566eccbcfa06bf3a596c4277",
+      "table:row_count": 1529
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shadow fleet and sanctions"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-companies/collection.json",
+      "type": "application/json",
+      "title": "GUR shadow fleet: owners, managers and operators"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/gur-companies.png",
+      "type": "image/png",
+      "title": "GUR shadow fleet: owners, managers and operators icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://war-sanctions.gur.gov.ua",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: owners, managers and operators (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://war-sanctions.gur.gov.ua",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: owners, managers and operators: the producer states no license and no terms of use"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-companies/collection.json",
+      "type": "text/html",
+      "title": "GUR shadow fleet: owners, managers and operators in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 1529,
+  "table:columns": [
+    {
+      "name": "company_imo",
+      "type": "varchar",
+      "description": "Derived. The company's IMO id, from the company_imo field inside a vessel's ship_owner, commercial_manager or safety_manager block on its GUR page. This catalog groups every vessel's company references by this id to build one row per company."
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "Derived. Company name, from the same company block on a vessel's GUR page."
+    },
+    {
+      "name": "country",
+      "type": "varchar",
+      "description": "Derived. The country GUR lists for the company in that block."
+    },
+    {
+      "name": "roles",
+      "type": "varchar",
+      "description": "Derived. The roles this company plays across the fleet, as a JSON array of strings drawn from 'owner', 'commercial_manager' and 'safety_manager'. A company can hold more than one role."
+    },
+    {
+      "name": "vessel_count",
+      "type": "bigint",
+      "description": "Derived. Count of the distinct vessel IMO numbers in vessel_imos."
+    },
+    {
+      "name": "vessel_imos",
+      "type": "varchar",
+      "description": "Derived. IMO numbers of every vessel linked to this company in any role, as a JSON array of strings."
+    }
+  ],
+  "osint:mode": "mirror"
+}

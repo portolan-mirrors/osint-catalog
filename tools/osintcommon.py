@@ -831,9 +831,32 @@ def providers(collection_id: str) -> list[dict]:
 
 
 def license_link(collection_id: str) -> dict:
+    """The `rel: license` link. The Portolan spec requires one on every collection.
+
+    A `rights-reserved` collection has no license document to point at. GUR
+    and the OSINT exporters publish data and state no terms at all. The link
+    then points at the producer's own page, which is where a reader would look
+    for terms, and the title says plainly that the producer states none. The
+    link is never invented and never points at a license the producer did not
+    grant.
+    """
     t = entry(collection_id)
-    return {"rel": "license", "href": t["license_url"], "type": "text/html",
-            "title": t["license_title"]}
+    if t.get("license_url"):
+        return {"rel": "license", "href": t["license_url"], "type": "text/html",
+                "title": t.get("license_title") or t.get("license") or "License"}
+    return {"rel": "license", "href": t["source_page"], "type": "text/html",
+            "title": (f"{t['source_name']}: the producer states no license and no "
+                      "terms of use")}
+
+
+def license_line(collection_id: str) -> str:
+    """The `License: ...` sentence, or a plain statement that there is none."""
+    t = entry(collection_id)
+    if t.get("license_url"):
+        title = t.get("license_title") or t.get("license") or "License"
+        return f"License: [{title}]({t['license_url']})."
+    return ("The producer publishes no license and no terms of use for this "
+            f"data. See the producer's own page: {t['source_page']}.")
 
 
 # The license classes, in the order the catalog documents them. The meanings are the
@@ -1053,7 +1076,9 @@ def write_collection(
         "id": cpath,
         "title": title,
         "description": description,
-        "license": t["license"],
+        # The registry holds the spec-valid value. rashid PTL-LIC-003 rejects
+        # "proprietary", so a rights-reserved entry carries "other" instead.
+        "license": t["license"] or "other",
         "keywords": [*keywords, license_keyword(collection_id)]
         if license_keyword(collection_id) not in keywords else keywords,
         "providers": providers(collection_id),
@@ -1094,7 +1119,7 @@ def license_notice(collection_id: str) -> str:
     """
     t = entry(collection_id)
     cls = license_class(collection_id)
-    line = f"License: [{t['license_title']}]({t['license_url']})."
+    line = license_line(collection_id)
     if cls == "link-only":
         return ("**No data is mirrored here.** The producer's terms forbid redistribution, so "
                 "this collection holds the metadata and links to the producer's own download "
@@ -1187,9 +1212,9 @@ Original source: [{t['source_name']}]({t['source_page']}).
 {('Original files:' + chr(10) + chr(10) + sources_rows + chr(10)) if sources_rows else ''}
 Mirrored release: **{t.get('release', 'see collection.json `updated`')}**.
 
-License: [{t['license_title']}]({t['license_url']}). {t.get('license_note', '')}
+{license_line(collection_id)} {t.get('license_note', '')}
 
-Attribution: *{t['attribution']}*
+Attribution: *{t.get('attribution') or t['source_name']}*
 
 Cite as: *{citation(collection_id)}*
 

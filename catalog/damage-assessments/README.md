@@ -44,17 +44,17 @@ below lists every planned collection, not only what exists today.
 
 | Collection | Group | License | Class |
 |---|---|---|---|
-| `damage-assessments/unosat-gaza-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | various | `share-alike` |
-| `damage-assessments/unosat-ukraine-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | various | `share-alike` |
-| `damage-assessments/unosat-sudan-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | various | `share-alike` |
-| `damage-assessments/unosat-syria-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | various | `share-alike` |
+| `damage-assessments/unosat-gaza-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `share-alike` |
+| `damage-assessments/unosat-ukraine-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `share-alike` |
+| `damage-assessments/unosat-sudan-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `share-alike` |
+| `damage-assessments/unosat-syria-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `share-alike` |
 | `damage-assessments/copernicus-ems-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `open` |
 
 ## The other groups
 
 - [Conflict events](../conflict-events/README.md), 0 built of 7 planned
 - [GDELT event archive](../gdelt/README.md), 0 built of 7 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 0 built of 10 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 5 built of 12 planned
 - [OSINT investigations](../investigations/README.md), 0 built of 4 planned
 - [Frontlines](../frontlines/README.md), 0 built of 2 planned
 - [Conflict signals](../signals/README.md), 0 built of 2 planned

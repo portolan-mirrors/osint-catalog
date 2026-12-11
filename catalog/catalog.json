@@ -6,8 +6,8 @@
   ],
   "id": "osint-catalog",
   "title": "OSINT catalog",
-  "description": "Open-source-intelligence geodata for conflict and political violence, converted to cloud-native GeoParquet, PMTiles and Cloud-Optimized GeoTIFF, so a reported event can be joined to everything else that happened near it. The groups: conflict events (UCDP GED and Candidate, POLECAT, the Crowd Counting Consortium, VIEWS forecasts), the GDELT 2.0 event archive, the shadow fleet and sanctions lists (GUR, OFAC, the UK), satellite damage assessments (UNOSAT slices), OSINT investigations (Bellingcat, CIR Sudan Witness, GeoConfirmed, ICIJ Offshore Leaks), frontlines (DeepStateMap, ISW, both link-only), and conflict signals (a FIRMS fire-detection slice, Ukraine air-raid alerts). A reference group holds no data of its own: it points at the upstream Portolan catalogs this one joins to. Four collection modes state how a collection got here: `mirror`, `slice` of an upstream Portolan catalog, `reference` to one, or `link-only` when a producer's terms forbid mirroring. Licenses differ by collection, from public domain to a producer's own rights-reserved terms; the Licenses section below tabulates every one. The [agent guide](AGENTS.md) documents the join patterns and the rules every collection follows.\n\n### Licenses and collection modes\n\nNo collection is built yet. The [catalog README](README.md) tables every collection this catalog's registry plans, with its license class and its mode.",
-  "updated": "2026-12-11T14:16:47Z",
+  "description": "Open-source-intelligence geodata for conflict and political violence, converted to cloud-native GeoParquet, PMTiles and Cloud-Optimized GeoTIFF, so a reported event can be joined to everything else that happened near it. The groups: conflict events (UCDP GED and Candidate, POLECAT, the Crowd Counting Consortium, VIEWS forecasts), the GDELT 2.0 event archive, the shadow fleet and sanctions lists (GUR, OFAC, the UK), satellite damage assessments (UNOSAT slices), OSINT investigations (Bellingcat, CIR Sudan Witness, GeoConfirmed, ICIJ Offshore Leaks), frontlines (DeepStateMap, ISW, both link-only), and conflict signals (a FIRMS fire-detection slice, Ukraine air-raid alerts). A reference group holds no data of its own: it points at the upstream Portolan catalogs this one joins to. Four collection modes state how a collection got here: `mirror`, `slice` of an upstream Portolan catalog, `reference` to one, or `link-only` when a producer's terms forbid mirroring. Licenses differ by collection, from public domain to a producer's own rights-reserved terms; the Licenses section below tabulates every one. The [agent guide](AGENTS.md) documents the join patterns and the rules every collection follows.\n\n### Which collection do I want?\n\nThe collections most analyses start with, once built. The groups below hold the full list, including every collection still to come.\n\n- **[GUR shadow fleet: port visits](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json)** (`shadow-fleet-sanctions/gur-port-visits`): the record of a sanctioned or shadow-fleet vessel calling at a named port, with a date and a position. It carries GUR's rights-reserved sanctions designation and is the table the catalog's founding join runs against: which ships called near a conflict event.\n\n### Licenses and collection modes\n\nOf the collections built so far: `license:rights-reserved` (5); `mirror` (5). The [catalog README](README.md) tables every planned collection with its license, class and mode, built or not.",
+  "updated": "2026-12-11T15:00:48Z",
   "links": [
     {
       "rel": "self",
@@ -62,6 +62,12 @@
       "href": "https://source.coop/portolan-mirrors/osint-catalog",
       "type": "text/html",
       "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "./shadow-fleet-sanctions/gur-port-visits/collection.json",
+      "type": "application/json",
+      "title": "Start here: GUR shadow fleet: port visits"
     },
     {
       "rel": "child",

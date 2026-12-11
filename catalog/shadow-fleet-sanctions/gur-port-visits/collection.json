@@ -1,0 +1,227 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "shadow-fleet-sanctions/gur-port-visits",
+  "title": "GUR shadow fleet: port visits",
+  "description": "**No license is granted.** All rights remain with Defence Intelligence of Ukraine (GUR), War & Sanctions portal. This catalog publishes the data for research, journalism and sanctions-compliance use, with the producer's attribution. The producer publishes no license and no terms of use for this data. See the producer's own page: https://war-sanctions.gur.gov.ua. Takedown on request: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\nOne row per vessel-port pair taken from a vessel's 'Visited ports' list on GUR's [War and Sanctions](https://war-sanctions.gur.gov.ua/en/transport/ships) portal. **GUR gives no date for a port call.** A row is a vessel-port association, not a dated visit. This table has no date column anywhere. 20987 rows pair 1468 vessels with 1286 ports. 5238 rows (25.0%) are at a port in Russia. Four columns, `vessel_type`, `vessel_ais_shutdown`, `vessel_sanctioned_by` and `vessel_build_year`, are copied from the vessel's own record in [shadow-fleet-sanctions/gur-vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json) at build time, so a map style can colour a point by them without a join. The vessel record stays authoritative; a value here is only a copy. The ports behind these rows are aggregated in [shadow-fleet-sanctions/gur-ports](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json). Positions are as GUR published them. This catalog has not verified them.",
+  "license": "other",
+  "keywords": [
+    "shadow fleet",
+    "sanctions",
+    "port visits",
+    "Russia",
+    "Ukraine",
+    "GUR",
+    "maritime",
+    "license:rights-reserved"
+  ],
+  "providers": [
+    {
+      "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+      "url": "https://war-sanctions.gur.gov.ua",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.11188,
+          -53.783333,
+          177.523951,
+          80.773924
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T15:00:46Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T15:00:46Z",
+  "assets": {
+    "data": {
+      "href": "./gur-port-visits.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GUR port visits (20987 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 305428,
+      "file:checksum": "12204ef3f821d28a22606f3235fad02a0e1e546efd99b96cc88ec2ce843258c13c79",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 20987
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shadow fleet and sanctions"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json",
+      "type": "application/json",
+      "title": "GUR shadow fleet: port visits"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/gur-port-visits.png",
+      "type": "image/png",
+      "title": "GUR shadow fleet: port visits icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://war-sanctions.gur.gov.ua",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: vessel port visits (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://war-sanctions.gur.gov.ua",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: vessel port visits: the producer states no license and no terms of use"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json",
+      "type": "text/html",
+      "title": "GUR shadow fleet: port visits in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 20987,
+  "table:columns": [
+    {
+      "name": "imo",
+      "type": "varchar",
+      "description": "Derived. The vessel's IMO number, copied from the vessel row this row comes from. Each row pairs one vessel with one port from that vessel's 'Visited ports' list on GUR. GUR's list carries no date, so this is a vessel-port association, not a dated visit. This table has no date column anywhere."
+    },
+    {
+      "name": "vessel_gur_id",
+      "type": "varchar",
+      "description": "Derived. The vessel's GUR id, copied from the vessel row."
+    },
+    {
+      "name": "vessel_name",
+      "type": "varchar",
+      "description": "Derived. The vessel's name, copied from the vessel row."
+    },
+    {
+      "name": "port_id",
+      "type": "bigint",
+      "description": "Derived. The port's id, matched from GUR's embedded map data. As with the whole table, this row records that the vessel is listed as having called at this port. GUR gives no date for the call. Verified by reading tools/gur/derive.py's build_visits function, which has no date field, and the port-parsing code in tools/gur/parse_vessel.py, which reads no date out of GUR's 'Visited ports' text."
+    },
+    {
+      "name": "port_name",
+      "type": "varchar",
+      "description": "Derived. The port's name. Like port_id, this is an undated association. GUR does not say when the vessel called here, only that it is recorded as having done so."
+    },
+    {
+      "name": "port_country",
+      "type": "varchar",
+      "description": "Derived. The country GUR lists for this port."
+    },
+    {
+      "name": "is_russian",
+      "type": "boolean",
+      "description": "Derived. True when port_country reads 'russia', case-insensitive."
+    },
+    {
+      "name": "lat",
+      "type": "double",
+      "description": "Derived. Latitude in WGS84 of the port, from GUR's embedded map data."
+    },
+    {
+      "name": "lng",
+      "type": "double",
+      "description": "Derived. Longitude in WGS84 of the port."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point in WGS84 at this visit's port location. Null when the port has no geocoded coordinate."
+    },
+    {
+      "name": "vessel_type",
+      "type": "varchar",
+      "description": "Derived. Copied from gur-vessels.vessel_type at build time, joined on the vessel's gur_id, so a map style can read it without a join. Vessel type, for example crude oil tanker or bunkering tanker. From GUR's 'Vessel Type' field. The record in gur-vessels is authoritative; a value here is only a copy taken when this collection was last built."
+    },
+    {
+      "name": "vessel_ais_shutdown",
+      "type": "boolean",
+      "description": "Derived. Copied from gur-vessels.ais_shutdown at build time, joined on the vessel's gur_id, so a map style can read it without a join. True only when GUR's 'Cases of AIS shutdown' field reads exactly 'Yes'. GUR's own label suggests a count of shutdown incidents, not a yes-or-no flag. Re-check against the site whether this field ever holds a number instead of 'Yes' or 'No', which the current parser would read as false. The record in gur-vessels is authoritative; a value here is only a copy taken when this collection was last built."
+    },
+    {
+      "name": "vessel_sanctioned_by",
+      "type": "varchar",
+      "description": "Derived. Copied from gur-vessels.sanctioned_by at build time, joined on the vessel's gur_id, so a map style can read it without a join. The sanctioning authorities GUR names for this vessel, as a JSON array of strings. From the text GUR lists under its 'Sanctions' label, up to its 'Sanctions lifted' label. The record in gur-vessels is authoritative; a value here is only a copy taken when this collection was last built."
+    },
+    {
+      "name": "vessel_build_year",
+      "type": "bigint",
+      "description": "Derived. Copied from gur-vessels.build_year at build time, joined on the vessel's gur_id, so a map style can read it without a join. Year the vessel was built. From GUR's 'Build year' field. The record in gur-vessels is authoritative; a value here is only a copy taken when this collection was last built."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
+}

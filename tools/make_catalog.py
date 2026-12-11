@@ -525,9 +525,12 @@ place over HTTP range requests:
 ```sql
 SELECT *
 FROM read_parquet('{PUBLIC_BASE}/{first}/{data_name(example['id'])}')
-WHERE event_date >= DATE '2025-01-01'
 LIMIT 10;
 ```
+
+The example reads whichever collection is built first, so it selects every
+column rather than naming one. A collection's own AGENTS.md carries queries
+written against its real columns.
 
 The PMTiles files are for maps and carry a subset of columns; query the GeoParquet.
 A raster asset is a Cloud-Optimized GeoTIFF: read it with GDAL or `ST_Read` and the

@@ -9,7 +9,7 @@
    "geometry": "point",
    "source_name": "UNOSAT damage assessments: Gaza Strip",
    "source_page": "https://data.humdata.org/organization/unosat",
-   "license": "various",
+   "license": "other",
    "license_class": "share-alike",
    "providers": [
     {
@@ -43,7 +43,7 @@
    "geometry": "point",
    "source_name": "UNOSAT damage assessments: Ukraine",
    "source_page": "https://data.humdata.org/organization/unosat",
-   "license": "various",
+   "license": "other",
    "license_class": "share-alike",
    "providers": [
     {
@@ -77,7 +77,7 @@
    "geometry": "polygon",
    "source_name": "UNOSAT damage assessments: Sudan",
    "source_page": "https://data.humdata.org/organization/unosat",
-   "license": "various",
+   "license": "other",
    "license_class": "share-alike",
    "providers": [
     {
@@ -112,7 +112,7 @@
    "geometry": "point",
    "source_name": "UNOSAT damage assessments: Syria",
    "source_page": "https://data.humdata.org/organization/unosat",
-   "license": "various",
+   "license": "other",
    "license_class": "share-alike",
    "providers": [
     {

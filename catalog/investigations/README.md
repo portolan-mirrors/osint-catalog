@@ -43,16 +43,16 @@ below lists every planned collection, not only what exists today.
 
 | Collection | Group | License | Class |
 |---|---|---|---|
-| `investigations/bellingcat-ukraine-civilian-harm` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | proprietary | `rights-reserved` |
-| `investigations/cir-sudan-witness` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | proprietary | `rights-reserved` |
-| `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | proprietary | `rights-reserved` |
+| `investigations/bellingcat-ukraine-civilian-harm` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | other | `rights-reserved` |
+| `investigations/cir-sudan-witness` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | other | `rights-reserved` |
+| `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | other | `rights-reserved` |
 | `investigations/icij-offshore-leaks` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | ODbL-1.0 | `share-alike` |
 
 ## The other groups
 
 - [Conflict events](../conflict-events/README.md), 0 built of 7 planned
 - [GDELT event archive](../gdelt/README.md), 0 built of 7 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 0 built of 10 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 5 built of 12 planned
 - [Damage assessments](../damage-assessments/README.md), 0 built of 5 planned
 - [Frontlines](../frontlines/README.md), 0 built of 2 planned
 - [Conflict signals](../signals/README.md), 0 built of 2 planned
