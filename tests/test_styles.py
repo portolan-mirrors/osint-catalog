@@ -154,7 +154,15 @@ def main() -> int:
         tilesets = {Path(v["href"]).name: v.get("pmtiles:layers", [])
                     for v in coll["assets"].values()
                     if str(v.get("type", "")).endswith("pmtiles")}
-        data = PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name
+        # The staging tree mirrors the catalog tree, so a collection's data
+        # sits under its group. osintcommon.publish_dir() builds the same
+        # path, and upload_data.py keys each object by its path below
+        # staging/publish. A flat path here existed for no collection, so
+        # the data.exists() test below always failed and every value check
+        # was skipped. The loop variable coll_path shadows the helper of
+        # the same name, so this calls it through the module.
+        data = (PUBLISH / osintcommon.coll_path(cid)
+                / Path(coll["assets"]["data"]["href"]).name)
         layers = sorted({ly for lys in tilesets.values() for ly in lys})
         pm_names = sorted(tilesets)
         style_assets = {k: v for k, v in coll["assets"].items() if "style" in v.get("roles", [])}
@@ -183,9 +191,23 @@ def main() -> int:
             if con is None or not data.exists():
                 continue
             src = data.as_posix()
+            columns = {r[0] for r in con.execute(
+                "SELECT column_name FROM (DESCRIBE SELECT * FROM read_parquet(?))",
+                [src]).fetchall()}
             for layer, expr in coloured(style):
                 field = field_of(expr[1])
                 if field is None:
+                    continue
+                # A style that paints by a property the data does not hold
+                # draws every feature in its fallback colour, so the map looks
+                # blank or flat. This used to raise a DuckDB binder error that
+                # ended the whole run, and every collection after the bad one
+                # went unchecked. Report it and carry on.
+                if field not in columns:
+                    errors.append(
+                        f"{name} [{layer['id']}]: paints by {field!r}, which is "
+                        f"not a column of the data. Every feature would take "
+                        f"the fallback colour. Columns: {sorted(columns)}")
                     continue
                 flt = ""
                 if layer.get("filter") and layer["filter"][0] == "match" and field_of(layer["filter"][1]):

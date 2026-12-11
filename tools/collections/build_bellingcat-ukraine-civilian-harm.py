@@ -80,6 +80,16 @@ COLUMNS = [
                       "and a legend show one category a row. Read `impact` "
                       "for every category the record carries. Null where the "
                       "record names no impact.")},
+    {"name": "weapon_primary", "type": "varchar",
+     "description": ("*Derived.* The first weapon in `weapon_system`, so a "
+                      "style and a legend show one weapon a row. 1,295 of "
+                      "2,517 rows report Unknown and 625 report none, so this "
+                      "column separates few rows. Read `weapon_system` for "
+                      "every weapon the record carries.")},
+    {"name": "year", "type": "integer",
+     "description": ("*Derived.* The calendar year of `date`. A map style "
+                      "paints by a property, and a property must be a real "
+                      "column, so a style cannot paint by year(date).")},
     {"name": "source_url", "type": "varchar",
      "description": ("*Derived.* The first value in `sources` that is a URL. "
                       "This is the shared event-core column that AGENTS.md "
@@ -147,13 +157,17 @@ def build(src: Path) -> dict:
         return None
 
     df["impact_primary"] = df["impact"].apply(_first)
+    df["weapon_primary"] = df["weapon_system"].apply(_first)
     df["source_url"] = df["sources"].apply(_first_url)
 
     for c in JSON_LIST_COLUMNS:
         df[c] = df[c].apply(lambda x: json.dumps(x, ensure_ascii=False) if isinstance(x, list) else x)
     df["date"] = pd.to_datetime(df["date"]).dt.date
+    # A style paints by a property, and a property must be a real column. A
+    # style cannot paint by a SQL expression such as year(date).
+    df["year"] = pd.DatetimeIndex(df["date"]).year.astype("int32")
     # Keep the documented string type even if every value is missing.
-    for c in ("impact_primary", "source_url"):
+    for c in ("impact_primary", "weapon_primary", "source_url"):
         df[c] = df[c].astype("string")
     geoms = [Point(lon, lat) if lat is not None and lon is not None else None
              for lat, lon in zip(df["latitude"], df["longitude"])]
@@ -173,8 +187,8 @@ def build(src: Path) -> dict:
 # Properties the tiles carry. Keep this small: every property is copied into
 # every tile. These are the fields the styles paint by, plus the date and the
 # place name a popup shows.
-TILE_PROPS = ["impact_primary", "weapon_system", "date", "location",
-              "graphic", "id"]
+TILE_PROPS = ["impact_primary", "weapon_primary", "year", "date",
+              "location", "graphic", "id"]
 
 
 def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
@@ -209,14 +223,14 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
     impact = st.classes(parquet, "impact_primary")
     impact_pairs = list(zip([v for v, _ in impact], st.QUALITATIVE))
     # Weapon. Most rows say Unknown, so this is a style, not the default.
-    weapon = st.classes(parquet, "weapon_system", limit=10)
+    weapon = st.classes(parquet, "weapon_primary", limit=10)
     weapon_pairs = list(zip([v for v, _ in weapon], st.QUALITATIVE))
     # Graphic media. A reader checks this before following a source link.
     graphic = [(v, c) for v, c in
                zip([v for v, _ in st.classes(parquet, "graphic")],
                    ["#cb181d", "#4292c6"])]
     # Recency, by year. Only the years the data holds.
-    years = st.classes(parquet, "year(date)")
+    years = st.classes(parquet, "year")
     year_vals = sorted(int(v) for v, _ in years)
     year_pairs = list(zip(year_vals, st.ramp(CID, len(year_vals))))
     # Number of sources, as a step. Bands verified against the file.
@@ -236,7 +250,7 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
                         layer_id="year")),
         "weapon.json": doc(
             "Incidents by weapon system, where reported",
-            st.circles(CID, mc.match("weapon_system", weapon_pairs),
+            st.circles(CID, mc.match("weapon_primary", weapon_pairs),
                         layer_id="weapon")),
         "single.json": doc(
             "Every recorded incident",
