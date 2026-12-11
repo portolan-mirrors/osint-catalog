@@ -54,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:11:12Z",
+          "2026-12-11T15:32:15Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:11:12Z",
+  "updated": "2026-12-11T15:32:15Z",
   "assets": {
     "data": {
       "href": "./gur-ports.parquet",
@@ -71,6 +71,7 @@
       ],
       "file:size": 115703,
       "file:checksum": "12202cf48efaffd0c6ad5100ad9a1ddf399bde8c87e79f45bd944ec748641019a6ab",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 1,286 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 1286
     }

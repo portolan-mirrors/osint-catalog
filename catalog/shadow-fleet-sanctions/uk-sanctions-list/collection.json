@@ -54,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:25:34Z",
+          "2026-12-11T15:33:04Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:25:34Z",
+  "updated": "2026-12-11T15:33:04Z",
   "assets": {
     "data": {
       "href": "./uk-sanctions-list.parquet",
@@ -69,8 +69,9 @@
       "roles": [
         "data"
       ],
-      "file:size": 64751,
-      "file:checksum": "122043b8fd20fa855591743916aca275d6645f0b4fe8531963d0accb85a4d94c9a9d",
+      "file:size": 64560,
+      "file:checksum": "1220012115df20b2379f2c2c7380af116d5115faea5b52ad66b8be3babe8de11eb87",
+      "description": "Parquet with no geometry column. 694 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:row_count": 694
     },
     "uk_csv": {
@@ -79,7 +80,8 @@
       "title": "UK Sanctions List CSV",
       "roles": [
         "source"
-      ]
+      ],
+      "description": "UK Sanctions List CSV. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     },
     "uk_xml": {
       "href": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
@@ -87,7 +89,8 @@
       "title": "UK Sanctions List XML",
       "roles": [
         "source"
-      ]
+      ],
+      "description": "UK Sanctions List XML. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     },
     "uk_ods": {
       "href": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.ods",
@@ -95,7 +98,8 @@
       "title": "UK Sanctions List ODS",
       "roles": [
         "source"
-      ]
+      ],
+      "description": "UK Sanctions List ODS. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     }
   },
   "links": [

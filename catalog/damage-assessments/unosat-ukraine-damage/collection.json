@@ -67,7 +67,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T15:25:48Z",
+  "updated": "2026-12-11T15:32:56Z",
   "assets": {
     "data": {
       "href": "./unosat-ukraine-damage.parquet",
@@ -78,6 +78,7 @@
       ],
       "file:size": 359488,
       "file:checksum": "1220fa1b663d1e18b48ce35f5240e9ed9355302c94f8f72591c51d69bdd7c7f058c9",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 15,754 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 15754
     }

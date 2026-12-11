@@ -55,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:11:11Z",
+          "2026-12-11T15:32:17Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:11:11Z",
+  "updated": "2026-12-11T15:32:17Z",
   "assets": {
     "data": {
       "href": "./gur-vessels.parquet",
@@ -72,6 +72,7 @@
       ],
       "file:size": 740775,
       "file:checksum": "1220b7f2ad49621a66d7c85602f17a2e952e8849de0f5f389d2bbeb97ca5033abfef",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 1,488 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 1488
     }

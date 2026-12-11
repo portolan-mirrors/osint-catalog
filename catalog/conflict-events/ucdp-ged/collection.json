@@ -60,7 +60,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T15:24:46Z",
+  "updated": "2026-12-11T15:32:38Z",
   "assets": {
     "data": {
       "href": "./ucdp-ged.parquet",
@@ -69,8 +69,9 @@
       "roles": [
         "data"
       ],
-      "file:size": 37051995,
-      "file:checksum": "1220a28737c94a2fd8ecba2712800c0f1fa2355950e818e9587f0630cdbd40b9cded",
+      "file:size": 37057524,
+      "file:checksum": "1220140706bf5bdd8a0f0d8378a8fd531e1484cf272b152387687847397a0f4a9020",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 417,968 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 417968
     },
@@ -80,7 +81,8 @@
       "title": "GED 26.1 CSV",
       "roles": [
         "source"
-      ]
+      ],
+      "description": "GED 26.1 CSV. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     }
   },
   "links": [

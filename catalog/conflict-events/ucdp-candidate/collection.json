@@ -60,7 +60,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T15:24:27Z",
+  "updated": "2026-12-11T15:32:18Z",
   "assets": {
     "data": {
       "href": "./ucdp-candidate.parquet",
@@ -71,6 +71,7 @@
       ],
       "file:size": 429951,
       "file:checksum": "12206f95928cdb1d83aa77478439c4a18d3f57d8b8bfb5e954b465896b8d94baa804",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 2,418 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 2418
     },
@@ -80,7 +81,8 @@
       "title": "Candidate 26.0.10 CSV",
       "roles": [
         "source"
-      ]
+      ],
+      "description": "Candidate 26.0.10 CSV. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     }
   },
   "links": [

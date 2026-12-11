@@ -55,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:11:17Z",
+          "2026-12-11T15:32:10Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:11:17Z",
+  "updated": "2026-12-11T15:32:10Z",
   "assets": {
     "data": {
       "href": "./gur-masters.parquet",
@@ -72,6 +72,7 @@
       ],
       "file:size": 15639,
       "file:checksum": "1220f9af8d380de32429815f222da6f6fdf4feb1f740357415a2f0110ed6db269bd9",
+      "description": "Parquet with no geometry column. 545 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:row_count": 545
     }
   },

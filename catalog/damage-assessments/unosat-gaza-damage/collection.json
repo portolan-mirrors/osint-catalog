@@ -68,7 +68,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T15:25:42Z",
+  "updated": "2026-12-11T15:32:49Z",
   "assets": {
     "data": {
       "href": "./unosat-gaza-damage.parquet",
@@ -79,6 +79,7 @@
       ],
       "file:size": 9377891,
       "file:checksum": "1220f665ac2d8a8b5be57e3b85b2c10532b7cb5a0d118f9bae374ee99f541485fe1c",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 804,562 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 804562
     }

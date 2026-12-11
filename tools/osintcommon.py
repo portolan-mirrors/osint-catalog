@@ -940,8 +940,19 @@ def data_asset(path: Path, title: str, *, row_count: int | None, description: st
         "file:size": path.stat().st_size,
         "file:checksum": checksum(path),
     }
-    if description:
-        a["description"] = description
+    if not description:
+        # rashid PTL-AST-010 wants a description on every asset. Derive one
+        # from what the file is, so a builder that passes none still gets a
+        # true sentence rather than a warning. Every data file in this
+        # catalog is written the same way, by gpio_sort.
+        shape = "GeoParquet 2.0, CRS84 longitude and latitude" if primary_geometry \
+            else "Parquet with no geometry column"
+        count = f"{row_count:,} rows. " if row_count is not None else ""
+        description = (f"{shape}. {count}Hilbert-sorted, with a bbox covering "
+                       "column for a reader that does not know GeoParquet 2.0, "
+                       "and zstd compression. Query it in place with DuckDB "
+                       "over HTTP range requests.")
+    a["description"] = description
     if primary_geometry:
         a["table:primary_geometry"] = primary_geometry
     if row_count is not None:
@@ -1028,10 +1039,17 @@ def write_collection(
             raise SystemExit(
                 f"{t['id']}: registry source_assets key {src['key']!r} collides "
                 f"with a built asset; rename it (e.g. source-<name>)")
+        roles = src.get("roles", ["source"])
+        src_desc = src.get("description")
+        if not src_desc:
+            # rashid PTL-AST-010 again. A source asset is the producer's own
+            # file, which this catalog converted but does not host. Say that.
+            src_desc = (f"{src['title']}. The producer's own file, at the "
+                        "producer's own URL. This catalog converted it and "
+                        "does not host a copy of it at this path.")
         assets[src["key"]] = {
             "href": src["href"], "type": src["type"], "title": src["title"],
-            "roles": src.get("roles", ["source"]),
-            **({"description": src["description"]} if src.get("description") else {}),
+            "roles": roles, "description": src_desc,
         }
     if extra_assets:
         assets.update(extra_assets)

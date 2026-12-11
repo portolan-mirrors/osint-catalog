@@ -54,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:21:26Z",
+          "2026-12-11T15:33:03Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:21:26Z",
+  "updated": "2026-12-11T15:33:03Z",
   "assets": {
     "data": {
       "href": "./ofac-sdn-vessels-aircraft.parquet",
@@ -71,6 +71,7 @@
       ],
       "file:size": 63940,
       "file:checksum": "12202c384a99091f70efc118fd9765b8d5bf3a090839e923a4201aefcc73e4952b14",
+      "description": "Parquet with no geometry column. 1,906 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:row_count": 1906
     },
     "sdn_advanced_xml": {
@@ -79,7 +80,8 @@
       "title": "SDN advanced XML (canonical, about 53 MB, carries the vessel and aircraft features)",
       "roles": [
         "source"
-      ]
+      ],
+      "description": "SDN advanced XML (canonical, about 53 MB, carries the vessel and aircraft features). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     },
     "sdn_csv": {
       "href": "https://www.treasury.gov/ofac/downloads/sdn.csv",
@@ -87,7 +89,8 @@
       "title": "SDN CSV (flat, no vessel feature detail)",
       "roles": [
         "source"
-      ]
+      ],
+      "description": "SDN CSV (flat, no vessel feature detail). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     },
     "sdn_xml": {
       "href": "https://www.treasury.gov/ofac/downloads/sdn.xml",
@@ -95,7 +98,8 @@
       "title": "SDN XML (legacy schema)",
       "roles": [
         "source"
-      ]
+      ],
+      "description": "SDN XML (legacy schema). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     },
     "consolidated_xml": {
       "href": "https://www.treasury.gov/ofac/downloads/consolidated/consolidated.xml",
@@ -103,7 +107,8 @@
       "title": "Consolidated non-SDN XML",
       "roles": [
         "source"
-      ]
+      ],
+      "description": "Consolidated non-SDN XML. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     }
   },
   "links": [
