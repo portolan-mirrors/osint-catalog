@@ -160,7 +160,7 @@
   {
    "id": "copernicus-ems-conflict",
    "group": "damage-assessments",
-   "built": false,
+   "built": true,
    "tier": 3,
    "mode": "mirror",
    "geometry": "polygon",
@@ -178,8 +178,20 @@
      ]
     }
    ],
-   "source_assets": [],
-   "license_note": "Credit '(c) European Union, EMSRnnn'; some activations restricted (Art. 53 Reg. 2021/696). Attempted 2026-12-11 to verify the Copernicus EMS terms-of-use page directly (https://emergency.copernicus.eu/mapping/ems/term-use-service-copernicus-ems-rapid-mapping-services); the URL returned HTTP 404. Still could not verify the exact redistribution terms from a live page. Out of scope for this verification pass (tier 3, mirror, not a slice of an existing Portolan catalog); a future pass should locate the current terms URL on emergency.copernicus.eu before building this collection."
+   "source_assets": [
+    {
+     "key": "activations_api",
+     "href": "https://mapping.emergency.copernicus.eu/activations/api/activations/",
+     "type": "application/json",
+     "title": "Copernicus EMS activations API (used to find every conflict-related EMSR activation and its products)"
+    }
+   ],
+   "license_url": "https://mapping.emergency.copernicus.eu/terms-and-conditions/",
+   "license_title": "Copernicus EMS Terms and Conditions",
+   "attribution": "Copernicus Emergency Management Service (© European Union), activations EMSR071, EMSR103, EMSR341",
+   "citation": "Copernicus Emergency Management Service (© European Union), Rapid Mapping activations EMSR071, EMSR103, EMSR341 (https://mapping.emergency.copernicus.eu/activations/<code>/). Exact attribution format '(c) [year] European Union, EMSRnnn' per Copernicus EMS's own published usage (confirmed by example, 2026-12-11); no single fixed citation string was found on the Terms and Conditions page itself, which instead points to a Citation Guidelines page that 404s.",
+   "release": "EMSR071 (2013/14), EMSR103 (2014), EMSR341 (2017/19); all 3 activations are closed",
+   "license_note": "The dossier's original terms URL (emergency.copernicus.eu/mapping/ems/term-use-service-copernicus-ems-rapid-mapping-services) still 404s, confirmed again 2026-12-11: that whole legacy emergency.copernicus.eu/mapping/ path is gone (its own root now 404s). The live terms page is on the NEW site, https://mapping.emergency.copernicus.eu/terms-and-conditions/ (confirmed 200, fetched 2026-12-11). Its own wording covers 'the On-Demand Mapping (Rapid Mapping and Risk & Recovery Mapping)' as one umbrella, so it covers EMSR (Rapid Mapping) activations, not only EMSN. Key clauses, quoted: data is provided under 'free, full and open access' citing 'Regulations (EU) No 2021/696'; allowed uses explicitly include '(b) distribution; (c) communication to the public'; redistribution requires informing recipients of the data's source 'by using the following the Citation Guidelines' (that guidelines page, /about/citations-guidelines/, 404s as of 2026-12-11); and 'the use of the data ... shall not confer any intellectual property rights or other proprietary right to the user.' No Article-53 access restriction was found blocking this catalog's 3 mirrored activations: their vector products downloaded with a plain unauthenticated GET from the producer's own public S3-backed download endpoint (cems-mapping-website.s3.eu-west-1.amazonaws.com/static/activations/<code>/...), confirmed 2026-12-11 for all 3. A separate, newer dashboard API (rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/) does return 403 'Authentication credentials were not provided' for these (and other, non-conflict) older activation codes, but that is this one API endpoint's own coverage window (confirmed: it only serves activations EMSR656 and newer), not a redistribution restriction on the actual data, and this builder does not use that endpoint. Standard attribution format, confirmed by example: 'Copernicus Emergency Management Service (© [year] European Union), EMSRnnn'."
   }
  ]
 }

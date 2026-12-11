@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Vessels by number of lists",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/sanctioned-vessels"
+  },
+  "sources": {
+    "sanctioned-vessels": {
+      "type": "vector",
+      "url": "pmtiles://../sanctioned-vessels.pmtiles",
+      "attribution": "Defence Intelligence of Ukraine (GUR); US OFAC; UK FCDO"
+    }
+  },
+  "layers": [
+    {
+      "id": "list-count",
+      "type": "circle",
+      "source": "sanctioned-vessels",
+      "source-layer": "sanctioned-vessels",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "list_count"
+          ],
+          "#ccece6",
+          2,
+          "#238b8b",
+          3,
+          "#00441b"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "list_count"
+          ],
+          "rgba(20,20,20,0.6)",
+          2,
+          "rgba(20,20,20,0.6)",
+          3,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

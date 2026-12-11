@@ -53,10 +53,21 @@ SLATE = {
     "unknown": "#a8aeb5",
 }
 
-# The license lattice, most permissive first. docs/research/derived-collections.md
-# "Design rules": open < share-alike < noncommercial < link-only, and the most
-# restrictive input wins.
-RANK = {"open": 0, "share-alike": 1, "noncommercial": 2, "link-only": 3}
+# The license lattice, most permissive first, in the order AGENTS.md
+# "Licenses: prominent, not structural" documents the 5 classes: open <
+# share-alike < noncommercial < rights-reserved < link-only. The most
+# restrictive input wins. Until sanctioned-vessels (built 2026-12-11), this
+# lattice only ever had to rank all-conflict-events' 4 open inputs, so
+# `rights-reserved` was missing entirely: a GUR input (gur-vessels,
+# gur-port-visits, both rights-reserved) raised "not one of open,
+# share-alike, noncommercial, link-only" instead of computing a class.
+# Added here rather than worked around in a builder, because any future
+# collection derived from a GUR table needs this same rank, not a
+# one-off fix. `link-only` still ranks worst and still raises in
+# `derived_license_class` below: rights-reserved data can be read and
+# derived from (the producer just granted no license), but link-only data
+# cannot be read here at all.
+RANK = {"open": 0, "share-alike": 1, "noncommercial": 2, "rights-reserved": 3, "link-only": 4}
 
 
 def derived_license_class(input_ids: list[str], registry: dict) -> str:
@@ -141,12 +152,17 @@ def inputs_table(from_cid: str, input_ids: list[str], rows: dict[str, int] | Non
     for cid in input_ids:
         t = mc.entry(cid)
         producers = ", ".join(p["name"] for p in t["providers"] if "producer" in p["roles"])
-        # Not every input sets its own `license_title` (e.g. ucdp-ged,
-        # ucdp-candidate carry only `license_url`): fall back the same way
-        # osintcommon.license_line() does, rather than a raw KeyError.
-        title = t.get("license_title") or t.get("license") or "License"
+        # A rights-reserved input (e.g. gur-vessels) sets no `license_url` at
+        # all: the producer grants no license to link to. This used to read
+        # t['license_url'] directly and KeyError on exactly that input, even
+        # though the comment here claimed it already fell back like
+        # osintcommon.license_line() -- it did not. mc.license_link() is that
+        # real fallback (source_page, with a title that says plainly the
+        # producer states no license), so route through it instead of
+        # re-deriving the same fallback a second, incomplete way.
+        link = mc.license_link(cid)
         cells = [input_link(from_cid, cid), producers,
-                 f"[{title}]({t['license_url']})",
+                 f"[{link['title']}]({link['href']})",
                  f"`{t['license_class']}`"]
         if rows is not None:
             cells.insert(1, f"{rows.get(cid, 0):,}")

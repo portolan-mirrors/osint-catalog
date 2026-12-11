@@ -1,0 +1,208 @@
+name: Refresh
+
+# Automated updates (portolan:automated-catalog-updates skill): re-extract a
+# mirrored collection on a schedule, with no agent or person taking part
+# after this file is merged. tools/refresh.py does the probe/decide/extract/
+# hash/archive/record/gate/publish work; this workflow only sequences it and
+# supplies credentials late, per the skill's "The scheduled workflow":
+#
+#   - One writer only: this workflow shares publish.yml's concurrency group,
+#     so a scheduled refresh and a metadata-merge publish never run at once.
+#   - Credentials requested late: the `refresh` job signs in to Source
+#     Cooperative only after tools/refresh.py has already extracted, hashed,
+#     archived and gated every due collection -- the short-lived OIDC token
+#     then covers only the upload.
+#   - The commit is a separate job, `commit`, with `contents: write` and NO
+#     cloud credentials, so a credential leak in this workflow can at most
+#     publish-and-fail-to-commit (which tools/check_sync.py's `publish`
+#     gate in CI then catches on the next PR), never read git write access.
+#   - `notify-failure` opens one issue per failing run, or comments on the
+#     existing open one, so a quiet failure is never silent.
+#
+# See docs/refresh.md for the full design and every failure mode.
+
+on:
+  schedule:
+    # 03:17 UTC daily. The odd minute avoids GitHub's top-of-hour scheduling
+    # crowd. Most of the 25 collections in tools/refresh.json are gated to
+    # weekly or monthly by their own min_days, so most days this finds
+    # nothing due and the run finishes in the time of 25 cheap probes.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      collections:
+        description: "Comma-separated collection ids (default: every entry in tools/refresh.json)"
+        required: false
+        default: ""
+      force:
+        description: "Ignore the probe and min_days (still skips a version whose row hash is unchanged)"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Print what is due and why; change nothing, upload nothing, commit nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-write
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # Generous on purpose: a due run can include GUR's politely-rate-limited
+    # scrape, UCDP/GDELT downloads, and a full tests/run_all.py gate. See
+    # docs/refresh.md "Compute for the job" for the measured costs behind
+    # this number.
+    timeout-minutes: 120
+    environment: source-coop
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+
+      - name: Install the gates, the probes and the publisher
+        run: python -m pip install 'rashid>=0.4.0,<0.5.0' stac-check duckdb boto3 pytest
+
+      # No cloud credentials exist yet at this point in the job. Every due
+      # collection is probed, extracted, row-hashed, archived and gated here,
+      # entirely on the runner's disk (catalog/ and staging/publish/).
+      - name: Probe, extract and gate every due collection
+        run: |
+          python3 tools/refresh.py \
+            ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '--no-publish' }} \
+            ${{ github.event.inputs.collections != '' && format('--collections {0}', github.event.inputs.collections) || '' }} \
+            ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+
+      - name: Check whether anything was staged
+        id: diff
+        run: |
+          if git diff --quiet -- catalog tools/refresh_state.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload the staged catalog and publish state
+        if: steps.diff.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: refresh-staged
+          path: |
+            catalog/
+            staging/publish/
+            tools/refresh_state.json
+          retention-days: 3
+          if-no-files-found: error
+
+      # Credentials requested LATE: only now, after every due collection has
+      # already been extracted, hashed and gated on disk with no cloud
+      # access at all.
+      - name: Sign in to Source Cooperative
+        if: steps.diff.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.SOURCE_SA_ID }}:role/FullAccess
+          audience: https://data.source.coop
+          sts-endpoint: https://data.source.coop/.sts
+          aws-region: us-west-2
+
+      # Archives first, then the new current data, then the metadata --
+      # tools/upload_data.py then tools/publish.py, the same order and the
+      # same scripts publish.yml already uses for a human-triggered publish.
+      - name: Publish the staged data and metadata
+        if: steps.diff.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+        env:
+          PUBLISH_PROFILE: ""
+          PUBLISH_ENDPOINT_URL: ""
+          PUBLISH_WRITE_PREFIX: s3://us-west-2.opendata.source.coop/portolan-mirrors/osint-catalog
+        run: |
+          python tools/upload_data.py --confirm
+          python tools/publish.py --confirm
+
+      - name: Check the published catalog
+        if: steps.diff.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+        env:
+          OSINT_QUERY_REMOTE: "1"
+        run: |
+          python tools/check_sync.py
+          python tests/test_queries.py
+
+  # A separate job: contents: write, and no cloud credentials anywhere in
+  # it (the skill's "Separate the commit" -- a run that published and then
+  # failed to commit would otherwise leave the bucket ahead of git with the
+  # same job that holds the AWS role).
+  commit:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: refresh-staged
+
+      - name: Commit the refreshed catalog
+        run: |
+          git config user.name "portolan-refresh[bot]"
+          git config user.email "portolan-refresh[bot]@users.noreply.github.com"
+          git add catalog tools/refresh_state.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit (staged files matched HEAD)"
+            exit 0
+          fi
+          git commit -m "chore(refresh): automated catalog update" \
+                     -m "Published by the scheduled refresh workflow (tools/refresh.py). See tools/refresh_state.json for what was probed and tools/refresh.json for why each collection's cadence is what it is."
+          git push
+
+  notify-failure:
+    needs: [refresh, commit]
+    if: always() && (needs.refresh.result == 'failure' || needs.commit.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@d746ffe35508b1917358783b479e04febd2b8f71 # v9.0.0
+        with:
+          script: |
+            const title = "Scheduled refresh failed";
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = `The refresh workflow failed on ${new Date().toISOString().slice(0, 10)}.\n\nRun: ${runUrl}\n\nA failed collection rolls back on its own (tools/refresh.py); this issue is about the run itself, not necessarily data loss. See docs/refresh.md "Failure handling" for what to check first.`;
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: "refresh-failure",
+            });
+            const existing = issues.data.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ["refresh-failure"],
+              });
+            }

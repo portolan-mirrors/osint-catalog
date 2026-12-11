@@ -256,6 +256,7 @@ GLYPHS: dict[str, str] = {
     "gur-ports": "anchor",
     "gur-weapon-components": "gear",
     "ofac-sdn-vessels-aircraft": "roster",
+    "sanctioned-vessels": "converge",
     "uk-sanctions-list": "roster",
     # investigations
     "icij-offshore-leaks": "network",

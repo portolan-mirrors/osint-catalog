@@ -1,0 +1,395 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "shadow-fleet-sanctions/sanctioned-vessels",
+  "title": "Sanctioned vessels: which lists name this ship?",
+  "description": "**No license is granted for the GUR-derived content in this crosswalk.** This collection merges 3 published vessel lists by IMO number: Ukraine's Defence Intelligence (GUR) War & Sanctions portal, which states no license or terms of use, and the US OFAC SDN list and the UK Sanctions List, which are both open (US Government work; Open Government Licence v3.0). All rights to the GUR-derived rows remain with GUR; this catalog publishes the merged table for research, journalism and sanctions-compliance use, with each producer's own attribution. Takedown on request, for the GUR-derived content: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\n2,377 distinct vessels named by at least 1 of the 3 lists: 1,488 by GUR, 1,564 by OFAC's SDN list (vessel rows only), 694 by the UK Sanctions List. 276 vessels are named by all 3 lists, 817 by exactly 2, and 1,284 by only 1. The join key is IMO number only: this catalog does not name-match vessels, because a shadow fleet renames and reflags ships, which makes name matching unreliable. 1,468 vessels (61.8%) carry a position, aliased unchanged from gur-vessels' own derived MultiPoint of ports visited; a vessel named only by OFAC and/or the UK list, with no GUR record, carries no position, because neither list publishes one.",
+  "license": "other",
+  "keywords": [
+    "shadow fleet",
+    "sanctions",
+    "vessels",
+    "crosswalk",
+    "IMO",
+    "GUR",
+    "OFAC",
+    "UK Sanctions List",
+    "maritime",
+    "derived",
+    "license:rights-reserved"
+  ],
+  "providers": [
+    {
+      "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+      "url": "https://war-sanctions.gur.gov.ua",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "U.S. Department of the Treasury, Office of Foreign Assets Control",
+      "url": "https://ofac.treasury.gov/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "UK Foreign, Commonwealth & Development Office",
+      "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua; U.S. Department of the Treasury, Office of Foreign Assets Control (OFAC), Specially Designated Nationals and Blocked Persons (SDN) List; UK Foreign, Commonwealth & Development Office (FCDO), UK Sanctions List. This catalog built the crosswalk by IMO; it did not produce any of the three underlying lists.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.11188,
+          -53.783333,
+          177.523951,
+          80.773924
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T22:41:54Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T22:41:54Z",
+  "assets": {
+    "data": {
+      "href": "./sanctioned-vessels.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Sanctioned vessels crosswalk (2,377 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 138749,
+      "file:checksum": "12209ee5a361873fd1c328f8caba20cc656c248d367f9f9e6b016f9487cefd486b87",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 2,377 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 2377
+    },
+    "pmtiles": {
+      "href": "./sanctioned-vessels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Sanctioned vessels, vector tiles (z0-5)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10509143,
+      "file:checksum": "1220df32d2d2fe6b2063d70a1c782af14a3a9362459dc3a3b53c11589afc98dac715",
+      "pmtiles:layers": [
+        "sanctioned-vessels"
+      ]
+    },
+    "style-list-count": {
+      "href": "./styles/list-count.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Number of lists",
+      "description": "Colour by `list_count` (1 to 3): how many of the 3 sanctions/designation lists name this vessel. The default, because it is the question this collection exists to answer.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1583,
+      "file:checksum": "1220ac29aaf4b26611a412f90115fecab48a33e308e65c04cad978274fad926fbb4e"
+    },
+    "style-list-combo": {
+      "href": "./styles/list-combo.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Which lists",
+      "description": "Colour by `list_combo`: exactly which combination of GUR, OFAC and the UK Sanctions List names this vessel. A qualitative palette, because the 7 combinations have no natural order.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2086,
+      "file:checksum": "1220f7c5a547fe8ea06b3f167318c6e0cf0dd8c581470405cb4ec45e9619d4c63789"
+    },
+    "style-vessel-type": {
+      "href": "./styles/vessel-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel type",
+      "description": "Colour by the coalesced `vessel_type` (GUR's own value, then OFAC's, then the UK list's `ship_type`, in that precedence).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2339,
+      "file:checksum": "122065f0087ff9442c8f086f356dde6d0e79d49dfe2dbfa19df08ac18eb7a75801b2"
+    },
+    "style-gur-shadow-fleet": {
+      "href": "./styles/gur-shadow-fleet.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "GUR shadow-fleet listing",
+      "description": "Red where GUR's own separate shadow-fleet section also flags this vessel (`gur_shadow_fleet`). Gray/fallback for a vessel GUR does not name at all: `gur_shadow_fleet` is NULL, not false, for those rows.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1637,
+      "file:checksum": "12205d58bdf54262bdc1c485e4d6e42301015d2a929825b0694afc1f260fca24c688"
+    },
+    "style-build-year": {
+      "href": "./styles/build-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Build year",
+      "description": "Colour by the coalesced `build_year` band (GUR's own value, then OFAC's `year_built`, then the UK list's).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1943,
+      "file:checksum": "1220cf385fbbb2898875841a3a3411a31d602ff264e031d913140b6d67450966fa2c"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 198816,
+      "file:checksum": "12201eeaaa82d0e6e2c8745df8e078ef2aed256cbffc4b4eaa2aa85dbe409d8f7f40"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shadow fleet and sanctions"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/sanctioned-vessels/collection.json",
+      "type": "application/json",
+      "title": "Sanctioned vessels: which lists name this ship?"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/sanctioned-vessels.png",
+      "type": "image/png",
+      "title": "Sanctioned vessels: which lists name this ship? icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/collections/build_sanctioned-vessels.py",
+      "type": "text/html",
+      "title": "Sanctioned vessels crosswalk (GUR, OFAC, UK) by IMO (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/sanctioned-vessels/README.md#licences-of-the-three-inputs",
+      "type": "text/html",
+      "title": "Mixed licences of the three inputs: GUR rights-reserved, OFAC and the UK Sanctions List open (see this collection's README)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./sanctioned-vessels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Sanctioned vessels, vector tiles (z0-5)",
+      "pmtiles:layers": [
+        "sanctioned-vessels"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/sanctioned-vessels/collection.json",
+      "type": "text/html",
+      "title": "Sanctioned vessels: which lists name this ship? in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 2377,
+  "table:columns": [
+    {
+      "name": "imo",
+      "type": "varchar",
+      "description": "Derived. This collection's join key: a bare 7-digit IMO number, cleaned the same way from each of the 3 lists (see the module docstring `IMO_RE`). NULL for the rows where no input published a parseable IMO; those rows are kept, not dropped, with only their own source's fields populated."
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "Derived. COALESCE(gur_name, ofac_name, uk_name): GUR's own name first, then OFAC's primary name, then the UK Sanctions List's ship name. This precedence is this catalog's own choice, not a quality judgment about any one list; see `gur_name`/`ofac_name`/`uk_name` for each list's own value verbatim."
+    },
+    {
+      "name": "vessel_type",
+      "type": "varchar",
+      "description": "Derived. COALESCE(gur-vessels.vessel_type, ofac-sdn-vessels-aircraft.vessel_type, uk-sanctions-list.ship_type), same precedence as `name`."
+    },
+    {
+      "name": "flag",
+      "type": "varchar",
+      "description": "Derived. COALESCE(gur-vessels.flag_current, ofac-sdn-vessels-aircraft.flag, uk-sanctions-list.current_flag), same precedence as `name`."
+    },
+    {
+      "name": "build_year",
+      "type": "bigint",
+      "description": "Derived. COALESCE(gur-vessels.build_year, ofac-sdn-vessels-aircraft.year_built, uk-sanctions-list.year_built), same precedence as `name`."
+    },
+    {
+      "name": "named_by_gur",
+      "type": "boolean",
+      "description": "Derived. True when this vessel is a row in shadow-fleet-sanctions/gur-vessels."
+    },
+    {
+      "name": "named_by_ofac",
+      "type": "boolean",
+      "description": "Derived. True when this vessel is a vessel-subtype row in shadow-fleet-sanctions/ofac-sdn-vessels-aircraft (OFAC's aircraft rows are excluded from this collection entirely: they are not vessels and carry no IMO)."
+    },
+    {
+      "name": "named_by_uk",
+      "type": "boolean",
+      "description": "Derived. True when this vessel is a row in shadow-fleet-sanctions/uk-sanctions-list."
+    },
+    {
+      "name": "list_count",
+      "type": "bigint",
+      "description": "Derived. Count of named_by_gur, named_by_ofac and named_by_uk that are true, 1 to 3. Never 0: every row comes from at least 1 of the 3 lists."
+    },
+    {
+      "name": "list_combo",
+      "type": "varchar",
+      "description": "Derived. Which combination of the 3 lists names this vessel: one of 'gur', 'ofac', 'uk', 'gur+ofac', 'gur+uk', 'ofac+uk', 'gur+ofac+uk'."
+    },
+    {
+      "name": "gur_id",
+      "type": "varchar",
+      "description": "GUR's own internal vessel id, from gur-vessels.gur_id. NULL when named_by_gur is false."
+    },
+    {
+      "name": "gur_name",
+      "type": "varchar",
+      "description": "GUR's own vessel name, verbatim, from gur-vessels.name. NULL when named_by_gur is false."
+    },
+    {
+      "name": "gur_shadow_fleet",
+      "type": "boolean",
+      "description": "From gur-vessels.shadow_fleet: whether GUR's own separate shadow-fleet listing section also names this vessel. NULL (not false) for a vessel named_by_gur is false for."
+    },
+    {
+      "name": "gur_sanctioned_by",
+      "type": "varchar",
+      "description": "GUR's own free-text sanctioned_by field, from gur-vessels.sanctioned_by, kept verbatim for cross-reference. NULL when named_by_gur is false."
+    },
+    {
+      "name": "ofac_party_id",
+      "type": "varchar",
+      "description": "OFAC's own identifier, from ofac-sdn-vessels-aircraft.party_id. NULL when named_by_ofac is false."
+    },
+    {
+      "name": "ofac_name",
+      "type": "varchar",
+      "description": "OFAC's own primary name, from ofac-sdn-vessels-aircraft.name. NULL when named_by_ofac is false."
+    },
+    {
+      "name": "ofac_sanctions_programs",
+      "type": "varchar",
+      "description": "From ofac-sdn-vessels-aircraft.sanctions_programs. NULL when named_by_ofac is false."
+    },
+    {
+      "name": "ofac_list_date",
+      "type": "varchar",
+      "description": "From ofac-sdn-vessels-aircraft.list_date. NULL when named_by_ofac is false."
+    },
+    {
+      "name": "uk_unique_id",
+      "type": "varchar",
+      "description": "The FCDO's own Unique ID, from uk-sanctions-list.unique_id. NULL when named_by_uk is false."
+    },
+    {
+      "name": "uk_name",
+      "type": "varchar",
+      "description": "The UK Sanctions List's own ship name, from uk-sanctions-list.name. NULL when named_by_uk is false."
+    },
+    {
+      "name": "uk_regime_name",
+      "type": "varchar",
+      "description": "From uk-sanctions-list.regime_name. NULL when named_by_uk is false."
+    },
+    {
+      "name": "uk_date_designated",
+      "type": "varchar",
+      "description": "From uk-sanctions-list.date_designated. NULL when named_by_uk is false."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Alias, unchanged, of gur-vessels.geometry: a MultiPoint of the ports GUR recorded this vessel calling at, not a single reported position (see gur-vessels' own README). Present only when named_by_gur is true and that vessel has at least 1 geocoded visited port (1,468 of 2,377 rows in this release); NULL for every OFAC-only and UK-only row, because neither list publishes a vessel position."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:source_release": "Merged at build time from each input's current release; see collection.json input_versions and derived_at for exactly which release of each",
+  "inputs": [
+    "shadow-fleet-sanctions/gur-vessels",
+    "shadow-fleet-sanctions/gur-port-visits",
+    "shadow-fleet-sanctions/ofac-sdn-vessels-aircraft",
+    "shadow-fleet-sanctions/uk-sanctions-list"
+  ],
+  "input_versions": {
+    "shadow-fleet-sanctions/gur-vessels": "",
+    "shadow-fleet-sanctions/gur-port-visits": "",
+    "shadow-fleet-sanctions/ofac-sdn-vessels-aircraft": "",
+    "shadow-fleet-sanctions/uk-sanctions-list": ""
+  },
+  "derived_at": "2026-12-11T22:41:54Z",
+  "osint:mode": "mirror"
+}

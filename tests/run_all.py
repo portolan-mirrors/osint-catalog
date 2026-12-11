@@ -25,6 +25,26 @@ TESTS = [
     "test_raster_samples.py",  # documented Python/rasterio recipes for the COG collections
 ]
 
+# These report, and they do not fail the run yet.
+#
+# The automated-catalog-updates skill says a README must quote no number that
+# it measures from the data, because a later extract changes the number and
+# nothing rewrites the prose. docs/BUILDER_BRIEF.md says the opposite. It tells
+# each builder to "Report the total, with-geometry and tiled counts in README
+# and AGENTS.md".
+#
+# A builder generates its own README, so most counts refresh when the builder
+# runs again. The risk is real even so. The firms-conflict-fires README put new
+# totals into an old sentence after the slice changed on 2026-12-11, and it
+# then read "Sudan is the largest zone, 117,135 of 117,135 rows (78%)".
+#
+# 478 hits across 39 READMEs today. Making these gates now stops every publish,
+# so they report instead. Move them into TESTS once the prose is fixed.
+ADVISORY = [
+    "test_no_data_numbers.py",  # a README quotes a count that a later extract changes
+    "test_no_stale_dates.py",   # a README names an extraction date that is not the first version
+]
+
 # A plain script, run with the interpreter directly: each one is dependency-free
 # and prints its own skip/error lines (see each file's own docstring).
 PLAIN = [n for n in TESTS if (HERE / n).exists()]
@@ -59,7 +79,15 @@ if gur_dir.exists():
     ).returncode != 0:
         failed.append("tests/gur/")
 
+advisory_hits = []
+for name in (n for n in ADVISORY if (HERE / n).exists()):
+    print(f"\n=== {name} (advisory) " + "=" * (49 - len(name)), flush=True)
+    if subprocess.run([sys.executable, str(HERE / name)], cwd=ROOT).returncode != 0:
+        advisory_hits.append(name)
+
 print()
+if advisory_hits:
+    print("ADVISORY (does not fail the run): " + ", ".join(advisory_hits))
 if failed:
     print("FAILED: " + ", ".join(failed))
     raise SystemExit(1)

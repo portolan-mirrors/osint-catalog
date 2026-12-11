@@ -1,0 +1,289 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "conflict-events/views-forecasts",
+  "title": "VIEWS fatality forecasts on PRIO-GRID",
+  "description": "License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\n**These are model predictions, not reported events.** VIEWS' `fatalities003` ensemble model forecasts state-based armed-conflict fatalities for every PRIO-GRID 0.5-degree cell on Earth, 36 months ahead on a rolling basis. This run (`fatalities003_2026_10_t01`) covers 2026-11-01 to 2029-10-01, 471,960 rows (13,110 cells x 36 months). Joined to this catalog's own `conflict-events/priogrid-cells` on PRIO-GRID's `gid` (100.0% of VIEWS' distinct cell ids matched a cell; see AGENTS.md). docs/HANDOFF.md: VIEWS is CC BY-SA 4.0 (share-alike) and carries no fatalities a reporter observed, so this collection is never an input to `all-conflict-events`.",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "conflict forecast",
+    "VIEWS",
+    "PRIO-GRID",
+    "fatalities",
+    "machine learning",
+    "early warning",
+    "prediction",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "Violence & Impacts Early-Warning System (VIEWS), Uppsala University / PRIO",
+      "url": "https://viewsforecasting.org/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: VIEWS (Violence & Impacts Early-Warning System), Uppsala University Department of Peace and Conflict Research / PRIO, viewsforecasting.org. Model: fatalities003.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -25.5,
+          -47.0,
+          63.5,
+          42.5
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-01T00:00:00Z",
+          "2029-10-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T22:48:26Z",
+  "assets": {
+    "data": {
+      "href": "./views-forecasts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "VIEWS fatalities003 forecasts on PRIO-GRID (471,960 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2499649,
+      "file:checksum": "1220701de2a95d71cb3b110880bc4351d53bb43be46b6c91ed1bb46861df5cbcb157",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 471,960 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 471960
+    },
+    "pmtiles": {
+      "href": "./views-forecasts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "VIEWS forecasts, vector tiles (z0-4)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 3382950,
+      "file:checksum": "1220238bc8a3cc97d9bc3ac6f81c4e5d5f028471eacfd1de761393cc8e5e8e51a987",
+      "pmtiles:layers": [
+        "views-forecasts"
+      ]
+    },
+    "style-predicted-fatalities": {
+      "href": "./styles/predicted-fatalities.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Predicted fatalities",
+      "description": "Colour by `main_mean`, VIEWS' point prediction of state-based-conflict fatalities for this cell-month, step bands on a red ramp. The default: this is the one column a reader opening this layer wants first, and every tile and popup also carries `forecast_date`, so the model-prediction caveat in the README is never far from the number.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3273,
+      "file:checksum": "1220784d635e73c03cf9975d16c6e2210e0f83d1f4395be6fb57e320718559420788"
+    },
+    "style-conflict-probability": {
+      "href": "./styles/conflict-probability.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Predicted probability of conflict",
+      "description": "Colour by `main_dich`: VIEWS' predicted probability of at least 1 battle-related death in this cell-month, step bands.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3322,
+      "file:checksum": "12207d9ef5ef2831169bb8beddfdf7b4598603eca01a4fec23842b18a5f8ef99155b"
+    },
+    "style-log-fatalities": {
+      "href": "./styles/log-fatalities.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Predicted log fatalities",
+      "description": "Colour by `main_mean_ln`, the model's native ln(fatalities+1) output scale. Separates the long tail of low-but-nonzero cells more finely than `main_mean`'s own bands.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3286,
+      "file:checksum": "12208a99b0ecc05f37b1ce69b37d1248670848f7add7405205430e5ce5b13b2c9b5f"
+    },
+    "style-forecast-month": {
+      "href": "./styles/forecast-month.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Forecast month",
+      "description": "Colour by `forecast_date`, oldest (this run's first forecast month) palest to newest darkest. Every cell in the data carries all 36 months, so this style shows which month a reader is viewing, not which cells have a forecast.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 9422,
+      "file:checksum": "1220058d1d64a956fc5dab6847cef2e8ecad7c59cb731dbfff46c1f461877ecfada0"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 311098,
+      "file:checksum": "122055285bd8cf3e14a8a1ebb015d04659142f23cf5b5c13258c2c98e1d499672535"
+    },
+    "pgm": {
+      "href": "https://viewsforecasting.org/wp-content/uploads/2026/11/fatalities003_2026_10_t01_pgm.csv",
+      "type": "text/csv",
+      "title": "pgm forecasts, run 2026-10",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "pgm forecasts, run 2026-10. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Conflict events"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/views-forecasts/collection.json",
+      "type": "application/json",
+      "title": "VIEWS fatality forecasts on PRIO-GRID"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/views-forecasts.png",
+      "type": "image/png",
+      "title": "VIEWS fatality forecasts on PRIO-GRID icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://viewsforecasting.org/data/",
+      "type": "text/html",
+      "title": "VIEWS fatality forecasts, PRIO-GRID-month (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "type": "text/html",
+      "title": "CC BY-SA 4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./views-forecasts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "VIEWS forecasts, vector tiles (z0-4)",
+      "pmtiles:layers": [
+        "views-forecasts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/views-forecasts/collection.json",
+      "type": "text/html",
+      "title": "VIEWS fatality forecasts on PRIO-GRID in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/priogrid-cells/collection.json",
+      "type": "application/json",
+      "title": "PRIO-GRID cells (join target, this catalog)"
+    }
+  ],
+  "table:row_count": 471960,
+  "table:columns": [
+    {
+      "name": "priogrid_gid",
+      "type": "bigint",
+      "description": "The PRIO-GRID cell this forecast is for. Renamed from VIEWS' own `pg_id` column to `priogrid_gid` so it joins directly to `conflict-events/priogrid-cells`'s `gid`, and matches the column name UCDP's own GED, Candidate and VPP rows already carry (tools/collections/ucdp_columns.py). Every one of the 13,110 distinct `pg_id` values in VIEWS' CSV joined a `priogrid-cells` `gid` (verified by this builder at build time; see AGENTS.md for the join-rate query)."
+    },
+    {
+      "name": "month_id",
+      "type": "bigint",
+      "description": "VIEWS' own sequential month index: months elapsed since January 1980, with January 1980 = 1 (VIEWS' standard month_id convention, used across its `cm` and `pgm` products). Carried unchanged from the source CSV's `month_id` column so a row can be matched back to VIEWS' own documentation. `forecast_date` below decodes it to a calendar date."
+    },
+    {
+      "name": "forecast_date",
+      "type": "date",
+      "description": "Derived. The first day of the calendar month `month_id` names, computed as `1980-01-01` plus `month_id - 1` months. This run's 36 values span 2026-11-01 to 2029-10-01, matching VIEWS' own description of this dataset on https://viewsforecasting.org/data/ as spanning 'Nov 2026-Oct 2029' (fetched 2026-12-11)."
+    },
+    {
+      "name": "main_mean",
+      "type": "double",
+      "description": "Predicted number of fatalities in state-based armed conflict. “Point prediction of the number of fatalities in state-based armed conflict.” (VIEWS' own codebook for this exact run, https://api.viewsforecasting.org/fatalities003_2026_10_t01/codebook, fetched 2026-12-11, field `main_mean`; original model column `pred_ln_ged_sb_dep`). Not total conflict fatalities: VIEWS' `fatalities003` model is specifically for UCDP's state-based category (`type_of_violence` 1), not one-sided or non-state violence. Range 0 and up; median across this run's 471,960 rows is a small fraction of 1, because most grid-cell-months see no state-based fighting at all."
+    },
+    {
+      "name": "main_mean_ln",
+      "type": "double",
+      "description": "Predicted log number of fatalities in state-based armed conflict. “Point prediction of the log number of fatalities in state-based armed conflict. Expressed in natural logged form plus 1 [ln(Y+1)].” (VIEWS' own codebook, https://api.viewsforecasting.org/fatalities003_2026_10_t01/codebook, fetched 2026-12-11, field `main_mean_ln`). This is the model's native output scale (the ensemble is fit and evaluated in ln(Y+1) space); `main_mean` is VIEWS' own back-transform of it, not computed by this catalog."
+    },
+    {
+      "name": "main_dich",
+      "type": "double",
+      "description": "Predicted probability of state-based armed conflict in this grid-cell-month. “Predicted probability of at least 25 battle-related deaths (BRDs) in state-based armed conflict per country-month, or at least 1 BRD per PRIO-GRID-month. Estimated from the applicable ensemble model results.” (VIEWS' own codebook, https://api.viewsforecasting.org/fatalities003_2026_10_t01/codebook, fetched 2026-12-11, field `main_dich`). **The PRIO-GRID-month threshold is at least 1 BRD, not 25**; 25 is the country-month (`cm`) threshold from the same codebook entry, named here so it is not applied to this, the `pgm`, collection by mistake. Range 0 to 1 (a probability, not a 0/1 indicator, despite the ‘dich’ (dichotomous) name: it is VIEWS' estimate of how likely that one-or-more-BRD threshold is to be crossed)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. The PRIO-GRID 0.5 x 0.5 decimal degree cell polygon for `priogrid_gid`, in CRS84 (longitude, latitude), joined from this catalog's own `conflict-events/priogrid-cells` collection on `gid`. Not recomputed, not geocoded: the same polygon `priogrid-cells` already publishes, repeated once per forecast month for this cell."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:source_release": "fatalities003_2026_10_t01 (forecast window 2026-11 to 2029-10)",
+  "processing_notes": "Downloaded https://viewsforecasting.org/wp-content/uploads/2026/11/fatalities003_2026_10_t01_pgm.csv (VIEWS run fatalities003_2026_10_t01, pgm grain). Joined to conflict-events/priogrid-cells (already built in this catalog) on VIEWS' `pg_id` = PRIO-GRID's `gid`: 13110/13110 (100.0%) of VIEWS' distinct cell ids matched a cell; any unmatched row keeps NULL geometry rather than being dropped (none in this run). Row grain is one row per cell per forecast month, VIEWS' own `pgm` grain, not collapsed or resampled. `forecast_date` is derived from VIEWS' `month_id` as 1980-01-01 plus (month_id - 1) months. No other column is renamed, dropped or computed. gpio check: Spatial Order Analysis: | ✓ Data appears to be spatially ordered (a typical query reads 7% of the bytes, efficiency 0.97) | Spec Validation: | ✓ 40 checks passed",
+  "osint:mode": "mirror"
+}

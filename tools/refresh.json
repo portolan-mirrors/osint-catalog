@@ -1,0 +1,190 @@
+{
+ "gur-vessels": {
+  "probe": "none",
+  "scrape_group": "gur-main",
+  "min_days": 7,
+  "min_days_reason": "GUR's war-sanctions site (https://war-sanctions.gur.gov.ua, checked 2026-12-11) states no update-frequency; designations are added as GUR verifies them. There is no cheap edit signal (plain scraped HTML, no API, no last-modified page), so every run must re-scrape and hash the result to learn whether anything changed. Scraping costs GUR's server and CI time, so this group is checked weekly rather than daily; the skill's 'use 7 when the publisher states nothing' default applies directly. The 5 ids in scrape_group gur-main share one scrape (gur_common.py scraped()); refresh.py triggers GUR_REFRESH=1 at most once per group per run, never once per collection.",
+  "cadence_source": "https://war-sanctions.gur.gov.ua (checked 2026-12-11): no update-frequency statement found; treated as 'publisher states none'."
+ },
+ "gur-ports": {
+  "probe": "none",
+  "scrape_group": "gur-main",
+  "min_days": 7,
+  "min_days_reason": "GUR's war-sanctions site (https://war-sanctions.gur.gov.ua, checked 2026-12-11) states no update-frequency; designations are added as GUR verifies them. There is no cheap edit signal (plain scraped HTML, no API, no last-modified page), so every run must re-scrape and hash the result to learn whether anything changed. Scraping costs GUR's server and CI time, so this group is checked weekly rather than daily; the skill's 'use 7 when the publisher states nothing' default applies directly. The 5 ids in scrape_group gur-main share one scrape (gur_common.py scraped()); refresh.py triggers GUR_REFRESH=1 at most once per group per run, never once per collection.",
+  "cadence_source": "https://war-sanctions.gur.gov.ua (checked 2026-12-11): no update-frequency statement found; treated as 'publisher states none'."
+ },
+ "gur-port-visits": {
+  "probe": "none",
+  "scrape_group": "gur-main",
+  "min_days": 7,
+  "min_days_reason": "GUR's war-sanctions site (https://war-sanctions.gur.gov.ua, checked 2026-12-11) states no update-frequency; designations are added as GUR verifies them. There is no cheap edit signal (plain scraped HTML, no API, no last-modified page), so every run must re-scrape and hash the result to learn whether anything changed. Scraping costs GUR's server and CI time, so this group is checked weekly rather than daily; the skill's 'use 7 when the publisher states nothing' default applies directly. The 5 ids in scrape_group gur-main share one scrape (gur_common.py scraped()); refresh.py triggers GUR_REFRESH=1 at most once per group per run, never once per collection.",
+  "cadence_source": "https://war-sanctions.gur.gov.ua (checked 2026-12-11): no update-frequency statement found; treated as 'publisher states none'."
+ },
+ "gur-companies": {
+  "probe": "none",
+  "scrape_group": "gur-main",
+  "min_days": 7,
+  "min_days_reason": "GUR's war-sanctions site (https://war-sanctions.gur.gov.ua, checked 2026-12-11) states no update-frequency; designations are added as GUR verifies them. There is no cheap edit signal (plain scraped HTML, no API, no last-modified page), so every run must re-scrape and hash the result to learn whether anything changed. Scraping costs GUR's server and CI time, so this group is checked weekly rather than daily; the skill's 'use 7 when the publisher states nothing' default applies directly. The 5 ids in scrape_group gur-main share one scrape (gur_common.py scraped()); refresh.py triggers GUR_REFRESH=1 at most once per group per run, never once per collection.",
+  "cadence_source": "https://war-sanctions.gur.gov.ua (checked 2026-12-11): no update-frequency statement found; treated as 'publisher states none'."
+ },
+ "gur-masters": {
+  "probe": "none",
+  "scrape_group": "gur-main",
+  "min_days": 7,
+  "min_days_reason": "GUR's war-sanctions site (https://war-sanctions.gur.gov.ua, checked 2026-12-11) states no update-frequency; designations are added as GUR verifies them. There is no cheap edit signal (plain scraped HTML, no API, no last-modified page), so every run must re-scrape and hash the result to learn whether anything changed. Scraping costs GUR's server and CI time, so this group is checked weekly rather than daily; the skill's 'use 7 when the publisher states nothing' default applies directly. The 5 ids in scrape_group gur-main share one scrape (gur_common.py scraped()); refresh.py triggers GUR_REFRESH=1 at most once per group per run, never once per collection.",
+  "cadence_source": "https://war-sanctions.gur.gov.ua (checked 2026-12-11): no update-frequency statement found; treated as 'publisher states none'."
+ },
+ "gur-rostec": {
+  "probe": "none",
+  "scrape_group": "gur-mic",
+  "min_days": 7,
+  "min_days_reason": "GUR's war-sanctions site (https://war-sanctions.gur.gov.ua, checked 2026-12-11) states no update-frequency; designations are added as GUR verifies them. There is no cheap edit signal (plain scraped HTML, no API, no last-modified page), so every run must re-scrape and hash the result to learn whether anything changed. Scraping costs GUR's server and CI time, so this group is checked weekly rather than daily; the skill's 'use 7 when the publisher states nothing' default applies directly. The 3 ids in scrape_group gur-mic share one scrape (gur_mic_common.py scraped()); refresh.py triggers GUR_REFRESH=1 at most once per group per run, never once per collection.",
+  "cadence_source": "https://war-sanctions.gur.gov.ua (checked 2026-12-11): no update-frequency statement found; treated as 'publisher states none'."
+ },
+ "gur-unmanned-systems": {
+  "probe": "none",
+  "scrape_group": "gur-mic",
+  "min_days": 7,
+  "min_days_reason": "GUR's war-sanctions site (https://war-sanctions.gur.gov.ua, checked 2026-12-11) states no update-frequency; designations are added as GUR verifies them. There is no cheap edit signal (plain scraped HTML, no API, no last-modified page), so every run must re-scrape and hash the result to learn whether anything changed. Scraping costs GUR's server and CI time, so this group is checked weekly rather than daily; the skill's 'use 7 when the publisher states nothing' default applies directly. The 3 ids in scrape_group gur-mic share one scrape (gur_mic_common.py scraped()); refresh.py triggers GUR_REFRESH=1 at most once per group per run, never once per collection.",
+  "cadence_source": "https://war-sanctions.gur.gov.ua (checked 2026-12-11): no update-frequency statement found; treated as 'publisher states none'."
+ },
+ "gur-weapon-components": {
+  "probe": "none",
+  "scrape_group": "gur-mic",
+  "min_days": 7,
+  "min_days_reason": "GUR's war-sanctions site (https://war-sanctions.gur.gov.ua, checked 2026-12-11) states no update-frequency; designations are added as GUR verifies them. There is no cheap edit signal (plain scraped HTML, no API, no last-modified page), so every run must re-scrape and hash the result to learn whether anything changed. Scraping costs GUR's server and CI time, so this group is checked weekly rather than daily; the skill's 'use 7 when the publisher states nothing' default applies directly. The 3 ids in scrape_group gur-mic share one scrape (gur_mic_common.py scraped()); refresh.py triggers GUR_REFRESH=1 at most once per group per run, never once per collection.",
+  "cadence_source": "https://war-sanctions.gur.gov.ua (checked 2026-12-11): no update-frequency statement found; treated as 'publisher states none'."
+ },
+ "bellingcat-ukraine-civilian-harm": {
+  "probe": "none",
+  "min_days": 7,
+  "min_days_reason": "Bellingcat's Ukraine TimeMap (https://ukraine.bellingcat.com/, checked 2026-12-11) is updated as new incidents are documented, with no stated schedule, and the single documented export (bellingcat-embeds.../production/ukr/timemap/api.json) carries no edit-date field to probe cheaply. Weekly matches the skill's default for 'no cadence stated,' and avoids re-downloading a rights-reserved, personal-data-adjacent dataset (AGENTS.md 'Personal data and safety') more often than needed.",
+  "cadence_source": "https://ukraine.bellingcat.com/ (checked 2026-12-11): no update-frequency statement found."
+ },
+ "ofac-sdn-vessels-aircraft": {
+  "probe": "http_header",
+  "probe_url": "https://www.treasury.gov/ofac/downloads/sanctions/1.0/sdn_advanced.xml",
+  "min_days": 1,
+  "min_days_reason": "OFAC states no fixed schedule; the registry's own update_cadence field (set by the collection's builder entry) cites OFAC FAQ 89 (https://ofac.treasury.gov/faqs/89, checked 2026-12-11): 'Database administrators can overwrite any old data in their systems with the latest versions of the list's data files.' Designations are added or removed at any time, this is sanctions-compliance data where freshness matters, and the probe is one HEAD request (near-zero cost), so min_days=1 lets a real change publish the next day it's observed. The row-hash step filters out a Last-Modified bump with no row change.",
+  "cadence_source": "tools/sources.d/shadow-fleet-sanctions.json update_cadence field; https://ofac.treasury.gov/faqs/89 (checked 2026-12-11)."
+ },
+ "uk-sanctions-list": {
+  "probe": "http_header",
+  "probe_url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+  "min_days": 1,
+  "min_days_reason": "No fixed schedule is stated; the list is amended as designations are added, varied or revoked, and each row carries its own 'Last Updated' date (registry update_cadence field, citing https://www.gov.uk/guidance/format-guide-for-the-uk-sanctions-list, checked 2026-12-11). Same reasoning as ofac-sdn-vessels-aircraft: sanctions data, cheap HEAD probe, min_days=1, row hash catches noise.",
+  "cadence_source": "tools/sources.d/shadow-fleet-sanctions.json update_cadence field; https://www.gov.uk/guidance/format-guide-for-the-uk-sanctions-list (checked 2026-12-11)."
+ },
+ "cir-sudan-witness": {
+  "probe": "arcgis_edit_date",
+  "probe_url": "https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/SUW_Incidents/FeatureServer/0",
+  "min_days": 1,
+  "min_days_reason": "This is the one source in the catalog with a per-edit signal (editingInfo.dataLastEditDate on the FeatureServer layer's ?f=json, verified live 2026-12-11: edit tracking is on). CIR/Sudan Witness states no fixed schedule (https://sudanwitness.info-res.org/datasets, checked 2026-12-11). Because the probe is a single free, precise request, min_days=1 lets the mirror follow real edits closely without over-polling: the probe runs daily, not the heavier extract, which only runs when the probe actually moved.",
+  "cadence_source": "https://sudanwitness.info-res.org/datasets (checked 2026-12-11): no update-frequency statement found."
+ },
+ "ukraine-air-raid-alerts": {
+  "probe": "github_commit",
+  "probe_url": "https://api.github.com/repos/Vadimkin/ukrainian-air-raid-sirens-dataset/commits?path=datasets/official_data_en.csv&per_page=1",
+  "min_days": 1,
+  "min_days_reason": "The producer's repository (https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset, checked 2026-12-11) states no explicit cadence, but the dataset is a daily alert-history CSV and the task brief confirms it is refreshed daily. The GitHub commits API scoped to this one file path is a cheap probe (one small API call, no auth needed at this request rate); min_days=1 matches a daily source.",
+  "cadence_source": "https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset (checked 2026-12-11): no explicit cadence statement found; the dataset itself is described as daily alert-history data."
+ },
+ "crowd-counting-consortium": {
+  "probe": "dataverse_version",
+  "probe_url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/RI9JFU",
+  "min_days": 7,
+  "min_days_reason": "CCC's own Dataverse page (https://dataverse.harvard.edu/dataverse/crowdcountingconsortium, checked 2026-12-11) describes CCC as compiling and releasing counts on a weekly basis. min_days=7 matches that stated cadence.",
+  "cadence_source": "https://dataverse.harvard.edu/dataverse/crowdcountingconsortium (checked 2026-12-11)."
+ },
+ "ucdp-ged": {
+  "probe": "page_pattern",
+  "probe_url": "https://ucdp.uu.se/downloads/",
+  "probe_pattern": "ged/(ged\\d+-csv\\.zip)",
+  "min_days": 180,
+  "min_days_reason": "UCDP's downloads page (checked 2026-12-11) states no cadence for GED itself on the page (only Candidate's page text says 'monthly'); GED is UCDP's annual full-release dataset per docs/HANDOFF.md 'Refresh cadence' ('UCDP Candidate is monthly ... GED ... annual'), which is institutional knowledge about UCDP's release practice rather than a sentence on this page -- flagged here for a maintainer to confirm against the next actual GED release. 180 days (~6 months) is a floor safely under an annual cadence, so a new release is never missed by more than the probe interval, while guarding against a page edit that is not a true new release.",
+  "cadence_source": "https://ucdp.uu.se/downloads/ (checked 2026-12-11): no cadence stated for GED on the page itself; docs/HANDOFF.md 'Refresh cadence' records GED as annual."
+ },
+ "ucdp-candidate": {
+  "probe": "page_pattern",
+  "probe_url": "https://ucdp.uu.se/downloads/",
+  "probe_pattern": "candidateged/(GEDEvent_v[\\d_]+\\.csv)",
+  "min_days": 21,
+  "min_days_reason": "UCDP's downloads page states explicitly (checked 2026-12-11): 'Monthly release cycle' with 'not more than a month's lag globally.' Candidate is the most time-sensitive collection in this catalog (task brief). 21 days is a floor safely under 30 so a monthly release is never missed by more than about a week, while still guarding against a page edit that is not a new release.",
+  "cadence_source": "https://ucdp.uu.se/downloads/ (checked 2026-12-11): states a monthly release cycle for Candidate."
+ },
+ "ucdp-violent-political-protest": {
+  "probe": "page_pattern",
+  "probe_url": "https://ucdp.uu.se/downloads/",
+  "probe_pattern": "vpp/(GEDEvent_v[\\d_.]+\\.csv)",
+  "min_days": 180,
+  "min_days_reason": "UCDP's downloads page states no cadence for VPP on the page itself (checked 2026-12-11); docs/HANDOFF.md 'Refresh cadence' records UCDP VPP as annual alongside GED. Same reasoning as ucdp-ged: 180 days is a floor under an annual cadence.",
+  "cadence_source": "https://ucdp.uu.se/downloads/ (checked 2026-12-11): no cadence stated for VPP on the page itself; docs/HANDOFF.md 'Refresh cadence' records UCDP datasets other than Candidate as annual."
+ },
+ "gdelt-conflict-events": {
+  "probe": "text_probe",
+  "probe_url": "https://data.gdeltproject.org/gdeltv2/lastupdate.txt",
+  "min_days": 1,
+  "min_days_reason": "GDELT's Events table updates every 15 minutes (https://www.gdeltproject.org/data.html, checked 2026-12-11), far more often than this catalog should rebuild the slice: gating, row-hashing and thumbnailing every 15 minutes buys nothing and costs CI time for no benefit. tools/build_all.sh already treats a cold build of this specific slice as cheap (about 255 MB in transit, a 42-minute cold build, a 60-second warm rebuild -- it is explicitly listed as NOT heavy, unlike the full gdelt-events archive). min_days=1 matches a once-daily rebuild of the slice.",
+  "cadence_source": "https://www.gdeltproject.org/data.html (checked 2026-12-11): states a 15-minute update cycle for the underlying feed."
+ },
+ "unosat-gaza-damage": {
+  "probe": "portolan_collection",
+  "probe_url": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+  "min_days": 1,
+  "min_days_reason": "The probe reads the upstream Portolan catalog's own `updated` field -- the cheapest, most reliable signal in this whole catalog: one small GET of metadata someone else already maintains, no scrape, no page regex. UNOSAT's HDX organization page (https://data.humdata.org/organization/unosat, checked 2026-12-11) states no fixed schedule for the combined damage-sites layer. Since the probe is nearly free, min_days=1 lets the slice follow the upstream catalog closely.",
+  "cadence_source": "https://data.humdata.org/organization/unosat (checked 2026-12-11): no update-frequency statement found."
+ },
+ "unosat-ukraine-damage": {
+  "probe": "portolan_collection",
+  "probe_url": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+  "min_days": 1,
+  "min_days_reason": "Same upstream collection and reasoning as unosat-gaza-damage.",
+  "cadence_source": "https://data.humdata.org/organization/unosat (checked 2026-12-11): no update-frequency statement found."
+ },
+ "unosat-syria-damage": {
+  "probe": "portolan_collection",
+  "probe_url": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+  "min_days": 1,
+  "min_days_reason": "Same upstream collection and reasoning as unosat-gaza-damage.",
+  "cadence_source": "https://data.humdata.org/organization/unosat (checked 2026-12-11): no update-frequency statement found."
+ },
+ "unosat-sudan-damage": {
+  "probe": "portolan_collection",
+  "probe_url": "https://data.source.coop/portolan-mirrors/unosat/complex-emergencies/ce20230415sdn/ce20230415sdn-other-polygons/collection.json",
+  "min_days": 1,
+  "min_days_reason": "Reads a different upstream collection than the other 3 UNOSAT slices (Sudan is a standalone complex-emergency layer, not part of the combined damage-sites feed), but the same reasoning applies: cheap, reliable probe, min_days=1.",
+  "cadence_source": "https://data.humdata.org/organization/unosat (checked 2026-12-11): no update-frequency statement found."
+ },
+ "firms-conflict-fires": {
+  "probe": "portolan_collection",
+  "probe_url": "https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json",
+  "min_days": 1,
+  "min_days_reason": "firms-catalog's detections update hourly upstream (per the automated-catalog-updates skill's own firms-catalog reference). This slice reads that catalog's `updated` field, the cheapest probe available. min_days=1 because fire signals are time-sensitive and reported near-real-time, matching AGENTS.md's 'signals' group purpose, and the probe cost is negligible.",
+  "cadence_source": "firms-catalog detections/collection.json `updated`, read live; firms-catalog's own docs/refresh.md documents its hourly job."
+ },
+ "all-conflict-events": {
+  "probe": "derived",
+  "depends_on": [
+   "ucdp-ged",
+   "ucdp-candidate",
+   "gdelt-conflict-events",
+   "crowd-counting-consortium"
+  ],
+  "min_days": 1,
+  "min_days_reason": "No source of its own (AGENTS.md: this catalog's featured entry point, merged from 4 collections already in this catalog). It must rebuild whenever any of those 4 gets a new version. min_days=1 is a floor only, in case two inputs update on the same day; the real gate is the dependency check, which compares each input's `updated` against this collection's own `derived_at`.",
+  "cadence_source": "Derived from 4 inputs already in this catalog; see each input's own cadence_source entry in this file."
+ },
+ "sanctioned-vessels": {
+  "probe": "derived",
+  "depends_on": [
+   "gur-vessels",
+   "gur-port-visits",
+   "ofac-sdn-vessels-aircraft",
+   "uk-sanctions-list"
+  ],
+  "min_days": 1,
+  "status": "not_built",
+  "min_days_reason": "No source of its own; a cross-list vessel crosswalk by IMO over the 4 inputs named in the registry's sanctioned-vessels entry (`inputs`). Documents the dependency now, per the task brief, even though `built: false` in tools/sources.d/shadow-fleet-sanctions.json -- there is no tools/collections/build_sanctioned-vessels.py yet. refresh.py reads this entry, sees there is no builder and no catalog/.../sanctioned-vessels/collection.json, and reports 'not built yet; skipping' rather than failing. Pick up this entry once a builder exists; the same min_days=1 reasoning as all-conflict-events applies then.",
+  "cadence_source": "Derived from 4 inputs already in this catalog; see each input's own cadence_source entry in this file."
+ }
+}

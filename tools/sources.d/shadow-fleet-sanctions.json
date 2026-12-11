@@ -289,15 +289,43 @@
   {
    "id": "sanctioned-vessels",
    "group": "shadow-fleet-sanctions",
-   "built": false,
+   "built": true,
    "tier": 3,
    "mode": "mirror",
-   "geometry": "point",
+   "geometry": "multipoint",
    "source_name": "Sanctioned vessels crosswalk (GUR, OFAC, UK) by IMO",
-   "source_page": "",
+   "source_page": "https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/collections/build_sanctioned-vessels.py",
    "license": "other",
    "license_class": "rights-reserved",
-   "providers": [],
+   "license_url": "https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/sanctioned-vessels/README.md#licences-of-the-three-inputs",
+   "license_title": "Mixed licences of the three inputs: GUR rights-reserved, OFAC and the UK Sanctions List open (see this collection's README)",
+   "license_note": "AGENTS.md 'Licenses: prominent, not structural' makes a derived collection carry the most restrictive class of its inputs. GUR's War & Sanctions portal (gur-vessels, gur-port-visits) grants no licence (rights-reserved); OFAC's SDN list (ofac-sdn-vessels-aircraft) is a US Government work and the UK Sanctions List (uk-sanctions-list) is OGL v3.0 (both open). tools/derived_common.py check_license_class(), called from the builder, computes rights-reserved from the registry and would raise if this entry disagreed. Recomputed at each rebuild, not fixed to 1 extraction date.",
+   "providers": [
+    {
+     "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+     "url": "https://war-sanctions.gur.gov.ua",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    },
+    {
+     "name": "U.S. Department of the Treasury, Office of Foreign Assets Control",
+     "url": "https://ofac.treasury.gov/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    },
+    {
+     "name": "UK Foreign, Commonwealth & Development Office",
+     "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
    "source_assets": [],
    "derived": true,
    "verified": "2026-12-11",
@@ -307,7 +335,12 @@
     "ofac-sdn-vessels-aircraft",
     "uk-sanctions-list"
    ],
-   "join_key_note": "imo is present and populated in all three inputs. GUR vessel rows carry an 'imo' column per the v0.1 schema (docs/research/shadow-fleet-sanctions.md). OFAC's Advanced XML carries it as IDRegDocTypeID 1626 ('Vessel Registration Identification'), text formatted 'IMO <7 digits>'; strip the 'IMO ' prefix before joining. The UK Sanctions List carries it as its own 'IMO number' field, a bare 7-digit number. Could not verify what share of rows in each source lack an IMO number from a listing page alone; this needs a count at build time against the full downloaded data, not a documentation page."
+   "release": "Merged at build time from each input's current release; see collection.json input_versions and derived_at for exactly which release of each",
+   "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua; U.S. Department of the Treasury, Office of Foreign Assets Control (OFAC), Specially Designated Nationals and Blocked Persons (SDN) List; UK Foreign, Commonwealth & Development Office (FCDO), UK Sanctions List. This catalog built the crosswalk by IMO; it did not produce any of the three underlying lists.",
+   "citation": "Cite the input list(s) a row's named_by_gur/named_by_ofac/named_by_uk columns name, not this collection: GUR War & Sanctions portal (shadow-fleet-sanctions/gur-vessels in this catalog), OFAC SDN List (shadow-fleet-sanctions/ofac-sdn-vessels-aircraft), UK Sanctions List (shadow-fleet-sanctions/uk-sanctions-list).",
+   "changes_note": "This collection is not a format conversion of one producer's file. It is this catalog's own IMO crosswalk of 3 already-built sanctions/designation lists (gur-vessels, ofac-sdn-vessels-aircraft, uk-sanctions-list), one row per distinct vessel identity, with a named_by_<list> boolean per list and a list_count. gur-port-visits is a 4th declared input used only as the origin of gur-vessels' own derived MultiPoint geometry (ports visited), not as a 4th sanctions list. No row's own fields are reinterpreted beyond IMO cleaning (tools/collections/sanctions_common.clean_imo) and the coalesce precedence documented in the collection's own README/AGENTS.md.",
+   "notes": "See tools/collections/build_sanctioned-vessels.py and the collection's own README/AGENTS.md for row counts, the per-list and per-combination breakdown, and the join recipe; every number there is recomputed at each rebuild.",
+   "join_key_note": "imo is present and populated in all three list inputs, confirmed at build time against the full published files (not estimated from a listing page). gur-vessels: 1,484 of 1,488 rows have a 7-digit imo (4 rows carry a scrape artifact such as 'Updated:' or a non-IMO registry number like 'RS 130280' and are treated as having no IMO). ofac-sdn-vessels-aircraft: 1,551 of 1,564 vessel-subtype rows (aircraft rows are excluded entirely; they have no IMO and are not vessels). uk-sanctions-list: 693 of 694 rows. No duplicate IMO was found within any single source. IMO values were already cleaned to bare 7-digit strings by each input's own builder (sanctions_common.clean_imo for OFAC and the UK list); gur-vessels' own imo is cleaned again here with the same ^[0-9]{7}$ check because GUR's own field carries a few scrape artifacts no earlier builder filtered."
   },
   {
    "id": "gur-aircraft",

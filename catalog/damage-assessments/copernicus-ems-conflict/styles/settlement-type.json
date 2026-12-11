@@ -1,0 +1,248 @@
+{
+  "version": 8,
+  "name": "Structure type",
+  "metadata": {
+    "portolan:collection": "damage-assessments/copernicus-ems-conflict"
+  },
+  "sources": {
+    "copernicus-ems-conflict": {
+      "type": "vector",
+      "url": "pmtiles://../copernicus-ems-conflict.pmtiles",
+      "attribution": "Copernicus Emergency Management Service (© European Union), activations EMSR071, EMSR103, EMSR341"
+    }
+  },
+  "layers": [
+    {
+      "id": "settlement-type",
+      "type": "fill",
+      "source": "copernicus-ems-conflict",
+      "source-layer": "copernicus-ems-conflict",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "settlement_type"
+          ],
+          "Residential",
+          "#fee0d2",
+          "Agriculture",
+          "#f7c3b8",
+          "12-Non-residential Buildings",
+          "#efa79e",
+          "11-Residential Buildings",
+          "#e88a84",
+          "Industrial",
+          "#e16e6b",
+          "0",
+          "#da5151",
+          "Null",
+          "#d23537",
+          "Educational",
+          "#cb181d",
+          "Institutional",
+          "#bd151b",
+          "Medical",
+          "#ae1118",
+          "Religious",
+          "#a00e16",
+          "Transportation",
+          "#920a14",
+          "Stadium",
+          "#840712",
+          "Not Classified",
+          "#75030f",
+          "Recreational",
+          "#67000d",
+          "#969696"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "settlement-type-outline",
+      "type": "line",
+      "source": "copernicus-ems-conflict",
+      "source-layer": "copernicus-ems-conflict",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "settlement_type"
+          ],
+          "Residential",
+          "#fee0d2",
+          "Agriculture",
+          "#f7c3b8",
+          "12-Non-residential Buildings",
+          "#efa79e",
+          "11-Residential Buildings",
+          "#e88a84",
+          "Industrial",
+          "#e16e6b",
+          "0",
+          "#da5151",
+          "Null",
+          "#d23537",
+          "Educational",
+          "#cb181d",
+          "Institutional",
+          "#bd151b",
+          "Medical",
+          "#ae1118",
+          "Religious",
+          "#a00e16",
+          "Transportation",
+          "#920a14",
+          "Stadium",
+          "#840712",
+          "Not Classified",
+          "#75030f",
+          "Recreational",
+          "#67000d",
+          "#969696"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "settlement-type-dot",
+      "type": "circle",
+      "source": "copernicus-ems-conflict",
+      "source-layer": "copernicus-ems-conflict",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "settlement_type"
+          ],
+          "Residential",
+          "#fee0d2",
+          "Agriculture",
+          "#f7c3b8",
+          "12-Non-residential Buildings",
+          "#efa79e",
+          "11-Residential Buildings",
+          "#e88a84",
+          "Industrial",
+          "#e16e6b",
+          "0",
+          "#da5151",
+          "Null",
+          "#d23537",
+          "Educational",
+          "#cb181d",
+          "Institutional",
+          "#bd151b",
+          "Medical",
+          "#ae1118",
+          "Religious",
+          "#a00e16",
+          "Transportation",
+          "#920a14",
+          "Stadium",
+          "#840712",
+          "Not Classified",
+          "#75030f",
+          "Recreational",
+          "#67000d",
+          "#969696"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "settlement_type"
+          ],
+          "Residential",
+          "rgba(20,20,20,0.6)",
+          "Agriculture",
+          "rgba(20,20,20,0.6)",
+          "12-Non-residential Buildings",
+          "rgba(20,20,20,0.6)",
+          "11-Residential Buildings",
+          "rgba(20,20,20,0.6)",
+          "Industrial",
+          "rgba(20,20,20,0.6)",
+          "0",
+          "rgba(20,20,20,0.6)",
+          "Null",
+          "rgba(255,255,255,0.85)",
+          "Educational",
+          "rgba(255,255,255,0.85)",
+          "Institutional",
+          "rgba(255,255,255,0.85)",
+          "Medical",
+          "rgba(255,255,255,0.85)",
+          "Religious",
+          "rgba(255,255,255,0.85)",
+          "Transportation",
+          "rgba(255,255,255,0.85)",
+          "Stadium",
+          "rgba(255,255,255,0.85)",
+          "Not Classified",
+          "rgba(255,255,255,0.85)",
+          "Recreational",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Point"
+      ]
+    }
+  ]
+}

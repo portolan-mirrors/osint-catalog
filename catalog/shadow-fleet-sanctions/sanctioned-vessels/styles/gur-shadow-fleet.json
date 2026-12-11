@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Vessels in GUR's separate shadow-fleet listing",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/sanctioned-vessels"
+  },
+  "sources": {
+    "sanctioned-vessels": {
+      "type": "vector",
+      "url": "pmtiles://../sanctioned-vessels.pmtiles",
+      "attribution": "Defence Intelligence of Ukraine (GUR); US OFAC; UK FCDO"
+    }
+  },
+  "layers": [
+    {
+      "id": "gur-shadow-fleet",
+      "type": "circle",
+      "source": "sanctioned-vessels",
+      "source-layer": "sanctioned-vessels",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "gur_shadow_fleet"
+          ],
+          true,
+          "#de2d26",
+          false,
+          "#ccece6",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "gur_shadow_fleet"
+          ],
+          true,
+          "rgba(255,255,255,0.85)",
+          false,
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

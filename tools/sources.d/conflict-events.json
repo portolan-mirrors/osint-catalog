@@ -215,7 +215,7 @@
   {
    "id": "views-forecasts",
    "group": "conflict-events",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "mirror",
    "geometry": "polygon",
@@ -242,7 +242,12 @@
     }
    ],
    "license_note": "Confirmed 2026-12-11 on https://viewsforecasting.org/data/, exact text: 'Dataset: fatalities003_2026_10_t01 License: CC by-SA 4.0 (Share-Alike) For uses beyond what the license above permits, please contact info@viewsforecasting.org.' No separate citation string found on this page; check the API User Guide or codebook before publishing.",
-   "notes": "The page's current listed dataset is 'fatalities003_2026_10_t01', described as 'Download our latest conflict forecasts spanning Nov 2026–Oct 2029, based on input data up to Oct 2026' — this matches the registered asset's filename exactly (fatalities003_2026_10_t01_pgm.csv), confirmed current as of 2026-12-11. The file itself resolves (200, 13,576,163 bytes, last-modified 2026-11-27).",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "license_title": "CC BY-SA 4.0",
+   "attribution": "Source: VIEWS (Violence & Impacts Early-Warning System), Uppsala University Department of Peace and Conflict Research / PRIO, viewsforecasting.org. Model: fatalities003.",
+   "citation": "VIEWS (Violence & Impacts Early-Warning System), fatalities003 forecast, run fatalities003_2026_10_t01, viewsforecasting.org/data/ (no separate citation string is published on the data page itself; for uses beyond the stated CC BY-SA 4.0 terms VIEWS asks a user to contact info@viewsforecasting.org, exact text confirmed 2026-12-11).",
+   "release": "fatalities003_2026_10_t01 (forecast window 2026-11 to 2029-10)",
+   "notes": "The page's current listed dataset is 'fatalities003_2026_10_t01', described as 'Download our latest conflict forecasts spanning Nov 2026–Oct 2029, based on input data up to Oct 2026' — this matches the registered asset's filename exactly (fatalities003_2026_10_t01_pgm.csv), confirmed current as of 2026-12-11. The file itself resolves (200, 13,576,163 bytes, last-modified 2026-11-27). Column definitions for main_mean, main_mean_ln and main_dich were not found on the data page itself; fetched instead from VIEWS' own machine-readable codebook for this exact run, https://api.viewsforecasting.org/fatalities003_2026_10_t01/codebook (200, application/json, fetched 2026-12-11) — quoted verbatim in tools/collections/build_views-forecasts.py COLUMNS. Built 2026-12-11: 471,960 rows (13,110 PRIO-GRID cells x 36 forecast months, 2026-11-01 to 2029-10-01), joined to this catalog's own conflict-events/priogrid-cells on pg_id=gid with a 13,110/13,110 (100%) join rate (every distinct cell id in this run matched a priogrid-cells gid; verified by the builder's own query at build time, not assumed).",
    "verified": "2026-12-11",
    "join_role": "joined to priogrid-cells on priogrid_gid"
   }

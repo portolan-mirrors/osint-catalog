@@ -1,0 +1,309 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "damage-assessments/copernicus-ems-conflict",
+  "title": "Copernicus EMS damage grading: conflict activations",
+  "description": "License: [Copernicus EMS Terms and Conditions](https://mapping.emergency.copernicus.eu/terms-and-conditions/).\n\nBuilding/structure-level damage grading from Copernicus Emergency Management Service Rapid Mapping, for the 3 conflict-related activations that published a GRADING product (of 15 EMSR activations this catalog identified as conflict-related; see AGENTS.md for the exact filter and why the other 11 are not mirrored here): EMSR071 (Bangui, Central African Republic, 2013/14), EMSR103 (Gaza Strip, 2014) and EMSR341 (Rann and El Beid, Nigeria, 2017/19). 46,160 rows total. Positions and damage grades are the producer's own satellite-imagery analysis, not verified by this catalog.",
+  "license": "other",
+  "keywords": [
+    "damage assessment",
+    "satellite imagery",
+    "Copernicus",
+    "EMS",
+    "rapid mapping",
+    "building damage",
+    "conflict",
+    "humanitarian",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Copernicus Emergency Management Service, European Union",
+      "url": "https://emergency.copernicus.eu/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Copernicus Emergency Management Service (© European Union), activations EMSR071, EMSR103, EMSR341",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          14.462692,
+          4.36826,
+          34.548533,
+          31.581566
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2014-02-18T00:00:00Z",
+          "2014-10-03T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T22:42:10Z",
+  "assets": {
+    "data": {
+      "href": "./copernicus-ems-conflict.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Copernicus EMS conflict damage grading (46,160 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3598416,
+      "file:checksum": "12203a84769f81f69c67464025819a325dd868c932b0a28a6f8a8183cae8fde83bea",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 46,160 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 46160
+    },
+    "pmtiles": {
+      "href": "./copernicus-ems-conflict.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Copernicus EMS conflict damage grading, vector tiles (z0-12)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1107559,
+      "file:checksum": "1220af4b83684d6e36bad52aae46cb4cb6131367d8e5e0ef29082fe59c52b9a04eb8",
+      "pmtiles:layers": [
+        "copernicus-ems-conflict"
+      ]
+    },
+    "style-damage-class": {
+      "href": "./styles/damage-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Damage class",
+      "description": "Colour by `damage_class`: destroyed (darkest red), damaged, no visible damage. Gray marks a structure the producer did not individually assess (`Null`/`Not Analysed`, carried as NULL here). The default: this is the one column every reader of a damage-assessment collection wants first.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3039,
+      "file:checksum": "1220616a2050e1aeac35a22b15f24029f740285505bb21aebdd0e5608adbc227c4b2"
+    },
+    "style-activation": {
+      "href": "./styles/activation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Activation",
+      "description": "Colour by `activation_code`: which Copernicus EMS activation (EMSR071, EMSR103 or EMSR341) this row came from.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3031,
+      "file:checksum": "12200cd5ec56bd5b97df42cde7c816853cf6683ccb2d260828f8d3b80857dc0ea92a"
+    },
+    "style-aoi": {
+      "href": "./styles/aoi.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Area of interest",
+      "description": "Colour by `aoi_name`: separates EMSR341's 2 AOIs (El Beid and Rann) and shows each activation's own mapped extent.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3163,
+      "file:checksum": "1220fa52a551e935282462c0a200f6ab070ec9b29919b613e6e15df8a23f49cde562"
+    },
+    "style-settlement-type": {
+      "href": "./styles/settlement-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Structure type",
+      "description": "Colour by `settlement_type`: the producer's own structure classification (residential, non-residential, and finer classes where EMSR071/103 give one). Gray where NULL.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 5510,
+      "file:checksum": "12205160ae4281b7f9afaba32fd6bcdf275d03e50a4d6c917b1b7cc8f9f05dc3423c"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1067145,
+      "file:checksum": "1220cab5396d9c9632402053d22990764015987758ae487ad9b555cfbf596e9b9210"
+    },
+    "activations_api": {
+      "href": "https://mapping.emergency.copernicus.eu/activations/api/activations/",
+      "type": "application/json",
+      "title": "Copernicus EMS activations API (used to find every conflict-related EMSR activation and its products)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "Copernicus EMS activations API (used to find every conflict-related EMSR activation and its products). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Damage assessments"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/copernicus-ems-conflict/collection.json",
+      "type": "application/json",
+      "title": "Copernicus EMS damage grading: conflict activations"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/copernicus-ems-conflict.png",
+      "type": "image/png",
+      "title": "Copernicus EMS damage grading: conflict activations icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://rapidmapping.emergency.copernicus.eu/",
+      "type": "text/html",
+      "title": "Copernicus EMS rapid mapping, conflict activations (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://mapping.emergency.copernicus.eu/terms-and-conditions/",
+      "type": "text/html",
+      "title": "Copernicus EMS Terms and Conditions"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./copernicus-ems-conflict.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Copernicus EMS conflict damage grading, vector tiles (z0-12)",
+      "pmtiles:layers": [
+        "copernicus-ems-conflict"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/copernicus-ems-conflict/collection.json",
+      "type": "text/html",
+      "title": "Copernicus EMS damage grading: conflict activations in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 46160,
+  "table:columns": [
+    {
+      "name": "activation_code",
+      "type": "varchar",
+      "description": "Copernicus EMS's own activation code (`EMSRnnn`, Rapid Mapping). Join target for the producer's own activation page, https://mapping.emergency.copernicus.eu/activations/<code>/."
+    },
+    {
+      "name": "activation_name",
+      "type": "varchar",
+      "description": "Copernicus EMS's own name for the activation, from the activations API's `name` field."
+    },
+    {
+      "name": "aoi_name",
+      "type": "varchar",
+      "description": "The area of interest within the activation that this row's product covers, from the product's own file name (an activation can cover more than one AOI, for example EMSR341's El Beid and Rann)."
+    },
+    {
+      "name": "product_code",
+      "type": "varchar",
+      "description": "The specific GRADING product this row came from, from the product's own file name: a 2-digit monitoring round for EMSR103 (`DETAIL01`-`DETAIL18`, 17 of 18 rounds; `DETAIL06` had no grading content), or the single product EMSR071 and EMSR341 each published."
+    },
+    {
+      "name": "iso3",
+      "type": "varchar",
+      "description": "This catalog's own ISO 3166-1 alpha-3 assignment for the activation's country, from the activations API's own `countries` field where it names one (`CAF` for EMSR071, `NGA` for EMSR341). The API lists no country for EMSR103 (confirmed: its `countries` field is an empty list); `PSE` is this catalog's own assignment for the Gaza Strip, not read from the producer."
+    },
+    {
+      "name": "event_date",
+      "type": "date",
+      "description": "The satellite image's own extraction date (`ext_date` in the source shapefile, schema A only: EMSR071 and EMSR103). NULL where the source has no date field at all (schema B: EMSR341's `built_up_a`/`built_up_p` layers carry no date column), or where schema A's own `ext_date` is itself NULL for that row. Never backfilled from the activation's own (month-level) `activationTime`, which would overstate this column's precision."
+    },
+    {
+      "name": "source_damage_label",
+      "type": "varchar",
+      "description": "The producer's own damage-grade text for this structure, carried exactly as published: one of `Totally Affected`, `Highly Affected`, `Moderately Affected`, `Possibly Affected`, `Not Affected`, `Null` (schema A), or `Destroyed`, `Damaged`, `Possibly damaged`, `No visible damage`, `Not Analysed` (schema B). See `source_damage_field` for which producer column each row's value came from."
+    },
+    {
+      "name": "source_damage_field",
+      "type": "varchar",
+      "description": "The producer's own attribute field name `source_damage_label` was read from: `grading` (EMSR071, EMSR103) or `damage_gra` (EMSR341)."
+    },
+    {
+      "name": "damage_class",
+      "type": "varchar",
+      "description": "Derived. This catalog's own 3-tier normalization of `source_damage_label` across both producer vocabularies: `destroyed`, `damaged` (folds the producer's own Highly/Moderately/Possibly-Affected and Damaged/Possibly-damaged tiers together) or `no_damage`. NULL where the producer's own value means “not individually assessed” (`Null`, `Not Analysed`), not “no damage”. The exact mapping is in `DAMAGE_CLASS_MAP` in tools/collections/build_copernicus-ems-conflict.py."
+    },
+    {
+      "name": "settlement_type",
+      "type": "varchar",
+      "description": "The producer's own structure-type label where the product carries one: `settl_type` (schema A, e.g. Residential, Industrial, Educational) or `obj_type` (schema B, e.g. Residential Buildings, Non-residential Buildings). NULL where absent."
+    },
+    {
+      "name": "source_url",
+      "type": "varchar",
+      "description": "The Copernicus EMS activation page this row's product came from."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "The structure's footprint or point as the producer mapped it, in CRS84 (longitude, latitude). MultiPolygon for EMSR071, EMSR103 and EMSR341's El Beid AOI; Point for EMSR341's Rann AOI (the producer's own choice, not altered here). Reprojected from each shapefile's own UTM zone where the source was not already geographic; never geocoded or repositioned."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:source_release": "EMSR071 (2013/14), EMSR103 (2014), EMSR341 (2017/19); all 3 activations are closed",
+  "processing_notes": "How 'conflict-related' was decided, exactly, and how this builder combined per-activation files into one table: see the module docstring in tools/collections/build_copernicus-ems-conflict.py and AGENTS.md. In short: filtered the Copernicus EMS activations API (https://mapping.emergency.copernicus.eu/activations/api/activations/) to category 'Humanitarian Crisis' plus EMSR103 (category 'Other', activation text names 'the armed conflict in the Gaza strip' directly), EMSR-prefixed only; of the 14 that resulted (EMSR038 has 0 products), only 3 published a GRADING-type product. Downloaded each activation's DETAIL GRADING product zip (OVERVIEW and REFERENCE/DELINEATION products excluded), extracted the settlements_poly_grading or built_up_a/built_up_p shapefile, reprojected to CRS84, tagged with activation_code/aoi_name/product_code, normalized the producer's own damage label to damage_class, and concatenated. 20 product files contributed rows (1 of EMSR103's 21 numbered rounds, DETAIL06, carried no grading layer and is excluded). gpio check: Spatial Order Analysis: | ℹ️  Spatial ordering not judged: this file has 3 row groups. gpio checks spatial order from row-group statistics only from 8 row groups; a conformance validator such as rashid judges smaller files by their rows. Smaller row groups (--row-group-size, 2,048 minimum) would let gpio judge it | Row groups: 3 | A typical query reads 65% of the bytes (efficiency 0.55, area sum 1.00) | Spec Validation: | ✓ 40 checks passed",
+  "osint:mode": "mirror"
+}

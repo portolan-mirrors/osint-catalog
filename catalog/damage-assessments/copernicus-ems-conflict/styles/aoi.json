@@ -1,0 +1,160 @@
+{
+  "version": 8,
+  "name": "Area of interest",
+  "metadata": {
+    "portolan:collection": "damage-assessments/copernicus-ems-conflict"
+  },
+  "sources": {
+    "copernicus-ems-conflict": {
+      "type": "vector",
+      "url": "pmtiles://../copernicus-ems-conflict.pmtiles",
+      "attribution": "Copernicus Emergency Management Service (© European Union), activations EMSR071, EMSR103, EMSR341"
+    }
+  },
+  "layers": [
+    {
+      "id": "aoi",
+      "type": "fill",
+      "source": "copernicus-ems-conflict",
+      "source-layer": "copernicus-ems-conflict",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "aoi_name"
+          ],
+          "Bangui",
+          "#67000d",
+          "Gaza Strip",
+          "#aa1018",
+          "Rann",
+          "#dc5b59",
+          "El Beid",
+          "#fee0d2",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "aoi-outline",
+      "type": "line",
+      "source": "copernicus-ems-conflict",
+      "source-layer": "copernicus-ems-conflict",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "aoi_name"
+          ],
+          "Bangui",
+          "#67000d",
+          "Gaza Strip",
+          "#aa1018",
+          "Rann",
+          "#dc5b59",
+          "El Beid",
+          "#fee0d2",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "aoi-dot",
+      "type": "circle",
+      "source": "copernicus-ems-conflict",
+      "source-layer": "copernicus-ems-conflict",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "aoi_name"
+          ],
+          "Bangui",
+          "#67000d",
+          "Gaza Strip",
+          "#aa1018",
+          "Rann",
+          "#dc5b59",
+          "El Beid",
+          "#fee0d2",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "aoi_name"
+          ],
+          "Bangui",
+          "rgba(255,255,255,0.85)",
+          "Gaza Strip",
+          "rgba(255,255,255,0.85)",
+          "Rann",
+          "rgba(20,20,20,0.6)",
+          "El Beid",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Point"
+      ]
+    }
+  ]
+}

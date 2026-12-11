@@ -1,0 +1,107 @@
+{
+  "version": 8,
+  "name": "Vessels by type",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/sanctioned-vessels"
+  },
+  "sources": {
+    "sanctioned-vessels": {
+      "type": "vector",
+      "url": "pmtiles://../sanctioned-vessels.pmtiles",
+      "attribution": "Defence Intelligence of Ukraine (GUR); US OFAC; UK FCDO"
+    }
+  },
+  "layers": [
+    {
+      "id": "vessel-type",
+      "type": "circle",
+      "source": "sanctioned-vessels",
+      "source-layer": "sanctioned-vessels",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "vessel_type"
+          ],
+          "Crude Oil Tanker",
+          "#ccece6",
+          "General cargo ship",
+          "#9cd0cc",
+          "Chemical/Oil Products Tanker",
+          "#6bb5b2",
+          "Oil Products Tanker",
+          "#3b9998",
+          "Fishing Vessel",
+          "#1e817b",
+          "LPG Tanker",
+          "#146d5b",
+          "Bulk Carrier",
+          "#0a583b",
+          "General Cargo",
+          "#00441b",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "vessel_type"
+          ],
+          "Crude Oil Tanker",
+          "rgba(20,20,20,0.6)",
+          "General cargo ship",
+          "rgba(20,20,20,0.6)",
+          "Chemical/Oil Products Tanker",
+          "rgba(20,20,20,0.6)",
+          "Oil Products Tanker",
+          "rgba(20,20,20,0.6)",
+          "Fishing Vessel",
+          "rgba(255,255,255,0.85)",
+          "LPG Tanker",
+          "rgba(255,255,255,0.85)",
+          "Bulk Carrier",
+          "rgba(255,255,255,0.85)",
+          "General Cargo",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

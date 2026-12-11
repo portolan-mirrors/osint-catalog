@@ -78,7 +78,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T21:42:11Z",
+  "updated": "2026-12-11T22:31:24Z",
   "assets": {
     "data": {
       "href": "./all-conflict-events.parquet",
@@ -339,6 +339,6 @@
     "gdelt/gdelt-conflict-events": "",
     "conflict-events/crowd-counting-consortium": "Phase 3, 2025-"
   },
-  "derived_at": "2026-12-11T21:42:11Z",
+  "derived_at": "2026-12-11T22:31:24Z",
   "osint:mode": "mirror"
 }
