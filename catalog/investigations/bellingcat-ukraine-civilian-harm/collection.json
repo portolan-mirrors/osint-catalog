@@ -1,0 +1,219 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "investigations/bellingcat-ukraine-civilian-harm",
+  "title": "Bellingcat: civilian harm in Ukraine",
+  "description": "**No license is granted.** All rights remain with Bellingcat. This catalog publishes the data for research, journalism and sanctions-compliance use, with the producer's attribution. The producer publishes no license and no terms of use for this data. See the producer's own page: https://ukraine.bellingcat.com/. Takedown on request: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\nOne row per incident of civilian harm in Ukraine that Bellingcat records on its [TimeMap](https://ukraine.bellingcat.com/), drawn from open-source reporting and geolocated by Bellingcat. 2517 incidents from 2022-02-24 to 2025-07-09, every one carrying a latitude and longitude. 358 (14.2%) are flagged `graphic`: the linked media for these is graphic content, so check that flag before following a `sources` link. `description` is Bellingcat's free-text account of the incident and may name individual people; this catalog carries it exactly as published and does not parse, enrich, geocode, cross-reference or index it, and adds no derived column about anyone it names. Positions are as Bellingcat geolocated them and this catalog has not verified them. 2 records carry latitude 0 and longitude 0, which is not a real position in Ukraine; this mirror keeps them exactly as published rather than guessing a correction.",
+  "license": "other",
+  "keywords": [
+    "civilian harm",
+    "Ukraine",
+    "Bellingcat",
+    "investigations",
+    "open-source intelligence",
+    "conflict",
+    "license:rights-reserved"
+  ],
+  "providers": [
+    {
+      "name": "Bellingcat",
+      "url": "https://www.bellingcat.com/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "could not verify. No producer-specified attribution wording was found for this dataset.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          0.0,
+          0.0,
+          41.784949,
+          56.742673
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T15:11:37Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T15:11:37Z",
+  "assets": {
+    "data": {
+      "href": "./bellingcat-ukraine-civilian-harm.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bellingcat civilian harm, Ukraine (2517 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 301990,
+      "file:checksum": "12206f5bf40e67ee0b9feae0c571c4f3f9f26e0ea612d97b14d427c2345cbddf6011",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 2517
+    },
+    "api": {
+      "href": "https://bellingcat-embeds.ams3.cdn.digitaloceanspaces.com/production/ukr/timemap/api.json",
+      "type": "application/json",
+      "title": "TimeMap api.json (documented full download)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OSINT investigations"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/collection.json",
+      "type": "application/json",
+      "title": "Bellingcat: civilian harm in Ukraine"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/bellingcat-ukraine-civilian-harm.png",
+      "type": "image/png",
+      "title": "Bellingcat: civilian harm in Ukraine icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ukraine.bellingcat.com/",
+      "type": "text/html",
+      "title": "Bellingcat: Civilian Harm in Ukraine (TimeMap) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://ukraine.bellingcat.com/",
+      "type": "text/html",
+      "title": "Bellingcat: Civilian Harm in Ukraine (TimeMap): the producer states no license and no terms of use"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/collection.json",
+      "type": "text/html",
+      "title": "Bellingcat: civilian harm in Ukraine in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 2517,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "varchar",
+      "description": "Bellingcat's own record id for this incident, from the TimeMap export's `id` field. Not a reliable unique key on its own: a few ids repeat across rows with different dates or descriptions. See AGENTS.md Keys."
+    },
+    {
+      "name": "date",
+      "type": "date",
+      "description": "Date Bellingcat recorded for the incident, from the export's `date` field (ISO 8601, day precision)."
+    },
+    {
+      "name": "description",
+      "type": "varchar",
+      "description": "Bellingcat's free-text account of the incident, from the export's `description` field, carried exactly as published. This field may name individuals (reporters, officials, residents quoted or described in the reporting). This catalog does not parse, enrich, geocode, cross-reference or index this field, and adds no derived column about any person it names."
+    },
+    {
+      "name": "location",
+      "type": "varchar",
+      "description": "Place name Bellingcat recorded for the incident, from the export's `location` field. Null when Bellingcat recorded none."
+    },
+    {
+      "name": "latitude",
+      "type": "double",
+      "description": "Latitude in WGS84, from the export's `latitude` field, as geolocated by Bellingcat."
+    },
+    {
+      "name": "longitude",
+      "type": "double",
+      "description": "Longitude in WGS84, from the export's `longitude` field, as geolocated by Bellingcat."
+    },
+    {
+      "name": "impact",
+      "type": "varchar",
+      "description": "What the incident damaged or affected, from the export's `impact` field, as a JSON array of strings, for example [\"Residential\",\"School or childcare\"]. A record can carry more than one value or none."
+    },
+    {
+      "name": "weapon_system",
+      "type": "varchar",
+      "description": "Weapon system Bellingcat attributed to the incident, from the export's `weapon_system` field, as a JSON array of strings. Most records carry [\"Unknown\"]. A record can carry more than one value or none."
+    },
+    {
+      "name": "sources",
+      "type": "varchar",
+      "description": "Source links Bellingcat cites for the incident, from the export's `sources` field, as a JSON array of URL strings. Some of the linked media is graphic; check `graphic` before following a link."
+    },
+    {
+      "name": "graphic",
+      "type": "boolean",
+      "description": "True when Bellingcat flagged this incident's linked media as graphic content, from the export's `graphic` field."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point in WGS84 at latitude/longitude, as geolocated by Bellingcat."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
+}

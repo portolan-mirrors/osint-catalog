@@ -13,10 +13,10 @@
     "ucdp-ged",
     "ucdp-candidate",
     "gdelt-conflict-events",
-    "polecat",
     "crowd-counting-consortium"
    ],
-   "notes": "Featured, at the catalog root. Open and share-alike inputs only. Common event core per BUILDER_BRIEF."
+   "notes": "Featured, at the catalog root. Open and share-alike inputs only. Common event core per BUILDER_BRIEF.",
+   "inputs_note": "AGENTS.md restricts this collection to open and share-alike inputs, so the featured layer stays usable by anyone. POLECAT was dropped on 2026-12-11. Its Harvard Dataverse record contradicts itself: the license field says CC0 1.0 and the record's own notesText restricts use to research and education, under Leidos copyright. The registry now classes it noncommercial. See HANDOFF open decision 2. If the maintainer resolves POLECAT as open, add it back here."
   }
  ]
 }

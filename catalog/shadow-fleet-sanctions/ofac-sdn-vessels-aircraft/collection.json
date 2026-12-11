@@ -1,0 +1,322 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "shadow-fleet-sanctions/ofac-sdn-vessels-aircraft",
+  "title": "OFAC SDN list: vessels and aircraft",
+  "description": "License: [US Government work (17 U.S.C. 105)](https://www.usa.gov/government-copyright).\n\nOne row per vessel or aircraft on the U.S. Treasury Office of Foreign Assets Control (OFAC) Specially Designated Nationals (SDN) list, parsed from the Advanced XML export, OFAC's only export that carries vessel and aircraft feature detail. 1906 rows: 1564 vessels and 342 aircraft. 1551 rows carry an IMO number; 687 of those also appear in [shadow-fleet-sanctions/gur-vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json) (which carries 1487 distinct IMOs in total). This table carries no geometry: OFAC publishes a vessel's flag and an aircraft's operator, not a position. List issue date: 2026-12-10.",
+  "license": "other",
+  "keywords": [
+    "sanctions",
+    "OFAC",
+    "SDN",
+    "vessels",
+    "aircraft",
+    "shadow fleet",
+    "maritime",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "U.S. Department of the Treasury, Office of Foreign Assets Control",
+      "url": "https://ofac.treasury.gov/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: U.S. Department of the Treasury, Office of Foreign Assets Control (OFAC), Specially Designated Nationals and Blocked Persons (SDN) List",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T15:21:26Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T15:21:26Z",
+  "assets": {
+    "data": {
+      "href": "./ofac-sdn-vessels-aircraft.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OFAC SDN vessels and aircraft (1906 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 63940,
+      "file:checksum": "12202c384a99091f70efc118fd9765b8d5bf3a090839e923a4201aefcc73e4952b14",
+      "table:row_count": 1906
+    },
+    "sdn_advanced_xml": {
+      "href": "https://www.treasury.gov/ofac/downloads/sanctions/1.0/sdn_advanced.xml",
+      "type": "application/xml",
+      "title": "SDN advanced XML (canonical, about 53 MB, carries the vessel and aircraft features)",
+      "roles": [
+        "source"
+      ]
+    },
+    "sdn_csv": {
+      "href": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+      "type": "text/csv",
+      "title": "SDN CSV (flat, no vessel feature detail)",
+      "roles": [
+        "source"
+      ]
+    },
+    "sdn_xml": {
+      "href": "https://www.treasury.gov/ofac/downloads/sdn.xml",
+      "type": "application/xml",
+      "title": "SDN XML (legacy schema)",
+      "roles": [
+        "source"
+      ]
+    },
+    "consolidated_xml": {
+      "href": "https://www.treasury.gov/ofac/downloads/consolidated/consolidated.xml",
+      "type": "application/xml",
+      "title": "Consolidated non-SDN XML",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shadow fleet and sanctions"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/collection.json",
+      "type": "application/json",
+      "title": "OFAC SDN list: vessels and aircraft"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ofac-sdn-vessels-aircraft.png",
+      "type": "image/png",
+      "title": "OFAC SDN list: vessels and aircraft icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://sanctionslist.ofac.treas.gov/",
+      "type": "text/html",
+      "title": "OFAC SDN and Consolidated lists: vessels and aircraft (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "US Government work (17 U.S.C. 105)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/collection.json",
+      "type": "text/html",
+      "title": "OFAC SDN list: vessels and aircraft in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 1906,
+  "table:columns": [
+    {
+      "name": "party_id",
+      "type": "varchar",
+      "description": "OFAC's own identifier for this listing (the `DistinctParty` `FixedRef`, equal to its `Profile` `ID`). Primary key."
+    },
+    {
+      "name": "subtype",
+      "type": "varchar",
+      "description": "Derived. `vessel` when OFAC's `Profile` carries `PartySubTypeID=\"1\"`, `aircraft` when it carries `\"2\"`. Most other columns apply to one subtype only and are NULL on the other."
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "The primary name OFAC lists for this listing: the `Alias` marked `Primary=\"true\"` under its `Identity`. For some aircraft this is the tail number itself, not a model or operator name."
+    },
+    {
+      "name": "aliases",
+      "type": "varchar",
+      "description": "Every other name OFAC lists for this listing (a former name, a different transliteration), as a JSON array of strings. Stored as text, not a DuckDB LIST."
+    },
+    {
+      "name": "imo",
+      "type": "varchar",
+      "description": "Derived. A bare 7-digit IMO number, cleaned from OFAC's `IDRegDocument` of type 1626 (\"Vessel Registration Identification\"), whose raw text reads like `IMO 9013701`. NULL for every aircraft row, and for the few vessel rows where that raw text was not a 7-digit IMO once the `IMO` prefix was stripped. Join key to `gur-vessels.imo` and `uk-sanctions-list.imo`."
+    },
+    {
+      "name": "call_sign",
+      "type": "varchar",
+      "description": "Vessel call sign (OFAC FeatureTypeID 1). Vessel only."
+    },
+    {
+      "name": "other_call_sign",
+      "type": "varchar",
+      "description": "An additional call sign OFAC lists (FeatureTypeID 425, \"Other Vessel Call Sign\"). Vessel only."
+    },
+    {
+      "name": "flag",
+      "type": "varchar",
+      "description": "Current flag state (OFAC FeatureTypeID 3). Vessel only."
+    },
+    {
+      "name": "former_flag",
+      "type": "varchar",
+      "description": "A former flag state (OFAC FeatureTypeID 24). Vessel only."
+    },
+    {
+      "name": "other_flag",
+      "type": "varchar",
+      "description": "An additional flag OFAC lists (FeatureTypeID 424). Vessel only."
+    },
+    {
+      "name": "owner",
+      "type": "varchar",
+      "description": "The vessel owner OFAC names (FeatureTypeID 4, \"Vessel Owner\"), as free text, not a link to another row in this or any other collection. Vessel only."
+    },
+    {
+      "name": "tonnage",
+      "type": "varchar",
+      "description": "Vessel tonnage as OFAC publishes it (FeatureTypeID 5, \"Vessel Tonnage\"; OFAC does not state whether this is gross, net or deadweight). Kept as text: some values carry comma thousands separators. Vessel only."
+    },
+    {
+      "name": "tonnage_gross",
+      "type": "varchar",
+      "description": "Vessel gross registered tonnage (FeatureTypeID 6). Kept as text for the same reason as `tonnage`. Vessel only."
+    },
+    {
+      "name": "vessel_type",
+      "type": "varchar",
+      "description": "Vessel type (FeatureTypeID 2), a value OFAC codes and this builder resolves through the file's own `DetailReferenceValues` (for example \"Tug\", \"Bulk Carrier\"). Vessel only."
+    },
+    {
+      "name": "other_vessel_type",
+      "type": "varchar",
+      "description": "An additional vessel type OFAC lists (FeatureTypeID 526, \"Other Vessel Type\"), resolved the same way as `vessel_type`. Vessel only."
+    },
+    {
+      "name": "year_built",
+      "type": "bigint",
+      "description": "Year the vessel was built (OFAC FeatureTypeID 967). Vessel only."
+    },
+    {
+      "name": "tail_number",
+      "type": "varchar",
+      "description": "Aircraft tail number (FeatureTypeID 64). Several aircraft carry no value here because OFAC lists the tail number as the party's primary `name` instead; check `name` when this is NULL. Aircraft only."
+    },
+    {
+      "name": "previous_tail_number",
+      "type": "varchar",
+      "description": "A former tail number (OFAC FeatureTypeID 49). Aircraft only."
+    },
+    {
+      "name": "construction_number",
+      "type": "varchar",
+      "description": "Aircraft construction number, also called line number, serial number or fuselage number by OFAC's own field label (FeatureTypeID 44). Aircraft only."
+    },
+    {
+      "name": "manufacturer_serial_number",
+      "type": "varchar",
+      "description": "Aircraft manufacturer's serial number, MSN (OFAC FeatureTypeID 50). Aircraft only."
+    },
+    {
+      "name": "aircraft_serial_id",
+      "type": "varchar",
+      "description": "A second aircraft serial identifier OFAC records on a separate `IDRegDocument` of type 1623 (\"Aircraft Serial Identification\"), distinct from `construction_number` and `manufacturer_serial_number`. This catalog has not checked whether the three ever disagree for the same aircraft. Aircraft only."
+    },
+    {
+      "name": "manufacture_date",
+      "type": "varchar",
+      "description": "When the aircraft was built (OFAC FeatureTypeID 45). OFAC stores this as a date range rather than a single day; a single exact date is kept as one date, an approximate one (year-only) is kept as the full `start to end` range OFAC publishes. Aircraft only."
+    },
+    {
+      "name": "model",
+      "type": "varchar",
+      "description": "Aircraft model (OFAC FeatureTypeID 47). Aircraft only."
+    },
+    {
+      "name": "operator",
+      "type": "varchar",
+      "description": "The aircraft operator OFAC names (FeatureTypeID 48), as free text. Aircraft only."
+    },
+    {
+      "name": "mode_s_code",
+      "type": "varchar",
+      "description": "Aircraft Mode S transponder code (OFAC FeatureTypeID 46). Aircraft only."
+    },
+    {
+      "name": "sanctions_programs",
+      "type": "varchar",
+      "description": "Every sanctions program OFAC cites for this listing (for example `RUSSIA-EO14024`, `IRAN`), as a JSON array of strings, from the `Comment` on each `SanctionsMeasure` of type `\"Program\"` (`SanctionsTypeID=\"1\"`) under this party's `SanctionsEntry`. Every row in this collection carries at least one program."
+    },
+    {
+      "name": "list_date",
+      "type": "varchar",
+      "description": "Derived. The `DateOfIssue` OFAC stamps on the Advanced XML export this collection was built from, in ISO 8601. The date OFAC published this snapshot, not a per-listing date."
+    }
+  ],
+  "osint:mode": "mirror"
+}

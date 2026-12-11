@@ -197,5 +197,6 @@
       "description": "Derived. Point in WGS84 at this port's lat and lng. This catalog builds it from the vessel page's embedded map data. Null when no vessel page geocoded this port."
     }
   ],
-  "table:primary_geometry": "geometry"
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
 }

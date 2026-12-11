@@ -87,8 +87,35 @@
      ]
     }
    ],
-   "source_assets": [],
+   "source_assets": [
+    {
+     "key": "event_codebook",
+     "href": "http://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf",
+     "type": "application/pdf",
+     "title": "GDELT Event Database Data Format Codebook V2.0 (field order, QuadClass and ActionGeo_Type definitions; resolves 200, 381,630 bytes)"
+    },
+    {
+     "key": "cameo_eventcodes",
+     "href": "https://www.gdeltproject.org/data/lookups/CAMEO.eventcodes.txt",
+     "type": "text/plain",
+     "title": "CAMEO event code to description lookup, used to label event_code/event_root_code (resolves 200, 310 codes, GDELT's own domain)"
+    },
+    {
+     "key": "cameo_goldsteinscale",
+     "href": "https://www.gdeltproject.org/data/lookups/CAMEO.goldsteinscale.txt",
+     "type": "text/plain",
+     "title": "CAMEO event code to Goldstein scale lookup, documents the per-code constant in goldstein_scale (resolves 200, 3,165 bytes)"
+    },
+    {
+     "key": "fips_iso_crosswalk",
+     "href": "https://datahub.io/core/country-codes/_r/-/data/country-codes.csv",
+     "type": "text/csv",
+     "title": "FIPS-to-ISO 3166 country code crosswalk, used to derive iso3 from GDELT's FIPS 10-4 ActionGeo_CountryCode (third-party, researched; verified resolves and parses 2026-12-11)"
+    }
+   ],
    "heavy": true,
+   "attribution": "Source: The GDELT Project, gdeltproject.org. Event taxonomy: CAMEO (Conflict and Mediation Event Observations).",
+   "citation": "The GDELT Project. GDELT 2.0 Event Database, CAMEO conflict/political-violence roots (14, 17-20), geolocated rows only. https://www.gdeltproject.org/",
    "license_title": "GDELT terms of use",
    "license_url": "https://www.gdeltproject.org/about.html",
    "license_note": "Confirmed 2026-12-11 on https://www.gdeltproject.org/about.html, exact text: 'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' ... 'any use or redistribution of the data must include a citation to the GDELT Project and a link to this website (https://www.gdeltproject.org/).' The page also states: 'all datasets released by the GDELT Project are available for unlimited and unrestricted use for any academic, commercial, or governmental use of any kind without fee.' This supports license_class 'open': no restriction found beyond attribution and a link.",

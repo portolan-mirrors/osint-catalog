@@ -1,0 +1,144 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "frontlines/isw-control-of-terrain",
+  "title": "ISW/CTP assessed control of terrain in Ukraine (link-only)",
+  "description": "**No data is mirrored here.** The producer's terms forbid redistribution, so this collection holds the metadata and links to the producer's own download page. License: [ISW ArcGIS item license statement (no use without written consent)](https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb).\n\nThe [Institute for the Study of War (ISW) and AEI Critical Threats](https://www.understandingwar.org/) publish a daily assessment of who controls which ground in the war in Ukraine. Its licenseInfo, recorded on the ArcGIS item at [https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb](https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb), states: \"'You may not use this geodata without the written consent of ISW.'\" This catalog therefore holds no ISW geodata: this record is metadata and links only. The closest open-licensed alternative in this catalog is `conflict-events/ucdp-ged` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), UCDP Georeferenced Event Dataset (open license, conflict events).",
+  "license": "other",
+  "keywords": [
+    "frontlines",
+    "Ukraine",
+    "Russia",
+    "control of terrain",
+    "ISW",
+    "Critical Threats",
+    "license:link-only"
+  ],
+  "providers": [
+    {
+      "name": "Institute for the Study of War (ISW) and AEI Critical Threats",
+      "url": "https://www.understandingwar.org/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "could not verify. No producer-specified attribution wording was found in the ArcGIS item's metadata; its licenseInfo requires written consent before use at all.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          22.0,
+          44.3,
+          40.3,
+          52.5
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-02-24T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T15:16:00Z",
+  "assets": {},
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Frontlines"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/frontlines/isw-control-of-terrain/collection.json",
+      "type": "application/json",
+      "title": "ISW/CTP assessed control of terrain in Ukraine (link-only)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/isw-control-of-terrain.png",
+      "type": "image/png",
+      "title": "ISW/CTP assessed control of terrain in Ukraine (link-only) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.understandingwar.org/",
+      "type": "text/html",
+      "title": "ISW/CTP assessed control of terrain in Ukraine (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb",
+      "type": "text/html",
+      "title": "ISW ArcGIS item license statement (no use without written consent)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/isw-control-of-terrain/collection.json",
+      "type": "text/html",
+      "title": "ISW/CTP assessed control of terrain in Ukraine (link-only) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json",
+      "type": "text/html",
+      "title": "UCDP Georeferenced Event Dataset (open license, conflict events): the closest open alternative in this catalog (registry entry, not yet built)"
+    }
+  ],
+  "osint:mode": "link-only"
+}

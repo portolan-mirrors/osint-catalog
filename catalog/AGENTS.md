@@ -11,15 +11,24 @@ Root: `https://data.source.coop/portolan-mirrors/osint-catalog/catalog.json`
 One subcatalog per theme (`conflict-events`, `gdelt`, `shadow-fleet-sanctions`, `damage-assessments`, `investigations`, `frontlines`, `signals`, `reference`), and every
 collection under its theme, except the featured entry point, which has no group and
 sits at the catalog root. A collection id is its path from the root, for example
-`shadow-fleet-sanctions/gur-vessels`.
+`conflict-events/ucdp-ged`.
 
 | id | Collection | License | Class | Mode | Rows | Data file |
 |---|---|---|---|---|---:|---|
+| `conflict-events/ucdp-ged` | UCDP Georeferenced Event Dataset (GED) | CC-BY-4.0 | `open` | `mirror` | 417,968 | `https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.parquet` |
+| `conflict-events/ucdp-candidate` | UCDP Candidate Events Dataset | CC-BY-4.0 | `open` | `mirror` | 2,418 | `https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/ucdp-candidate.parquet` |
 | `shadow-fleet-sanctions/gur-vessels` | GUR shadow fleet: vessels | other | `rights-reserved` | `mirror` | 1,488 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/gur-vessels.parquet` |
 | `shadow-fleet-sanctions/gur-ports` | GUR shadow fleet: ports visited | other | `rights-reserved` | `mirror` | 1,286 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/gur-ports.parquet` |
 | `shadow-fleet-sanctions/gur-port-visits` | GUR shadow fleet: port visits | other | `rights-reserved` | `mirror` | 20,987 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/gur-port-visits.parquet` |
 | `shadow-fleet-sanctions/gur-companies` | GUR shadow fleet: owners, managers and operators | other | `rights-reserved` | `mirror` | 1,529 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-companies/gur-companies.parquet` |
 | `shadow-fleet-sanctions/gur-masters` | GUR shadow fleet: ship masters | other | `rights-reserved` | `mirror` | 545 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-masters/gur-masters.parquet` |
+| `shadow-fleet-sanctions/ofac-sdn-vessels-aircraft` | OFAC SDN list: vessels and aircraft | other | `open` | `mirror` | 1,906 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/ofac-sdn-vessels-aircraft.parquet` |
+| `shadow-fleet-sanctions/uk-sanctions-list` | UK Sanctions List: ships | OGL-UK-3.0 | `open` | `mirror` | 694 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/uk-sanctions-list/uk-sanctions-list.parquet` |
+| `damage-assessments/unosat-gaza-damage` | UNOSAT damage assessment: Gaza Strip | other | `share-alike` | `slice` | 804,562 | `https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/unosat-gaza-damage.parquet` |
+| `damage-assessments/unosat-ukraine-damage` | UNOSAT damage assessment: Ukraine | other | `share-alike` | `slice` | 15,754 | `https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/unosat-ukraine-damage.parquet` |
+| `investigations/bellingcat-ukraine-civilian-harm` | Bellingcat: civilian harm in Ukraine | other | `rights-reserved` | `mirror` | 2,517 | `https://data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/bellingcat-ukraine-civilian-harm.parquet` |
+| `frontlines/deepstatemap` | DeepStateMap: occupied territory and frontline (link-only) | other | `link-only` | `link-only` | — | none (`link-only`) |
+| `frontlines/isw-control-of-terrain` | ISW/CTP assessed control of terrain in Ukraine (link-only) | other | `link-only` | `link-only` | — | none (`link-only`) |
 
 ## How to read it
 
@@ -29,7 +38,7 @@ place over HTTP range requests:
 
 ```sql
 SELECT *
-FROM read_parquet('https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/gur-vessels.parquet')
+FROM read_parquet('https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.parquet')
 LIMIT 10;
 ```
 

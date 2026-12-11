@@ -176,5 +176,6 @@
       "type": "varchar",
       "description": "URL of the GUR captains listing page this master's card came from, https://war-sanctions.gur.gov.ua/en/transport/captains. Every master row shares this one URL. GUR gives masters no individual detail page."
     }
-  ]
+  ],
+  "osint:mode": "mirror"
 }

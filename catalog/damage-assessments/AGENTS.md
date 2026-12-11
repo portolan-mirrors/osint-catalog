@@ -8,6 +8,7 @@ Self: `https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessment
 
 | id | Collection | License | Class | Mode | Rows | Data file |
 |---|---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — | — |
+| `damage-assessments/unosat-gaza-damage` | UNOSAT damage assessment: Gaza Strip | other | `share-alike` | `slice` | 804,562 | `https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/unosat-gaza-damage.parquet` |
+| `damage-assessments/unosat-ukraine-damage` | UNOSAT damage assessment: Ukraine | other | `share-alike` | `slice` | 15,754 | `https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/unosat-ukraine-damage.parquet` |
 
-No collection in this group is built yet.
+A collection id is its path from the catalog root, as the Portolan spec requires for a nested collection: `damage-assessments/unosat-gaza-damage`, not `unosat-gaza-damage`.

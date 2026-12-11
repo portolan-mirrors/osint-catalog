@@ -8,12 +8,11 @@ Satellite-derived assessments of structural damage, compiled by the [United Nati
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — |
+| [UNOSAT damage assessment: Gaza Strip](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/collection.json) | [UNOSAT damage assessments: Gaza Strip](https://data.humdata.org/organization/unosat) | [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` | 804,562 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-gaza-damage/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-gaza-damage/AGENTS.md) |
+| [UNOSAT damage assessment: Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/collection.json) | [UNOSAT damage assessments: Ukraine](https://data.humdata.org/organization/unosat) | [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` | 15,754 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-ukraine-damage/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/damage-assessments/unosat-ukraine-damage/AGENTS.md) |
 
 ### Planned, not yet built
 
-- `damage-assessments/unosat-gaza-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)), `slice`, `share-alike`
-- `damage-assessments/unosat-ukraine-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)), `slice`, `share-alike`
 - `damage-assessments/unosat-sudan-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)), `slice`, `share-alike`
 - `damage-assessments/unosat-syria-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)), `slice`, `share-alike`
 - `damage-assessments/copernicus-ems-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)), `mirror`, `open`
@@ -44,19 +43,19 @@ below lists every planned collection, not only what exists today.
 
 | Collection | Group | License | Class |
 |---|---|---|---|
-| `damage-assessments/unosat-gaza-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `share-alike` |
-| `damage-assessments/unosat-ukraine-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `share-alike` |
+| [UNOSAT damage assessment: Gaza Strip](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/collection.json) | Damage assessments | [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` |
+| [UNOSAT damage assessment: Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/collection.json) | Damage assessments | [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` |
 | `damage-assessments/unosat-sudan-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `share-alike` |
 | `damage-assessments/unosat-syria-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `share-alike` |
 | `damage-assessments/copernicus-ems-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `open` |
 
 ## The other groups
 
-- [Conflict events](../conflict-events/README.md), 0 built of 7 planned
+- [Conflict events](../conflict-events/README.md), 2 built of 7 planned
 - [GDELT event archive](../gdelt/README.md), 0 built of 7 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 5 built of 12 planned
-- [OSINT investigations](../investigations/README.md), 0 built of 4 planned
-- [Frontlines](../frontlines/README.md), 0 built of 2 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 7 built of 12 planned
+- [OSINT investigations](../investigations/README.md), 1 built of 4 planned
+- [Frontlines](../frontlines/README.md), 2 built of 2 planned
 - [Conflict signals](../signals/README.md), 0 built of 2 planned
 - [Reference layers](../reference/README.md), 0 built of 8 planned
 

@@ -166,7 +166,7 @@
   {
    "id": "ofac-sdn-vessels-aircraft",
    "group": "shadow-fleet-sanctions",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "mirror",
    "geometry": "none",
@@ -224,12 +224,14 @@
     "https://sanctionslist.ofac.treas.gov/Home/static/sdn_advanced.xml": "HTTP 200, but the body is an S3 'NoSuchKey' XML error. Looks alive by status code alone; is not. Do not use this host for the advanced file."
    },
    "data_dictionary_note": "Confirmed 2026-12-11 directly from the live file at https://www.treasury.gov/ofac/downloads/sanctions/1.0/sdn_advanced.xml (Sanctions Version=3, DateOfIssue 2026-12-10). A row is a Vessel when <Profile PartySubTypeID=\"1\"> under PartyTypeID 4 ('Transport'); Aircraft is PartySubTypeID=\"2\" under the same PartyTypeID 4. IMO number is an <IDRegDocument IDRegDocTypeID=\"1626\"> ('Vessel Registration Identification'), with <IDRegistrationNo> text formatted like 'IMO 9013701' (verified against several sample records). Call sign is FeatureTypeID 1 ('Vessel Call Sign', with 'Other Vessel Call Sign' as 425); flag is FeatureTypeID 3 ('Vessel Flag', with 'Former Vessel Flag' as 24 and 'Other Vessel Flag' as 424); tonnage is FeatureTypeID 5 ('Vessel Tonnage') and 6 ('Vessel Gross Registered Tonnage'); vessel type is FeatureTypeID 2 ('VESSEL TYPE', with 'Other Vessel Type' as 526); owner is FeatureTypeID 4 ('Vessel Owner'); year of build is FeatureTypeID 967 ('Vessel Year of Build'). Aircraft tail number is FeatureTypeID 64 ('Aircraft Tail Number', with 'Previous Aircraft Tail Number' as 49); construction/serial number is FeatureTypeID 44 ('Aircraft Construction Number (also called L/N or S/N or F/N)') and 50 ('Aircraft Manufacturer's Serial Number (MSN)'), or IDRegDocTypeID 1623 ('Aircraft Serial Identification'); manufacture date is FeatureTypeID 45 ('Aircraft Manufacture Date'); model is FeatureTypeID 47; operator is FeatureTypeID 48; Mode S transponder code is FeatureTypeID 46. No public XSD or data-dictionary PDF enumerating these names was found (the FAQ PDF at https://ofac.treasury.gov/system/files/126/sdn_advanced_notes.pdf describes the XML's general structure only); the names above come from the file's own embedded <ReferenceValueSets> and were cross-checked against sample <DistinctParty>/<IDRegDocument> records in the same file.",
-   "join_role": "IMO join to gur-vessels and the UK list. OFAC's IDRegistrationNo stores the value as the string 'IMO 9013701'; strip the 'IMO ' prefix before joining on the bare digits GUR and the UK list use."
+   "join_role": "IMO join to gur-vessels and the UK list. OFAC's IDRegistrationNo is usually the string 'IMO 9013701'; strip the 'IMO ' prefix before joining on the bare digits GUR and the UK list use. Built 2026-12-11: a handful of IDRegDocument rows under the same type (1626) do not fit this pattern at all -- two carry a non-IMO registry number ('RS 130280') and one a too-short number ('15411'); the builder's tools/collections/sanctions_common.clean_imo leaves those as no IMO rather than keeping the raw text.",
+   "attribution": "Source: U.S. Department of the Treasury, Office of Foreign Assets Control (OFAC), Specially Designated Nationals and Blocked Persons (SDN) List",
+   "license_url": "https://www.usa.gov/government-copyright"
   },
   {
    "id": "uk-sanctions-list",
    "group": "shadow-fleet-sanctions",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "mirror",
    "geometry": "none",
@@ -279,7 +281,10 @@
     "https://www.gov.uk/guidance/format-guide-for-the-uk-sanctions-list": "200",
     "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/OFSIConsolidatedList.csv": "404, as expected since the OFSI list closed 2026-01-28."
    },
-   "join_role": "IMO join via the 'IMO number' field, a bare 7-digit number (no 'IMO ' prefix, unlike OFAC's IDRegistrationNo text)."
+   "join_role": "IMO join via the 'IMO number' field. Built 2026-12-11 against the live CSV (Report Date 11-Dec-2026): of 693 distinct non-blank values, 658 are 'IMO' immediately followed by 7 digits with NO space ('IMO9562233'), and 35 are a bare 7-digit number with no prefix at all. Neither form matches the draft note's claim of a bare 7-digit field with no prefix. tools/collections/sanctions_common.clean_imo strips an optional 'IMO' prefix (any spacing, case-insensitive) and keeps the result only when it is exactly 7 digits.",
+   "attribution": "Source: UK Foreign, Commonwealth & Development Office (FCDO), UK Sanctions List. Contains public sector information licensed under the Open Government Licence v3.0.",
+   "license_title": "Open Government Licence v3.0",
+   "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
   },
   {
    "id": "sanctioned-vessels",

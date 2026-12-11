@@ -358,5 +358,6 @@
       "description": "Derived. GUR publishes no coordinate for a vessel itself. This catalog builds a MultiPoint from the coordinates in visited_ports. A vessel with no geocoded visited port gets a null geometry instead of being dropped."
     }
   ],
-  "table:primary_geometry": "geometry"
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
 }

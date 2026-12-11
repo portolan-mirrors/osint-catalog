@@ -181,5 +181,6 @@
       "type": "varchar",
       "description": "Derived. IMO numbers of every vessel linked to this company in any role, as a JSON array of strings."
     }
-  ]
+  ],
+  "osint:mode": "mirror"
 }

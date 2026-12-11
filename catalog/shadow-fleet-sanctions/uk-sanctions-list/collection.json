@@ -1,0 +1,284 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "shadow-fleet-sanctions/uk-sanctions-list",
+  "title": "UK Sanctions List: ships",
+  "description": "License: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).\n\nOne row per ship on the UK Sanctions List, published by the UK Foreign, Commonwealth & Development Office (FCDO) and the sole current source for UK sanctions designations since the OFSI Consolidated List closed on 2026-01-28. 694 ships under 3 sanctions regimes. 693 ships carry an IMO number; 653 of those also appear in [shadow-fleet-sanctions/gur-vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json) (which carries 1487 distinct IMOs in total). This table carries no geometry: the list gives a ship's flag and owner, not a position. Report date on the downloaded file: 11-Dec-2026.",
+  "license": "OGL-UK-3.0",
+  "keywords": [
+    "sanctions",
+    "UK",
+    "FCDO",
+    "ships",
+    "vessels",
+    "shadow fleet",
+    "maritime",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "UK Foreign, Commonwealth & Development Office",
+      "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: UK Foreign, Commonwealth & Development Office (FCDO), UK Sanctions List. Contains public sector information licensed under the Open Government Licence v3.0.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T15:25:34Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T15:25:34Z",
+  "assets": {
+    "data": {
+      "href": "./uk-sanctions-list.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UK Sanctions List ships (694 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 64751,
+      "file:checksum": "122043b8fd20fa855591743916aca275d6645f0b4fe8531963d0accb85a4d94c9a9d",
+      "table:row_count": 694
+    },
+    "uk_csv": {
+      "href": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+      "type": "text/csv",
+      "title": "UK Sanctions List CSV",
+      "roles": [
+        "source"
+      ]
+    },
+    "uk_xml": {
+      "href": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
+      "type": "application/xml",
+      "title": "UK Sanctions List XML",
+      "roles": [
+        "source"
+      ]
+    },
+    "uk_ods": {
+      "href": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.ods",
+      "type": "application/vnd.oasis.opendocument.spreadsheet",
+      "title": "UK Sanctions List ODS",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shadow fleet and sanctions"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/uk-sanctions-list/collection.json",
+      "type": "application/json",
+      "title": "UK Sanctions List: ships"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/uk-sanctions-list.png",
+      "type": "image/png",
+      "title": "UK Sanctions List: ships icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+      "type": "text/html",
+      "title": "UK Sanctions List (FCDO): designated ships and entities (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "type": "text/html",
+      "title": "Open Government Licence v3.0"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/uk-sanctions-list/collection.json",
+      "type": "text/html",
+      "title": "UK Sanctions List: ships in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 694,
+  "table:columns": [
+    {
+      "name": "unique_id",
+      "type": "varchar",
+      "description": "The FCDO's own `Unique ID` for this ship. Primary key."
+    },
+    {
+      "name": "ofsi_group_id",
+      "type": "varchar",
+      "description": "An OFSI group identifier the source CSV carries for some designations, linking related entries. Blank for most ships; its exact meaning is not documented on the source's format guide and is unverified here."
+    },
+    {
+      "name": "un_reference_number",
+      "type": "varchar",
+      "description": "The UN sanctions reference number, when this ship is also designated by the UN. Present for very few ships."
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "The ship's primary name, from the source's `Name 6` field."
+    },
+    {
+      "name": "aliases",
+      "type": "varchar",
+      "description": "Every other name the source lists for this ship (from its `Alias` rows' own `Name 6` values), as a JSON array of strings. Stored as text, not a DuckDB LIST."
+    },
+    {
+      "name": "imo",
+      "type": "varchar",
+      "description": "Derived. A bare 7-digit IMO number, cleaned from the source's `IMO number` field by `sanctions_common.clean_imo`. That field is most often `IMO` immediately followed by 7 digits with no space (`IMO9562233`), sometimes a bare 7-digit number with no prefix. NULL for the one ship in the live file with no IMO number at all. Join key to `gur-vessels.imo` and `ofac-sdn-vessels-aircraft.imo`."
+    },
+    {
+      "name": "regime_name",
+      "type": "varchar",
+      "description": "The sanctions regulations this ship is designated under, as the source's own `Regime Name` text (for example 'The Russia (Sanctions) (EU Exit) Regulations 2019')."
+    },
+    {
+      "name": "designation_source",
+      "type": "varchar",
+      "description": "Who designated this ship: `UK`, `UN`, or another value the source's `Designation source` field carries."
+    },
+    {
+      "name": "sanctions_imposed",
+      "type": "varchar",
+      "description": "The sanctions measures in force on this ship, as the source's own `Sanctions Imposed` text. Some rows repeat the same measure twice, pipe-separated, as the source itself publishes it."
+    },
+    {
+      "name": "other_information",
+      "type": "varchar",
+      "description": "Free text the source gives under `Other Information`."
+    },
+    {
+      "name": "uk_statement_of_reasons",
+      "type": "varchar",
+      "description": "The UK government's own stated reason for this ship's designation, from the source's `UK Statement of Reasons` field. Blank for ships designated by the UN rather than the UK."
+    },
+    {
+      "name": "date_designated",
+      "type": "varchar",
+      "description": "The date this ship was designated, as the source's `Date Designated` text."
+    },
+    {
+      "name": "last_updated",
+      "type": "varchar",
+      "description": "The date this ship's entry was last amended, as the source's `Last Updated` text."
+    },
+    {
+      "name": "current_owner_operator",
+      "type": "varchar",
+      "description": "The ship's current owner or operator, as the source's `Current owner/operator (s)` text, not a link to another row."
+    },
+    {
+      "name": "previous_owner_operator",
+      "type": "varchar",
+      "description": "A former owner or operator (source field `Previous owner/operator (s)`)."
+    },
+    {
+      "name": "current_flag",
+      "type": "varchar",
+      "description": "The ship's current flag state (source field `Current believed flag of ship`)."
+    },
+    {
+      "name": "previous_flags",
+      "type": "varchar",
+      "description": "A former flag state (source field `Previous flags`)."
+    },
+    {
+      "name": "ship_type",
+      "type": "varchar",
+      "description": "Ship type as the source publishes it (field `Type of ship`), for example 'Oil Tanker'."
+    },
+    {
+      "name": "tonnage",
+      "type": "bigint",
+      "description": "Tonnage (source field `Tonnage of ship`). The source does not state whether this is gross, net or deadweight tonnage."
+    },
+    {
+      "name": "length_m",
+      "type": "double",
+      "description": "Length in metres (source field `Length of ship`)."
+    },
+    {
+      "name": "year_built",
+      "type": "bigint",
+      "description": "Year built (source field `Year Built`)."
+    }
+  ],
+  "osint:mode": "mirror"
+}

@@ -41,17 +41,17 @@ below lists every planned collection, not only what exists today.
 
 | Collection | Group | License | Class |
 |---|---|---|---|
-| `signals/firms-conflict-fires` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)) | Conflict signals | CC0-1.0 | `open` |
+| `signals/firms-conflict-fires` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)) | Conflict signals | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | `open` |
 | `signals/ukraine-air-raid-alerts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)) | Conflict signals | MIT | `open` |
 
 ## The other groups
 
-- [Conflict events](../conflict-events/README.md), 0 built of 7 planned
+- [Conflict events](../conflict-events/README.md), 2 built of 7 planned
 - [GDELT event archive](../gdelt/README.md), 0 built of 7 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 5 built of 12 planned
-- [Damage assessments](../damage-assessments/README.md), 0 built of 5 planned
-- [OSINT investigations](../investigations/README.md), 0 built of 4 planned
-- [Frontlines](../frontlines/README.md), 0 built of 2 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 7 built of 12 planned
+- [Damage assessments](../damage-assessments/README.md), 2 built of 5 planned
+- [OSINT investigations](../investigations/README.md), 1 built of 4 planned
+- [Frontlines](../frontlines/README.md), 2 built of 2 planned
 - [Reference layers](../reference/README.md), 0 built of 8 planned
 
 See the [catalog README](../README.md) for every collection, every license and every mode.

@@ -3,7 +3,7 @@
   {
    "id": "deepstatemap",
    "group": "frontlines",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "link-only",
    "geometry": "polygon",
@@ -23,6 +23,7 @@
    ],
    "source_assets": [],
    "license_url": "https://deepstatemap.live/license-en.html",
+   "license_title": "DeepStateMap terms of use (no redistribution without written consent)",
    "license_note": "'Unauthorized distribution, publication, proxying, or other methods of transferring the API to third parties are prohibited.'",
    "verified": "2026-12-11",
    "terms_quote": "'Unauthorized distribution, publication, proxying, or other methods of transferring the API to third parties are prohibited.' Confirmed verbatim on https://deepstatemap.live/license-en.html (HTTP 200). The same page: 'Copyright Holder (DEEPSTATEUATECH LLC) owns the exclusive property and non-property rights to the Objects,' and 'Entities operating on a commercial basis may use the API only with prior approval from the Copyright Holder by sending a request at https://api.deepstatemap.live/request.'",
@@ -32,7 +33,7 @@
   {
    "id": "isw-control-of-terrain",
    "group": "frontlines",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "link-only",
    "geometry": "polygon",
@@ -52,7 +53,9 @@
    ],
    "source_assets": [],
    "license_url": "https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb",
+   "license_title": "ISW ArcGIS item license statement (no use without written consent)",
    "license_note": "'You may not use this geodata without the written consent of ISW.'",
+   "attribution": "could not verify. No producer-specified attribution wording was found in the ArcGIS item's metadata; its licenseInfo requires written consent before use at all.",
    "verified": "2026-12-11",
    "terms_quote": "'This geodata is the exclusive intellectual property of the Institute for the Study of War (ISW). You may not use this geodata without the written consent of ISW.' Confirmed verbatim in the item's licenseInfo field via the ArcGIS REST API (https://www.arcgis.com/sharing/rest/content/items/9f04944a2fe84edab9da31750c2b15eb?f=json, HTTP 200) and on the rendered item page (https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb, HTTP 200). Item title 'Assessed Control of Terrain in Ukraine', owner gbarros_understandingwar, tags Ukraine/Russia/ISW/invasion -- matches the dossier's attribution of this item to ISW.",
    "notes": "license_url confirmed resolving HTTP 200, 2026-12-11 (both the ArcGIS REST endpoint and the rendered item page). source_page https://www.understandingwar.org/ returned HTTP 403 to both curl and the WebFetch tool; this is consistent with the site blocking automated clients, not with the page being gone -- it could not be verified by automated means in this pass, and no attempt was made to disguise the request as a browser to bypass the block."

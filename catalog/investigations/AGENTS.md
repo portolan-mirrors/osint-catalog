@@ -8,6 +8,6 @@ Self: `https://data.source.coop/portolan-mirrors/osint-catalog/investigations/ca
 
 | id | Collection | License | Class | Mode | Rows | Data file |
 |---|---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — | — |
+| `investigations/bellingcat-ukraine-civilian-harm` | Bellingcat: civilian harm in Ukraine | other | `rights-reserved` | `mirror` | 2,517 | `https://data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/bellingcat-ukraine-civilian-harm.parquet` |
 
-No collection in this group is built yet.
+A collection id is its path from the catalog root, as the Portolan spec requires for a nested collection: `investigations/bellingcat-ukraine-civilian-harm`, not `bellingcat-ukraine-civilian-harm`.

@@ -8,6 +8,7 @@ Self: `https://data.source.coop/portolan-mirrors/osint-catalog/frontlines/catalo
 
 | id | Collection | License | Class | Mode | Rows | Data file |
 |---|---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — | — |
+| `frontlines/deepstatemap` | DeepStateMap: occupied territory and frontline (link-only) | other | `link-only` | `link-only` | — | none (`link-only`) |
+| `frontlines/isw-control-of-terrain` | ISW/CTP assessed control of terrain in Ukraine (link-only) | other | `link-only` | `link-only` | — | none (`link-only`) |
 
-No collection in this group is built yet.
+A collection id is its path from the catalog root, as the Portolan spec requires for a nested collection: `frontlines/deepstatemap`, not `deepstatemap`.

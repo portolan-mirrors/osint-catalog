@@ -1,0 +1,236 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "damage-assessments/unosat-ukraine-damage",
+  "title": "UNOSAT damage assessment: Ukraine",
+  "description": "License: [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nA slice of the upstream Portolan [UNOSAT Rapid Mapping Archive](https://source.coop/portolan-mirrors/unosat)'s [combined/damage-sites](https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json) collection, filtered to UNOSAT's event code for the Ukraine complex emergency that began 24 February 2022, `CE20220223UKR`. 15754 damage-assessment points from 11 source layers, of which 15754 carry a position. Every row's `damage_class` is carried exactly as the upstream decoded it; UNOSAT states plainly that it does not normalize these labels across events, and this catalog does not invent a scheme either. Positions are as UNOSAT published them, from satellite imagery, and this catalog has not verified any of them.",
+  "license": "other",
+  "keywords": [
+    "damage assessment",
+    "satellite imagery",
+    "Ukraine",
+    "Russia",
+    "UNOSAT",
+    "humanitarian",
+    "conflict",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "United Nations Satellite Centre (UNOSAT)",
+      "url": "https://unosat.org/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan mirrors: UNOSAT Rapid Mapping Archive",
+      "url": "https://source.coop/portolan-mirrors/unosat",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "UNITAR-UNOSAT, satellite damage assessment for Ukraine",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          29.870765,
+          47.083932,
+          37.693624,
+          51.551082
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-03-14T00:00:00Z",
+          "2022-06-29T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T15:25:48Z",
+  "assets": {
+    "data": {
+      "href": "./unosat-ukraine-damage.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UNOSAT Ukraine damage assessment (15754 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 359488,
+      "file:checksum": "1220fa1b663d1e18b48ce35f5240e9ed9355302c94f8f72591c51d69bdd7c7f058c9",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 15754
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Damage assessments"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/collection.json",
+      "type": "application/json",
+      "title": "UNOSAT damage assessment: Ukraine"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/unosat-ukraine-damage.png",
+      "type": "image/png",
+      "title": "UNOSAT damage assessment: Ukraine icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.humdata.org/organization/unosat",
+      "type": "text/html",
+      "title": "UNOSAT damage assessments: Ukraine (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendefinition.org/licenses/cc-by-sa/",
+      "type": "text/html",
+      "title": "CC BY-SA (as the source HDX datasets state it, no version)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/collection.json",
+      "type": "text/html",
+      "title": "UNOSAT damage assessment: Ukraine in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "derived_from",
+      "href": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+      "type": "application/json",
+      "title": "UNOSAT damage sites, all events (upstream Portolan collection)"
+    }
+  ],
+  "table:row_count": 15754,
+  "table:columns": [
+    {
+      "name": "event",
+      "type": "varchar",
+      "description": "The upstream event subcatalog id this row's assessment belongs to, for example ce20231007pse. From the upstream combined collection's own 'event' column."
+    },
+    {
+      "name": "event_code",
+      "type": "varchar",
+      "description": "UNOSAT's own event code for the complex emergency this row's assessment covers, for example CE20231007PSE. This is the column this slice is filtered on; see AGENTS.md for the exact filter."
+    },
+    {
+      "name": "collection",
+      "type": "varchar",
+      "description": "The upstream per-event collection id that is this row's true source, for example ce20231007pse-damage-sites. For a source column's exact production, look up this id in the upstream UNOSAT Portolan catalog (https://data.source.coop/portolan-mirrors/unosat/)."
+    },
+    {
+      "name": "source_layer",
+      "type": "varchar",
+      "description": "The original layer name within source_file, as UNOSAT published it."
+    },
+    {
+      "name": "source_file",
+      "type": "varchar",
+      "description": "The original HDX source file name this row came from."
+    },
+    {
+      "name": "license",
+      "type": "varchar",
+      "description": "The license of this row's own HDX dataset, kept per row because the upstream combined table mixes rows from differently licensed HDX datasets of the same event. See the collection's license notice for the distinct values this slice carries."
+    },
+    {
+      "name": "damage_class",
+      "type": "varchar",
+      "description": "The decoded damage-class label: read from the source geodatabase domain where one exists, else the raw text label. Carried verbatim, not normalized. UNOSAT's domains and text exports spell the same class differently across events and exports (for example 'Moderate Damage' and 'Moderately damaged' both carry code 3 in this slice). Null where the source held a numeric code with no domain to decode it. See the README's 'Damage classes' section for every distinct value this slice carries, with counts."
+    },
+    {
+      "name": "damage_class_code",
+      "type": "varchar",
+      "description": "The raw damage-class code, as text, before decoding. Not comparable across events: UNOSAT numbers classes differently from one event's domain to the next."
+    },
+    {
+      "name": "sensor_date",
+      "type": "date",
+      "description": "Date of the satellite image the assessment is based on."
+    },
+    {
+      "name": "sensor",
+      "type": "varchar",
+      "description": "Satellite sensor or platform that acquired the image, for example WorldView-3."
+    },
+    {
+      "name": "confidence",
+      "type": "varchar",
+      "description": "The analyst's confidence in the damage call, for example Very High, Medium or Uncertain."
+    },
+    {
+      "name": "assessment_epoch",
+      "type": "integer",
+      "description": "Which epoch of a wide multi-epoch layer this row's class, date, sensor and confidence came from. 1 means the layer's unnumbered base columns. Null for an ordinary single-epoch layer."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point location of the assessed structure or site, as MultiPoint in CRS84 (longitude, latitude), carried from the upstream slice with no further geocoding. The upstream states this geometry as EPSG:4326, 2D, not repaired."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "processing_notes": "Slice of the upstream Portolan collection https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json (upstream id 'combined/damage-sites', upstream `updated` 2026-11-22T09:39:07Z). Filter: WHERE event_code = 'CE20220223UKR' against the upstream's combined/damage-sites GeoParquet, read over HTTP; no other row, column or value change, except that the upstream's own covering `bbox` struct column is dropped and replaced by this file's own Hilbert-sort bbox column. The whole upstream table (5,916,005 rows catalog-wide) was never downloaded: only the matching row groups were read.",
+  "osint:mode": "slice"
+}

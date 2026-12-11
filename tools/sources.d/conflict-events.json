@@ -3,7 +3,7 @@
   {
    "id": "ucdp-ged",
    "group": "conflict-events",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "mirror",
    "geometry": "point",
@@ -33,13 +33,14 @@
    "license_note": "'All datasets are free of charge and licensed under CC BY 4.0 — you are free to use and redistribute them provided you cite the relevant publications listed with each dataset.' (https://ucdp.uu.se/downloads/, read and HTTP-verified 2026-12-11). ged261-csv.zip resolves (200, 39,122,522 bytes, last-modified 2026-06-08), confirming 26.1 is still the current GED release.",
    "release": "26.1 (1989-2025)",
    "citation": "Shawn Davies, Thérése Pettersson, Magnus Öberg, Organized violence 1989–2025, and violent political protests, Journal of Peace Research, 2026. https://doi.org/10.1093/jopres/xjag046; and Sundberg, Ralph and Erik Melander (2013) Introducing the UCDP Georeferenced Event Dataset. Journal of Peace Research 50(4). (exact text from the download page's cite box, read 2026-12-11)",
+   "attribution": "Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se",
    "verified": "2026-12-11",
    "join_role": "curated event anchor; where_prec precision; feeds all-conflict-events"
   },
   {
    "id": "ucdp-candidate",
    "group": "conflict-events",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "mirror",
    "geometry": "point",
@@ -65,9 +66,11 @@
      "title": "Candidate 26.0.10 CSV"
     }
    ],
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "release": "26.0.10, monthly",
    "notes": "Preliminary; rows revised in the next annual GED. Keep ucdp_version per row. Candidate for automated monthly updates. Confirmed current 2026-12-11: the downloads page's Candidate section heading reads 'version 26.0.X' and lists 'October 2026 | Version 26.0.10 (global)' as the newest monthly release (no November release posted yet); URL resolves (200, 1,963,135 bytes, last-modified 2026-11-21). A second, older file on the same page, GEDEvent_v26_01_26_09.csv ('January-September 2026 | Version 26.01.26.09 (global)', last-modified 2026-10-20), is a superseded cumulative snapshot, not the current release — do not use it.",
    "citation": "Hegre, Håvard, Mihai Croicu, Kristine Eck, and Stina Högbladh (July 2020) Introducing the UCDP Candidate Events Dataset. Research & Politics. (exact text from the download page's cite box, read 2026-12-11)",
+   "attribution": "Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se",
    "verified": "2026-12-11"
   },
   {

@@ -3,7 +3,7 @@
   {
    "id": "bellingcat-ukraine-civilian-harm",
    "group": "investigations",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "mirror",
    "geometry": "point",
@@ -34,7 +34,7 @@
    "terms_quote": "No license statement for the data was found on bellingcat.com, ukraine.bellingcat.com, or in the bellingcat/ukraine-timemap GitHub repository. GitHub's own license metadata for that repository reports key 'other', spdx_id 'NOASSERTION' (https://api.github.com/repos/bellingcat/ukraine-timemap), which covers the code only, not the data.",
    "attribution": "could not verify. No producer-specified attribution wording was found for this dataset.",
    "takedown_contact": "https://www.bellingcat.com/contact/ (general contact page, HTTP 200, 2026-12-11). No dataset-specific takedown contact was found.",
-   "notes": "Endpoint verified 2026-12-11: HTTP 200, served as binary/octet-stream (actually JSON), 1,126,003 bytes, 2,517 records dated 2022-02-24 to 2025-07-09 (matches the dossier's 'more than 2,500' claim). GitHub repo bellingcat/ukraine-timemap is NOT archived (archived: false) and was last pushed 2026-10-13, so the dossier's 'may be archived' concern does not hold as of this check. Fields: id, date, description, location, latitude, longitude, impact, weapon_system, sources, graphic. No field names a victim directly, but 'description' is free text and may name individuals (reporters, officials, residents); review it before use per AGENTS.md's rule against columns that identify victims. 'graphic' is a boolean content-warning flag."
+   "notes": "Endpoint verified 2026-12-11: HTTP 200, served as binary/octet-stream (actually JSON), 1,126,003 bytes, 2,517 records dated 2022-02-24 to 2025-07-09 (matches the dossier's 'more than 2,500' claim). GitHub repo bellingcat/ukraine-timemap is NOT archived (archived: false) and was last pushed 2026-10-13, so the dossier's 'may be archived' concern does not hold as of this check. Fields: id, date, description, location, latitude, longitude, impact, weapon_system, sources, graphic. No field names a victim directly, but 'description' is free text and may name individuals (reporters, officials, residents); review it before use per AGENTS.md's rule against columns that identify victims. 'graphic' is a boolean content-warning flag. Built 2026-12-11 by tools/collections/build_bellingcat-ukraine-civilian-harm.py: 2,517 rows, all 2,517 carry a latitude and longitude (no NULL geometry). Two build-time findings not previously recorded here: (1) `id` is not a reliable unique key, 3 ids (CIV2134, CIV1151, CIV1553) each cover two distinct rows with different dates or descriptions; (2) 2 rows (ids 9SXEGL, M0M7OY) carry latitude=0, longitude=0 ('Null Island'), a literal value in the source export, not a missing one. Both are documented in the collection's README and AGENTS.md; the builder keeps every row as published rather than correcting either."
   },
   {
    "id": "cir-sudan-witness",

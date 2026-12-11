@@ -8,12 +8,8 @@ Who controls this ground, as of this date. Both of this group's sources, [DeepSt
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — |
-
-### Planned, not yet built
-
-- `frontlines/deepstatemap` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/frontlines.json)), `link-only`, `link-only`
-- `frontlines/isw-control-of-terrain` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/frontlines.json)), `link-only`, `link-only`
+| [DeepStateMap: occupied territory and frontline (link-only)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/deepstatemap/collection.json) | [DeepStateMap occupied territory and frontline](https://deepstatemap.live/) | [DeepStateMap terms of use (no redistribution without written consent)](https://deepstatemap.live/license-en.html) | `link-only` | — | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/frontlines/deepstatemap/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/frontlines/deepstatemap/AGENTS.md) |
+| [ISW/CTP assessed control of terrain in Ukraine (link-only)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/isw-control-of-terrain/collection.json) | [ISW/CTP assessed control of terrain in Ukraine](https://www.understandingwar.org/) | [ISW ArcGIS item license statement (no use without written consent)](https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb) | `link-only` | — | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/frontlines/isw-control-of-terrain/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/frontlines/isw-control-of-terrain/AGENTS.md) |
 
 Each built collection you can query in place over HTTP has a GeoParquet or COG file, a
 PMTiles file for maps, and several map styles. Open one in the
@@ -41,16 +37,16 @@ below lists every planned collection, not only what exists today.
 
 | Collection | Group | License | Class |
 |---|---|---|---|
-| `frontlines/deepstatemap` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/frontlines.json)) | Frontlines | [license](https://deepstatemap.live/license-en.html) | `link-only` |
-| `frontlines/isw-control-of-terrain` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/frontlines.json)) | Frontlines | [license](https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb) | `link-only` |
+| [DeepStateMap: occupied territory and frontline (link-only)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/deepstatemap/collection.json) | Frontlines | [DeepStateMap terms of use (no redistribution without written consent)](https://deepstatemap.live/license-en.html) | `link-only` |
+| [ISW/CTP assessed control of terrain in Ukraine (link-only)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/isw-control-of-terrain/collection.json) | Frontlines | [ISW ArcGIS item license statement (no use without written consent)](https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb) | `link-only` |
 
 ## The other groups
 
-- [Conflict events](../conflict-events/README.md), 0 built of 7 planned
+- [Conflict events](../conflict-events/README.md), 2 built of 7 planned
 - [GDELT event archive](../gdelt/README.md), 0 built of 7 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 5 built of 12 planned
-- [Damage assessments](../damage-assessments/README.md), 0 built of 5 planned
-- [OSINT investigations](../investigations/README.md), 0 built of 4 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 7 built of 12 planned
+- [Damage assessments](../damage-assessments/README.md), 2 built of 5 planned
+- [OSINT investigations](../investigations/README.md), 1 built of 4 planned
 - [Conflict signals](../signals/README.md), 0 built of 2 planned
 - [Reference layers](../reference/README.md), 0 built of 8 planned
 

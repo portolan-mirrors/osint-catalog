@@ -3,7 +3,7 @@
   {
    "id": "unosat-gaza-damage",
    "group": "damage-assessments",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "slice",
    "geometry": "point",
@@ -29,15 +29,20 @@
     }
    ],
    "source_assets": [],
+   "attribution": "UNITAR-UNOSAT, satellite damage assessment for the Gaza Strip",
+   "license_url": "https://opendefinition.org/licenses/cc-by-sa/",
+   "license_title": "CC BY-SA (as the source HDX datasets state it, no version)",
+   "license_note": "Every row in this slice carries its own `license` column, copied unchanged from the upstream combined table: all 804,562 rows in this slice are CC-BY-SA. The upstream's combined/damage-sites table otherwise mixes CC-BY-SA, CC-BY-4.0 and CC-BY-IGO-3.0 rows catalog-wide (confirmed by direct DuckDB query 2026-12-11) and always leaves out CC-BY-NC-SA rows, so `share-alike` is this catalog's correct class for every row this slice carries.",
+   "changes_note": "Changes from the source: this slice applies its own filter (event_code) to the upstream Portolan combined/damage-sites table, read over HTTP, and drops the upstream's own covering `bbox` column in favor of this file's own Hilbert-sort bbox. No column is renamed (the upstream's columns were already snake_case) and no geometry is rebuilt: geometry is carried unchanged from the upstream's own GeoParquet geometry column. No PMTiles are generated yet; that is pending the maintainer's style checkpoint (AGENTS.md). No column in this collection is marked *Derived.*: every value is exactly as the upstream Portolan mirror publishes it.",
    "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
    "verified": "2026-12-11",
-   "upstream_notes": "Verified 2026-12-11 by fetching combined/damage-sites/collection.json (updated 2026-11-22T09:39:07Z, license field 'other' but per-row license column confirmed by DuckDB query against damage-sites.parquet: distinct values CC-BY-SA, CC-BY-4.0, CC-BY-IGO-3.0 catalog-wide, no CC-BY-NC-SA rows present) and by querying the parquet directly. CE20231007PSE: 801,187 point rows, all CC-BY-SA. CE20210515PSE: 3,375 point rows, all CC-BY-SA. CE20140715PSE (the 2014 Gaza war) is correctly left out of this slice: its subcatalog complex-emergencies/ce20140715pse has only CC-BY-NC-SA-3.0 collections (checked ce20140715pse-damage-sites and ce20140715pse-damage-areas directly), so it must never be added here. For damage-area polygons: CE20231007PSE has no 'damage-areas' family; its polygon layer is complex-emergencies/ce20231007pse/ce20231007pse-other-polygons/collection.json (license field 'other', but its 'license' link resolves to https://opendefinition.org/licenses/cc-by-sa/, i.e. CC BY-SA, open to include). CE20210515PSE's subcatalog has only a damage-sites collection, no separate polygon layer to add.",
-   "slice_filter": "event_code IN ('CE20231007PSE', 'CE20210515PSE') read from combined/damage-sites (points; both events are already CC-BY-SA only in that table); plus polygons from complex-emergencies/ce20231007pse/ce20231007pse-other-polygons/collection.json (CC BY-SA via its license link). Never add CE20140715PSE: its entire subcatalog is CC-BY-NC-SA-3.0."
+   "upstream_notes": "Verified 2026-12-11 by fetching combined/damage-sites/collection.json (updated 2026-11-22T09:39:07Z, license field 'other' but per-row license column confirmed by DuckDB query against damage-sites.parquet: distinct values CC-BY-SA, CC-BY-4.0, CC-BY-IGO-3.0 catalog-wide, no CC-BY-NC-SA rows present) and by querying the parquet directly. CE20231007PSE: 801,187 point rows, all CC-BY-SA. CE20210515PSE: 3,375 point rows, all CC-BY-SA. CE20140715PSE (the 2014 Gaza war) is correctly left out of this slice: its subcatalog complex-emergencies/ce20140715pse has only CC-BY-NC-SA-3.0 collections (checked ce20140715pse-damage-sites and ce20140715pse-damage-areas directly), so it must never be added here.",
+   "slice_filter": "event_code IN ('CE20231007PSE', 'CE20210515PSE') read from combined/damage-sites (points only; both events are already CC-BY-SA only in that table). Built 2026-12-11: this is a points-only slice, matching this entry's own `geometry: point`. The upstream subcatalogs also publish a Gaza damage-area polygon layer (complex-emergencies/ce20231007pse/ce20231007pse-other-polygons, CC BY-SA via its license link) that an earlier research pass flagged as open enough to add; it was not built in this pass (out of scope: a different, much messier ArcGIS-export schema than combined/damage-sites) and is left as a lead for a future polygon-layer build, not silently dropped. Never add CE20140715PSE: its entire subcatalog is CC-BY-NC-SA-3.0."
   },
   {
    "id": "unosat-ukraine-damage",
    "group": "damage-assessments",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "slice",
    "geometry": "point",
@@ -63,10 +68,15 @@
     }
    ],
    "source_assets": [],
+   "attribution": "UNITAR-UNOSAT, satellite damage assessment for Ukraine",
+   "license_url": "https://opendefinition.org/licenses/cc-by-sa/",
+   "license_title": "CC BY-SA (as the source HDX datasets state it, no version)",
+   "license_note": "Every row in this slice carries its own `license` column, copied unchanged from the upstream combined table: 10,720 rows are CC-BY-SA and 5,034 are CC-BY-IGO-3.0. The upstream's combined/damage-sites table otherwise mixes CC-BY-SA, CC-BY-4.0 and CC-BY-IGO-3.0 rows catalog-wide (confirmed by direct DuckDB query 2026-12-11) and always leaves out CC-BY-NC-SA rows, so `share-alike` is this catalog's correct class for every row this slice carries.",
+   "changes_note": "Changes from the source: this slice applies its own filter (event_code) to the upstream Portolan combined/damage-sites table, read over HTTP, and drops the upstream's own covering `bbox` column in favor of this file's own Hilbert-sort bbox. No column is renamed (the upstream's columns were already snake_case) and no geometry is rebuilt: geometry is carried unchanged from the upstream's own GeoParquet geometry column. No PMTiles are generated yet; that is pending the maintainer's style checkpoint (AGENTS.md). No column in this collection is marked *Derived.*: every value is exactly as the upstream Portolan mirror publishes it.",
    "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
    "verified": "2026-12-11",
-   "upstream_notes": "Verified 2026-12-11. combined/damage-sites carries CE20220223UKR as 15,754 point rows: 10,720 CC-BY-SA and 5,034 CC-BY-3.0-IGO, already merged in the combined table (both open enough to include). The subcatalog complex-emergencies/ce20220223ukr/ separately publishes damage-area polygons as two per-license collections, confirmed by fetching each collection.json directly: ce20220223ukr-damage-areas-cc_by_igo_3_0 (license CC-BY-3.0-IGO) and ce20220223ukr-damage-areas-cc_by_sa (license CC-BY-SA). Both are open enough for this slice; there is no NC-SA damage-areas variant for this event.",
-   "slice_filter": "event_code = 'CE20220223UKR' read from combined/damage-sites (points; both its CC-BY-SA and CC-BY-3.0-IGO layers are already merged in); plus damage-area polygons from complex-emergencies/ce20220223ukr/ce20220223ukr-damage-areas-cc_by_igo_3_0/collection.json and complex-emergencies/ce20220223ukr/ce20220223ukr-damage-areas-cc_by_sa/collection.json."
+   "upstream_notes": "Verified 2026-12-11. combined/damage-sites carries CE20220223UKR as 15,754 point rows: 10,720 CC-BY-SA and 5,034 CC-BY-3.0-IGO, already merged in the combined table (both open enough to include).",
+   "slice_filter": "event_code = 'CE20220223UKR' read from combined/damage-sites (points only; both its CC-BY-SA and CC-BY-3.0-IGO rows are already merged in). Built 2026-12-11: this is a points-only slice, matching this entry's own `geometry: point`. The upstream subcatalog also separately publishes two damage-area polygon collections for this event (ce20220223ukr-damage-areas-cc_by_igo_3_0 and ce20220223ukr-damage-areas-cc_by_sa) that an earlier research pass flagged as open enough to add; they were not built in this pass (out of scope: each is a much messier, differently-shaped ArcGIS-export schema, 71 and 96 raw columns, than combined/damage-sites) and are left as a lead for a future polygon-layer build, not silently dropped."
   },
   {
    "id": "unosat-sudan-damage",

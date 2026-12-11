@@ -11,6 +11,8 @@
    "source_page": "https://firms.modaps.eosdis.nasa.gov/",
    "license": "CC0-1.0",
    "license_class": "open",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_title": "CC0 1.0 Universal",
    "providers": [
     {
      "name": "NASA LANCE FIRMS",
@@ -34,48 +36,58 @@
    "upstream_notes": "Verified 2026-12-11 against the upstream collection.json and its AGENTS.md. Upstream id 'detections', updated 2026-12-11T12:07:47Z, license CC0-1.0 (stated directly on the collection, producer NASA LANCE FIRMS as producer/licensor). Partitioned Hive-style by year only: 27 STAC items, href pattern './year=<YYYY>/<YYYY>.json' -> asset 'detections/year=<YYYY>/detections.parquet', one file per year from 2000 to 2026, one row per detection, Hilbert-sorted. table:columns has 19 entries (geometry, acq_datetime, acq_date, sensor, satellite, instrument, quality, version, brightness, bright_t31, bright_ti4, bright_ti5, scan, track, frp, daynight, confidence, confidence_pct, type), confirmed from the collection JSON's table:columns and cross-checked on the 2024 item. The upstream also publishes 'a5' hexagonal-grid aggregates at resolutions 5, 8 and 10 (not H3; registry-reuse.md said H3 and has been corrected) and a rolling fire-latest.pmtiles. `type` is 0 vegetation fire, 1 active volcano, 2 other static land source, 3 offshore, and NULL for every NRT row (attested in the upstream AGENTS.md and its own FAQ citation), so a vegetation-fire filter must read `type = 0 OR type IS NULL`, never `type = 0` alone.",
    "zones": [
     {
-     "zone": "ukraine",
-     "start": "2022-02-24",
-     "bbox": [
-      22,
-      44,
-      41,
-      53
-     ]
-    },
-    {
      "zone": "gaza-israel-lebanon",
      "start": "2023-10-07",
      "bbox": [
-      34,
-      29.4,
-      36.7,
-      34.7
-     ]
+      34.2188,
+      29.4906,
+      36.6237,
+      34.6921
+     ],
+     "matches": "unosat-gaza-damage",
+     "priority": 1
+    },
+    {
+     "zone": "ukraine",
+     "start": "2022-02-24",
+     "bbox": [
+      22.1371,
+      44.3846,
+      40.2278,
+      52.3797
+     ],
+     "matches": "unosat-ukraine-damage",
+     "priority": 2
     },
     {
      "zone": "sudan",
      "start": "2023-04-15",
      "bbox": [
-      21.8,
-      8.6,
-      38.6,
-      22.3
-     ]
+      21.8146,
+      8.6825,
+      38.8468,
+      22.2249
+     ],
+     "matches": "unosat-sudan-damage",
+     "priority": 3
     },
     {
-     "zone": "myanmar",
-     "start": "2021-02-01",
+     "zone": "syria",
+     "start": "2013-06-04",
      "bbox": [
-      92.2,
-      9.6,
-      101.2,
-      28.6
-     ]
+      35.6136,
+      32.3111,
+      42.3763,
+      37.3206
+     ],
+     "matches": "unosat-syria-damage",
+     "priority": 4
     }
    ],
-   "slice_filter": "instrument = 'VIIRS' (sensor IN ('VIIRS_SNPP','VIIRS_NOAA20','VIIRS_NOAA21'), 375 m); (type = 0 OR type IS NULL) to keep vegetation fire and drop known static sources (1 volcano, 2 other static, 3 offshore) while not dropping NRT rows, which carry no type; ST_Within(geometry, zone bbox) using read_parquet('.../year=*/detections.parquet', hive_partitioning=true) filtered first on year >= the zone start year for file pruning, then acq_date >= zone start for the exact cutoff",
-   "bbox_note": "The 4 zone bboxes are hand-drawn rectangles around each conflict area, not sourced from an admin-boundary file; no citation exists for them beyond the dossier draft. Verified 2026-12-11: they are precise lon/lat numbers (reproducible), but a builder should refine them against Fieldmaps ADM0/ADM1 polygons (docs/registry-reuse.md reference entry) before the first build, and record that refinement in this collection's AGENTS.md as the brief requires."
+   "zones_decision": "DECIDED 2026-12-11, replacing the original scaffold draft (which paired ukraine/gaza-israel-lebanon/sudan with myanmar). The 4 zones are now exactly the 4 areas tools/sources.d/damage-assessments.json already slices from UNOSAT (unosat-gaza-damage, unosat-ukraine-damage, unosat-sudan-damage, unosat-syria-damage), so every fire in this slice can be read beside a damage assessment this same catalog hosts, which is the catalog's stated reason to exist (AGENTS.md: 'put OSINT layers in one place... joined to each other'). Myanmar was dropped: tools/sources.d/conflict-events.json and damage-assessments.json carry no Myanmar collection, built or planned (conflict-events.md even lists Myanmar sources as 'not investigated'), so a Myanmar fire row here would join to nothing else in this catalog. A global, unfiltered mirror of the upstream was rejected outright: AGENTS.md 'slice' mode and the builder brief both say this must stay a slice, not a second copy of a catalog that holds hundreds of millions of rows on a disk-constrained machine. Each zone's `start` date is the start date embedded in the matching UNOSAT event_code in damage-assessments.json (2023-10-07 Gaza = CE20231007PSE's own date; 2022-02-24 Ukraine = the invasion date, one day after CE20220223UKR's code date; 2023-04-15 Sudan = CE20230415SDN's own date; 2013-06-04 Syria = CE20130604SYR's own date), so the fire window and the documented damage window begin together. `priority` is the tie-break order used when two zone bboxes geographically overlap (see slice_filter); it is not a ranking of importance.",
+   "bbox_refinement": "Each bbox above was refined 2026-12-11 from the hand-drawn scaffold rectangles, per this entry's own earlier bbox_note, against the live Fieldmaps subnational catalog (tools/sources.d/reference.json ref-fieldmaps-admin, https://data.source.coop/fieldmaps/subnational/catalog.json): for ukraine, the extent of iso3/ukr/adm1_polygons.parquet; for gaza-israel-lebanon, the union of iso3/pse, iso3/isr and iso3/lbn adm1_polygons.parquet; for sudan, iso3/sdn/adm1_polygons.parquet; for syria, iso3/syr/adm1_polygons.parquet. Each extent was computed with `SELECT min(ST_XMin(geometry)), min(ST_YMin(geometry)), max(ST_XMax(geometry)), max(ST_YMax(geometry)) FROM read_parquet(<url>)` against the live file. No per-country adm0 file exists in this catalog (iso3/<cc>/adm0_polygons.parquet 404s); the adm1 union is the country extent instead. The refined boxes are all within a few tenths of a degree of the scaffold's hand-drawn ones, so the scaffold was a reasonable guess, now backed by a citable boundary source.",
+   "slice_filter": "sensor LIKE 'VIIRS%' (VIIRS_SNPP, VIIRS_NOAA20 or VIIRS_NOAA21, 375 m; MODIS is dropped); (type = 0 OR type IS NULL) to keep vegetation fire and drop the 3 known static-source codes while not dropping NRT rows, which carry no type. Spatial/temporal filter, evaluated per row against the 4 zones above in `priority` order (first match wins, for the rare row inside more than one zone's bbox): ST_Within(geometry, ST_MakeEnvelope(zone bbox)) AND acq_date >= zone start. Read against read_parquet() over the explicit list of upstream year files https://data.source.coop/portolan-mirrors/firms-catalog/detections/year=<YYYY>/detections.parquet for YYYY 2013 through the current year (2013 is syria's start year; no year before that is read, since no zone needs it). A row that matches no zone is dropped. duckdb-spatial found no row-group pruning from the bbox predicate on this upstream's native GEOMETRY parquet column (measured 2026-12-11: a single-zone, single-year filtered query against the 2026 file took 3m25s over this network for a ~960 MB file, i.e. essentially a full scan), so this build reads full column data for every year file in the 2013-2026 range; it still never reads or writes the full multi-decade, multi-sensor upstream, and the output is a few thousand to low tens of thousands of rows.",
+   "bbox_note": "Superseded 2026-12-11 by bbox_refinement above: the boxes are no longer the uncited hand-drawn scaffold, they are Fieldmaps ADM1-derived extents with a reproducible query."
   },
   {
    "id": "ukraine-air-raid-alerts",

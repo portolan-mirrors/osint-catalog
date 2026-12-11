@@ -7,7 +7,7 @@
   "id": "frontlines",
   "title": "Frontlines",
   "description": "Who controls this ground, as of this date. Both of this group's sources, [DeepStateMap](https://deepstatemap.live/) and the [Institute for the Study of War (ISW)](https://www.understandingwar.org/) and AEI Critical Threats' assessed control-of-terrain maps, publish terms that forbid redistribution: DeepState's license bars unauthorized distribution, publication or proxying of its API, and ISW requires written consent for any use of its geodata. Both collections in this group are therefore `link-only`: no geometry is hosted here, only `collection.json`, a README and an AGENTS.md pointing at the producer's own map and license terms. A reader who needs the frontline polygon itself must follow the link to DeepStateMap or ISW directly.",
-  "updated": "2026-12-11T15:00:48Z",
+  "updated": "2026-12-11T15:25:48Z",
   "links": [
     {
       "rel": "root",
@@ -74,6 +74,18 @@
       "href": "https://source.coop/portolan-mirrors/osint-catalog",
       "type": "text/html",
       "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./deepstatemap/collection.json",
+      "type": "application/json",
+      "title": "DeepStateMap: occupied territory and frontline (link-only)"
+    },
+    {
+      "rel": "child",
+      "href": "./isw-control-of-terrain/collection.json",
+      "type": "application/json",
+      "title": "ISW/CTP assessed control of terrain in Ukraine (link-only)"
     }
   ]
 }

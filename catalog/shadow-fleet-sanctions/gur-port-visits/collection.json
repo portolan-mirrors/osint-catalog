@@ -222,5 +222,6 @@
       "description": "Derived. Copied from gur-vessels.build_year at build time, joined on the vessel's gur_id, so a map style can read it without a join. Year the vessel was built. From GUR's 'Build year' field. GUR gives several years when a vessel was rebuilt, as in '2011 / 2015 / 2020'. This column holds the first year. One vessel's page shows 2800, which is GUR's own error, so that row is null. 1487 of 1488 vessels carry a year, from 1965 to 2027. The record in gur-vessels is authoritative; a value here is only a copy taken when this collection was last built."
     }
   ],
-  "table:primary_geometry": "geometry"
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
 }
