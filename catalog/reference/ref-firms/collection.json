@@ -7,7 +7,7 @@
   ],
   "id": "reference/ref-firms",
   "title": "Reference: NASA FIRMS all-time fire detection count (A5 grid)",
-  "description": "License: [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/).\n\nNo data is mirrored here. This collection points at NASA FIRMS' active fire detections, already published as a Portolan catalog at [https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json](https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), and documents a tested DuckDB recipe that counts all-time fire detections in the NASA A5 grid cells (resolution 8, of 229,536 cells worldwide) overlapping this catalog's own `damage-assessments/unosat-gaza-damage` points from 2023-11-26. The recipe ran in 20.5 seconds against the live upstream aggregate file; the raw per-detection table took 75-141 seconds for the same area in testing, so this recipe reads the aggregate instead.",
+  "description": "License: [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/).\n\nNo data is mirrored here. This collection points at NASA FIRMS' active fire detections, already published as a Portolan catalog at [https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json](https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), and documents a tested DuckDB recipe that counts all-time fire detections in the NASA A5 grid cells (resolution 8, of 229,536 cells worldwide) overlapping this catalog's own `damage-assessments/unosat-gaza-damage` points from 2023-11-26. The recipe ran in 18.5 seconds against the live upstream aggregate file; the raw per-detection table took 75-141 seconds for the same area in testing, so this recipe reads the aggregate instead.",
   "license": "CC0-1.0",
   "keywords": [
     "reference",
@@ -58,13 +58,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T20:42:28Z",
+          "2026-12-11T23:19:54Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T20:42:28Z",
+  "updated": "2026-12-11T23:19:54Z",
   "assets": {
     "thumbnail": {
       "href": "./thumbnail.png",
