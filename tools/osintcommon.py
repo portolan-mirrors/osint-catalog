@@ -960,6 +960,52 @@ def data_asset(path: Path, title: str, *, row_count: int | None, description: st
     return key, a
 
 
+def upstream_data_asset(collection_id: str) -> tuple[str, dict] | None:
+    """A `data`-role asset pointing at the upstream's own data, or None.
+
+    A `reference` collection holds no data of its own. The data it points at
+    is real, open and addressable: it sits in another Portolan catalog at a
+    stable URL. rashid PTL-AST-007 wants every collection to refer to its
+    primary data with a data-role asset, an item that has one, or a
+    `partition:glob`. A reference collection satisfies that honestly, by
+    naming the upstream file, with an absolute href so no reader mistakes it
+    for a copy that this catalog hosts.
+
+    A `link-only` collection gets nothing here, and keeps failing
+    PTL-AST-007. That failure is accurate. The producer's terms forbid
+    redistribution, so this catalog cannot supply the data and must not
+    claim to. DeepStateMap's terms name proxying the API as prohibited.
+
+    Reads `upstream_data` from the registry entry:
+        {"href": "<absolute url>", "type": "<media type>",
+         "title": "...", "description": "...",
+         "partition_glob": "<optional>"}
+    """
+    t = entry(collection_id)
+    if mode(collection_id) != "reference":
+        return None
+    up = t.get("upstream_data")
+    if not up:
+        return None
+    href = up["href"]
+    if not href.startswith("http"):
+        raise SystemExit(
+            f"{collection_id}: upstream_data href must be absolute, so a "
+            f"reader cannot mistake it for a local copy: {href!r}")
+    asset = {
+        "href": href,
+        "type": up.get("type", "application/vnd.apache.parquet"),
+        "title": up["title"],
+        "roles": ["data"],
+        "description": up.get("description") or (
+            f"{up['title']}. Hosted by the upstream Portolan catalog, not by "
+            "this catalog. This collection holds no data of its own: it "
+            "points at the upstream and gives a tested query that joins it "
+            "to this catalog's collections."),
+    }
+    return up.get("key", "upstream-data"), asset
+
+
 def write_collection(
     *,
     collection_id: str,
@@ -1051,6 +1097,9 @@ def write_collection(
             "href": src["href"], "type": src["type"], "title": src["title"],
             "roles": roles, "description": src_desc,
         }
+    up_asset = upstream_data_asset(collection_id)
+    if up_asset is not None:
+        assets[up_asset[0]] = up_asset[1]
     if extra_assets:
         assets.update(extra_assets)
 
