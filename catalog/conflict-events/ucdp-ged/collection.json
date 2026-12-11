@@ -4,7 +4,8 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "conflict-events/ucdp-ged",
   "title": "UCDP Georeferenced Event Dataset (GED)",
@@ -60,7 +61,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T18:13:02Z",
+  "updated": "2026-12-11T18:31:21Z",
   "assets": {
     "data": {
       "href": "./ucdp-ged.parquet",
@@ -69,11 +70,91 @@
       "roles": [
         "data"
       ],
-      "file:size": 37021788,
-      "file:checksum": "12202551e4c6dfc5e2fc725f239224b12ff82da4676311b7f8c68519c027f793b1b0",
+      "file:size": 37041154,
+      "file:checksum": "1220ac5f8572353b46da8676817a28aa468b2d446256da448c43e244a8802578ac49",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 417,968 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 417968
+    },
+    "pmtiles": {
+      "href": "./ucdp-ged.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UCDP GED, vector tiles (z0-8)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 15977123,
+      "file:checksum": "122074e28d8cdedf6f8624e695fd4cd824d947594700d4d9bed990129954be83c3c6",
+      "pmtiles:layers": [
+        "ucdp-ged"
+      ]
+    },
+    "style-fatalities": {
+      "href": "./styles/fatalities.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fatalities",
+      "description": "Colour and radius by `fatalities` (UCDP's `best` estimate), square-root scaled: the range runs from 0 to 121,848, so a linear radius would be unreadable. The default, because fatalities is the first question a reader asks.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2076,
+      "file:checksum": "1220f80dcde109921d8bc1f721b51d47b0801b6fa08eae49234d88a8828010536c54"
+    },
+    "style-violence-type": {
+      "href": "./styles/violence-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of violence",
+      "description": "Colour by `type_of_violence_desc`: state-based conflict, non-state conflict or one-sided violence. UCDP's full definition of each is in the column description.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1814,
+      "file:checksum": "122024958a5f233cdbe097db29666d939c277df0850d054bf4c942c0a4163c59ce3f"
+    },
+    "style-geo-precision": {
+      "href": "./styles/geo-precision.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Location precision",
+      "description": "Colour by `geo_precision`. Gray marks a `country` row, UCDP's own country centroid, and also marks a NULL row (where_prec 5 or 7, a linear feature or an at-sea position): neither is a located point, so neither gets a ramp colour.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1910,
+      "file:checksum": "1220cb325beffe946146f35be1f7f8a04a8a5ec22b5e5e728738b11d036d7f2b784f"
+    },
+    "style-year-band": {
+      "href": "./styles/year-band.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Year",
+      "description": "Colour by `year`, in decade-scale bands.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1666,
+      "file:checksum": "12209af56368569ccb8e64dbf86d193ed9909253276c6d8d8481f3c8ee3b9a495dbb"
+    },
+    "style-region": {
+      "href": "./styles/region.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Region",
+      "description": "Colour by UCDP's own `region`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1896,
+      "file:checksum": "1220c1535be7f477b26c6fd04c641798da5185ed830a25b97713707b41e9910d6c57"
+    },
+    "style-civilian-deaths": {
+      "href": "./styles/civilian-deaths.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Civilian deaths",
+      "description": "Colour by `deaths_civilians`. Red, like fatalities: this catalog's palette reserves red for fatalities and destruction only.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1691,
+      "file:checksum": "12200e2637d48f44a96a5359d42dac1797ee6ff74bfc8269a660eae3958923dd9f9d"
     },
     "csv": {
       "href": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
@@ -134,6 +215,15 @@
       "href": "https://creativecommons.org/licenses/by/4.0/",
       "type": "text/html",
       "title": "CC-BY-4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./ucdp-ged.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UCDP GED, vector tiles (z0-8)",
+      "pmtiles:layers": [
+        "ucdp-ged"
+      ]
     },
     {
       "rel": "alternate",
@@ -469,6 +559,5 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "osint:source_release": "26.1 (1989-2025)",
-  "osint:mode": "mirror"
+  "osint:source_release": "26.1 (1989-2025)"
 }

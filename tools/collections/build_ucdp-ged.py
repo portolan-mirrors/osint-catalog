@@ -21,8 +21,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import osintcommon as mc  # noqa: E402
+import osint_styles as st  # noqa: E402
 import ucdp_columns as uc  # noqa: E402
 import ucdp_common as ucdp  # noqa: E402
+import ucdp_styles as us  # noqa: E402
 
 CID = "ucdp-ged"
 
@@ -34,6 +36,136 @@ def rel(cid: str) -> str:
 def profile(path: Path) -> dict:
     """Numbers the docs quote. Every one comes from this query."""
     return ucdp.common_profile(path)
+
+
+# Properties the tiles carry. Keep this small: every property is copied
+# into every tile. These are the fields the styles paint by, plus the
+# fields a popup needs.
+TILE_PROPS = ["fatalities", "deaths_civilians", "type_of_violence_desc",
+              "geo_precision", "year", "region", "event_date", "country",
+              "event_id"]
+
+
+def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
+    """Tile the points. osintcommon applies the catalog's point defaults."""
+    t = mc.tylertoo(
+        parquet, pmtiles, layer=CID,
+        name="UCDP Georeferenced Event Dataset (GED)",
+        description=(f"{p['n']:,} organized-violence events, "
+                      f"{p['min_date']} to {p['max_date']}"),
+        attribution=mc.entry(CID).get("attribution") or "UCDP",
+        include=TILE_PROPS)
+    mc.log(CID, f"pmtiles {pmtiles.stat().st_size:,} bytes "
+                f"z{t['zmin']}-{t['zmax']}, largest tile {t['max_tile_bytes']:,} bytes")
+    return t
+
+
+def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+    """6 styles. Every class list and every band comes from the built file.
+
+    docs/style-checkpoint.md names the set: fatalities (default), violence
+    type, geo precision, year band, region, civilian deaths. Every class
+    and every band is read from the built file with osint_styles.classes()
+    and osint_styles.nonempty_bands(), never hand-written.
+    """
+    cdir = mc.catalog_dir(CID)
+    attribution = mc.entry(CID).get("attribution") or "UCDP"
+
+    def doc(name, layers):
+        return mc.style_doc(CID, pmtiles.name, name, layers, attribution)
+
+    # Fatalities. The default: the first question a reader asks of a
+    # conflict-events collection. Red is reserved for fatalities and
+    # destruction (AGENTS.md palette), and the range (0 to 121,848) needs a
+    # square-root radius, not a linear one.
+    fat_edges = st.nonempty_bands(parquet, "fatalities", [1, 10, 100, 1000])
+    fat_colours = us.red_steps(len(fat_edges) + 1)
+    fat_radius = st.sqrt_radius("fatalities", [
+        (0, 2), (10, 4), (100, 7), (1000, 12), (121_848, 22)])
+
+    # Violence type. 3 classes, the short label this catalog derived
+    # (docs/style-checkpoint.md blocker 2); UCDP's own definition is in the
+    # column description, not here.
+    violence = st.classes(parquet, "type_of_violence_desc")
+    violence_pairs = list(zip([v for v, _ in violence], st.ramp(CID, len(violence))))
+
+    # Geo precision. geo_precision is NULL for where_prec 5 and 7 (18,911
+    # rows in this release): NULL is not a class, so it is never listed and
+    # falls back to the match's fallback colour instead, which this style
+    # sets to the same gray as "country", because both mean the position is
+    # not a located point.
+    geo = st.classes(parquet, "geo_precision")
+    geo_pairs = us.geo_precision_pairs(CID, [v for v, _ in geo])
+
+    # Year band. Decade-scale bands over the 1989-2025 span (37 distinct
+    # years), checked against the file rather than assumed.
+    year_edges = st.nonempty_bands(parquet, "year", [2000, 2010, 2020])
+    year_colours = st.ramp(CID, len(year_edges) + 1)
+
+    # Region. 5 of UCDP's own region values.
+    region = st.classes(parquet, "region")
+    region_pairs = list(zip([v for v, _ in region], st.ramp(CID, len(region))))
+
+    # Civilian deaths. deaths_civilians, red ramp like fatalities: this is
+    # the other style the palette allows red for.
+    civ_edges = st.nonempty_bands(parquet, "deaths_civilians", [1, 10, 100])
+    civ_colours = us.red_steps(len(civ_edges) + 1)
+
+    styles = {
+        "fatalities.json": doc(
+            "Events by fatalities",
+            st.circles(CID, mc.step("fatalities", fat_colours[0],
+                                     list(zip(fat_edges, fat_colours[1:]))),
+                        layer_id="fatalities", radius=fat_radius)),
+        "violence-type.json": doc(
+            "Events by type of violence",
+            st.circles(CID, mc.match("type_of_violence_desc", violence_pairs),
+                        layer_id="violence-type")),
+        "geo-precision.json": doc(
+            "Events by location precision",
+            st.circles(CID, mc.match("geo_precision", geo_pairs, fallback=st.IMPRECISE),
+                        layer_id="geo-precision")),
+        "year-band.json": doc(
+            "Events by year",
+            st.circles(CID, mc.step("year", year_colours[0],
+                                     list(zip(year_edges, year_colours[1:]))),
+                        layer_id="year-band")),
+        "region.json": doc(
+            "Events by UCDP region",
+            st.circles(CID, mc.match("region", region_pairs), layer_id="region")),
+        "civilian-deaths.json": doc(
+            "Events by civilian deaths",
+            st.circles(CID, mc.step("deaths_civilians", civ_colours[0],
+                                     list(zip(civ_edges, civ_colours[1:]))),
+                        layer_id="civilian-deaths")),
+    }
+    mc.write_style_files(cdir, styles)
+
+    titles = {
+        "fatalities.json": ("Fatalities", True,
+                             "Colour and radius by `fatalities` (UCDP's `best` estimate), "
+                             "square-root scaled: the range runs from 0 to 121,848, so a "
+                             "linear radius would be unreadable. The default, because "
+                             "fatalities is the first question a reader asks."),
+        "violence-type.json": ("Type of violence", False,
+                                "Colour by `type_of_violence_desc`: state-based conflict, "
+                                "non-state conflict or one-sided violence. UCDP's full "
+                                "definition of each is in the column description."),
+        "geo-precision.json": ("Location precision", False,
+                                "Colour by `geo_precision`. Gray marks a `country` row, "
+                                "UCDP's own country centroid, and also marks a NULL row "
+                                "(where_prec 5 or 7, a linear feature or an at-sea "
+                                "position): neither is a located point, so neither gets a "
+                                "ramp colour."),
+        "year-band.json": ("Year", False, "Colour by `year`, in decade-scale bands."),
+        "region.json": ("Region", False, "Colour by UCDP's own `region`."),
+        "civilian-deaths.json": ("Civilian deaths", False,
+                                  "Colour by `deaths_civilians`. Red, like fatalities: "
+                                  "this catalog's palette reserves red for fatalities and "
+                                  "destruction only."),
+    }
+    return [{"file": fn, "title": ttl, "default": dflt, "description": desc}
+            for fn, (ttl, dflt, desc) in titles.items()]
 
 
 def main() -> int:
@@ -64,6 +196,10 @@ def main() -> int:
         for code, _geo, n in p["where_prec"])
     top_md = ", ".join(f"{c} ({iso}, {n:,})" for c, iso, n in p["top_countries"][:8])
 
+    pmtiles = built["path"].with_suffix(".pmtiles")
+    tiles = tile(built["path"], pmtiles, p)
+    styles = write_styles(built["path"], pmtiles)
+
     mc.write_collection(
         collection_id=CID,
         title="UCDP Georeferenced Event Dataset (GED)",
@@ -90,9 +226,9 @@ def main() -> int:
         columns=uc.COLUMNS,
         data_path=built["path"],
         data_title=f"UCDP GED {CID.split('-')[-1]} ({p['n']:,} rows)",
-        pmtiles_path=None,  # styles and tiles deferred to the maintainer checkpoint
-        pmtiles_title=None,
-        styles=[],
+        pmtiles_path=pmtiles,
+        pmtiles_title=f"UCDP GED, vector tiles (z{tiles['zmin']}-{tiles['zmax']})",
+        styles=styles,
         primary_geometry="geometry",
     )
 

@@ -1,0 +1,87 @@
+{
+  "version": 8,
+  "name": "Events by type of violence",
+  "metadata": {
+    "portolan:collection": "conflict-events/ucdp-ged"
+  },
+  "sources": {
+    "ucdp-ged": {
+      "type": "vector",
+      "url": "pmtiles://../ucdp-ged.pmtiles",
+      "attribution": "Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se"
+    }
+  },
+  "layers": [
+    {
+      "id": "violence-type",
+      "type": "circle",
+      "source": "ucdp-ged",
+      "source-layer": "ucdp-ged",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "type_of_violence_desc"
+          ],
+          "state-based conflict",
+          "#fdd0a2",
+          "one-sided violence",
+          "#e6550d",
+          "non-state conflict",
+          "#7f2704",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "type_of_violence_desc"
+          ],
+          "state-based conflict",
+          "rgba(20,20,20,0.6)",
+          "one-sided violence",
+          "rgba(20,20,20,0.6)",
+          "non-state conflict",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

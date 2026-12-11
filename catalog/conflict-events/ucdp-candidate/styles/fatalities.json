@@ -1,0 +1,105 @@
+{
+  "version": 8,
+  "name": "Events by fatalities",
+  "metadata": {
+    "portolan:collection": "conflict-events/ucdp-candidate"
+  },
+  "sources": {
+    "ucdp-candidate": {
+      "type": "vector",
+      "url": "pmtiles://../ucdp-candidate.pmtiles",
+      "attribution": "Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se"
+    }
+  },
+  "layers": [
+    {
+      "id": "fatalities",
+      "type": "circle",
+      "source": "ucdp-candidate",
+      "source-layer": "ucdp-candidate",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "fatalities"
+          ],
+          "#fee5d9",
+          1,
+          "#fcae91",
+          10,
+          "#fb6a4a",
+          100,
+          "#de2d26",
+          1000,
+          "#a50f15"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "sqrt",
+            [
+              "max",
+              [
+                "to-number",
+                [
+                  "get",
+                  "fatalities"
+                ],
+                0
+              ],
+              0
+            ]
+          ],
+          0.0,
+          2,
+          3.1622776601683795,
+          4,
+          10.0,
+          7,
+          31.622776601683793,
+          12,
+          75.09993342207434,
+          18
+        ],
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "fatalities"
+          ],
+          "rgba(20,20,20,0.6)",
+          1,
+          "rgba(20,20,20,0.6)",
+          10,
+          "rgba(20,20,20,0.6)",
+          100,
+          "rgba(255,255,255,0.85)",
+          1000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

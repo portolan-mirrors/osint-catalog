@@ -152,11 +152,24 @@ Circle radius by fatalities, square-root scaled. The range is 0 to
 
 ### conflict-events/ucdp-candidate
 
-**months since event** · violence type (state-based 1,440 · non-state 715 ·
-one-sided 263) · fatalities step · geo precision · region.
+**violence type** (state-based 1,440 · non-state 715 · one-sided 263) ·
+fatalities step · geo precision · region · recency.
 
-The span is 2026-04-19 to 2026-10-31, which is about 6 months. Recency
-reads well over that span.
+CORRECTED 2026-12-11. This document first made recency the default, and
+said that it reads well over the release's 6-month span. The span is
+real, from 2026-04-19 to 2026-10-31, but the rows are not spread over
+it. 2,389 of 2,418 rows fall in October 2026, which is 98.8%. The months
+count 1, 0, 0, 0, 1, 27 and 2,389. A recency default paints almost every
+point 1 colour.
+
+The cause is how the feed works. UCDP revises a candidate month and
+moves it into the annual GED, so the provisional feed holds mostly the
+newest month. The span was read from the minimum and maximum date, and
+not from the distribution between them.
+
+Violence type is the default instead, because it is the one reading that
+separates this release. Recency stays as a style, and its description
+states the skew.
 
 ### shadow-fleet-sanctions/gur-port-visits
 

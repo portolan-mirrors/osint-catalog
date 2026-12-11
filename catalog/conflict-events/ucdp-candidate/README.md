@@ -123,10 +123,21 @@ conversion error in this collection belongs in
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`ucdp-candidate.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/ucdp-candidate.parquet) | 0.4 MB |
+| PMTiles | [`ucdp-candidate.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/ucdp-candidate.pmtiles) | 0.3 MB |
 
 Row count: 2,418 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
+
+## Map styles
+
+| Style | What it shows |
+|---|---|
+| Recency | Colour by how long ago the event happened, from the oldest month in this release (pale) to the newest (dark). Computed from `event_date`; see AGENTS.md. This style separates few rows, and it is not the default for that reason. 2,389 of the 2,418 rows in this release fall in October 2026, which is 98.8%. UCDP revises a candidate month and moves it into the annual GED, so this provisional feed holds mostly the newest month. The release spans 2026-04-19 to 2026-10-31, and that span hides the spike. |
+| Type of violence (default) | Colour by `type_of_violence_desc`: state-based conflict, non-state conflict or one-sided violence. The default, because it is the one reading that separates this release. The counts are 1,440, 715 and 263. Recency does not separate it, because 98.8% of the rows fall in 1 month. |
+| Fatalities | Colour and radius by `fatalities`, square-root scaled, the same ramp `ucdp-ged` uses. |
+| Location precision | Colour by `geo_precision`. Gray marks a `country` row or a NULL row (where_prec 5 or 7): neither is a located point. |
+| Region | Colour by UCDP's own `region`. |
 
 ## Source and license
 

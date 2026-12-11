@@ -113,10 +113,22 @@ conversion error in this collection belongs in
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`ucdp-ged.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.parquet) | 37.0 MB |
+| PMTiles | [`ucdp-ged.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.pmtiles) | 16.0 MB |
 
 Row count: 417,968 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
+
+## Map styles
+
+| Style | What it shows |
+|---|---|
+| Fatalities (default) | Colour and radius by `fatalities` (UCDP's `best` estimate), square-root scaled: the range runs from 0 to 121,848, so a linear radius would be unreadable. The default, because fatalities is the first question a reader asks. |
+| Type of violence | Colour by `type_of_violence_desc`: state-based conflict, non-state conflict or one-sided violence. UCDP's full definition of each is in the column description. |
+| Location precision | Colour by `geo_precision`. Gray marks a `country` row, UCDP's own country centroid, and also marks a NULL row (where_prec 5 or 7, a linear feature or an at-sea position): neither is a located point, so neither gets a ramp colour. |
+| Year | Colour by `year`, in decade-scale bands. |
+| Region | Colour by UCDP's own `region`. |
+| Civilian deaths | Colour by `deaths_civilians`. Red, like fatalities: this catalog's palette reserves red for fatalities and destruction only. |
 
 ## Source and license
 

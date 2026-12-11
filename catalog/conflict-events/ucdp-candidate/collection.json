@@ -4,7 +4,8 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "conflict-events/ucdp-candidate",
   "title": "UCDP Candidate Events Dataset",
@@ -60,7 +61,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T18:12:34Z",
+  "updated": "2026-12-11T18:33:28Z",
   "assets": {
     "data": {
       "href": "./ucdp-candidate.parquet",
@@ -74,6 +75,75 @@
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 2,418 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 2418
+    },
+    "pmtiles": {
+      "href": "./ucdp-candidate.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UCDP Candidate, vector tiles (z0-6)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 254178,
+      "file:checksum": "1220b0fe26df3dc7157e60391da8b420412dab3d2d91b1929e60d4a238f6d01bebba",
+      "pmtiles:layers": [
+        "ucdp-candidate"
+      ]
+    },
+    "style-recency": {
+      "href": "./styles/recency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Recency",
+      "description": "Colour by how long ago the event happened, from the oldest month in this release (pale) to the newest (dark). Computed from `event_date`; see AGENTS.md. This style separates few rows, and it is not the default for that reason. 2,389 of the 2,418 rows in this release fall in October 2026, which is 98.8%. UCDP revises a candidate month and moves it into the annual GED, so this provisional feed holds mostly the newest month. The release spans 2026-04-19 to 2026-10-31, and that span hides the spike.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1872,
+      "file:checksum": "1220f8cfe388f23e7d0d704535fa773a2ba08a98d8f7cbe359e0016fce0b19bf8488"
+    },
+    "style-violence-type": {
+      "href": "./styles/violence-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of violence",
+      "description": "Colour by `type_of_violence_desc`: state-based conflict, non-state conflict or one-sided violence. The default, because it is the one reading that separates this release. The counts are 1,440, 715 and 263. Recency does not separate it, because 98.8% of the rows fall in 1 month.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1844,
+      "file:checksum": "122096a915cfcd15dbed7eebb5fe585325c512135940aa6033a5c0d3232308256457"
+    },
+    "style-fatalities": {
+      "href": "./styles/fatalities.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fatalities",
+      "description": "Colour and radius by `fatalities`, square-root scaled, the same ramp `ucdp-ged` uses.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2106,
+      "file:checksum": "122011a1c366b903bbab731dd17044545634e006e886041026fa649025356e0baf04"
+    },
+    "style-geo-precision": {
+      "href": "./styles/geo-precision.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Location precision",
+      "description": "Colour by `geo_precision`. Gray marks a `country` row or a NULL row (where_prec 5 or 7): neither is a located point.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1940,
+      "file:checksum": "1220100a7611280c8a4c9b8f91932725d91d9d206e0b6db5682667329eb1146cb353"
+    },
+    "style-region": {
+      "href": "./styles/region.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Region",
+      "description": "Colour by UCDP's own `region`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1926,
+      "file:checksum": "122034aa84f49ab1e1cbcf1dc32f58d964aaff11eba3b650424b3c1d489aa7432733"
     },
     "csv": {
       "href": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
@@ -134,6 +204,15 @@
       "href": "https://creativecommons.org/licenses/by/4.0/",
       "type": "text/html",
       "title": "CC-BY-4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./ucdp-candidate.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UCDP Candidate, vector tiles (z0-6)",
+      "pmtiles:layers": [
+        "ucdp-candidate"
+      ]
     },
     {
       "rel": "alternate",
@@ -469,6 +548,5 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "osint:source_release": "26.0.10, monthly",
-  "osint:mode": "mirror"
+  "osint:source_release": "26.0.10, monthly"
 }
