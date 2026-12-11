@@ -22,10 +22,16 @@
     }
    ],
    "source_assets": [],
+   "verified": "2026-12-11",
    "v01_rows": 1404,
    "v01_path": "staging/gur-v0.1/vessels/",
    "notes": "v0.1 has no geometry; the port-visit table carries the map. Re-check for positions on re-scrape.",
-   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "section_urls": {
+    "listing": "https://war-sanctions.gur.gov.ua/en/transport/shadow-fleet",
+    "detail_pattern": "https://war-sanctions.gur.gov.ua/en/transport/ships/{gur_id}"
+   },
+   "endpoint_status": "https://war-sanctions.gur.gov.ua/en/transport/shadow-fleet -> 200, checked with one GET on 2026-12-11.",
+   "license_note": "No license, terms-of-use or copyright statement found anywhere on https://war-sanctions.gur.gov.ua: checked the homepage (/en) and the Rostec section footer on 2026-12-11; both footers show only navigation and social links, no legal text. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and a takedown contact. Best available takedown contact: war-sanctions@gur.gov.ua, reported by statewatch.org.ua covering the portal's 2026 relaunch (https://statewatch.org.ua/en/publications/novyny/sanktsii/hur-perezapustylo-portal-viyna-i-sanktsii); not itself seen on a GUR-owned page, so treat as researched, not attested, until confirmed directly on the site.",
    "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
   },
   {
@@ -50,10 +56,11 @@
     }
    ],
    "source_assets": [],
+   "verified": "2026-12-11",
    "v01_rows": 1244,
    "v01_path": "staging/gur-v0.1/ports/",
-   "notes": "",
-   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "notes": "No standalone ports listing section exists on the site; ports are derived from each vessel's 'visited_ports' links on its detail page (https://war-sanctions.gur.gov.ua/en/transport/ships/{gur_id}). Verified 2026-12-11 against the live nav; there is no /en/transport/ports path.",
+   "license_note": "No license, terms-of-use or copyright statement found anywhere on https://war-sanctions.gur.gov.ua: checked the homepage (/en) and the Rostec section footer on 2026-12-11; both footers show only navigation and social links, no legal text. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and a takedown contact. Best available takedown contact: war-sanctions@gur.gov.ua, reported by statewatch.org.ua covering the portal's 2026 relaunch (https://statewatch.org.ua/en/publications/novyny/sanktsii/hur-perezapustylo-portal-viyna-i-sanktsii); not itself seen on a GUR-owned page, so treat as researched, not attested, until confirmed directly on the site.",
    "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
   },
   {
@@ -78,10 +85,11 @@
     }
    ],
    "source_assets": [],
+   "verified": "2026-12-11",
    "v01_rows": 19678,
    "v01_path": "staging/gur-v0.1/visits/",
-   "notes": "v0.1 name: visits.",
-   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "notes": "v0.1 name: visits. No standalone visits listing section exists; visits are derived from each vessel's detail page (https://war-sanctions.gur.gov.ua/en/transport/ships/{gur_id}), same as gur-ports.",
+   "license_note": "No license, terms-of-use or copyright statement found anywhere on https://war-sanctions.gur.gov.ua: checked the homepage (/en) and the Rostec section footer on 2026-12-11; both footers show only navigation and social links, no legal text. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and a takedown contact. Best available takedown contact: war-sanctions@gur.gov.ua, reported by statewatch.org.ua covering the portal's 2026 relaunch (https://statewatch.org.ua/en/publications/novyny/sanktsii/hur-perezapustylo-portal-viyna-i-sanktsii); not itself seen on a GUR-owned page, so treat as researched, not attested, until confirmed directly on the site.",
    "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
   },
   {
@@ -106,10 +114,11 @@
     }
    ],
    "source_assets": [],
+   "verified": "2026-12-11",
    "v01_rows": 1518,
    "v01_path": "staging/gur-v0.1/companies/",
-   "notes": "",
-   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "notes": "No standalone owners/managers listing section exists for vessel companies; rows are derived from each vessel's 'ship_owner' / 'commercial_manager' fields on its detail page. Not to be confused with the separate 'components/companies' (weapon-component enterprises) or 'uav/companies' (UAV-manufacturer enterprises) sections, which are different site features tracked as gur-weapon-components and gur-unmanned-systems.",
+   "license_note": "No license, terms-of-use or copyright statement found anywhere on https://war-sanctions.gur.gov.ua: checked the homepage (/en) and the Rostec section footer on 2026-12-11; both footers show only navigation and social links, no legal text. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and a takedown contact. Best available takedown contact: war-sanctions@gur.gov.ua, reported by statewatch.org.ua covering the portal's 2026 relaunch (https://statewatch.org.ua/en/publications/novyny/sanktsii/hur-perezapustylo-portal-viyna-i-sanktsii); not itself seen on a GUR-owned page, so treat as researched, not attested, until confirmed directly on the site.",
    "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
   },
   {
@@ -134,10 +143,23 @@
     }
    ],
    "source_assets": [],
+   "verified": "2026-12-11",
    "v01_rows": 534,
    "v01_path": "staging/gur-v0.1/masters/",
    "notes": "Personal data: drop dob and tin (HANDOFF decision 2).",
-   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "section_url": "https://war-sanctions.gur.gov.ua/en/transport/captains",
+   "live_count_2026_12_11": 545,
+   "published_fields": [
+    "Name",
+    "Date and place of birth",
+    "TIN",
+    "Citizenship",
+    "Master of the vessel",
+    "Category of the vessel",
+    "Sanctions"
+   ],
+   "published_fields_note": "Confirmed 2026-12-11 by reading the live listing page. The catalog publishes Name, Citizenship, Master of the vessel (vessel_name), Category of the vessel and Sanctions, and drops Date and place of birth (dob) and TIN per HANDOFF decision 2. tools/gur/parse_masters.py currently captures name, dob, tin, citizenship and vessel_name only; it does not yet parse 'Category of the vessel' or 'Sanctions', so the builder needs to extend it to keep those two published, non-personal fields.",
+   "license_note": "No license, terms-of-use or copyright statement found anywhere on https://war-sanctions.gur.gov.ua: checked the homepage (/en) and the Rostec section footer on 2026-12-11; both footers show only navigation and social links, no legal text. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and a takedown contact. Best available takedown contact: war-sanctions@gur.gov.ua, reported by statewatch.org.ua covering the portal's 2026 relaunch (https://statewatch.org.ua/en/publications/novyny/sanktsii/hur-perezapustylo-portal-viyna-i-sanktsii); not itself seen on a GUR-owned page, so treat as researched, not attested, until confirmed directly on the site.",
    "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
   },
   {
@@ -161,10 +183,47 @@
      ]
     }
    ],
-   "source_assets": [],
+   "source_assets": [
+    {
+     "key": "sdn_advanced_xml",
+     "href": "https://www.treasury.gov/ofac/downloads/sanctions/1.0/sdn_advanced.xml",
+     "type": "application/xml",
+     "title": "SDN advanced XML (canonical, about 53 MB, carries the vessel and aircraft features)"
+    },
+    {
+     "key": "sdn_csv",
+     "href": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+     "type": "text/csv",
+     "title": "SDN CSV (flat, no vessel feature detail)"
+    },
+    {
+     "key": "sdn_xml",
+     "href": "https://www.treasury.gov/ofac/downloads/sdn.xml",
+     "type": "application/xml",
+     "title": "SDN XML (legacy schema)"
+    },
+    {
+     "key": "consolidated_xml",
+     "href": "https://www.treasury.gov/ofac/downloads/consolidated/consolidated.xml",
+     "type": "application/xml",
+     "title": "Consolidated non-SDN XML"
+    }
+   ],
+   "verified": "2026-12-11",
    "license_title": "US Government work (17 U.S.C. 105)",
-   "license_note": "No license text on the page; public domain UNVERIFIED. Confirm before publishing.",
-   "join_role": "IMO join to gur-vessels"
+   "license_note": "No OFAC- or Treasury-specific public-domain statement found. Checked https://home.treasury.gov/subfooter/site-policies-and-notices and OFAC FAQ pages on 2026-12-11; neither contains 'copyright' or 'public domain' text. The general federal rule applies instead: 'Government work is something created by a U.S. government officer or employee as part of their official duties' and is not copyrighted, but 'not everything that appears on a federal government website is a government work' (https://www.usa.gov/government-copyright, checked 2026-12-11). Publish as open on that general rule, not on an OFAC-specific grant.",
+   "update_cadence": "No fixed schedule published by OFAC. Entries are added or removed as sanctions actions occur; each downloaded file is the complete current list, not a delta, so a builder overwrites rather than appends (OFAC FAQ 89, https://ofac.treasury.gov/faqs/89, checked 2026-12-11: 'Database administrators can overwrite any old data in their systems with the latest versions of the list's data files').",
+   "endpoint_status": {
+    "https://www.treasury.gov/ofac/downloads/sdn.csv": "302 -> 200, redirects through the Sanctions List Service (SLS) to a signed S3 download. Still resolves.",
+    "https://www.treasury.gov/ofac/downloads/sdn.xml": "302 -> 200, same redirect pattern. Still resolves.",
+    "https://www.treasury.gov/ofac/downloads/sdn_advanced.xml": "404. Dead: the Advanced XML moved under a versioned path.",
+    "https://www.treasury.gov/ofac/downloads/sanctions/1.0/sdn_advanced.xml": "200, ~53 MB (55,552,632 bytes). Current canonical Advanced XML endpoint, confirmed 2026-12-11. It also 302-redirects internally via https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/sdn_advanced.xml to a signed, time-limited S3 URL, so do not hardcode the S3 URL.",
+    "https://www.treasury.gov/ofac/downloads/consolidated/consolidated.xml": "302 -> 200, still resolves.",
+    "https://www.treasury.gov/ofac/downloads/consolidated/consolidated_advanced.xml": "404. Dead; no advanced consolidated path was found at the analogous /sanctions/1.0/ location either (untested exact name).",
+    "https://sanctionslist.ofac.treas.gov/Home/static/sdn_advanced.xml": "HTTP 200, but the body is an S3 'NoSuchKey' XML error. Looks alive by status code alone; is not. Do not use this host for the advanced file."
+   },
+   "data_dictionary_note": "Confirmed 2026-12-11 directly from the live file at https://www.treasury.gov/ofac/downloads/sanctions/1.0/sdn_advanced.xml (Sanctions Version=3, DateOfIssue 2026-12-10). A row is a Vessel when <Profile PartySubTypeID=\"1\"> under PartyTypeID 4 ('Transport'); Aircraft is PartySubTypeID=\"2\" under the same PartyTypeID 4. IMO number is an <IDRegDocument IDRegDocTypeID=\"1626\"> ('Vessel Registration Identification'), with <IDRegistrationNo> text formatted like 'IMO 9013701' (verified against several sample records). Call sign is FeatureTypeID 1 ('Vessel Call Sign', with 'Other Vessel Call Sign' as 425); flag is FeatureTypeID 3 ('Vessel Flag', with 'Former Vessel Flag' as 24 and 'Other Vessel Flag' as 424); tonnage is FeatureTypeID 5 ('Vessel Tonnage') and 6 ('Vessel Gross Registered Tonnage'); vessel type is FeatureTypeID 2 ('VESSEL TYPE', with 'Other Vessel Type' as 526); owner is FeatureTypeID 4 ('Vessel Owner'); year of build is FeatureTypeID 967 ('Vessel Year of Build'). Aircraft tail number is FeatureTypeID 64 ('Aircraft Tail Number', with 'Previous Aircraft Tail Number' as 49); construction/serial number is FeatureTypeID 44 ('Aircraft Construction Number (also called L/N or S/N or F/N)') and 50 ('Aircraft Manufacturer's Serial Number (MSN)'), or IDRegDocTypeID 1623 ('Aircraft Serial Identification'); manufacture date is FeatureTypeID 45 ('Aircraft Manufacture Date'); model is FeatureTypeID 47; operator is FeatureTypeID 48; Mode S transponder code is FeatureTypeID 46. No public XSD or data-dictionary PDF enumerating these names was found (the FAQ PDF at https://ofac.treasury.gov/system/files/126/sdn_advanced_notes.pdf describes the XML's general structure only); the names above come from the file's own embedded <ReferenceValueSets> and were cross-checked against sample <DistinctParty>/<IDRegDocument> records in the same file.",
+   "join_role": "IMO join to gur-vessels and the UK list. OFAC's IDRegistrationNo stores the value as the string 'IMO 9013701'; strip the 'IMO ' prefix before joining on the bare digits GUR and the UK list use."
   },
   {
    "id": "uk-sanctions-list",
@@ -187,8 +246,39 @@
      ]
     }
    ],
-   "source_assets": [],
-   "license_note": "'licensed under the terms of the Open Government Licence v3.0 except where otherwise stated' (snippet). The OFSI list closed 2026-01-28."
+   "source_assets": [
+    {
+     "key": "uk_csv",
+     "href": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+     "type": "text/csv",
+     "title": "UK Sanctions List CSV"
+    },
+    {
+     "key": "uk_xml",
+     "href": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
+     "type": "application/xml",
+     "title": "UK Sanctions List XML"
+    },
+    {
+     "key": "uk_ods",
+     "href": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.ods",
+     "type": "application/vnd.oasis.opendocument.spreadsheet",
+     "title": "UK Sanctions List ODS"
+    }
+   ],
+   "verified": "2026-12-11",
+   "license_note": "Confirmed 2026-12-11 on https://www.gov.uk/government/publications/the-uk-sanctions-list: 'All content is available under the Open Government Licence v3.0, except where otherwise stated', with '© Crown copyright'. The OFSI Consolidated List of Asset Freeze Targets closed 2026-01-28 and is no longer updated; its old CSV endpoint now 404s. The UK Sanctions List is the sole current source, per the same page: 'The UK Sanctions List is now the only source for all UK sanctions designations.'",
+   "format_note": "Current formats, per https://www.gov.uk/guidance/format-guide-for-the-uk-sanctions-list (checked 2026-12-11): CSV, XML (with an accompanying schema file), ODS, ODT, HTML, PDF and TXT. Ships, individuals and entities share one name field, 'Name 6' ('The last name/surname of the individual OR the full name of the entity or ship'). The IMO number has its own field, 'IMO number': 'a unique identifier assigned to each ship by the International Maritime Organization (IMO). It consists of three letters \"IMO\" followed by a seven-digit number, which remains unchanged even if the ship's name, ownership, or flag changes.' Both fields sit under the 'Other Information' field group, alongside current/previous owner-operator, flag, vessel type, tonnage, length, build year and hull identification number (also noted on the page as changeable, unlike the IMO number).",
+   "update_cadence": "No fixed schedule stated; the list is amended as designations are added, varied or revoked, and each row carries its own 'Last Updated' date (https://www.gov.uk/guidance/format-guide-for-the-uk-sanctions-list, checked 2026-12-11).",
+   "endpoint_status": {
+    "https://www.gov.uk/government/publications/the-uk-sanctions-list": "200, current canonical page.",
+    "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv": "200",
+    "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml": "200",
+    "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.ods": "200",
+    "https://www.gov.uk/guidance/format-guide-for-the-uk-sanctions-list": "200",
+    "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/OFSIConsolidatedList.csv": "404, as expected since the OFSI list closed 2026-01-28."
+   },
+   "join_role": "IMO join via the 'IMO number' field, a bare 7-digit number (no 'IMO ' prefix, unlike OFAC's IDRegistrationNo text)."
   },
   {
    "id": "sanctioned-vessels",
@@ -204,12 +294,14 @@
    "providers": [],
    "source_assets": [],
    "derived": true,
+   "verified": "2026-12-11",
    "inputs": [
     "gur-vessels",
     "gur-port-visits",
     "ofac-sdn-vessels-aircraft",
     "uk-sanctions-list"
-   ]
+   ],
+   "join_key_note": "imo is present and populated in all three inputs. GUR vessel rows carry an 'imo' column per the v0.1 schema (docs/research/shadow-fleet-sanctions.md). OFAC's Advanced XML carries it as IDRegDocTypeID 1626 ('Vessel Registration Identification'), text formatted 'IMO <7 digits>'; strip the 'IMO ' prefix before joining. The UK Sanctions List carries it as its own 'IMO number' field, a bare 7-digit number. Could not verify what share of rows in each source lack an IMO number from a listing page alone; this needs a count at build time against the full downloaded data, not a documentation page."
   },
   {
    "id": "gur-aircraft",
@@ -218,7 +310,7 @@
    "tier": 2,
    "mode": "mirror",
    "geometry": "none",
-   "source_name": "GUR War & Sanctions: aircraft (lead)",
+   "source_name": "GUR War & Sanctions: aircraft (lead, not confirmed to exist)",
    "source_page": "https://war-sanctions.gur.gov.ua",
    "license": "proprietary",
    "license_class": "rights-reserved",
@@ -233,7 +325,9 @@
     }
    ],
    "source_assets": [],
-   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "verified": "2026-12-11",
+   "notes": "Checked 2026-12-11: there is no distinct 'aircraft' section on the current site. The full main-navigation list (read from https://war-sanctions.gur.gov.ua/en) is: Components in Weapons (weapon, components, companies), Logistics of War (ships, shadow-fleet, captains), Aggressor's Military-Industrial Complex (tools, uav/companies, rostec, executives, scientists/persons), Agents of Influence (propaganda/persons). https://war-sanctions.gur.gov.ua/en/transport/aircraft returns 404. BUILDER_BRIEF step 7 names 'aircraft' as a lead alongside components/unmanned/Rostec, but no such section was found; it may have existed at an earlier site version and been retired, or the brief may have meant the aircraft covered under 'components' (engines, parts). Recommend the maintainer either drop this lead or fold it into gur-weapon-components pending a direct check of the full site map.",
+   "license_note": "No license, terms-of-use or copyright statement found anywhere on https://war-sanctions.gur.gov.ua: checked the homepage (/en) and the Rostec section footer on 2026-12-11; both footers show only navigation and social links, no legal text. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and a takedown contact. Best available takedown contact: war-sanctions@gur.gov.ua, reported by statewatch.org.ua covering the portal's 2026 relaunch (https://statewatch.org.ua/en/publications/novyny/sanktsii/hur-perezapustylo-portal-viyna-i-sanktsii); not itself seen on a GUR-owned page, so treat as researched, not attested, until confirmed directly on the site.",
    "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
   },
   {
@@ -258,7 +352,67 @@
     }
    ],
    "source_assets": [],
-   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "verified": "2026-12-11",
+   "section_urls": {
+    "weapons": "https://war-sanctions.gur.gov.ua/en/components/weapon",
+    "enterprises": "https://war-sanctions.gur.gov.ua/en/components/companies"
+   },
+   "notes": "Two real, live sections cover this lead, both 200 on 2026-12-11: /en/components/weapon lists weapon units (e.g. 'Geran-2 UAV', 'Iskander-M') with their foreign-made components, header '6,377 components across 218 weapon units', updated 07.12.2026; /en/components/companies lists the enterprises that supply those components. A page-header read for /en/components/companies also returned '6,377 total enterprises', the same figure as the components count on the weapons page; this looks like a model-reading error rather than a real coincidence and needs a human re-check of the actual 'Total number' banner on /en/components/companies before a builder trusts either count.",
+   "license_note": "No license, terms-of-use or copyright statement found anywhere on https://war-sanctions.gur.gov.ua: checked the homepage (/en) and the Rostec section footer on 2026-12-11; both footers show only navigation and social links, no legal text. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and a takedown contact. Best available takedown contact: war-sanctions@gur.gov.ua, reported by statewatch.org.ua covering the portal's 2026 relaunch (https://statewatch.org.ua/en/publications/novyny/sanktsii/hur-perezapustylo-portal-viyna-i-sanktsii); not itself seen on a GUR-owned page, so treat as researched, not attested, until confirmed directly on the site.",
+   "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+  },
+  {
+   "id": "gur-unmanned-systems",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "GUR War & Sanctions: Russian UAV-manufacturer enterprises (lead)",
+   "source_page": "https://war-sanctions.gur.gov.ua/en/uav/companies",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+     "url": "https://war-sanctions.gur.gov.ua",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "verified": "2026-12-11",
+   "notes": "New entry, added 2026-12-11. This is the real 'unmanned systems' section named in BUILDER_BRIEF step 7 (it was not previously recorded in this registry). https://war-sanctions.gur.gov.ua/en/uav/companies, confirmed 200. Page header on 2026-12-11: 'Total number: 179 Legal entities, 216 UAV, Updated: 08.12.2026'.",
+   "license_note": "No license, terms-of-use or copyright statement found anywhere on https://war-sanctions.gur.gov.ua: checked the homepage (/en) and the Rostec section footer on 2026-12-11; both footers show only navigation and social links, no legal text. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and a takedown contact. Best available takedown contact: war-sanctions@gur.gov.ua, reported by statewatch.org.ua covering the portal's 2026 relaunch (https://statewatch.org.ua/en/publications/novyny/sanktsii/hur-perezapustylo-portal-viyna-i-sanktsii); not itself seen on a GUR-owned page, so treat as researched, not attested, until confirmed directly on the site.",
+   "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+  },
+  {
+   "id": "gur-rostec",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "GUR War & Sanctions: Rostec-affiliated enterprises (lead)",
+   "source_page": "https://war-sanctions.gur.gov.ua/en/rostec",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+     "url": "https://war-sanctions.gur.gov.ua",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "verified": "2026-12-11",
+   "notes": "New entry, added 2026-12-11. This is the real 'Rostec' section named in BUILDER_BRIEF step 7 (it was not previously recorded in this registry). https://war-sanctions.gur.gov.ua/en/rostec, confirmed 200. Page header on 2026-12-11: 'Total number: 836' legal entities, as of 23.11.2026. The site groups it under 'Aggressor's Military-Industrial Complex' along with /en/tools, /en/executives and /en/scientists/persons, which are further leads not yet recorded here and outside this verification pass's scope.",
+   "license_note": "No license, terms-of-use or copyright statement found anywhere on https://war-sanctions.gur.gov.ua: checked the homepage (/en) and the Rostec section footer on 2026-12-11; both footers show only navigation and social links, no legal text. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and a takedown contact. Best available takedown contact: war-sanctions@gur.gov.ua, reported by statewatch.org.ua covering the portal's 2026 relaunch (https://statewatch.org.ua/en/publications/novyny/sanktsii/hur-perezapustylo-portal-viyna-i-sanktsii); not itself seen on a GUR-owned page, so treat as researched, not attested, until confirmed directly on the site.",
    "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
   }
  ],
