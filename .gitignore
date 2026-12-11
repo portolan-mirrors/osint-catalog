@@ -39,3 +39,6 @@ staging/
 tools/.cache/
 .ref/
 .sync/
+
+# Agent scratch (plan ledger)
+.superpowers/
