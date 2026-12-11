@@ -1,0 +1,91 @@
+{
+  "_comment": "The catalog registry: the groups (subcatalogs), the featured collections, and the per-source facts the generated metadata states. Every per-source fact (providers, license, license_class, attribution, citation, source page) lives here or in tools/sources.d/ and nowhere else. 'built': true means a builder exists at tools/collections/build_<id>.py and the collection is published.",
+  "_collections_comment": "The collection entries live one file per theme under tools/sources.d/, so builders written in parallel never edit the same file. osintcommon.registry() merges them into this file's 'collections' list at read time, which is why this list is empty: adding an entry here as well would duplicate it. Add a new collection to the tools/sources.d/ file for its theme.",
+  "_groups_comment": "Subcatalogs are split by theme, not by license, because a reader navigates by theme ('I need conflict events', 'I need the shadow fleet'). Licenses are made prominent instead: every collection carries a 'license_class' (open, share-alike, noncommercial, rights-reserved, link-only), the root and group READMEs carry a Licenses table generated from it, and every collection carries a 'license:<class>' STAC keyword. See AGENTS.md 'Catalog shape' and 'Licenses: prominent, not structural'.",
+  "_featured_comment": "The collections the root catalog points a new reader at, in order. make_catalog.py links each one as a 'related' link on the root catalog, names it in the root description, and lists it in the 'Which collection do I want?' table of the root README. 'when' states the reason to pick it over the other collections in the registry. An id that is not built yet is skipped, so an entry can be added before its builder exists. The first entry is the featured entry point at the catalog root, all-conflict-events; it is built last, after the collections it reads.",
+  "featured": [
+    {
+      "id": "all-conflict-events",
+      "when": "one merged table of conflict events from UCDP GED and Candidate, the GDELT conflict slice, POLECAT and the Crowd Counting Consortium, with a common event core. It is the entry point for the catalog's founding question: what happened here, when, and who reported it. It carries open and share-alike input only, so the featured layer stays usable by anyone."
+    },
+    {
+      "id": "ucdp-ged",
+      "when": "the curated conflict-event anchor: UCDP's hand-coded Georeferenced Event Dataset, with a location-precision code and a fatality count by actor type on every row. Open under CC BY 4.0, and the base table the other conflict-events collections compare against."
+    },
+    {
+      "id": "gdelt-conflict-events",
+      "when": "the GDELT 2.0 event stream filtered to the CAMEO root codes for protest, political violence and conflict, with geolocated rows only. The closest thing to a global, near-real-time feed on the question this catalog asks."
+    },
+    {
+      "id": "gur-port-visits",
+      "when": "the record of a sanctioned or shadow-fleet vessel calling at a named port, with a date and a position. It carries GUR's rights-reserved sanctions designation and is the table the catalog's founding join runs against: which ships called near a conflict event."
+    },
+    {
+      "id": "unosat-gaza-damage",
+      "when": "UNOSAT's own satellite damage assessment for Gaza, sliced from the Portolan UNOSAT Rapid Mapping Archive down to this conflict's event codes. Share-alike, and the clearest answer to was there damage here."
+    },
+    {
+      "id": "bellingcat-ukraine-civilian-harm",
+      "when": "Bellingcat's geolocated record of civilian harm in Ukraine, each incident tied to footage its team verified. Bellingcat grants no license for this export, so the catalog mirrors it rights-reserved, with attribution and a takedown contact, for research and journalism use."
+    },
+    {
+      "id": "deepstatemap",
+      "when": "the day-by-day assessed frontline and occupied-territory polygon for Ukraine, the layer most conflict-event positions are read against. DeepState's terms forbid redistribution and proxying, so this is a link-only pointer to DeepStateMap's own map, not a mirrored layer."
+    },
+    {
+      "id": "firms-conflict-fires",
+      "when": "NASA FIRMS VIIRS fire detections, sliced from the Portolan FIRMS catalog down to four conflict-zone bounding boxes. CC0, and the fastest way to check whether there was a fire near an event on the day it was reported."
+    }
+  ],
+  "groups": [
+    {
+      "slug": "conflict-events",
+      "title": "Conflict events",
+      "source_page": "https://ucdp.uu.se/downloads/",
+      "description": "Coded records of political violence: who did what to whom, where, and when, with a fatality count. The curated anchor is the [Uppsala Conflict Data Program](https://ucdp.uu.se/)'s Georeferenced Event Dataset (GED) and its monthly Candidate release, both hand-coded and CC BY 4.0. [POLECAT](https://dataverse.harvard.edu/dataverse/POLECAT) adds a machine-coded weekly feed under CC0. The [Crowd Counting Consortium](https://ash.harvard.edu/programs/crowd-counting-consortium/) at Harvard Kennedy School and UConn adds US protest events, also CC0. [VIEWS](https://viewsforecasting.org/data/) adds fatality forecasts on [PRIO-GRID](https://grid.prio.org/) cells, under CC BY-SA 4.0, so a forecast can be checked against what UCDP later records. A reader asks this group: what happened here, when, and how many people were hurt. ACLED and the Global Terrorism Database are not mirrored here; their terms forbid a redistributable copy."
+    },
+    {
+      "slug": "gdelt",
+      "title": "GDELT event archive",
+      "source_page": "https://www.gdeltproject.org/data.html",
+      "description": "The [GDELT Project](https://www.gdeltproject.org/)'s machine-coded event stream, built from news coverage in over 100 languages and updated every 15 minutes. This group holds the full Events 2.0 archive back to 2015, a slice filtered to the CAMEO codes for protest and political violence, an H3 grid aggregate for joining to population data, Mentions records for conflict events, and a slim Global Knowledge Graph (GKG) for the articles behind those events. The full GKG is far larger than this catalog can host and stays `link-only`, with a pointer to GDELT's own BigQuery table. A reader asks this group: how much coverage did an event get, and across how many outlets. GDELT's terms allow redistribution and mirroring with citation, which is why this group can host the full archive rather than only a reference."
+    },
+    {
+      "slug": "shadow-fleet-sanctions",
+      "title": "Shadow fleet and sanctions",
+      "source_page": "https://war-sanctions.gur.gov.ua",
+      "description": "Vessels, companies, masters and aircraft under sanction or suspected of evading it, and the ports they called at. The core is the [Defence Intelligence of Ukraine (GUR) War & Sanctions portal](https://war-sanctions.gur.gov.ua), which lists shadow-fleet vessels, the ports they visited, their owners and operators, and their masters. GUR grants no license, so these collections carry the `rights-reserved` class: published with attribution for research and sanctions-compliance use, with a takedown contact, and `gur-masters` drops personal fields the sanctions designation does not need. The [OFAC Sanctions List](https://sanctionslist.ofac.treas.gov/) and the [UK Sanctions List](https://www.gov.uk/government/publications/the-uk-sanctions-list) add designated vessels and aircraft under open terms, and a crosswalk joins all three lists by IMO number. A reader asks this group: which sanctioned ship called at this port, and who owns it."
+    },
+    {
+      "slug": "damage-assessments",
+      "title": "Damage assessments",
+      "source_page": "https://data.humdata.org/organization/unosat",
+      "description": "Satellite-derived assessments of structural damage, compiled by the [United Nations Satellite Centre (UNOSAT)](https://unosat.org/) for active conflicts. UNOSAT already publishes its full Rapid Mapping Archive as a Portolan catalog, so this group hosts `slice` collections, not a re-mirror: the Gaza, Ukraine, Sudan and Syria events only, with the open and share-alike damage layers UNOSAT itself publishes. Each slice links back to the upstream UNOSAT collection and names it as a provider alongside UNOSAT. A planned addition mirrors conflict activations of the [Copernicus Emergency Management Service](https://rapidmapping.emergency.copernicus.eu/). A reader asks this group: was there damage here, and when was it assessed."
+    },
+    {
+      "slug": "investigations",
+      "title": "OSINT investigations",
+      "source_page": "https://ukraine.bellingcat.com/",
+      "description": "Incident-level records built by named investigative teams from verified open-source footage and documents, rather than from a government or news feed. [Bellingcat](https://www.bellingcat.com/)'s Civilian Harm in Ukraine TimeMap anchors the group. The [Centre for Information Resilience](https://www.info-res.org/)'s Sudan Witness project and [GeoConfirmed](https://geoconfirmed.org/)'s geolocated footage add incidents for Sudan and for multiple conflicts. The [ICIJ Offshore Leaks Database](https://offshoreleaks.icij.org/pages/database) adds the corporate and ownership trail behind sanctioned entities, under ODbL and CC BY-SA. Bellingcat, CIR and GeoConfirmed publish no license for their exports, so those collections carry the `rights-reserved` class, with attribution and a takedown contact. A reader asks this group: who documented this incident, and what footage or record backs it."
+    },
+    {
+      "slug": "frontlines",
+      "title": "Frontlines",
+      "source_page": "https://deepstatemap.live/",
+      "description": "Who controls this ground, as of this date. Both of this group's sources, [DeepStateMap](https://deepstatemap.live/) and the [Institute for the Study of War (ISW)](https://www.understandingwar.org/) and AEI Critical Threats' assessed control-of-terrain maps, publish terms that forbid redistribution: DeepState's license bars unauthorized distribution, publication or proxying of its API, and ISW requires written consent for any use of its geodata. Both collections in this group are therefore `link-only`: no geometry is hosted here, only `collection.json`, a README and an AGENTS.md pointing at the producer's own map and license terms. A reader who needs the frontline polygon itself must follow the link to DeepStateMap or ISW directly."
+    },
+    {
+      "slug": "signals",
+      "title": "Conflict signals",
+      "source_page": "https://firms.modaps.eosdis.nasa.gov/",
+      "description": "Near-real-time indicators that something is happening on the ground, short of a coded event record. [NASA's Fire Information for Resource Management System (FIRMS)](https://firms.modaps.eosdis.nasa.gov/) already exists as a Portolan catalog, so this group hosts a `slice`: VIIRS fire detections filtered to four conflict-zone bounding boxes (Ukraine, Gaza-Israel-Lebanon, Sudan, Myanmar), open under CC0. The group also mirrors a Ukraine air-raid alert history compiled from official and volunteer sources under the MIT license. A reader asks this group: was there a fire or an alert here around the time of the event, as a signal to check against the conflict-events and damage-assessments groups."
+    },
+    {
+      "slug": "reference",
+      "title": "Reference layers",
+      "source_page": "https://registry.portolan-sdi.org/v0.1/collections.parquet",
+      "description": "No data of its own. This group holds `collection.json`, a README and an AGENTS.md for each upstream catalog this one joins to, found in the [Portolan registry](https://registry.portolan-sdi.org/v0.1/collections.parquet): [Fieldmaps](https://source.coop/fieldmaps/international) admin boundaries for aggregating events by area, [GHSL](https://source.coop/nlebovits/ghsl) population grids for counting people near an event, [WorldPop H3](https://parquetry.geomermaids.com/worldpop/catalog/catalog.json) for joining to the GDELT H3 grid, [Global Energy Monitor](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/catalog.json) infrastructure for strikes near power plants and terminals, [Overture](https://nlebovits.github.io/overture-portolan/catalog.json) buildings and places, the full [UNOSAT](https://data.source.coop/portolan-mirrors/unosat/catalog.json) and [FIRMS](https://data.source.coop/portolan-mirrors/firms-catalog/catalog.json) archives the damage and fire slices are drawn from, and the sibling [maritime-data-catalog](https://github.com/portolan-mirrors/maritime-data-catalog) for port and zone geometry. Each entry gives a tested DuckDB recipe for the join rather than a copy of the data. A reader asks this group: which admin area, how many people, and what else is nearby, without this catalog re-mirroring data another Portolan catalog already publishes."
+    }
+  ],
+  "collections": []
+}
