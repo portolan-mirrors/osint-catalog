@@ -203,18 +203,23 @@ def fetch_zip(ts: str, dest: Path) -> bool:
         return True
     url = f"{GDELTV2}/{ts}.export.CSV.zip"
     part = dest.with_suffix(dest.suffix + ".part")
-    proc = subprocess.run(
-        ["curl", "-sS", "-L", "--retry", "3", "-m", "120", "-A", mc.USER_AGENT,
-         "-w", "%{http_code}", "-o", str(part), url],
-        capture_output=True, text=True)
-    code = proc.stdout.strip()[-3:]
-    if code == "200":
-        part.rename(dest)
-        return True
-    part.unlink(missing_ok=True)
-    if code == "404":
-        return False
-    raise SystemExit(f"download failed (http {code}): {url}\n{proc.stderr[-500:]}")
+    # --http1.1: GDELT's server (or an intermediary) intermittently drops an
+    # HTTP/2 redirect mid-stream ("Error in the HTTP2 framing layer"),
+    # confirmed 2026-12-11 on 20261114111500 -- the same URL succeeds every
+    # time over HTTP/1.1. curl's own --retry does not cover this error.
+    for attempt in range(3):
+        proc = subprocess.run(
+            ["curl", "-sS", "-L", "--http1.1", "--retry", "3", "-m", "120",
+             "-A", mc.USER_AGENT, "-w", "%{http_code}", "-o", str(part), url],
+            capture_output=True, text=True)
+        code = proc.stdout.strip()[-3:]
+        if code == "200":
+            part.rename(dest)
+            return True
+        part.unlink(missing_ok=True)
+        if code == "404":
+            return False
+    raise SystemExit(f"download failed (http {code}) after 3 attempts: {url}\n{proc.stderr[-500:]}")
 
 
 # --- Lookups ------------------------------------------------------------------

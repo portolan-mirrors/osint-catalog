@@ -7,7 +7,7 @@
   "id": "reference",
   "title": "Reference layers",
   "description": "No data of its own. This group holds `collection.json`, a README and an AGENTS.md for each upstream catalog this one joins to, found in the [Portolan registry](https://registry.portolan-sdi.org/v0.1/collections.parquet): [Fieldmaps](https://source.coop/fieldmaps/international) admin boundaries for aggregating events by area, [GHSL](https://source.coop/nlebovits/ghsl) population grids for counting people near an event, [WorldPop H3](https://parquetry.geomermaids.com/worldpop/catalog/catalog.json) for joining to the GDELT H3 grid, [Global Energy Monitor](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/catalog.json) infrastructure for strikes near power plants and terminals, [Overture](https://nlebovits.github.io/overture-portolan/catalog.json) buildings and places, the full [UNOSAT](https://data.source.coop/portolan-mirrors/unosat/catalog.json) and [FIRMS](https://data.source.coop/portolan-mirrors/firms-catalog/catalog.json) archives the damage and fire slices are drawn from, and the sibling [maritime-data-catalog](https://github.com/portolan-mirrors/maritime-data-catalog) for port and zone geometry. Each entry gives a tested DuckDB recipe for the join rather than a copy of the data. A reader asks this group: which admin area, how many people, and what else is nearby, without this catalog re-mirroring data another Portolan catalog already publishes.",
-  "updated": "2026-12-11T16:10:38Z",
+  "updated": "2026-12-11T16:28:46Z",
   "links": [
     {
       "rel": "root",
@@ -80,6 +80,48 @@
       "href": "./ref-fieldmaps-admin/collection.json",
       "type": "application/json",
       "title": "Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1)"
+    },
+    {
+      "rel": "child",
+      "href": "./ref-ghsl-population/collection.json",
+      "type": "application/json",
+      "title": "Reference: GHSL population 2025 (100 m, Mollweide)"
+    },
+    {
+      "rel": "child",
+      "href": "./ref-worldpop-h3/collection.json",
+      "type": "application/json",
+      "title": "Reference: WorldPop 2025 on H3 (WorldPop R2025A)"
+    },
+    {
+      "rel": "child",
+      "href": "./ref-gem-energy/collection.json",
+      "type": "application/json",
+      "title": "Reference: Global Energy Monitor LNG terminals"
+    },
+    {
+      "rel": "child",
+      "href": "./ref-overture/collection.json",
+      "type": "application/json",
+      "title": "Reference: Overture Maps divisions (place names and centroids)"
+    },
+    {
+      "rel": "child",
+      "href": "./ref-unosat/collection.json",
+      "type": "application/json",
+      "title": "Reference: UNOSAT Rapid Mapping Archive, combined damage sites"
+    },
+    {
+      "rel": "child",
+      "href": "./ref-firms/collection.json",
+      "type": "application/json",
+      "title": "Reference: NASA FIRMS all-time fire detection count (A5 grid)"
+    },
+    {
+      "rel": "child",
+      "href": "./ref-maritime/collection.json",
+      "type": "application/json",
+      "title": "Reference: UN/LOCODE port locations (maritime-data-catalog)"
     }
   ]
 }

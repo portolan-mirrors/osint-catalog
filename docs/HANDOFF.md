@@ -79,7 +79,6 @@ mode and license class.
 - `shadow-fleet-sanctions`: `ofac-sdn-vessels-aircraft`,
   `uk-sanctions-list`.
 - `investigations`: `bellingcat-ukraine-civilian-harm`.
-- `frontlines`: `deepstatemap`, `isw-control-of-terrain` (link-only).
 - `reference`: every reference entry. These are cheap: metadata plus a
   join recipe.
 
@@ -90,6 +89,27 @@ air-raid alerts, and the GDELT Mentions and slim GKG.
 **Phase 3: tier 3 and derived.** `sanctioned-vessels` crosswalk, ICIJ
 Offshore Leaks (the geocoding approach needs a maintainer decision), and
 last, `all-conflict-events`, the featured entry point.
+
+## Reversed decisions
+
+- **Decisions 3 and 4 on frontlines are reversed (maintainer, 2026-12-11).**
+  The catalog held `deepstatemap` and `isw-control-of-terrain` as
+  `link-only` collections. Both are now removed, and the `frontlines`
+  group is removed with them, because it held nothing else. The
+  maintainer's reason: a Portolan collection that gives a reader no way
+  to get the data is not worth publishing. Both producers forbid
+  redistribution, so neither could ever hold data here. The research is
+  not lost. Each one has a GitHub issue that records the producer's exact
+  terms, so a later change in those terms can revive the collection.
+  `link-only` stays a valid mode. `gdelt-gkg` still uses it, for a
+  different reason, which the note below covers.
+- **`gdelt-gkg` uses `link-only` for the wrong reason.** AGENTS.md
+  defines `link-only` as "the producer's terms forbid mirroring". GDELT's
+  terms are open and allow mirroring. `gdelt-gkg` is link-only because it
+  measures 2.90 TB zipped, not because of its terms. The mode label and
+  the reason do not match. Decide whether to add a mode for "too large to
+  mirror here" or to widen what `link-only` means. It is tier 2 and
+  unbuilt, so nothing is blocked.
 
 ## Open decisions (maintainer)
 

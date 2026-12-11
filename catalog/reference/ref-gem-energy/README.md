@@ -18,7 +18,7 @@ pipelines, extraction fields and oil/gas power plants, not used here.
 ## What the recipe found
 
 For every Russian port in `shadow-fleet-sanctions/gur-ports`, the nearest
-LNG terminal within 150 km, in 3.5 seconds:
+LNG terminal within 150 km, in 3.1 seconds:
 
 | GUR port | Country | LNG terminal | Status | Distance (km) |
 |---|---|---|---|---|
@@ -47,13 +47,11 @@ distance to an LNG terminal does not itself prove a call's purpose.
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`lng-terminals.parquet`](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/lng-terminals.parquet) | hosted by the upstream catalog |
+| GeoParquet | [`lng-terminals.parquet`](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/lng-terminals.parquet) | upstream |
 
-This collection carries no data of its own (AGENTS.md "Three collection
-modes": mode `reference`). The asset above is the upstream's own file, named
-here so the collection satisfies rashid PTL-AST-007 honestly rather than by
-inventing a local copy. The [agent guide](AGENTS.md) has the tested query
-that joins it to this catalog's own collections.
+Pixel grid, CRS and per-band data type, nodata and statistics: `proj:` and
+`raster:bands` on the data asset in [collection.json](collection.json). The
+[agent guide](AGENTS.md) has the sampling recipes and the quirks.
 
 ## Source and license
 
@@ -68,8 +66,5 @@ Attribution: *Global Energy Monitor, Global Gas Infrastructure Tracker*
 
 Cite as: *Global Energy Monitor: LNG terminals (Global Gas Infrastructure Tracker, October 2026).*
 
-This catalog hosts no copy of this data. This collection points at the
-upstream and gives a tested query that joins it to this catalog's own
-collections; it is not a mirror, a slice or a conversion, so there is no
-"changes from the source" to report.
-The producer does not endorse this catalog.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+The producer does not endorse this mirror.

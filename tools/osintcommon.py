@@ -1248,7 +1248,17 @@ def write_readme(collection_id: str, body_markdown: str) -> None:
             kind = ("GeoParquet" if v["type"].endswith("parquet")
                     else "COG" if "geotiff" in v["type"] else "PMTiles")
             name = Path(v["href"]).name
-            files.append(f"| {kind} | [`{name}`]({PUBLIC_BASE}/{cpath}/{name}) | {size(v['file:size'])} |")
+            # An external asset names a file another host serves, so its href
+            # is already absolute and this catalog has no size for it. Linking
+            # it under PUBLIC_BASE would point at a file that does not exist
+            # there. A `reference` collection carries exactly such an asset.
+            if "external" in v.get("roles", []) or v["href"].startswith("http"):
+                files.append(
+                    f"| {kind} | [`{name}`]({v['href']}) | upstream |")
+            else:
+                files.append(
+                    f"| {kind} | [`{name}`]({PUBLIC_BASE}/{cpath}/{name}) "
+                    f"| {size(v['file:size'])} |")
     styles = [v for k, v in a.items() if k.startswith("style-")]
     style_rows = "\n".join(
         f"| {s['title']}{' (default)' if 'default' in s['roles'] else ''} | {s['description']} |"

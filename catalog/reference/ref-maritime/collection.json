@@ -1,0 +1,163 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "reference/ref-maritime",
+  "title": "Reference: UN/LOCODE port locations (maritime-data-catalog)",
+  "description": "License: [Mixed: UN/LOCODE itself CC BY 4.0, most coordinates ODbL via OpenStreetMap/Nominatim (the more restrictive of the two, so this entry carries the ODbL link and the share-alike class)](https://opendatacommons.org/licenses/odbl/1-0/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nNo data is mirrored here. This collection points at the sibling [maritime-data-catalog](https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json)'s `ports/un-locode` collection, and documents a tested DuckDB recipe that resolves each of this catalog's 126 Russian `shadow-fleet-sanctions/gur-ports` rows to the nearest UN/LOCODE port, giving an identifier and an independently sourced position for every match. The recipe ran in 7.4 seconds against the live upstream file.",
+  "license": "other",
+  "keywords": [
+    "reference",
+    "ports",
+    "UN/LOCODE",
+    "maritime",
+    "shadow fleet",
+    "Russia",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "United Nations Economic Commission for Europe (UNECE)",
+      "url": "https://unece.org/trade/cefact/UNLOCODE-Download",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan mirrors: maritime-data-catalog",
+      "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "UNECE UN/LOCODE (CC BY 4.0); coordinates (c) OpenStreetMap contributors (ODbL) via Nominatim; aliases and some coordinates from Wikidata (CC0); compiled by cristan/improved-un-locodes; republished by Portolan Mirrors",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          20.0,
+          40.0,
+          180.0,
+          80.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T16:24:43Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T16:24:43Z",
+  "assets": {
+    "upstream-data": {
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/un-locode.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UN/LOCODE locations, 116,095 rows, 17,531 recorded as maritime ports",
+      "roles": [
+        "source",
+        "data",
+        "external"
+      ],
+      "description": "UN/LOCODE locations, 116,095 rows, 17,531 recorded as maritime ports. Hosted by the upstream Portolan catalog, not by this catalog. This collection holds no data of its own: it points at the upstream and gives a tested query that joins it to this catalog's collections."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Reference layers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/reference/ref-maritime/collection.json",
+      "type": "application/json",
+      "title": "Reference: UN/LOCODE port locations (maritime-data-catalog)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ref-maritime.png",
+      "type": "image/png",
+      "title": "Reference: UN/LOCODE port locations (maritime-data-catalog) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json",
+      "type": "text/html",
+      "title": "UN/LOCODE locations (ports), maritime-data-catalog mirror (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Mixed: UN/LOCODE itself CC BY 4.0, most coordinates ODbL via OpenStreetMap/Nominatim (the more restrictive of the two, so this entry carries the ODbL link and the share-alike class)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-maritime/collection.json",
+      "type": "text/html",
+      "title": "Reference: UN/LOCODE port locations (maritime-data-catalog) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json",
+      "type": "application/json",
+      "title": "maritime-data-catalog: UN/LOCODE port locations (upstream Portolan collection)"
+    }
+  ],
+  "osint:mode": "reference"
+}

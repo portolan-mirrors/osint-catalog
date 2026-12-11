@@ -54,13 +54,11 @@ This collection carries no incident data of its own. The join above uses
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`worldpop_2025.parquet`](https://parquetry.geomermaids.com/worldpop/R2025A/2025/country=UKR/worldpop_2025.parquet) | hosted by the upstream catalog |
+| GeoParquet | [`worldpop_2025.parquet`](https://parquetry.geomermaids.com/worldpop/R2025A/2025/country=UKR/worldpop_2025.parquet) | upstream |
 
-This collection carries no data of its own (AGENTS.md "Three collection
-modes": mode `reference`). The asset above is the upstream's own file, named
-here so the collection satisfies rashid PTL-AST-007 honestly rather than by
-inventing a local copy. The [agent guide](AGENTS.md) has the tested query
-that joins it to this catalog's own collections.
+Pixel grid, CRS and per-band data type, nodata and statistics: `proj:` and
+`raster:bands` on the data asset in [collection.json](collection.json). The
+[agent guide](AGENTS.md) has the sampling recipes and the quirks.
 
 ## Source and license
 
@@ -75,8 +73,5 @@ Attribution: *WorldPop (www.worldpop.org), Global2 R2025A v1, University of Sout
 
 Cite as: *WorldPop 2025 on H3 (WorldPop R2025A).*
 
-This catalog hosts no copy of this data. This collection points at the
-upstream and gives a tested query that joins it to this catalog's own
-collections; it is not a mirror, a slice or a conversion, so there is no
-"changes from the source" to report.
-The producer does not endorse this catalog.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+The producer does not endorse this mirror.

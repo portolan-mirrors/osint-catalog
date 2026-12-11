@@ -18,7 +18,7 @@ what else UNOSAT has mapped without this catalog mirroring it.
 ## What the recipe found
 
 Every event in the archive other than the three this catalog has already
-sliced (CE20231007PSE, CE20210515PSE, CE20220223UKR), by row count, in 8.7
+sliced (CE20231007PSE, CE20210515PSE, CE20220223UKR), by row count, in 9.9
 seconds:
 
 | Event code | Event | License | Rows |
@@ -49,13 +49,11 @@ built from this table should carry the same caveat its own README states.
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`damage-sites.parquet`](https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/damage-sites.parquet) | hosted by the upstream catalog |
+| GeoParquet | [`damage-sites.parquet`](https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/damage-sites.parquet) | upstream |
 
-This collection carries no data of its own (AGENTS.md "Three collection
-modes": mode `reference`). The asset above is the upstream's own file, named
-here so the collection satisfies rashid PTL-AST-007 honestly rather than by
-inventing a local copy. The [agent guide](AGENTS.md) has the tested query
-that joins it to this catalog's own collections.
+Pixel grid, CRS and per-band data type, nodata and statistics: `proj:` and
+`raster:bands` on the data asset in [collection.json](collection.json). The
+[agent guide](AGENTS.md) has the sampling recipes and the quirks.
 
 ## Source and license
 
@@ -70,8 +68,5 @@ Attribution: *UNITAR-UNOSAT, Rapid Mapping Archive*
 
 Cite as: *UNOSAT Rapid Mapping Archive: combined damage sites (all events).*
 
-This catalog hosts no copy of this data. This collection points at the
-upstream and gives a tested query that joins it to this catalog's own
-collections; it is not a mirror, a slice or a conversion, so there is no
-"changes from the source" to report.
-The producer does not endorse this catalog.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+The producer does not endorse this mirror.

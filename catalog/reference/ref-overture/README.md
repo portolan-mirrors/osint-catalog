@@ -46,7 +46,7 @@ Overture's global release.
 ## What the recipe found
 
 Nearest-point join from every `conflict-events/ucdp-ged` Ukraine event to
-one of 27 named oblast points, in 7.8 seconds:
+one of 27 named oblast points, in 14.6 seconds:
 
 | Oblast (nearest point) | Population | Events | Deaths (`best`) |
 |---|---|---|---|
@@ -71,13 +71,11 @@ a nearest-named-place label is not a verified administrative assignment.
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`part-00000-042a5a03-8f91-5458-896a-b4ace19097d9-c000.zstd.parquet`](https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-11-18.0/theme=divisions/type=division/part-00000-042a5a03-8f91-5458-896a-b4ace19097d9-c000.zstd.parquet) | hosted by the upstream catalog |
+| GeoParquet | [`part-00000-042a5a03-8f91-5458-896a-b4ace19097d9-c000.zstd.parquet`](https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-11-18.0/theme=divisions/type=division/part-00000-042a5a03-8f91-5458-896a-b4ace19097d9-c000.zstd.parquet) | upstream |
 
-This collection carries no data of its own (AGENTS.md "Three collection
-modes": mode `reference`). The asset above is the upstream's own file, named
-here so the collection satisfies rashid PTL-AST-007 honestly rather than by
-inventing a local copy. The [agent guide](AGENTS.md) has the tested query
-that joins it to this catalog's own collections.
+Pixel grid, CRS and per-band data type, nodata and statistics: `proj:` and
+`raster:bands` on the data asset in [collection.json](collection.json). The
+[agent guide](AGENTS.md) has the sampling recipes and the quirks.
 
 ## Source and license
 
@@ -92,8 +90,5 @@ Attribution: *Overture Maps Foundation*
 
 Cite as: *Overture Maps: divisions (administrative place names and centroids).*
 
-This catalog hosts no copy of this data. This collection points at the
-upstream and gives a tested query that joins it to this catalog's own
-collections; it is not a mirror, a slice or a conversion, so there is no
-"changes from the source" to report.
-The producer does not endorse this catalog.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+The producer does not endorse this mirror.

@@ -3,138 +3,314 @@
   {
    "id": "ref-fieldmaps-admin",
    "group": "reference",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "reference",
    "geometry": "various",
-   "source_name": "Reference: fieldmaps-subnational (ADM1-ADM4)",
-   "source_page": "https://data.source.coop/fieldmaps/subnational/catalog.json",
-   "license": "other",
-   "license_class": "open",
-   "providers": [],
+   "source_name": "FieldMaps: Ukraine (UKR) edge-matched admin boundaries (ADM1-ADM4)",
+   "source_page": "https://data.source.coop/fieldmaps/subnational/iso3/ukr/collection.json",
+   "license": "ODbL-1.0",
+   "license_class": "share-alike",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "license_title": "Open Data Commons Open Database License (ODbL) 1.0",
+   "providers": [
+    {
+     "name": "FieldMaps",
+     "url": "https://fieldmaps.io",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
    "source_assets": [],
-   "upstream": "https://data.source.coop/fieldmaps/subnational/catalog.json",
+   "attribution": "FieldMaps, edge-matched subnational boundaries built from OCHA COD-AB sources, fieldmaps.io",
+   "upstream": "https://data.source.coop/fieldmaps/subnational/iso3/ukr/collection.json",
    "upstream_registry_id": "fieldmaps-subnational",
-   "why": "aggregate events per admin area; air-raid alert join"
+   "upstream_data": {
+    "key": "upstream-data",
+    "href": "https://data.source.coop/fieldmaps/subnational/iso3/ukr/adm1_polygons.parquet",
+    "type": "application/vnd.apache.parquet",
+    "title": "FieldMaps Ukraine (UKR) ADM1 polygons, edge-matched (ODbL)"
+   },
+   "verified": "2026-12-11",
+   "why": "aggregate conflict events per Ukrainian oblast; the global catalog also covers ADM1-ADM4 for every country, but the per-country file (iso3/ukr) is the one this collection's recipe actually reads, because the single global adm1_polygons.parquet is 883 MB and has no country-level row-group pruning (confirmed by query: a point-in-polygon join against it took 95s; the same join against the 4.4 MB per-country file took 4.3s)"
   },
   {
    "id": "ref-ghsl-population",
    "group": "reference",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "reference",
    "geometry": "various",
-   "source_name": "Reference: ghsl (pop-2025)",
-   "source_page": "https://data.source.coop/nlebovits/ghsl/catalog.json",
-   "license": "other",
+   "source_name": "GHSL population 2025 (100 m, Mollweide)",
+   "source_page": "https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json",
+   "license": "CC-BY-4.0",
    "license_class": "open",
-   "providers": [],
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "providers": [
+    {
+     "name": "European Commission, Joint Research Centre",
+     "url": "https://ghsl.jrc.ec.europa.eu/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
    "source_assets": [],
-   "upstream": "https://data.source.coop/nlebovits/ghsl/catalog.json",
+   "attribution": "European Commission, Joint Research Centre, GHS-POP R2023A",
+   "upstream": "https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json",
    "upstream_registry_id": "ghsl",
-   "why": "people near events and damage"
+   "upstream_data": {
+    "key": "upstream-data",
+    "href": "https://data.source.coop/nlebovits/ghsl/pop-2025/pop-2025-R4_C21/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C21.tif",
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "title": "GHSL population 2025, 100 m COG, tile R4_C21",
+    "description": "One Cloud-Optimized GeoTIFF of residential population per 100 m cell for 2025. Tile R4_C21 covers longitude 23.48 to 39.54 and latitude 41.89 to 51.21, so it holds Ukraine. The upstream collection holds 332 such tiles in Mollweide (ESRI:54009). The upstream catalog hosts them, not this catalog. Resolve the tile for another area through the item index in the upstream-item-index asset."
+   },
+   "verified": "2026-12-11",
+   "why": "people near events and damage. The population grid itself is one Cloud-Optimized GeoTIFF per tile (332 tiles), not a table: duckdb-spatial in this environment has no raster pixel-value function, so the tested recipe uses the items.parquet tile index (a real GeoParquet file) to resolve the one COG tile that covers an area of interest, and documents the external (GDAL/rasterio) step needed to sample it."
   },
   {
    "id": "ref-worldpop-h3",
    "group": "reference",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "reference",
    "geometry": "various",
-   "source_name": "Reference: worldpop-h3 (worldpop_2025)",
-   "source_page": "https://parquetry.geomermaids.com/worldpop/catalog/catalog.json",
-   "license": "other",
+   "source_name": "WorldPop 2025 on H3 (WorldPop R2025A)",
+   "source_page": "https://parquetry.geomermaids.com/worldpop/catalog/worldpop_2025/collection.json",
+   "license": "CC-BY-4.0",
    "license_class": "open",
-   "providers": [],
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "providers": [
+    {
+     "name": "WorldPop, University of Southampton",
+     "url": "https://www.worldpop.org",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
    "source_assets": [],
-   "upstream": "https://parquetry.geomermaids.com/worldpop/catalog/catalog.json",
+   "attribution": "WorldPop (www.worldpop.org), Global2 R2025A v1, University of Southampton, CC BY 4.0, doi:10.5258/SOTON/WP00846",
+   "upstream": "https://parquetry.geomermaids.com/worldpop/catalog/worldpop_2025/collection.json",
    "upstream_registry_id": "worldpop-h3",
-   "why": "joins gdelt-event-grid on H3"
+   "upstream_data": {
+    "key": "upstream-data",
+    "href": "https://parquetry.geomermaids.com/worldpop/R2025A/2025/country=UKR/worldpop_2025.parquet",
+    "type": "application/vnd.apache.parquet",
+    "title": "WorldPop 2025, Ukraine (UKR), H3 resolution 7"
+   },
+   "verified": "2026-12-11",
+   "why": "a population denominator for a conflict event, joined on the H3 cell. The world file is H3 resolution 5 (~250 km2 cells); the per-country file used here is resolution 7 (~5 km2), which is what the recipe actually computes with duckdb's community h3 extension"
   },
   {
    "id": "ref-gem-energy",
    "group": "reference",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "reference",
    "geometry": "various",
-   "source_name": "Reference: global-energy-monitor-catalog (power plants, LNG terminals, pipelines)",
-   "source_page": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/catalog.json",
-   "license": "other",
+   "source_name": "Global Energy Monitor: LNG terminals (Global Gas Infrastructure Tracker, October 2026)",
+   "source_page": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json",
+   "license": "CC-BY-4.0",
    "license_class": "open",
-   "providers": [],
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "providers": [
+    {
+     "name": "Global Energy Monitor",
+     "url": "https://globalenergymonitor.org",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
    "source_assets": [],
-   "upstream": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/catalog.json",
+   "attribution": "Global Energy Monitor, Global Gas Infrastructure Tracker",
+   "upstream": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json",
    "upstream_registry_id": "global-energy-monitor-catalog",
-   "why": "strikes on energy infrastructure; shadow-fleet calls at oil terminals"
+   "upstream_data": {
+    "key": "upstream-data",
+    "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/lng-terminals.parquet",
+    "type": "application/vnd.apache.parquet",
+    "title": "Global Energy Monitor LNG terminals (units), October 2026"
+   },
+   "verified": "2026-12-11",
+   "why": "energy infrastructure near a shadow-fleet port. The catalog also has gas and oil pipelines, extraction fields and oil/gas power plants under the same oil-and-gas sub-catalog; LNG terminals is the layer with the clearest maritime-call relationship to GUR's ports"
   },
   {
    "id": "ref-overture",
    "group": "reference",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "reference",
    "geometry": "various",
-   "source_name": "Reference: overture-portolan (building, place, division)",
-   "source_page": "https://nlebovits.github.io/overture-portolan/catalog.json",
-   "license": "other",
-   "license_class": "open",
-   "providers": [],
+   "source_name": "Overture Maps: divisions (administrative place names and centroids)",
+   "source_page": "https://nlebovits.github.io/overture-portolan/divisions/division/collection.json",
+   "license": "ODbL-1.0",
+   "license_class": "share-alike",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "license_title": "Open Data Commons Open Database License (ODbL) 1.0",
+   "providers": [
+    {
+     "name": "Overture Maps Foundation",
+     "url": "https://overturemaps.org",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
    "source_assets": [],
-   "upstream": "https://nlebovits.github.io/overture-portolan/catalog.json",
+   "attribution": "Overture Maps Foundation",
+   "upstream": "https://nlebovits.github.io/overture-portolan/divisions/division/collection.json",
    "upstream_registry_id": "overture-portolan",
-   "why": "buildings under damage points; place names"
+   "upstream_data": {
+    "key": "upstream-data",
+    "href": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-11-18.0/theme=divisions/type=division/part-00000-042a5a03-8f91-5458-896a-b4ace19097d9-c000.zstd.parquet",
+    "type": "application/vnd.apache.parquet",
+    "title": "Overture Maps divisions (place points with names, admin level and population), release 2026-11-18.0"
+   },
+   "verified": "2026-12-11",
+   "why": "place names for a conflict event, and buildings under a damage point. `building` is the dataset that actually answers the second question, but Overture's raw release has no spatial index or bbox-covering column that DuckDB can push a predicate into: a plain attribute-filtered read across its 8-512 remote part files, with geometry selected, took 120-190 seconds in testing even for a single small country, and a naive glob scan of the full buildings theme was killed after an estimated 7-minute runtime. `division` (admin place points, not polygons) is two orders of magnitude smaller and carries a `population` column too, so it is the dataset this collection's tested recipe actually reads. Reader note: this is a nearest-named-place join (point to point, not point-in-polygon), so it is an approximation at a region's edge"
   },
   {
    "id": "ref-unosat",
    "group": "reference",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "reference",
    "geometry": "various",
-   "source_name": "Reference: unosat (all events)",
-   "source_page": "https://data.source.coop/portolan-mirrors/unosat/catalog.json",
+   "source_name": "UNOSAT Rapid Mapping Archive: combined damage sites (all events)",
+   "source_page": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
    "license": "other",
-   "license_class": "open",
-   "providers": [],
+   "license_class": "share-alike",
+   "license_url": "https://opendefinition.org/licenses/cc-by-sa/",
+   "license_title": "CC BY-SA (as the source states it; the archive mixes CC BY-SA, CC BY 4.0 and CC BY IGO 3.0 rows, and always excludes CC BY-NC-SA rows)",
+   "providers": [
+    {
+     "name": "United Nations Satellite Centre (UNOSAT)",
+     "url": "https://unosat.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    },
+    {
+     "name": "Portolan mirrors: UNOSAT Rapid Mapping Archive",
+     "url": "https://source.coop/portolan-mirrors/unosat",
+     "roles": [
+      "processor"
+     ]
+    }
+   ],
    "source_assets": [],
-   "upstream": "https://data.source.coop/portolan-mirrors/unosat/catalog.json",
+   "attribution": "UNITAR-UNOSAT, Rapid Mapping Archive",
+   "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
    "upstream_registry_id": "unosat",
-   "why": "the full archive the damage slices come from"
+   "upstream_data": {
+    "key": "upstream-data",
+    "href": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/damage-sites.parquet",
+    "type": "application/vnd.apache.parquet",
+    "title": "UNOSAT combined damage sites, all events (5,916,005 rows)"
+   },
+   "verified": "2026-12-11",
+   "why": "the full archive that unosat-gaza-damage and unosat-ukraine-damage slice from. The recipe lists every other crisis event in the archive this catalog has not sliced (Somalia and Kenya floods, the 2023 Syria/Turkiye earthquake area, the 2025 Myanmar earthquake, Chad and Libya floods and more), so a reader can see what else is available without this catalog mirroring it"
   },
   {
    "id": "ref-firms",
    "group": "reference",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "reference",
    "geometry": "various",
-   "source_name": "Reference: nasa-firms-active-fire (detections)",
-   "source_page": "https://data.source.coop/portolan-mirrors/firms-catalog/catalog.json",
-   "license": "other",
+   "source_name": "NASA FIRMS active fire detections: all-time A5 grid aggregate (resolution 8)",
+   "source_page": "https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json",
+   "license": "CC0-1.0",
    "license_class": "open",
-   "providers": [],
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_title": "CC0 1.0 Universal (Public Domain Dedication)",
+   "providers": [
+    {
+     "name": "NASA FIRMS",
+     "url": "https://firms.modaps.eosdis.nasa.gov/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    },
+    {
+     "name": "Portolan mirrors: NASA FIRMS Active Fire Detections",
+     "url": "https://source.coop/portolan-mirrors/firms-catalog",
+     "roles": [
+      "processor"
+     ]
+    }
+   ],
    "source_assets": [],
-   "upstream": "https://data.source.coop/portolan-mirrors/firms-catalog/catalog.json",
+   "attribution": "NASA FIRMS, part of NASA's Land, Atmosphere Near real-time Capability for EOS (LANCE)",
+   "upstream": "https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json",
    "upstream_registry_id": "nasa-firms-active-fire",
-   "why": "the global archive the fire slice comes from"
+   "upstream_data": {
+    "key": "upstream-data",
+    "href": "https://data.source.coop/portolan-mirrors/firms-catalog/detections/alltime-r8.parquet",
+    "type": "application/vnd.apache.parquet",
+    "title": "NASA FIRMS all-time fire detection count, A5 grid resolution 8 (42 MB)",
+    "partition_glob": "https://data.source.coop/portolan-mirrors/firms-catalog/detections/year=*/detections.parquet"
+   },
+   "verified": "2026-12-11",
+   "why": "fires near a conflict event or a damage point. The raw per-detection table is partitioned by year only (one file per year, millions of global rows each, no bbox-covering column), so a bbox- or even a bbox-plus-date-filtered read of a single year file took 75-141 seconds in testing against the Gaza bbox alone. The upstream also publishes pre-aggregated all-time fire counts on NASA's own A5 grid (not H3) at three resolutions; resolution 8 (42 MB, with a per-cell bbox struct that DuckDB can push a predicate into) is what this collection's tested recipe reads, in 22 seconds against the full Gaza damage-assessment slice"
   },
   {
    "id": "ref-maritime",
    "group": "reference",
-   "built": false,
+   "built": true,
    "tier": 1,
    "mode": "reference",
    "geometry": "various",
-   "source_name": "Reference: maritime-data-catalog (ports, maritime-zones-lookup)",
-   "source_page": "https://github.com/portolan-mirrors/maritime-data-catalog",
+   "source_name": "UN/LOCODE locations (ports), maritime-data-catalog mirror",
+   "source_page": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json",
    "license": "other",
-   "license_class": "open",
-   "providers": [],
+   "license_class": "share-alike",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "license_title": "Mixed: UN/LOCODE itself CC BY 4.0, most coordinates ODbL via OpenStreetMap/Nominatim (the more restrictive of the two, so this entry carries the ODbL link and the share-alike class)",
+   "license_note": "UN/LOCODE itself is CC BY 4.0, but most of this table's coordinates come from OpenStreetMap via Nominatim (ODbL), and a `coordinate_source` column on every row records which licence applies to that row's position. ODbL is the more restrictive of the two, so this reference pointer carries the share-alike class.",
+   "providers": [
+    {
+     "name": "United Nations Economic Commission for Europe (UNECE)",
+     "url": "https://unece.org/trade/cefact/UNLOCODE-Download",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    },
+    {
+     "name": "Portolan mirrors: maritime-data-catalog",
+     "url": "https://github.com/portolan-mirrors/maritime-data-catalog",
+     "roles": [
+      "processor"
+     ]
+    }
+   ],
    "source_assets": [],
-   "upstream": "https://github.com/portolan-mirrors/maritime-data-catalog",
+   "attribution": "UNECE UN/LOCODE (CC BY 4.0); coordinates (c) OpenStreetMap contributors (ODbL) via Nominatim; aliases and some coordinates from Wikidata (CC0); compiled by cristan/improved-un-locodes; republished by Portolan Mirrors",
+   "upstream": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json",
    "upstream_registry_id": "maritime-data-catalog",
-   "why": "zone and port for shadow-fleet visits (not yet registered)"
+   "upstream_data": {
+    "key": "upstream-data",
+    "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/un-locode.parquet",
+    "type": "application/vnd.apache.parquet",
+    "title": "UN/LOCODE locations, 116,095 rows, 17,531 recorded as maritime ports"
+   },
+   "verified": "2026-12-11",
+   "why": "resolves a GUR shadow-fleet port to a UN/LOCODE identifier and an independently sourced position, so a reader can cross-check GUR's own coordinate. maritime-data-catalog's Exclusive Economic Zone collection (which would answer 'which jurisdiction is this port call in') is metadata-only as of 2026-12-11: its own collection.json states the GeoParquet is built but not yet published pending a licensing question with the source, so un-locode is the maritime-data-catalog collection this reference actually points at and queries"
   }
  ]
 }

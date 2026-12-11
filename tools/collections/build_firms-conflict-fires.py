@@ -138,22 +138,24 @@ def zone_sql(bbox: tuple[float, float, float, float], start: str) -> str:
             f"AND acq_date >= DATE '{start}'")
 
 
-def build_query() -> tuple[str, list[str]]:
-    """The filtered, zone-labelled SELECT, and the list of upstream year files it reads."""
+def year_files() -> list[str]:
     current_year = int(mc.now_iso()[:4])
     years = range(MIN_YEAR, current_year + 1)
-    files = [f"{UPSTREAM_BASE}/year={y}/detections.parquet" for y in years]
+    return [f"{UPSTREAM_BASE}/year={y}/detections.parquet" for y in years]
+
+
+def filtered_query(source: str) -> str:
+    """The filtered, zone-labelled SELECT over one upstream (or local) parquet source."""
     zone_case = "\n    ".join(
         f"WHEN {zone_sql(z['bbox'], z['start'])} THEN '{z['zone']}'" for z in ZONES)
     start_case = "\n    ".join(
         f"WHEN {zone_sql(z['bbox'], z['start'])} THEN DATE '{z['start']}'" for z in ZONES)
     where_any = " OR ".join(f"({zone_sql(z['bbox'], z['start'])})" for z in ZONES)
     cols = ", ".join(KEPT_UPSTREAM_COLUMNS)
-    file_list = ", ".join(f"'{f}'" for f in files)
-    query = f"""
+    return f"""
     WITH src AS (
         SELECT {cols}, geometry
-        FROM read_parquet([{file_list}])
+        FROM read_parquet('{source}')
         WHERE sensor LIKE 'VIIRS%' AND (type = 0 OR type IS NULL)
           AND ({where_any})
     )
@@ -166,7 +168,6 @@ def build_query() -> tuple[str, list[str]]:
         END AS zone_start_date
     FROM src
     """
-    return query, files
 
 
 def profile(path: Path) -> dict:
@@ -205,20 +206,60 @@ def rel(cid: str) -> str:
     return mc.browser_url(f"{mc.coll_path(cid)}/collection.json")
 
 
+def fetch_year(con: duckdb.DuckDBPyConnection, url: str, dest: Path, attempts: int = 4) -> None:
+    """COPY one upstream year file's filtered rows to a small local parquet, with retries.
+
+    Each year is its own network call and its own output file, so a transient DNS or
+    connection failure (observed 2026-12-11: 'Could not resolve hostname' partway through
+    a single all-years COPY) only costs a retry of that one year, not the whole build.
+    Already-fetched years are skipped on a re-run.
+    """
+    import time
+
+    if dest.exists() and dest.stat().st_size > 0:
+        mc.log(CID, f"{dest.name}: already fetched, skipping")
+        return
+    part = dest.with_suffix(".part.parquet")
+    last_err = None
+    for attempt in range(1, attempts + 1):
+        try:
+            con.execute(f"COPY ({filtered_query(url)}) TO '{part}' (FORMAT parquet)")
+            part.rename(dest)
+            return
+        except Exception as e:  # noqa: BLE001 - transient network errors from duckdb/httpfs
+            last_err = e
+            part.unlink(missing_ok=True)
+            mc.log(CID, f"{dest.name}: attempt {attempt}/{attempts} failed ({e}); retrying")
+            time.sleep(min(30, 5 * attempt))
+    raise SystemExit(f"{dest.name}: failed after {attempts} attempts: {last_err}")
+
+
 def main() -> int:
     upstream = mc.upstream_collection(UPSTREAM_URL, force=True)
     mc.log(CID, f"upstream {upstream['id']!r} updated {upstream['updated']}, "
                 f"license {upstream['license']}, {len(upstream['item_hrefs'])} year items")
 
-    query, files = build_query()
+    files = year_files()
     mc.log(CID, f"reading {len(files)} upstream year files, {files[0]} .. {files[-1]}")
 
     tmp = mc.tmp_dir(CID)
-    unsorted = tmp / f"{CID}.unsorted.parquet"
+    years_dir = tmp / "years"
+    years_dir.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial;")
     con.execute("INSTALL httpfs; LOAD httpfs;")
-    con.execute(f"COPY ({query}) TO '{unsorted}' (FORMAT parquet)")
+    year_outputs = []
+    for url in files:
+        dest = years_dir / (Path(url).parent.name + ".parquet")  # year=YYYY.parquet
+        fetch_year(con, url, dest)
+        year_outputs.append(dest)
+    con.close()
+
+    unsorted = tmp / f"{CID}.unsorted.parquet"
+    con = duckdb.connect()
+    con.execute("INSTALL spatial; LOAD spatial;")
+    file_list = ", ".join(f"'{p}'" for p in year_outputs)
+    con.execute(f"COPY (SELECT * FROM read_parquet([{file_list}])) TO '{unsorted}' (FORMAT parquet)")
     con.close()
 
     coll_dir = mc.catalog_dir(CID)

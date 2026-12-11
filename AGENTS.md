@@ -33,7 +33,7 @@ One canonical home per fact. If a value like a color, URL, or policy line exists
 The git-backed Portolan catalog of open-source intelligence (OSINT)
 geodata: conflict and political-violence events, the GDELT event archive,
 the Russian shadow fleet and sanctions lists, satellite damage
-assessments, OSINT investigations, frontlines and conflict signals (fires,
+assessments, OSINT investigations and conflict signals (fires,
 air-raid alerts). It will publish to `s3://portolan-mirrors/osint-catalog`,
 served at https://data.source.coop/portolan-mirrors/osint-catalog.
 
@@ -99,7 +99,6 @@ sources for one theme sit side by side and the reader can compare them.
 | `shadow-fleet-sanctions` | GUR war-sanctions shadow fleet (vessels, ports, port visits, companies, masters), OFAC and UK sanctions vessels and aircraft, a cross-list vessel crosswalk |
 | `damage-assessments` | OSINT slices of the UNOSAT Portolan catalog (Gaza, Ukraine, Sudan, Syria) |
 | `investigations` | Bellingcat Ukraine civilian harm, CIR Sudan Witness, GeoConfirmed, ICIJ Offshore Leaks |
-| `frontlines` | DeepStateMap and ISW control of terrain (link-only) |
 | `signals` | OSINT slices of the FIRMS Portolan catalog for conflict zones, Ukraine air-raid alerts |
 | `reference` | pointers to the Portolan catalogs this one joins to: admin boundaries, population, energy infrastructure, Overture |
 

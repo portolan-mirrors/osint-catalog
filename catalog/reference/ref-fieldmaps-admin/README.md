@@ -29,7 +29,7 @@ below.
 
 Joining 27 Ukrainian oblast polygons to every
 `conflict-events/ucdp-ged` event inside Ukraine's bounding box, by
-`ST_Within`, in 5.5 seconds:
+`ST_Within`, in 17.5 seconds:
 
 | Oblast | Events | Deaths (`best`) |
 |---|---|---|
@@ -57,13 +57,11 @@ this reference adds only an oblast name, not a new claim about any event.
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`adm1_polygons.parquet`](https://data.source.coop/fieldmaps/subnational/iso3/ukr/adm1_polygons.parquet) | hosted by the upstream catalog |
+| GeoParquet | [`adm1_polygons.parquet`](https://data.source.coop/fieldmaps/subnational/iso3/ukr/adm1_polygons.parquet) | upstream |
 
-This collection carries no data of its own (AGENTS.md "Three collection
-modes": mode `reference`). The asset above is the upstream's own file, named
-here so the collection satisfies rashid PTL-AST-007 honestly rather than by
-inventing a local copy. The [agent guide](AGENTS.md) has the tested query
-that joins it to this catalog's own collections.
+Pixel grid, CRS and per-band data type, nodata and statistics: `proj:` and
+`raster:bands` on the data asset in [collection.json](collection.json). The
+[agent guide](AGENTS.md) has the sampling recipes and the quirks.
 
 ## Source and license
 
@@ -78,8 +76,5 @@ Attribution: *FieldMaps, edge-matched subnational boundaries built from OCHA COD
 
 Cite as: *FieldMaps: Ukraine (UKR) edge-matched admin boundaries (ADM1-ADM4).*
 
-This catalog hosts no copy of this data. This collection points at the
-upstream and gives a tested query that joins it to this catalog's own
-collections; it is not a mirror, a slice or a conversion, so there is no
-"changes from the source" to report.
-The producer does not endorse this catalog.
+Changes from the source: format conversion to GeoParquet 2.0 and PMTiles, snake_case column names and geometry built from the source coordinates. Columns marked *Derived.* are computed by this catalog; every other value is as published.
+The producer does not endorse this mirror.
