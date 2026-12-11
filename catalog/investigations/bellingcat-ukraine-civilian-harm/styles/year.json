@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Incidents by year",
+  "metadata": {
+    "portolan:collection": "investigations/bellingcat-ukraine-civilian-harm"
+  },
+  "sources": {
+    "bellingcat-ukraine-civilian-harm": {
+      "type": "vector",
+      "url": "pmtiles://../bellingcat-ukraine-civilian-harm.pmtiles",
+      "attribution": "could not verify. No producer-specified attribution wording was found for this dataset."
+    }
+  },
+  "layers": [
+    {
+      "id": "year",
+      "type": "circle",
+      "source": "bellingcat-ukraine-civilian-harm",
+      "source-layer": "bellingcat-ukraine-civilian-harm",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "year"
+          ],
+          2022,
+          "#deebf7",
+          2023,
+          "#76b0d6",
+          2024,
+          "#2f71a8",
+          2025,
+          "#08306b",
+          "#969696"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "year"
+          ],
+          2022,
+          "rgba(20,20,20,0.6)",
+          2023,
+          "rgba(20,20,20,0.6)",
+          2024,
+          "rgba(255,255,255,0.85)",
+          2025,
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

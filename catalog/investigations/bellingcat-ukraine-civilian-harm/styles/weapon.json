@@ -1,0 +1,115 @@
+{
+  "version": 8,
+  "name": "Incidents by weapon system, where reported",
+  "metadata": {
+    "portolan:collection": "investigations/bellingcat-ukraine-civilian-harm"
+  },
+  "sources": {
+    "bellingcat-ukraine-civilian-harm": {
+      "type": "vector",
+      "url": "pmtiles://../bellingcat-ukraine-civilian-harm.pmtiles",
+      "attribution": "could not verify. No producer-specified attribution wording was found for this dataset."
+    }
+  },
+  "layers": [
+    {
+      "id": "weapon",
+      "type": "circle",
+      "source": "bellingcat-ukraine-civilian-harm",
+      "source-layer": "bellingcat-ukraine-civilian-harm",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "weapon_system"
+          ],
+          "[\"Unknown\"]",
+          "#332288",
+          "[]",
+          "#88ccee",
+          "[\"Cluster munitions\"]",
+          "#44aa99",
+          "[\"Loitering munition\"]",
+          "#117733",
+          "[\"Cruise missile\"]",
+          "#999933",
+          "[\"Air strike\"]",
+          "#ddcc77",
+          "[\"HE rocket artillery\"]",
+          "#cc6677",
+          "[\"Ballistic missile\"]",
+          "#882255",
+          "[\"Anti-air missile\"]",
+          "#aa4499",
+          "[\"Small arms\"]",
+          "#661100",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "weapon_system"
+          ],
+          "[\"Unknown\"]",
+          "rgba(255,255,255,0.85)",
+          "[]",
+          "rgba(20,20,20,0.6)",
+          "[\"Cluster munitions\"]",
+          "rgba(20,20,20,0.6)",
+          "[\"Loitering munition\"]",
+          "rgba(255,255,255,0.85)",
+          "[\"Cruise missile\"]",
+          "rgba(20,20,20,0.6)",
+          "[\"Air strike\"]",
+          "rgba(20,20,20,0.6)",
+          "[\"HE rocket artillery\"]",
+          "rgba(20,20,20,0.6)",
+          "[\"Ballistic missile\"]",
+          "rgba(255,255,255,0.85)",
+          "[\"Anti-air missile\"]",
+          "rgba(255,255,255,0.85)",
+          "[\"Small arms\"]",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

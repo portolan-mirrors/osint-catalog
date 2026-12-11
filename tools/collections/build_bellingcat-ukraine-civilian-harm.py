@@ -33,6 +33,8 @@ import pandas as pd  # noqa: E402
 from shapely.geometry import Point  # noqa: E402
 
 import osintcommon as mc  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import osint_styles as st  # noqa: E402
 
 CID = "bellingcat-ukraine-civilian-harm"
 
@@ -168,6 +170,101 @@ def build(src: Path) -> dict:
     return {"path": final, "rows": len(gdf), "check": check}
 
 
+# Properties the tiles carry. Keep this small: every property is copied into
+# every tile. These are the fields the styles paint by, plus the date and the
+# place name a popup shows.
+TILE_PROPS = ["impact_primary", "weapon_system", "date", "location",
+              "graphic", "id"]
+
+
+def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
+    """Tile the points. osintcommon applies the catalog's point defaults."""
+    t = mc.tylertoo(
+        parquet, pmtiles, layer=CID,
+        name="Bellingcat: civilian harm in Ukraine",
+        description=(f"{p['n']} incidents of civilian harm in Ukraine that "
+                      f"Bellingcat recorded and geolocated, "
+                      f"{p['min_date']} to {p['max_date']}"),
+        attribution=mc.entry(CID).get("attribution") or "Bellingcat",
+        include=TILE_PROPS)
+    mc.log(CID, f"pmtiles {pmtiles.stat().st_size:,} bytes "
+                f"z{t['zmin']}-{t['zmax']}, largest tile {t['max_tile_bytes']:,} bytes")
+    return t
+
+
+def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+    """5 styles. Every class list and every band comes from the built file.
+
+    tests/test_styles.py fails a match that lists a class which no row
+    holds, and a step with an empty band. So osint_styles.classes() and
+    osint_styles.nonempty_bands() read the data instead of guessing.
+    """
+    cdir = mc.catalog_dir(CID)
+    attribution = mc.entry(CID).get("attribution") or "Bellingcat"
+
+    def doc(name, layers):
+        return mc.style_doc(CID, pmtiles.name, name, layers, attribution)
+
+    # Impact. The derived impact_primary holds 1 category a row.
+    impact = st.classes(parquet, "impact_primary")
+    impact_pairs = list(zip([v for v, _ in impact], st.QUALITATIVE))
+    # Weapon. Most rows say Unknown, so this is a style, not the default.
+    weapon = st.classes(parquet, "weapon_system", limit=10)
+    weapon_pairs = list(zip([v for v, _ in weapon], st.QUALITATIVE))
+    # Graphic media. A reader checks this before following a source link.
+    graphic = [(v, c) for v, c in
+               zip([v for v, _ in st.classes(parquet, "graphic")],
+                   ["#cb181d", "#4292c6"])]
+    # Recency, by year. Only the years the data holds.
+    years = st.classes(parquet, "year(date)")
+    year_vals = sorted(int(v) for v, _ in years)
+    year_pairs = list(zip(year_vals, st.ramp(CID, len(year_vals))))
+    # Number of sources, as a step. Bands verified against the file.
+    edges = st.nonempty_bands(parquet, "length(sources) - length(replace(sources, ',', ''))", [1, 2, 4])
+
+    styles = {
+        "impact.json": doc(
+            "Civilian harm by what was hit",
+            st.circles(CID, mc.match("impact_primary", impact_pairs),
+                        layer_id="impact")),
+        "graphic.json": doc(
+            "Incidents with graphic media",
+            st.circles(CID, mc.match("graphic", graphic), layer_id="graphic")),
+        "year.json": doc(
+            "Incidents by year",
+            st.circles(CID, mc.match("year", year_pairs, fallback=st.IMPRECISE),
+                        layer_id="year")),
+        "weapon.json": doc(
+            "Incidents by weapon system, where reported",
+            st.circles(CID, mc.match("weapon_system", weapon_pairs),
+                        layer_id="weapon")),
+        "single.json": doc(
+            "Every recorded incident",
+            st.circles(CID, st.hues(CID)[1], layer_id="single")),
+    }
+    mc.write_style_files(cdir, styles)
+    # write_collection() calls polish_styles() and style_asset() itself, so
+    # this returns the metadata it asks for and not a finished asset.
+
+    titles = {
+        "impact.json": ("What was hit", True,
+                         "Colour by the first category in `impact`. The default, "
+                         "because what was hit is the first question a reader asks."),
+        "graphic.json": ("Graphic media", False,
+                          "Red where `graphic` is true. Check this before you "
+                          "follow a `sources` link."),
+        "year.json": ("Year", False, "Colour by the year of the incident."),
+        "weapon.json": ("Weapon system", False,
+                         "Colour by the first weapon in `weapon_system`. Most "
+                         "rows say Unknown, so this style separates few of them."),
+        "single.json": ("Every incident", False,
+                         "One colour for every incident, for a backdrop under "
+                         "another layer."),
+    }
+    return [{"file": fn, "title": ttl, "default": dflt, "description": desc}
+            for fn, (ttl, dflt, desc) in titles.items()]
+
+
 def profile(path: Path) -> dict:
     """Numbers the docs quote. Every one comes from this query."""
     con = duckdb.connect()
@@ -216,6 +313,10 @@ def main() -> int:
     impact_md = ", ".join(f"{v} ({n})" for v, n in p["impact"])
     weapon_md = ", ".join(f"{v} ({n})" for v, n in p["weapon"])
 
+    pmtiles = built["path"].with_suffix(".pmtiles")
+    tiles = tile(built["path"], pmtiles, p)
+    styles = write_styles(built["path"], pmtiles)
+
     mc.write_collection(
         collection_id=CID,
         title="Bellingcat: civilian harm in Ukraine",
@@ -245,9 +346,9 @@ def main() -> int:
         columns=COLUMNS,
         data_path=built["path"],
         data_title=f"Bellingcat civilian harm, Ukraine ({p['n']} rows)",
-        pmtiles_path=None,
-        pmtiles_title=None,
-        styles=[],
+        pmtiles_path=pmtiles,
+        pmtiles_title=f"Bellingcat civilian harm, Ukraine, vector tiles (z{tiles['zmin']}-{tiles['zmax']})",
+        styles=styles,
         primary_geometry="geometry",
     )
 

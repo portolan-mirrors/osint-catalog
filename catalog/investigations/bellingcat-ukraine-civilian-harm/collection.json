@@ -4,7 +4,8 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "investigations/bellingcat-ukraine-civilian-harm",
   "title": "Bellingcat: civilian harm in Ukraine",
@@ -53,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T18:13:31Z",
+          "2026-12-11T18:17:54Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T18:13:31Z",
+  "updated": "2026-12-11T18:17:54Z",
   "assets": {
     "data": {
       "href": "./bellingcat-ukraine-civilian-harm.parquet",
@@ -73,6 +74,75 @@
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 2,517 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 2517
+    },
+    "pmtiles": {
+      "href": "./bellingcat-ukraine-civilian-harm.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bellingcat civilian harm, Ukraine, vector tiles (z0-12)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1001381,
+      "file:checksum": "1220af43f84ffa51e584c172ea0144c12e915eca8d3fdda5cf4bf7abf77a8273f589",
+      "pmtiles:layers": [
+        "bellingcat-ukraine-civilian-harm"
+      ]
+    },
+    "style-impact": {
+      "href": "./styles/impact.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "What was hit",
+      "description": "Colour by the first category in `impact`. The default, because what was hit is the first question a reader asks.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2836,
+      "file:checksum": "12209ea17abbca71671c7f974b2e995833c5b04fab7bf25d234d93bab70eb798e6fa"
+    },
+    "style-graphic": {
+      "href": "./styles/graphic.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Graphic media",
+      "description": "Red where `graphic` is true. Check this before you follow a `sources` link.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1686,
+      "file:checksum": "12202f6686572d7fc1d425575dfb383e1f958f1821076e02be95eb6fcceb20d79917"
+    },
+    "style-year": {
+      "href": "./styles/year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Year",
+      "description": "Colour by the year of the incident.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1838,
+      "file:checksum": "1220f117695d1792ee69a66017ffde65d146504135631ccde78938205665781f8539"
+    },
+    "style-weapon": {
+      "href": "./styles/weapon.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Weapon system",
+      "description": "Colour by the first weapon in `weapon_system`. Most rows say Unknown, so this style separates few of them.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2733,
+      "file:checksum": "122022ef4e96ef3df0e5a3b24e27a2ac8fbb689ad45e8ad26548c56bfcf7bba99474"
+    },
+    "style-single": {
+      "href": "./styles/single.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Every incident",
+      "description": "One colour for every incident, for a backdrop under another layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 965,
+      "file:checksum": "12207ec850b0179ed3fcaf83da05815421aa84892810e97d28a7cc9772567705dfc5"
     },
     "api": {
       "href": "https://bellingcat-embeds.ams3.cdn.digitaloceanspaces.com/production/ukr/timemap/api.json",
@@ -133,6 +203,15 @@
       "href": "https://ukraine.bellingcat.com/",
       "type": "text/html",
       "title": "Bellingcat: Civilian Harm in Ukraine (TimeMap): the producer states no license and no terms of use"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./bellingcat-ukraine-civilian-harm.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Bellingcat civilian harm, Ukraine, vector tiles (z0-12)",
+      "pmtiles:layers": [
+        "bellingcat-ukraine-civilian-harm"
+      ]
     },
     {
       "rel": "alternate",
@@ -227,6 +306,5 @@
       "description": "Point in WGS84 at latitude/longitude, as geolocated by Bellingcat."
     }
   ],
-  "table:primary_geometry": "geometry",
-  "osint:mode": "mirror"
+  "table:primary_geometry": "geometry"
 }

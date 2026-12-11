@@ -1,0 +1,43 @@
+{
+  "version": 8,
+  "name": "Every recorded incident",
+  "metadata": {
+    "portolan:collection": "investigations/bellingcat-ukraine-civilian-harm"
+  },
+  "sources": {
+    "bellingcat-ukraine-civilian-harm": {
+      "type": "vector",
+      "url": "pmtiles://../bellingcat-ukraine-civilian-harm.pmtiles",
+      "attribution": "could not verify. No producer-specified attribution wording was found for this dataset."
+    }
+  },
+  "layers": [
+    {
+      "id": "single",
+      "type": "circle",
+      "source": "bellingcat-ukraine-civilian-harm",
+      "source-layer": "bellingcat-ukraine-civilian-harm",
+      "paint": {
+        "circle-color": "#4292c6",
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ]
+      }
+    }
+  ]
+}

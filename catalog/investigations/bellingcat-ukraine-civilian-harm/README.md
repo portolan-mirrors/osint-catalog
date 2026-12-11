@@ -86,10 +86,21 @@ A conversion error in this mirror belongs in
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`bellingcat-ukraine-civilian-harm.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/bellingcat-ukraine-civilian-harm.parquet) | 0.3 MB |
+| PMTiles | [`bellingcat-ukraine-civilian-harm.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/bellingcat-ukraine-civilian-harm.pmtiles) | 1.0 MB |
 
 Row count: 2,517 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
+
+## Map styles
+
+| Style | What it shows |
+|---|---|
+| What was hit (default) | Colour by the first category in `impact`. The default, because what was hit is the first question a reader asks. |
+| Graphic media | Red where `graphic` is true. Check this before you follow a `sources` link. |
+| Year | Colour by the year of the incident. |
+| Weapon system | Colour by the first weapon in `weapon_system`. Most rows say Unknown, so this style separates few of them. |
+| Every incident | One colour for every incident, for a backdrop under another layer. |
 
 ## Source and license
 

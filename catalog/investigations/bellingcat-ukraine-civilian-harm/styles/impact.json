@@ -1,0 +1,123 @@
+{
+  "version": 8,
+  "name": "Civilian harm by what was hit",
+  "metadata": {
+    "portolan:collection": "investigations/bellingcat-ukraine-civilian-harm"
+  },
+  "sources": {
+    "bellingcat-ukraine-civilian-harm": {
+      "type": "vector",
+      "url": "pmtiles://../bellingcat-ukraine-civilian-harm.pmtiles",
+      "attribution": "could not verify. No producer-specified attribution wording was found for this dataset."
+    }
+  },
+  "layers": [
+    {
+      "id": "impact",
+      "type": "circle",
+      "source": "bellingcat-ukraine-civilian-harm",
+      "source-layer": "bellingcat-ukraine-civilian-harm",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "impact_primary"
+          ],
+          "Residential",
+          "#332288",
+          "Commercial",
+          "#88ccee",
+          "School or childcare",
+          "#44aa99",
+          "Industrial",
+          "#117733",
+          "Roads/Highways/Transport",
+          "#999933",
+          "Healthcare",
+          "#ddcc77",
+          "Administrative",
+          "#cc6677",
+          "Cultural",
+          "#882255",
+          "Religious",
+          "#aa4499",
+          "Undefined",
+          "#661100",
+          "Food/Food Infrastructure",
+          "#6699cc",
+          "Humanitarian",
+          "#888888",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "impact_primary"
+          ],
+          "Residential",
+          "rgba(255,255,255,0.85)",
+          "Commercial",
+          "rgba(20,20,20,0.6)",
+          "School or childcare",
+          "rgba(20,20,20,0.6)",
+          "Industrial",
+          "rgba(255,255,255,0.85)",
+          "Roads/Highways/Transport",
+          "rgba(20,20,20,0.6)",
+          "Healthcare",
+          "rgba(20,20,20,0.6)",
+          "Administrative",
+          "rgba(20,20,20,0.6)",
+          "Cultural",
+          "rgba(255,255,255,0.85)",
+          "Religious",
+          "rgba(255,255,255,0.85)",
+          "Undefined",
+          "rgba(255,255,255,0.85)",
+          "Food/Food Infrastructure",
+          "rgba(20,20,20,0.6)",
+          "Humanitarian",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}
