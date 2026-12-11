@@ -1,0 +1,28 @@
+# What the CI and Publish workflows install to run tests/run_all.py.
+#
+# Keep this file as the one list. Before this file existed, each workflow
+# carried its own inline list, and the lists drifted. tests/gur/ failed 3
+# times in a row on 2026-12-11, once for each package that no list named.
+#
+# The gates skip the heavy optional paths. tests/test_raster_samples.py
+# skips under CI_LIGHT before it looks for rasterio, and no gate imports
+# matplotlib or PIL, so this file names neither.
+
+rashid>=0.4.0,<0.5.0
+stac-check
+duckdb
+pytest
+
+# tools/gur/ scrapes and parses the GUR site.
+# extract.py calls BeautifulSoup(html, "lxml"), so the parser is required.
+beautifulsoup4
+lxml
+requests
+
+# tools/gur/tables.py builds a GeoDataFrame. geopandas brings pandas,
+# shapely and numpy with it.
+geopandas
+pyarrow
+
+# tools/publish.py and tools/upload_data.py talk to object storage.
+boto3
