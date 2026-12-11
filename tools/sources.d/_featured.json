@@ -1,0 +1,22 @@
+{
+ "collections": [
+  {
+   "id": "all-conflict-events",
+   "group": null,
+   "built": false,
+   "tier": 3,
+   "mode": "mirror",
+   "geometry": "point",
+   "derived": true,
+   "license_class": "share-alike",
+   "inputs": [
+    "ucdp-ged",
+    "ucdp-candidate",
+    "gdelt-conflict-events",
+    "polecat",
+    "crowd-counting-consortium"
+   ],
+   "notes": "Featured, at the catalog root. Open and share-alike inputs only. Common event core per BUILDER_BRIEF."
+  }
+ ]
+}

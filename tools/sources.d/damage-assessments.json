@@ -1,0 +1,156 @@
+{
+ "collections": [
+  {
+   "id": "unosat-gaza-damage",
+   "group": "damage-assessments",
+   "built": false,
+   "tier": 1,
+   "mode": "slice",
+   "geometry": "point",
+   "source_name": "UNOSAT damage assessments: Gaza Strip",
+   "source_page": "https://data.humdata.org/organization/unosat",
+   "license": "various",
+   "license_class": "share-alike",
+   "providers": [
+    {
+     "name": "United Nations Satellite Centre (UNOSAT)",
+     "url": "https://unosat.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    },
+    {
+     "name": "Portolan mirrors: UNOSAT Rapid Mapping Archive",
+     "url": "https://source.coop/portolan-mirrors/unosat",
+     "roles": [
+      "processor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+   "slice_filter": "event_code IN ['CE20231007PSE', 'CE20210515PSE']; plus damage-area polygons from complex-emergencies/<event>/ (open and share-alike layers only)"
+  },
+  {
+   "id": "unosat-ukraine-damage",
+   "group": "damage-assessments",
+   "built": false,
+   "tier": 1,
+   "mode": "slice",
+   "geometry": "point",
+   "source_name": "UNOSAT damage assessments: Ukraine",
+   "source_page": "https://data.humdata.org/organization/unosat",
+   "license": "various",
+   "license_class": "share-alike",
+   "providers": [
+    {
+     "name": "United Nations Satellite Centre (UNOSAT)",
+     "url": "https://unosat.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    },
+    {
+     "name": "Portolan mirrors: UNOSAT Rapid Mapping Archive",
+     "url": "https://source.coop/portolan-mirrors/unosat",
+     "roles": [
+      "processor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+   "slice_filter": "event_code IN ['CE20220223UKR']; plus damage-area polygons from complex-emergencies/<event>/ (open and share-alike layers only)"
+  },
+  {
+   "id": "unosat-sudan-damage",
+   "group": "damage-assessments",
+   "built": false,
+   "tier": 2,
+   "mode": "slice",
+   "geometry": "polygon",
+   "source_name": "UNOSAT damage assessments: Sudan",
+   "source_page": "https://data.humdata.org/organization/unosat",
+   "license": "various",
+   "license_class": "share-alike",
+   "providers": [
+    {
+     "name": "United Nations Satellite Centre (UNOSAT)",
+     "url": "https://unosat.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    },
+    {
+     "name": "Portolan mirrors: UNOSAT Rapid Mapping Archive",
+     "url": "https://source.coop/portolan-mirrors/unosat",
+     "roles": [
+      "processor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+   "slice_filter": "event_code IN ['CE20230415SDN']; plus damage-area polygons from complex-emergencies/<event>/ (open and share-alike layers only)"
+  },
+  {
+   "id": "unosat-syria-damage",
+   "group": "damage-assessments",
+   "built": false,
+   "tier": 2,
+   "mode": "slice",
+   "geometry": "point",
+   "source_name": "UNOSAT damage assessments: Syria",
+   "source_page": "https://data.humdata.org/organization/unosat",
+   "license": "various",
+   "license_class": "share-alike",
+   "providers": [
+    {
+     "name": "United Nations Satellite Centre (UNOSAT)",
+     "url": "https://unosat.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    },
+    {
+     "name": "Portolan mirrors: UNOSAT Rapid Mapping Archive",
+     "url": "https://source.coop/portolan-mirrors/unosat",
+     "roles": [
+      "processor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+   "slice_filter": "event_code IN ['CE20130604SYR']; plus damage-area polygons from complex-emergencies/<event>/ (open and share-alike layers only)"
+  },
+  {
+   "id": "copernicus-ems-conflict",
+   "group": "damage-assessments",
+   "built": false,
+   "tier": 3,
+   "mode": "mirror",
+   "geometry": "polygon",
+   "source_name": "Copernicus EMS rapid mapping, conflict activations",
+   "source_page": "https://rapidmapping.emergency.copernicus.eu/",
+   "license": "other",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "Copernicus Emergency Management Service, European Union",
+     "url": "https://emergency.copernicus.eu/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "license_note": "Credit '(c) European Union, EMSRnnn'; some activations restricted (Art. 53 Reg. 2021/696). Terms page UNVERIFIED."
+  }
+ ]
+}

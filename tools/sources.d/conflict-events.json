@@ -1,0 +1,243 @@
+{
+ "collections": [
+  {
+   "id": "ucdp-ged",
+   "group": "conflict-events",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "UCDP Georeferenced Event Dataset (GED) Global 26.1",
+   "source_page": "https://ucdp.uu.se/downloads/",
+   "license": "CC-BY-4.0",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "Uppsala Conflict Data Program (UCDP), Uppsala University",
+     "url": "https://ucdp.uu.se/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "csv",
+     "href": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
+     "type": "application/zip",
+     "title": "GED 26.1 CSV"
+    }
+   ],
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_note": "'licensed under CC BY 4.0' on https://ucdp.uu.se/downloads/ (read 2026-12-11). Copy the required citations from the download page.",
+   "release": "26.1 (1989-2025)",
+   "join_role": "curated event anchor; where_prec precision; feeds all-conflict-events"
+  },
+  {
+   "id": "ucdp-candidate",
+   "group": "conflict-events",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "UCDP Candidate Events Dataset 26.0.x (monthly)",
+   "source_page": "https://ucdp.uu.se/downloads/",
+   "license": "CC-BY-4.0",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "Uppsala Conflict Data Program (UCDP), Uppsala University",
+     "url": "https://ucdp.uu.se/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "csv",
+     "href": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+     "type": "text/csv",
+     "title": "Candidate 26.0.10 CSV"
+    }
+   ],
+   "release": "26.0.10, monthly",
+   "notes": "Preliminary; rows revised in the next annual GED. Keep ucdp_version per row. Candidate for automated monthly updates."
+  },
+  {
+   "id": "ucdp-violent-political-protest",
+   "group": "conflict-events",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "UCDP Violent Political Protest GED",
+   "source_page": "https://ucdp.uu.se/downloads/",
+   "license": "CC-BY-4.0",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "Uppsala Conflict Data Program (UCDP), Uppsala University",
+     "url": "https://ucdp.uu.se/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "csv",
+     "href": "https://ucdp.uu.se/downloads/vpp/GEDEvent_v26_1_4_1101_2512.csv",
+     "type": "text/csv",
+     "title": "VPP 26.1.4 CSV"
+    }
+   ]
+  },
+  {
+   "id": "polecat",
+   "group": "conflict-events",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "POLECAT weekly event data (PLOVER)",
+   "source_page": "https://dataverse.harvard.edu/dataverse/POLECAT",
+   "license": "CC0-1.0",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "POLECAT project (Harvard Dataverse)",
+     "url": "https://dataverse.harvard.edu/dataverse/POLECAT",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "license_note": "CC0 on weekly record DOI 10.7910/DVN/AJGVIT per search snippet; UNVERIFIED on the record.",
+   "notes": "Open decision: size and duplication before mirroring (HANDOFF 2)."
+  },
+  {
+   "id": "crowd-counting-consortium",
+   "group": "conflict-events",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "Crowd Counting Consortium protest events (US, 2017-)",
+   "source_page": "https://dataverse.harvard.edu/dataverse/crowdcountingconsortium",
+   "license": "CC0-1.0",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "Crowd Counting Consortium (Harvard Kennedy School / UConn)",
+     "url": "https://ash.harvard.edu/programs/crowd-counting-consortium/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "license_note": "CC0 per snippet; UNVERIFIED on the record."
+  },
+  {
+   "id": "priogrid-cells",
+   "group": "conflict-events",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "polygon",
+   "source_name": "PRIO-GRID 0.5 degree cells",
+   "source_page": "https://grid.prio.org/",
+   "license": "ODC-By-1.0",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "Peace Research Institute Oslo (PRIO)",
+     "url": "https://www.prio.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "license_note": "Dataset ODC-By 1.0, code MIT (github.com/prio-data/priogrid LICENSE.md, snippet). Cell geometry only; source variables keep their own licenses."
+  },
+  {
+   "id": "views-forecasts",
+   "group": "conflict-events",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "polygon",
+   "source_name": "VIEWS fatality forecasts, PRIO-GRID-month",
+   "source_page": "https://viewsforecasting.org/data/",
+   "license": "CC-BY-SA-4.0",
+   "license_class": "share-alike",
+   "providers": [
+    {
+     "name": "Violence & Impacts Early-Warning System (VIEWS), Uppsala University / PRIO",
+     "url": "https://viewsforecasting.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "pgm",
+     "href": "https://viewsforecasting.org/wp-content/uploads/2026/11/fatalities003_2026_10_t01_pgm.csv",
+     "type": "text/csv",
+     "title": "pgm forecasts, run 2026-10"
+    }
+   ],
+   "license_note": "'CC by-SA 4.0 (Share-Alike)' on https://viewsforecasting.org/data/ (read 2026-12-11).",
+   "join_role": "joined to priogrid-cells on priogrid_gid"
+  }
+ ],
+ "assessed_sources": [
+  {
+   "name": "ACLED",
+   "url": "https://acleddata.com/eula",
+   "verdict": "rejected",
+   "reason": "EULA §3.1: only transformative non-commercial outputs that cannot be reverse-engineered; no functional substitute."
+  },
+  {
+   "name": "Global Terrorism Database",
+   "url": "https://www.start.umd.edu/gtd-terms",
+   "verdict": "rejected",
+   "reason": "Revocable non-transferable license; commercial use needs an agreement."
+  },
+  {
+   "name": "Airwars",
+   "url": "https://github.com/Airwars-org/codebook",
+   "verdict": "rejected",
+   "reason": "Data by email request only."
+  },
+  {
+   "name": "ICEWS",
+   "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/28075",
+   "verdict": "not planned",
+   "reason": "Discontinued April 2023; superseded by POLECAT."
+  },
+  {
+   "name": "Mass Mobilization",
+   "url": "https://dataverse.harvard.edu/dataverse/MMdata",
+   "verdict": "not planned",
+   "reason": "No coordinates; ends 2020."
+  },
+  {
+   "name": "SCAD",
+   "url": "https://www.strausscenter.org/ccaps-research-areas/social-conflict/database/",
+   "verdict": "not planned",
+   "reason": "No license; stalled 2017."
+  }
+ ]
+}

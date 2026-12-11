@@ -1,0 +1,208 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "ports",
+  "title": "GUR Shadow Fleet — Ports",
+  "description": "One row per port or terminal that at least one shadow-fleet vessel is recorded as having called at (~1,240 locations), geocoded to a point from GUR's embedded map. Each port carries its country, a flag for whether it lies in Russia (`is_russian`), and the count and IMO list of the vessels that visited. Also published as a PMTiles tileset for web mapping.",
+  "license": "other",
+  "providers": [
+    {
+      "name": "Defence Intelligence of Ukraine (GUR)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://war-sanctions.gur.gov.ua/en/transport/shadow-fleet"
+    },
+    {
+      "name": "cholmes",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/cholmes/gur-shadow-fleet"
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/cholmes/gur-shadow-fleet"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "table:columns": [
+    {
+      "name": "port_id",
+      "type": "bigint",
+      "description": "Unique port identifier"
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "Port name"
+    },
+    {
+      "name": "country",
+      "type": "varchar",
+      "description": "Country where the port / company is located"
+    },
+    {
+      "name": "is_russian",
+      "type": "boolean",
+      "description": "Whether the port is in Russia"
+    },
+    {
+      "name": "lat",
+      "type": "double",
+      "description": "Latitude (WGS84)"
+    },
+    {
+      "name": "lng",
+      "type": "double",
+      "description": "Longitude (WGS84)"
+    },
+    {
+      "name": "vessel_count",
+      "type": "bigint",
+      "description": "Number of distinct vessels linked to this row"
+    },
+    {
+      "name": "vessel_imos",
+      "type": "varchar",
+      "description": "IMO numbers of the linked vessels (JSON array)"
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point/MultiPoint geometry (WGS84)"
+    }
+  ],
+  "table:row_count": 1244,
+  "portolan:join_keys": [
+    {
+      "left": "visits.imo",
+      "right": "vessels.imo",
+      "note": "many-to-one"
+    },
+    {
+      "left": "visits.port_id",
+      "right": "ports.port_id",
+      "note": "many-to-one"
+    },
+    {
+      "left": "masters.vessel_gur_id",
+      "right": "vessels.gur_id",
+      "note": "many-to-one"
+    },
+    {
+      "left": "json_extract_string(vessels.ship_owner,'$.company_imo')",
+      "right": "companies.company_imo",
+      "note": "many-to-one (also commercial_manager, safety_manager)"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./ports.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "ports table",
+      "roles": [
+        "data",
+        "cloud-optimized"
+      ]
+    },
+    "documentation": {
+      "href": "./llms.txt",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "readme": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable README",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "tiles": {
+      "href": "./ports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/cholmes/gur-shadow-fleet/ports/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "../RIGHTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "describedby",
+      "href": "./llms.txt",
+      "type": "text/markdown",
+      "title": "llms.txt (agent guide)"
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/cholmes/gur-shadow-fleet/ports/collection.json",
+      "title": "View in the Portolan browser"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/cholmes/gur-shadow-fleet/ports/ports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "ports PMTiles"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "portolan:styles": [
+    {
+      "name": "ports",
+      "href": "./styles/ports.json",
+      "default": true
+    }
+  ]
+}

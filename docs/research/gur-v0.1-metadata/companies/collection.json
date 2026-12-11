@@ -1,0 +1,169 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "companies",
+  "title": "GUR Shadow Fleet — Companies",
+  "description": "One row per company (~1,500) that appears as a ship owner, commercial manager or safety manager of a shadow-fleet vessel — typically the single-vessel shell structures in jurisdictions like Hong Kong and the Seychelles that obscure beneficial ownership. Carries the company IMO id, name, country, the role(s) it plays and the vessels it is tied to. Non-spatial plain Parquet.",
+  "license": "other",
+  "providers": [
+    {
+      "name": "Defence Intelligence of Ukraine (GUR)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://war-sanctions.gur.gov.ua/en/transport/shadow-fleet"
+    },
+    {
+      "name": "cholmes",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/cholmes/gur-shadow-fleet"
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/cholmes/gur-shadow-fleet"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "table:columns": [
+    {
+      "name": "company_imo",
+      "type": "varchar",
+      "description": "IMO company identifier"
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "Company name"
+    },
+    {
+      "name": "country",
+      "type": "varchar",
+      "description": "Country where the port / company is located"
+    },
+    {
+      "name": "roles",
+      "type": "varchar",
+      "description": "Company roles: owner, manager, etc. (JSON array)"
+    },
+    {
+      "name": "vessel_count",
+      "type": "bigint",
+      "description": "Number of vessels this company is linked to"
+    },
+    {
+      "name": "vessel_imos",
+      "type": "varchar",
+      "description": "IMO numbers of the linked vessels (JSON array)"
+    }
+  ],
+  "table:row_count": 1518,
+  "portolan:join_keys": [
+    {
+      "left": "visits.imo",
+      "right": "vessels.imo",
+      "note": "many-to-one"
+    },
+    {
+      "left": "visits.port_id",
+      "right": "ports.port_id",
+      "note": "many-to-one"
+    },
+    {
+      "left": "masters.vessel_gur_id",
+      "right": "vessels.gur_id",
+      "note": "many-to-one"
+    },
+    {
+      "left": "json_extract_string(vessels.ship_owner,'$.company_imo')",
+      "right": "companies.company_imo",
+      "note": "many-to-one (also commercial_manager, safety_manager)"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./companies.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "companies table",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "./llms.txt",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "readme": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable README",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/cholmes/gur-shadow-fleet/companies/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "../RIGHTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "describedby",
+      "href": "./llms.txt",
+      "type": "text/markdown",
+      "title": "llms.txt (agent guide)"
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/cholmes/gur-shadow-fleet/companies/collection.json",
+      "title": "View in the Portolan browser"
+    }
+  ]
+}

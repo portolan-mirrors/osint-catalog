@@ -1,0 +1,54 @@
+{
+ "collections": [
+  {
+   "id": "deepstatemap",
+   "group": "frontlines",
+   "built": false,
+   "tier": 1,
+   "mode": "link-only",
+   "geometry": "polygon",
+   "source_name": "DeepStateMap occupied territory and frontline",
+   "source_page": "https://deepstatemap.live/",
+   "license": "proprietary",
+   "license_class": "link-only",
+   "providers": [
+    {
+     "name": "DeepState",
+     "url": "https://deepstatemap.live/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "license_url": "https://deepstatemap.live/license-en.html",
+   "license_note": "'Unauthorized distribution, publication, proxying, or other methods of transferring the API to third parties are prohibited.'"
+  },
+  {
+   "id": "isw-control-of-terrain",
+   "group": "frontlines",
+   "built": false,
+   "tier": 1,
+   "mode": "link-only",
+   "geometry": "polygon",
+   "source_name": "ISW/CTP assessed control of terrain in Ukraine",
+   "source_page": "https://www.understandingwar.org/",
+   "license": "proprietary",
+   "license_class": "link-only",
+   "providers": [
+    {
+     "name": "Institute for the Study of War (ISW) and AEI Critical Threats",
+     "url": "https://www.understandingwar.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "license_url": "https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb",
+   "license_note": "'You may not use this geodata without the written consent of ISW.'"
+  }
+ ]
+}

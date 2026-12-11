@@ -1,0 +1,122 @@
+{
+ "collections": [
+  {
+   "id": "bellingcat-ukraine-civilian-harm",
+   "group": "investigations",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "Bellingcat: Civilian Harm in Ukraine (TimeMap)",
+   "source_page": "https://ukraine.bellingcat.com/",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Bellingcat",
+     "url": "https://www.bellingcat.com/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "api",
+     "href": "https://bellingcat-embeds.ams3.cdn.digitaloceanspaces.com/production/ukr/timemap/api.json",
+     "type": "application/json",
+     "title": "TimeMap api.json (documented full download)"
+    }
+   ],
+   "license_note": "No data license found; the repo README documents the download. Maintainer decision 2026-12-11: mirror rights-reserved."
+  },
+  {
+   "id": "cir-sudan-witness",
+   "group": "investigations",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "CIR Sudan Witness incidents",
+   "source_page": "https://sudanwitness.info-res.org/datasets",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Centre for Information Resilience (CIR)",
+     "url": "https://www.info-res.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "notes": "Use the WFS or GeoJSON; record the endpoint. No terms found."
+  },
+  {
+   "id": "geoconfirmed",
+   "group": "investigations",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "GeoConfirmed geolocated footage",
+   "source_page": "https://geoconfirmed.org/",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "GeoConfirmed",
+     "url": "https://geoconfirmed.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "kml-ukraine",
+     "href": "https://cdn.geoconfirmed.org/geoconfirmed/kmls/ukraine-google-earth.kml",
+     "type": "application/vnd.google-earth.kml+xml",
+     "title": "Ukraine KML"
+    }
+   ],
+   "notes": "Read the ToS by hand first (403 to agents); robots Content-Signal use=reference, ai-train=no. Confirm with the maintainer before building."
+  },
+  {
+   "id": "icij-offshore-leaks",
+   "group": "investigations",
+   "built": false,
+   "tier": 3,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "ICIJ Offshore Leaks Database",
+   "source_page": "https://offshoreleaks.icij.org/pages/database",
+   "license": "ODbL-1.0",
+   "license_class": "share-alike",
+   "providers": [
+    {
+     "name": "International Consortium of Investigative Journalists (ICIJ)",
+     "url": "https://www.icij.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "csv",
+     "href": "https://offshoreleaks-data.icij.org/offshoreleaks/csv/full-oldb.LATEST.zip",
+     "type": "application/zip",
+     "title": "Full CSV export"
+    }
+   ],
+   "license_note": "Database ODbL; contents CC BY-SA. 'Always cite the International Consortium of Investigative Journalists'.",
+   "notes": "Geocoding approach is an open decision (HANDOFF 1)."
+  }
+ ]
+}

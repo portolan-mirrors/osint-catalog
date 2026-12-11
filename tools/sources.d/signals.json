@@ -1,0 +1,102 @@
+{
+ "collections": [
+  {
+   "id": "firms-conflict-fires",
+   "group": "signals",
+   "built": false,
+   "tier": 1,
+   "mode": "slice",
+   "geometry": "point",
+   "source_name": "NASA FIRMS VIIRS detections in conflict zones",
+   "source_page": "https://firms.modaps.eosdis.nasa.gov/",
+   "license": "CC0-1.0",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "NASA LANCE FIRMS",
+     "url": "https://firms.modaps.eosdis.nasa.gov/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    },
+    {
+     "name": "Portolan mirrors: NASA FIRMS catalog",
+     "url": "https://source.coop/portolan-mirrors/firms-catalog",
+     "roles": [
+      "processor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "upstream": "https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json",
+   "zones": [
+    {
+     "zone": "ukraine",
+     "start": "2022-02-24",
+     "bbox": [
+      22,
+      44,
+      41,
+      53
+     ]
+    },
+    {
+     "zone": "gaza-israel-lebanon",
+     "start": "2023-10-07",
+     "bbox": [
+      34,
+      29.4,
+      36.7,
+      34.7
+     ]
+    },
+    {
+     "zone": "sudan",
+     "start": "2023-04-15",
+     "bbox": [
+      21.8,
+      8.6,
+      38.6,
+      22.3
+     ]
+    },
+    {
+     "zone": "myanmar",
+     "start": "2021-02-01",
+     "bbox": [
+      92.2,
+      9.6,
+      101.2,
+      28.6
+     ]
+    }
+   ],
+   "slice_filter": "sensor VIIRS; within the zone bbox (refine to the admin boundary); acq_date >= zone start"
+  },
+  {
+   "id": "ukraine-air-raid-alerts",
+   "group": "signals",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "polygon",
+   "source_name": "Ukraine air-raid alert history (official and volunteer)",
+   "source_page": "https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset",
+   "license": "MIT",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "Vadym Klymenko (Vadimkin) and contributors",
+     "url": "https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "join_role": "names joined to Fieldmaps subnational UKR ADM1-3"
+  }
+ ]
+}

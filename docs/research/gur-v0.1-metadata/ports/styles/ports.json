@@ -1,0 +1,52 @@
+{
+  "version": 8,
+  "sources": {
+    "ports": {
+      "type": "vector",
+      "url": "pmtiles://https://data.source.coop/cholmes/gur-shadow-fleet/ports/ports.pmtiles"
+    }
+  },
+  "layers": [
+    {
+      "id": "ports-circles",
+      "type": "circle",
+      "source": "ports",
+      "source-layer": "ports",
+      "paint": {
+        "circle-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "is_russian"
+            ],
+            true
+          ],
+          "#e23",
+          "#28d"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "coalesce",
+            [
+              "get",
+              "vessel_count"
+            ],
+            1
+          ],
+          1,
+          3,
+          50,
+          12
+        ],
+        "circle-stroke-width": 0.5,
+        "circle-stroke-color": "#000"
+      }
+    }
+  ]
+}

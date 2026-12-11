@@ -1,0 +1,291 @@
+{
+ "collections": [
+  {
+   "id": "gur-vessels",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "GUR War & Sanctions: shadow-fleet vessels",
+   "source_page": "https://war-sanctions.gur.gov.ua",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+     "url": "https://war-sanctions.gur.gov.ua",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "v01_rows": 1404,
+   "v01_path": "staging/gur-v0.1/vessels/",
+   "notes": "v0.1 has no geometry; the port-visit table carries the map. Re-check for positions on re-scrape.",
+   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+  },
+  {
+   "id": "gur-ports",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "GUR War & Sanctions: ports called at by listed vessels",
+   "source_page": "https://war-sanctions.gur.gov.ua",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+     "url": "https://war-sanctions.gur.gov.ua",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "v01_rows": 1244,
+   "v01_path": "staging/gur-v0.1/ports/",
+   "notes": "",
+   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+  },
+  {
+   "id": "gur-port-visits",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "GUR War & Sanctions: vessel port visits",
+   "source_page": "https://war-sanctions.gur.gov.ua",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+     "url": "https://war-sanctions.gur.gov.ua",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "v01_rows": 19678,
+   "v01_path": "staging/gur-v0.1/visits/",
+   "notes": "v0.1 name: visits.",
+   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+  },
+  {
+   "id": "gur-companies",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "GUR War & Sanctions: owners, managers and operators",
+   "source_page": "https://war-sanctions.gur.gov.ua",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+     "url": "https://war-sanctions.gur.gov.ua",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "v01_rows": 1518,
+   "v01_path": "staging/gur-v0.1/companies/",
+   "notes": "",
+   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+  },
+  {
+   "id": "gur-masters",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "GUR War & Sanctions: ship masters (dob and tin dropped)",
+   "source_page": "https://war-sanctions.gur.gov.ua",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+     "url": "https://war-sanctions.gur.gov.ua",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "v01_rows": 534,
+   "v01_path": "staging/gur-v0.1/masters/",
+   "notes": "Personal data: drop dob and tin (HANDOFF decision 2).",
+   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+  },
+  {
+   "id": "ofac-sdn-vessels-aircraft",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "OFAC SDN and Consolidated lists: vessels and aircraft",
+   "source_page": "https://sanctionslist.ofac.treas.gov/",
+   "license": "other",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "U.S. Department of the Treasury, Office of Foreign Assets Control",
+     "url": "https://ofac.treasury.gov/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "license_title": "US Government work (17 U.S.C. 105)",
+   "license_note": "No license text on the page; public domain UNVERIFIED. Confirm before publishing.",
+   "join_role": "IMO join to gur-vessels"
+  },
+  {
+   "id": "uk-sanctions-list",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "UK Sanctions List (FCDO): designated ships and entities",
+   "source_page": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+   "license": "OGL-UK-3.0",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "UK Foreign, Commonwealth & Development Office",
+     "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "license_note": "'licensed under the terms of the Open Government Licence v3.0 except where otherwise stated' (snippet). The OFSI list closed 2026-01-28."
+  },
+  {
+   "id": "sanctioned-vessels",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 3,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "Sanctioned vessels crosswalk (GUR, OFAC, UK) by IMO",
+   "source_page": "",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [],
+   "source_assets": [],
+   "derived": true,
+   "inputs": [
+    "gur-vessels",
+    "gur-port-visits",
+    "ofac-sdn-vessels-aircraft",
+    "uk-sanctions-list"
+   ]
+  },
+  {
+   "id": "gur-aircraft",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "GUR War & Sanctions: aircraft (lead)",
+   "source_page": "https://war-sanctions.gur.gov.ua",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+     "url": "https://war-sanctions.gur.gov.ua",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+  },
+  {
+   "id": "gur-weapon-components",
+   "group": "shadow-fleet-sanctions",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "GUR War & Sanctions: foreign components in Russian weapons (lead)",
+   "source_page": "https://war-sanctions.gur.gov.ua",
+   "license": "proprietary",
+   "license_class": "rights-reserved",
+   "providers": [
+    {
+     "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+     "url": "https://war-sanctions.gur.gov.ua",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "license_note": "No license on the portal. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and takedown contact.",
+   "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+  }
+ ],
+ "assessed_sources": [
+  {
+   "name": "OpenSanctions",
+   "url": "https://www.opensanctions.org/licensing/",
+   "verdict": "rejected",
+   "reason": "CC BY-NC 4.0; use the primary lists."
+  },
+  {
+   "name": "KSE Institute shadow fleet tracker",
+   "url": "https://sanctions.kse.ua/",
+   "verdict": "rejected",
+   "reason": "PDF only; Kpler and Equasis inputs."
+  },
+  {
+   "name": "EU Financial Sanctions Files",
+   "url": "https://data.europa.eu/",
+   "verdict": "not planned",
+   "reason": "No vessels in the FSF; persons and entities only."
+  },
+  {
+   "name": "GPSJam",
+   "url": "https://gpsjam.org/",
+   "verdict": "rejected",
+   "reason": "No license; ADS-B Exchange upstream restricted."
+  }
+ ]
+}

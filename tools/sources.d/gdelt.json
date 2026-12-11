@@ -1,0 +1,216 @@
+{
+ "collections": [
+  {
+   "id": "gdelt-events",
+   "group": "gdelt",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "GDELT 2.0 Event Database (full, 2015-)",
+   "source_page": "https://www.gdeltproject.org/data.html",
+   "license": "other",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "The GDELT Project",
+     "url": "https://www.gdeltproject.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "masterfilelist",
+     "href": "http://data.gdeltproject.org/gdeltv2/masterfilelist.txt",
+     "type": "text/plain",
+     "title": "All 15-minute files since 2015"
+    },
+    {
+     "key": "lastupdate",
+     "href": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
+     "type": "text/plain",
+     "title": "Latest files"
+    }
+   ],
+   "heavy": true,
+   "notes": "~25 GB Parquet; partition year=/month=; tiles for the trailing 12 months only. See docs/research/gdelt.md.",
+   "license_title": "GDELT terms of use",
+   "license_url": "https://www.gdeltproject.org/about.html",
+   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+  },
+  {
+   "id": "gdelt-conflict-events",
+   "group": "gdelt",
+   "built": false,
+   "tier": 1,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "GDELT 2.0 events, CAMEO roots 14, 17-20, geolocated",
+   "source_page": "https://www.gdeltproject.org/data.html",
+   "license": "other",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "The GDELT Project",
+     "url": "https://www.gdeltproject.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "heavy": true,
+   "license_title": "GDELT terms of use",
+   "license_url": "https://www.gdeltproject.org/about.html",
+   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+  },
+  {
+   "id": "gdelt-event-grid",
+   "group": "gdelt",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "polygon",
+   "source_name": "GDELT events aggregated to H3 r4/r6 per month",
+   "source_page": "https://www.gdeltproject.org/data.html",
+   "license": "other",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "The GDELT Project",
+     "url": "https://www.gdeltproject.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "heavy": true,
+   "join_role": "joins worldpop-h3 on the H3 cell",
+   "license_title": "GDELT terms of use",
+   "license_url": "https://www.gdeltproject.org/about.html",
+   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+  },
+  {
+   "id": "gdelt-mentions",
+   "group": "gdelt",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "GDELT 2.0 Mentions for conflict events",
+   "source_page": "https://www.gdeltproject.org/data.html",
+   "license": "other",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "The GDELT Project",
+     "url": "https://www.gdeltproject.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "heavy": true,
+   "license_title": "GDELT terms of use",
+   "license_url": "https://www.gdeltproject.org/about.html",
+   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+  },
+  {
+   "id": "gdelt-gkg-conflict",
+   "group": "gdelt",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "none",
+   "source_name": "GDELT GKG 2.1 (slim, no GCAM) for conflict-event articles",
+   "source_page": "https://www.gdeltproject.org/data.html",
+   "license": "other",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "The GDELT Project",
+     "url": "https://www.gdeltproject.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "heavy": true,
+   "notes": "Measure one day first; checkpoint the projected size with the maintainer. GKG zips returned 0 bytes from the maintainer's network on 2026-12-11.",
+   "license_title": "GDELT terms of use",
+   "license_url": "https://www.gdeltproject.org/about.html",
+   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+  },
+  {
+   "id": "gdelt-gkg-locations",
+   "group": "gdelt",
+   "built": false,
+   "tier": 2,
+   "mode": "mirror",
+   "geometry": "point",
+   "source_name": "GDELT GKG place mentions for conflict-event articles",
+   "source_page": "https://www.gdeltproject.org/data.html",
+   "license": "other",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "The GDELT Project",
+     "url": "https://www.gdeltproject.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [],
+   "heavy": true,
+   "license_title": "GDELT terms of use",
+   "license_url": "https://www.gdeltproject.org/about.html",
+   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+  },
+  {
+   "id": "gdelt-gkg",
+   "group": "gdelt",
+   "built": false,
+   "tier": 2,
+   "mode": "link-only",
+   "geometry": "none",
+   "source_name": "GDELT GKG 2.1, full (link-only for size)",
+   "source_page": "https://www.gdeltproject.org/data.html",
+   "license": "other",
+   "license_class": "open",
+   "providers": [
+    {
+     "name": "The GDELT Project",
+     "url": "https://www.gdeltproject.org/",
+     "roles": [
+      "producer",
+      "licensor"
+     ]
+    }
+   ],
+   "source_assets": [
+    {
+     "key": "bigquery",
+     "href": "https://console.cloud.google.com/bigquery?p=gdelt-bq&d=gdeltv2&t=gkg_partitioned",
+     "type": "text/html",
+     "title": "BigQuery gdelt-bq.gdeltv2.gkg_partitioned"
+    }
+   ],
+   "notes": "Link-only because of size (~1.5 TB zipped), not terms. Document the zip URL pattern and BigQuery access.",
+   "license_title": "GDELT terms of use",
+   "license_url": "https://www.gdeltproject.org/about.html",
+   "license_note": "'You may redistribute, rehost, republish, and mirror any of the GDELT datasets in any form.' Citation and link required. Re-read and quote in full."
+  }
+ ]
+}

@@ -1,0 +1,352 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json"
+  ],
+  "id": "vessels",
+  "title": "GUR Shadow Fleet — Vessels",
+  "description": "The core registry — one row per tanker GUR has flagged as part of the shadow fleet (~1,400 vessels). Each record carries vessel identity (IMO, MMSI, call sign, current and former names and flags), technical specs (type, length, gross tonnage, deadweight, build year and shipyard), the sanctions imposed and by whom, operational red flags (AIS shutdowns, calls at Russian ports, false identification data), and nested owner / commercial-manager / safety-manager company details. The geometry is a MultiPoint of the ports the vessel has visited.",
+  "license": "other",
+  "providers": [
+    {
+      "name": "Defence Intelligence of Ukraine (GUR)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://war-sanctions.gur.gov.ua/en/transport/shadow-fleet"
+    },
+    {
+      "name": "cholmes",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://github.com/cholmes/gur-shadow-fleet"
+    },
+    {
+      "name": "Source Cooperative",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/cholmes/gur-shadow-fleet"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "table:columns": [
+    {
+      "name": "imo",
+      "type": "varchar",
+      "description": "IMO vessel identifier number"
+    },
+    {
+      "name": "gur_id",
+      "type": "varchar",
+      "description": "GUR internal vessel ID"
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "Vessel name as listed in GUR"
+    },
+    {
+      "name": "updated_date",
+      "type": "varchar",
+      "description": "Date GUR last updated the vessel record"
+    },
+    {
+      "name": "flag_current",
+      "type": "varchar",
+      "description": "Current flag state"
+    },
+    {
+      "name": "mmsi",
+      "type": "varchar",
+      "description": "Maritime Mobile Service Identity number"
+    },
+    {
+      "name": "call_sign",
+      "type": "varchar",
+      "description": "Vessel radio call sign"
+    },
+    {
+      "name": "vessel_type",
+      "type": "varchar",
+      "description": "Type of vessel (e.g. crude oil tanker, bunkering tanker)"
+    },
+    {
+      "name": "length_m",
+      "type": "double",
+      "description": "Vessel length in metres"
+    },
+    {
+      "name": "gross_tonnage",
+      "type": "double",
+      "description": "Gross tonnage"
+    },
+    {
+      "name": "dwt",
+      "type": "double",
+      "description": "Deadweight tonnage"
+    },
+    {
+      "name": "build_year",
+      "type": "bigint",
+      "description": "Year the vessel was built"
+    },
+    {
+      "name": "builder",
+      "type": "varchar",
+      "description": "Shipyard that built the vessel"
+    },
+    {
+      "name": "builder_country",
+      "type": "integer",
+      "description": "Country where the vessel was built"
+    },
+    {
+      "name": "former_names",
+      "type": "varchar",
+      "description": "Previous vessel names (JSON array)"
+    },
+    {
+      "name": "former_flags",
+      "type": "varchar",
+      "description": "Previous flag states (JSON array)"
+    },
+    {
+      "name": "category",
+      "type": "varchar",
+      "description": "GUR risk category (JSON)"
+    },
+    {
+      "name": "p_and_i_club",
+      "type": "varchar",
+      "description": "P&I Club providing liability insurance"
+    },
+    {
+      "name": "sanctioned_by",
+      "type": "varchar",
+      "description": "List of sanctioning authorities (JSON array)"
+    },
+    {
+      "name": "sanctions",
+      "type": "varchar",
+      "description": "Raw sanctions text from GUR (JSON)"
+    },
+    {
+      "name": "sanctions_lifted",
+      "type": "varchar",
+      "description": "Whether sanctions have been lifted"
+    },
+    {
+      "name": "ais_shutdown",
+      "type": "boolean",
+      "description": "Whether the AIS transponder has been shut off"
+    },
+    {
+      "name": "calling_at_russian_ports",
+      "type": "boolean",
+      "description": "Whether the vessel calls at Russian ports"
+    },
+    {
+      "name": "visited_ports",
+      "type": "varchar",
+      "description": "Ports visited, with coordinates (JSON array)"
+    },
+    {
+      "name": "visited_port_ids",
+      "type": "varchar",
+      "description": "Port IDs visited (JSON array)"
+    },
+    {
+      "name": "false_data",
+      "type": "varchar",
+      "description": "False identification data used by the vessel (JSON)"
+    },
+    {
+      "name": "ship_owner",
+      "type": "varchar",
+      "description": "Ship owner: name, company IMO, country, date (JSON object)"
+    },
+    {
+      "name": "commercial_manager",
+      "type": "varchar",
+      "description": "Commercial manager: name, company IMO, country, date (JSON object)"
+    },
+    {
+      "name": "safety_manager",
+      "type": "varchar",
+      "description": "Safety manager: name, company IMO, country, date (JSON object)"
+    },
+    {
+      "name": "description",
+      "type": "varchar",
+      "description": "Vessel description from GUR"
+    },
+    {
+      "name": "web_links",
+      "type": "varchar",
+      "description": "External web links from the GUR page (JSON array)"
+    },
+    {
+      "name": "photo_url",
+      "type": "varchar",
+      "description": "URL to a vessel photo"
+    },
+    {
+      "name": "source_url",
+      "type": "varchar",
+      "description": "URL of the GUR source page for this record"
+    },
+    {
+      "name": "scrape_date",
+      "type": "varchar",
+      "description": "Date the GUR page was scraped (ISO 8601)"
+    },
+    {
+      "name": "sanctioned_eu",
+      "type": "boolean",
+      "description": "Sanctioned by the EU"
+    },
+    {
+      "name": "sanctioned_us",
+      "type": "boolean",
+      "description": "Sanctioned by the USA"
+    },
+    {
+      "name": "sanctioned_uk",
+      "type": "boolean",
+      "description": "Sanctioned by the UK"
+    },
+    {
+      "name": "sanctioned_ua",
+      "type": "boolean",
+      "description": "Sanctioned by Ukraine"
+    },
+    {
+      "name": "sanctioned_ch",
+      "type": "boolean",
+      "description": "Sanctioned by Switzerland"
+    },
+    {
+      "name": "sanctioned_ca",
+      "type": "boolean",
+      "description": "Sanctioned by Canada"
+    },
+    {
+      "name": "shadow_fleet",
+      "type": "boolean",
+      "description": "Whether the vessel is in the shadow fleet"
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point/MultiPoint geometry (WGS84)"
+    }
+  ],
+  "table:row_count": 1404,
+  "portolan:join_keys": [
+    {
+      "left": "visits.imo",
+      "right": "vessels.imo",
+      "note": "many-to-one"
+    },
+    {
+      "left": "visits.port_id",
+      "right": "ports.port_id",
+      "note": "many-to-one"
+    },
+    {
+      "left": "masters.vessel_gur_id",
+      "right": "vessels.gur_id",
+      "note": "many-to-one"
+    },
+    {
+      "left": "json_extract_string(vessels.ship_owner,'$.company_imo')",
+      "right": "companies.company_imo",
+      "note": "many-to-one (also commercial_manager, safety_manager)"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./vessels.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "vessels table",
+      "roles": [
+        "data",
+        "cloud-optimized"
+      ]
+    },
+    "documentation": {
+      "href": "./llms.txt",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "readme": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable README",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/cholmes/gur-shadow-fleet/vessels/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "../RIGHTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "describedby",
+      "href": "./llms.txt",
+      "type": "text/markdown",
+      "title": "llms.txt (agent guide)"
+    },
+    {
+      "rel": "related",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/cholmes/gur-shadow-fleet/vessels/collection.json",
+      "title": "View in the Portolan browser"
+    }
+  ],
+  "table:primary_geometry": "geometry"
+}
