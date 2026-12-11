@@ -1,0 +1,155 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "reference/ref-gem-energy",
+  "title": "Reference: Global Energy Monitor LNG terminals",
+  "description": "License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).\n\nNo data is mirrored here. This collection points at Global Energy Monitor's LNG terminals (units), part of the Global Gas Infrastructure Tracker and already published as a Portolan catalog at [https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json), and documents a tested DuckDB recipe that finds, for every Russian port in this catalog's own `shadow-fleet-sanctions/gur-ports`, the LNG terminals of 1273 worldwide within 150 km. The recipe ran in 3.5 seconds against the live upstream file.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "reference",
+    "energy infrastructure",
+    "LNG",
+    "Global Energy Monitor",
+    "shadow fleet",
+    "Russia",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Global Energy Monitor",
+      "url": "https://globalenergymonitor.org",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Global Energy Monitor, Global Gas Infrastructure Tracker",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          25.0,
+          40.0,
+          50.0,
+          70.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T16:12:20Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T16:12:20Z",
+  "assets": {
+    "upstream-data": {
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/lng-terminals.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Global Energy Monitor LNG terminals (units), October 2026",
+      "roles": [
+        "source",
+        "data",
+        "external"
+      ],
+      "description": "Global Energy Monitor LNG terminals (units), October 2026. Hosted by the upstream Portolan catalog, not by this catalog. This collection holds no data of its own: it points at the upstream and gives a tested query that joins it to this catalog's collections."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Reference layers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/reference/ref-gem-energy/collection.json",
+      "type": "application/json",
+      "title": "Reference: Global Energy Monitor LNG terminals"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ref-gem-energy.png",
+      "type": "image/png",
+      "title": "Reference: Global Energy Monitor LNG terminals icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json",
+      "type": "text/html",
+      "title": "Global Energy Monitor: LNG terminals (Global Gas Infrastructure Tracker, October 2026) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-gem-energy/collection.json",
+      "type": "text/html",
+      "title": "Reference: Global Energy Monitor LNG terminals in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/oil-and-gas/lng-terminals/collection.json",
+      "type": "application/json",
+      "title": "Global Energy Monitor LNG terminals (upstream Portolan collection)"
+    }
+  ]
+}

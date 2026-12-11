@@ -1,0 +1,154 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "reference/ref-ghsl-population",
+  "title": "Reference: GHSL population 2025 (100 m, Mollweide)",
+  "description": "License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).\n\nNo data is mirrored here. This collection points at the GHSL population 2025 epoch (100 m, Mollweide), already published as a Portolan catalog at [https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json](https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json), and documents a tested DuckDB recipe that resolves the one 100 m Cloud-Optimized GeoTIFF tile (of 332 that make up this epoch) covering an area of interest in this catalog, here the Gaza damage-assessment slice's own bounding box. The lookup ran in 3.99 seconds against the live tile index.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "reference",
+    "population",
+    "GHSL",
+    "raster",
+    "Mollweide",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "European Commission, Joint Research Centre",
+      "url": "https://ghsl.jrc.ec.europa.eu/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "European Commission, Joint Research Centre, GHS-POP R2023A",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.987,
+          -61.299,
+          179.987,
+          89.091
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T16:11:06Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T16:11:06Z",
+  "assets": {
+    "upstream-data": {
+      "href": "https://data.source.coop/nlebovits/ghsl/pop-2025/items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GHSL population 2025 tile index (STAC-GeoParquet, all 332 100 m COG tiles)",
+      "roles": [
+        "source",
+        "data",
+        "external"
+      ],
+      "description": "GHSL population 2025 tile index (STAC-GeoParquet, all 332 100 m COG tiles). Hosted by the upstream Portolan catalog, not by this catalog. This collection holds no data of its own: it points at the upstream and gives a tested query that joins it to this catalog's collections."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Reference layers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/reference/ref-ghsl-population/collection.json",
+      "type": "application/json",
+      "title": "Reference: GHSL population 2025 (100 m, Mollweide)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ref-ghsl-population.png",
+      "type": "image/png",
+      "title": "Reference: GHSL population 2025 (100 m, Mollweide) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json",
+      "type": "text/html",
+      "title": "GHSL population 2025 (100 m, Mollweide) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-ghsl-population/collection.json",
+      "type": "text/html",
+      "title": "Reference: GHSL population 2025 (100 m, Mollweide) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/nlebovits/ghsl/pop-2025/collection.json",
+      "type": "application/json",
+      "title": "GHSL population 2025 (upstream Portolan collection)"
+    }
+  ]
+}

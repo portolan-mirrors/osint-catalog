@@ -8,7 +8,7 @@ Root: `https://data.source.coop/portolan-mirrors/osint-catalog/catalog.json`
 
 ## Shape
 
-One subcatalog per theme (`conflict-events`, `gdelt`, `shadow-fleet-sanctions`, `damage-assessments`, `investigations`, `frontlines`, `signals`, `reference`), and every
+One subcatalog per theme (`conflict-events`, `gdelt`, `shadow-fleet-sanctions`, `damage-assessments`, `investigations`, `signals`, `reference`), and every
 collection under its theme, except the featured entry point, which has no group and
 sits at the catalog root. A collection id is its path from the root, for example
 `conflict-events/ucdp-ged`.
@@ -27,8 +27,7 @@ sits at the catalog root. A collection id is its path from the root, for example
 | `damage-assessments/unosat-gaza-damage` | UNOSAT damage assessment: Gaza Strip | other | `share-alike` | `slice` | 804,562 | `https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/unosat-gaza-damage.parquet` |
 | `damage-assessments/unosat-ukraine-damage` | UNOSAT damage assessment: Ukraine | other | `share-alike` | `slice` | 15,754 | `https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/unosat-ukraine-damage.parquet` |
 | `investigations/bellingcat-ukraine-civilian-harm` | Bellingcat: civilian harm in Ukraine | other | `rights-reserved` | `mirror` | 2,517 | `https://data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/bellingcat-ukraine-civilian-harm.parquet` |
-| `frontlines/deepstatemap` | DeepStateMap: occupied territory and frontline (link-only) | other | `link-only` | `link-only` | — | none (`link-only`) |
-| `frontlines/isw-control-of-terrain` | ISW/CTP assessed control of terrain in Ukraine (link-only) | other | `link-only` | `link-only` | — | none (`link-only`) |
+| `reference/ref-fieldmaps-admin` | Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1) | ODbL-1.0 | `share-alike` | `reference` | — | none (`reference`) |
 
 ## How to read it
 

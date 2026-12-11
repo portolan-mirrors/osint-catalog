@@ -55,8 +55,7 @@ below lists every planned collection, not only what exists today.
 - [GDELT event archive](../gdelt/README.md), 0 built of 7 planned
 - [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 7 built of 12 planned
 - [OSINT investigations](../investigations/README.md), 1 built of 4 planned
-- [Frontlines](../frontlines/README.md), 2 built of 2 planned
 - [Conflict signals](../signals/README.md), 0 built of 2 planned
-- [Reference layers](../reference/README.md), 0 built of 8 planned
+- [Reference layers](../reference/README.md), 1 built of 8 planned
 
 See the [catalog README](../README.md) for every collection, every license and every mode.

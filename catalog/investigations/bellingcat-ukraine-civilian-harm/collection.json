@@ -53,13 +53,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:33:06Z",
+          "2026-12-11T16:10:38Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:33:06Z",
+  "updated": "2026-12-11T16:10:38Z",
   "assets": {
     "data": {
       "href": "./bellingcat-ukraine-civilian-harm.parquet",
@@ -79,7 +79,8 @@
       "type": "application/json",
       "title": "TimeMap api.json (documented full download)",
       "roles": [
-        "source"
+        "source",
+        "external"
       ],
       "description": "TimeMap api.json (documented full download). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     }

@@ -969,7 +969,8 @@ def upstream_data_asset(collection_id: str) -> tuple[str, dict] | None:
     primary data with a data-role asset, an item that has one, or a
     `partition:glob`. A reference collection satisfies that honestly, by
     naming the upstream file, with an absolute href so no reader mistakes it
-    for a copy that this catalog hosts.
+    for a copy that this catalog hosts. The asset carries both the `source`
+    and the `data` role, because both are true of it.
 
     A `link-only` collection gets nothing here, and keeps failing
     PTL-AST-007. That failure is accurate. The producer's terms forbid
@@ -996,7 +997,18 @@ def upstream_data_asset(collection_id: str) -> tuple[str, dict] | None:
         "href": href,
         "type": up.get("type", "application/vnd.apache.parquet"),
         "title": up["title"],
-        "roles": ["data"],
+        # All three roles are true, and rashid counts the asset.
+        #   data     this is the collection's primary data, which is what
+        #            PTL-AST-007 asks for. A probe against rashid 0.4.0
+        #            confirms that "source" alone does not satisfy it.
+        #   source   the file is the producer's own.
+        #   external another host serves it, not this catalog.
+        # The `external` role is the convention a published Portolan
+        # catalog already uses for data it points at but does not hold.
+        # See nlebovits/pergamino-ide, whose catastro/edificios_overture
+        # items carry roles ["data", "external"] with an absolute href
+        # into Overture's own bucket.
+        "roles": ["source", "data", "external"],
         "description": up.get("description") or (
             f"{up['title']}. Hosted by the upstream Portolan catalog, not by "
             "this catalog. This collection holds no data of its own: it "
@@ -1085,7 +1097,16 @@ def write_collection(
             raise SystemExit(
                 f"{t['id']}: registry source_assets key {src['key']!r} collides "
                 f"with a built asset; rename it (e.g. source-<name>)")
-        roles = src.get("roles", ["source"])
+        roles = list(src.get("roles", ["source"]))
+        # Another host serves this file, so it is external. A published
+        # Portolan catalog already uses this role for data it points at but
+        # does not hold: see nlebovits/pergamino-ide, whose Overture and
+        # Sentinel-2 assets carry ["data", "external"] and
+        # ["data", "visual", "external"] with absolute hrefs into other
+        # people's buckets. Only an absolute href earns the role. A file
+        # this catalog hosts has a relative href and is not external.
+        if src["href"].startswith("http") and "external" not in roles:
+            roles.append("external")
         src_desc = src.get("description")
         if not src_desc:
             # rashid PTL-AST-010 again. A source asset is the producer's own

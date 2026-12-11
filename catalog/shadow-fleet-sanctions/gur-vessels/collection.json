@@ -55,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:32:17Z",
+          "2026-12-11T16:09:42Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:32:17Z",
+  "updated": "2026-12-11T16:09:42Z",
   "assets": {
     "data": {
       "href": "./gur-vessels.parquet",

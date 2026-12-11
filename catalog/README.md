@@ -4,8 +4,8 @@
 
 Open-source-intelligence geodata for conflict and political violence, converted to cloud-native GeoParquet, PMTiles and Cloud-Optimized GeoTIFF, so a reported event can be joined to everything else that happened near it. The groups: conflict events (UCDP GED and Candidate, POLECAT, the Crowd Counting Consortium, VIEWS forecasts), the GDELT 2.0 event archive, the shadow fleet and sanctions lists (GUR, OFAC, the UK), satellite damage assessments (UNOSAT slices), OSINT investigations (Bellingcat, CIR Sudan Witness, GeoConfirmed, ICIJ Offshore Leaks), frontlines (DeepStateMap, ISW, both link-only), and conflict signals (a FIRMS fire-detection slice, Ukraine air-raid alerts). A reference group holds no data of its own: it points at the upstream Portolan catalogs this one joins to. Four collection modes state how a collection got here: `mirror`, `slice` of an upstream Portolan catalog, `reference` to one, or `link-only` when a producer's terms forbid mirroring. Licenses differ by collection, from public domain to a producer's own rights-reserved terms; the Licenses section below tabulates every one. The [agent guide](AGENTS.md) documents the join patterns and the rules every collection follows.
 
-14 of 48 planned collections built, 1,271,654 rows, across
-8 groups.
+13 of 46 planned collections built, 1,271,654 rows, across
+7 groups.
 
 ## Which collection do I want?
 
@@ -47,18 +47,16 @@ Open-source-intelligence geodata for conflict and political violence, converted 
 | `investigations/cir-sudan-witness` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | `mirror` | `rights-reserved` | CIR Sudan Witness incidents; point geometry |
 | `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | `mirror` | `rights-reserved` | GeoConfirmed geolocated footage; point geometry |
 | `investigations/icij-offshore-leaks` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | `mirror` | `share-alike` | ICIJ Offshore Leaks Database; point geometry |
-| [DeepStateMap: occupied territory and frontline (link-only)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/deepstatemap/collection.json) | Frontlines | `link-only` | `link-only` | the day-by-day assessed frontline and occupied-territory polygon for Ukraine, the layer most conflict-event positions are read against. DeepState's terms forbid redistribution and proxying, so this is a link-only pointer to DeepStateMap's own map, not a mirrored layer. |
-| [ISW/CTP assessed control of terrain in Ukraine (link-only)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/isw-control-of-terrain/collection.json) | Frontlines | `link-only` | `link-only` | ISW/CTP assessed control of terrain in Ukraine; polygon geometry |
 | `signals/firms-conflict-fires` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)) | Conflict signals | `slice` | `open` | NASA FIRMS VIIRS fire detections, sliced from the Portolan FIRMS catalog down to four conflict-zone bounding boxes. CC0, and the fastest way to check whether there was a fire near an event on the day it was reported. |
 | `signals/ukraine-air-raid-alerts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)) | Conflict signals | `mirror` | `open` | Ukraine air-raid alert history (official and volunteer); names joined to Fieldmaps subnational UKR ADM1-3; polygon geometry |
-| `reference/ref-fieldmaps-admin` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: fieldmaps-subnational (ADM1-ADM4); various geometry |
-| `reference/ref-ghsl-population` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: ghsl (pop-2025); various geometry |
-| `reference/ref-worldpop-h3` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: worldpop-h3 (worldpop_2025); various geometry |
-| `reference/ref-gem-energy` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: global-energy-monitor-catalog (power plants, LNG terminals, pipelines); various geometry |
-| `reference/ref-overture` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: overture-portolan (building, place, division); various geometry |
-| `reference/ref-unosat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: unosat (all events); various geometry |
-| `reference/ref-firms` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: nasa-firms-active-fire (detections); various geometry |
-| `reference/ref-maritime` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Reference: maritime-data-catalog (ports, maritime-zones-lookup); various geometry |
+| [Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-fieldmaps-admin/collection.json) | Reference layers | `reference` | `share-alike` | FieldMaps: Ukraine (UKR) edge-matched admin boundaries (ADM1-ADM4); various geometry |
+| `reference/ref-ghsl-population` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | GHSL population 2025 (100 m, Mollweide); various geometry |
+| `reference/ref-worldpop-h3` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | WorldPop 2025 on H3 (WorldPop R2025A); various geometry |
+| `reference/ref-gem-energy` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | Global Energy Monitor: LNG terminals (Global Gas Infrastructure Tracker, October 2026); various geometry |
+| `reference/ref-overture` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `share-alike` | Overture Maps: divisions (administrative place names and centroids); various geometry |
+| `reference/ref-unosat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `share-alike` | UNOSAT Rapid Mapping Archive: combined damage sites (all events); various geometry |
+| `reference/ref-firms` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `open` | NASA FIRMS active fire detections: all-time A5 grid aggregate (resolution 8); various geometry |
+| `reference/ref-maritime` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | `reference` | `share-alike` | UN/LOCODE locations (ports), maritime-data-catalog mirror; various geometry |
 
 An unbuilt collection is linked to its registry entry rather than to a README or
 collection.json that does not exist yet (`tools/sources.d/*.json`). The tables below,
@@ -104,13 +102,6 @@ one per group, list what is actually built today.
 |---|---|---|---|---:|---|
 | [Bellingcat: civilian harm in Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/collection.json) | [Bellingcat: Civilian Harm in Ukraine (TimeMap)](https://ukraine.bellingcat.com/) | other | `rights-reserved` | 2,517 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/bellingcat-ukraine-civilian-harm/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/bellingcat-ukraine-civilian-harm/AGENTS.md) |
 
-### [Frontlines](frontlines/README.md)
-
-| Collection | Source | License | Class | Rows | Docs |
-|---|---|---|---|---:|---|
-| [DeepStateMap: occupied territory and frontline (link-only)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/deepstatemap/collection.json) | [DeepStateMap occupied territory and frontline](https://deepstatemap.live/) | [DeepStateMap terms of use (no redistribution without written consent)](https://deepstatemap.live/license-en.html) | `link-only` | — | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/frontlines/deepstatemap/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/frontlines/deepstatemap/AGENTS.md) |
-| [ISW/CTP assessed control of terrain in Ukraine (link-only)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/isw-control-of-terrain/collection.json) | [ISW/CTP assessed control of terrain in Ukraine](https://www.understandingwar.org/) | [ISW ArcGIS item license statement (no use without written consent)](https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb) | `link-only` | — | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/frontlines/isw-control-of-terrain/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/frontlines/isw-control-of-terrain/AGENTS.md) |
-
 ### [Conflict signals](signals/README.md)
 
 | Collection | Source | License | Class | Rows | Docs |
@@ -121,7 +112,7 @@ one per group, list what is actually built today.
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — |
+| [Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-fieldmaps-admin/collection.json) | [FieldMaps: Ukraine (UKR) edge-matched admin boundaries (ADM1-ADM4)](https://data.source.coop/fieldmaps/subnational/iso3/ukr/collection.json) | [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` | — | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-fieldmaps-admin/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-fieldmaps-admin/AGENTS.md) |
 
 ## Licenses
 
@@ -157,8 +148,6 @@ below lists every planned collection, not only what exists today.
 | `damage-assessments/unosat-sudan-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `share-alike` |
 | `damage-assessments/unosat-syria-damage` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `share-alike` |
 | `damage-assessments/copernicus-ems-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/damage-assessments.json)) | Damage assessments | other | `open` |
-| [DeepStateMap: occupied territory and frontline (link-only)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/deepstatemap/collection.json) | Frontlines | [DeepStateMap terms of use (no redistribution without written consent)](https://deepstatemap.live/license-en.html) | `link-only` |
-| [ISW/CTP assessed control of terrain in Ukraine (link-only)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/frontlines/isw-control-of-terrain/collection.json) | Frontlines | [ISW ArcGIS item license statement (no use without written consent)](https://www.arcgis.com/home/item.html?id=9f04944a2fe84edab9da31750c2b15eb) | `link-only` |
 | `gdelt/gdelt-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
 | `gdelt/gdelt-conflict-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
 | `gdelt/gdelt-event-grid` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
@@ -170,14 +159,14 @@ below lists every planned collection, not only what exists today.
 | `investigations/cir-sudan-witness` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | other | `rights-reserved` |
 | `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | other | `rights-reserved` |
 | `investigations/icij-offshore-leaks` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | ODbL-1.0 | `share-alike` |
-| `reference/ref-fieldmaps-admin` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-ghsl-population` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-worldpop-h3` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-gem-energy` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-overture` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-unosat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-firms` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-maritime` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
+| [Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-fieldmaps-admin/collection.json) | Reference layers | [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` |
+| `reference/ref-ghsl-population` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` |
+| `reference/ref-worldpop-h3` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` |
+| `reference/ref-gem-energy` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` |
+| `reference/ref-overture` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` |
+| `reference/ref-unosat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [CC BY-SA (as the source states it; the archive mixes CC BY-SA, CC BY 4.0 and CC BY IGO 3.0 rows, and always excludes CC BY-NC-SA rows)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` |
+| `reference/ref-firms` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/) | `open` |
+| `reference/ref-maritime` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `share-alike` |
 | [GUR shadow fleet: vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
 | [GUR shadow fleet: ports visited](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
 | [GUR shadow fleet: port visits](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
@@ -206,7 +195,7 @@ Every collection has a mode, stated in the registry and carried on its built
 | `reference` | No data here. The collection points at the upstream Portolan collection and gives a tested DuckDB recipe that joins it to this catalog's collections. |
 | `link-only` | No data here, because the producer's terms forbid mirroring. The collection holds metadata and a link to the producer's own download. |
 
-Of the 48 collections this catalog's registry currently plans: `mirror` (32), `slice` (5), `reference` (8), `link-only` (3).
+Of the 46 collections this catalog's registry currently plans: `mirror` (32), `slice` (5), `reference` (8), `link-only` (1).
 ## Sources assessed
 
 Every open source considered for this catalog, and what was decided. The research

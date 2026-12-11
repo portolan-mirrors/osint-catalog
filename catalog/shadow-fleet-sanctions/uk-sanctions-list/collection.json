@@ -54,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:33:04Z",
+          "2026-12-11T16:10:37Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:33:04Z",
+  "updated": "2026-12-11T16:10:37Z",
   "assets": {
     "data": {
       "href": "./uk-sanctions-list.parquet",
@@ -69,8 +69,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 64560,
-      "file:checksum": "1220012115df20b2379f2c2c7380af116d5115faea5b52ad66b8be3babe8de11eb87",
+      "file:size": 64582,
+      "file:checksum": "12207c9c5ec6c64fcc4627747f28144ecf6bf5028589c8601bb649ae16f09cd92fff",
       "description": "Parquet with no geometry column. 694 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:row_count": 694
     },
@@ -79,7 +79,8 @@
       "type": "text/csv",
       "title": "UK Sanctions List CSV",
       "roles": [
-        "source"
+        "source",
+        "external"
       ],
       "description": "UK Sanctions List CSV. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     },
@@ -88,7 +89,8 @@
       "type": "application/xml",
       "title": "UK Sanctions List XML",
       "roles": [
-        "source"
+        "source",
+        "external"
       ],
       "description": "UK Sanctions List XML. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     },
@@ -97,7 +99,8 @@
       "type": "application/vnd.oasis.opendocument.spreadsheet",
       "title": "UK Sanctions List ODS",
       "roles": [
-        "source"
+        "source",
+        "external"
       ],
       "description": "UK Sanctions List ODS. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     }

@@ -8,18 +8,17 @@ No data of its own. This group holds `collection.json`, a README and an AGENTS.m
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — |
+| [Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-fieldmaps-admin/collection.json) | [FieldMaps: Ukraine (UKR) edge-matched admin boundaries (ADM1-ADM4)](https://data.source.coop/fieldmaps/subnational/iso3/ukr/collection.json) | [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` | — | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-fieldmaps-admin/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/reference/ref-fieldmaps-admin/AGENTS.md) |
 
 ### Planned, not yet built
 
-- `reference/ref-fieldmaps-admin` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `open`
 - `reference/ref-ghsl-population` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `open`
 - `reference/ref-worldpop-h3` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `open`
 - `reference/ref-gem-energy` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `open`
-- `reference/ref-overture` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `open`
-- `reference/ref-unosat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `open`
+- `reference/ref-overture` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `share-alike`
+- `reference/ref-unosat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `share-alike`
 - `reference/ref-firms` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `open`
-- `reference/ref-maritime` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `open`
+- `reference/ref-maritime` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)), `reference`, `share-alike`
 
 Each built collection you can query in place over HTTP has a GeoParquet or COG file, a
 PMTiles file for maps, and several map styles. Open one in the
@@ -47,14 +46,14 @@ below lists every planned collection, not only what exists today.
 
 | Collection | Group | License | Class |
 |---|---|---|---|
-| `reference/ref-fieldmaps-admin` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-ghsl-population` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-worldpop-h3` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-gem-energy` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-overture` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-unosat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-firms` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
-| `reference/ref-maritime` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `open` |
+| [Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-fieldmaps-admin/collection.json) | Reference layers | [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` |
+| `reference/ref-ghsl-population` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` |
+| `reference/ref-worldpop-h3` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` |
+| `reference/ref-gem-energy` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | `open` |
+| `reference/ref-overture` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `share-alike` |
+| `reference/ref-unosat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [CC BY-SA (as the source states it; the archive mixes CC BY-SA, CC BY 4.0 and CC BY IGO 3.0 rows, and always excludes CC BY-NC-SA rows)](https://opendefinition.org/licenses/cc-by-sa/) | `share-alike` |
+| `reference/ref-firms` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/) | `open` |
+| `reference/ref-maritime` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/reference.json)) | Reference layers | other | `share-alike` |
 
 ## The other groups
 
@@ -63,7 +62,6 @@ below lists every planned collection, not only what exists today.
 - [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 7 built of 12 planned
 - [Damage assessments](../damage-assessments/README.md), 2 built of 5 planned
 - [OSINT investigations](../investigations/README.md), 1 built of 4 planned
-- [Frontlines](../frontlines/README.md), 2 built of 2 planned
 - [Conflict signals](../signals/README.md), 0 built of 2 planned
 
 See the [catalog README](../README.md) for every collection, every license and every mode.

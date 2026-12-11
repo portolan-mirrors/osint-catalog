@@ -8,6 +8,6 @@ Self: `https://data.source.coop/portolan-mirrors/osint-catalog/reference/catalog
 
 | id | Collection | License | Class | Mode | Rows | Data file |
 |---|---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — | — |
+| `reference/ref-fieldmaps-admin` | Reference: FieldMaps Ukraine (UKR) admin boundaries (ADM1) | ODbL-1.0 | `share-alike` | `reference` | — | none (`reference`) |
 
-No collection in this group is built yet.
+A collection id is its path from the catalog root, as the Portolan spec requires for a nested collection: `reference/ref-fieldmaps-admin`, not `ref-fieldmaps-admin`.

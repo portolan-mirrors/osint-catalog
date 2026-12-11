@@ -55,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T15:32:10Z",
+          "2026-12-11T16:09:34Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T15:32:10Z",
+  "updated": "2026-12-11T16:09:34Z",
   "assets": {
     "data": {
       "href": "./gur-masters.parquet",

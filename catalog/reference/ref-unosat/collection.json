@@ -1,0 +1,160 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "reference/ref-unosat",
+  "title": "Reference: UNOSAT Rapid Mapping Archive, combined damage sites",
+  "description": "License: [CC BY-SA (as the source states it; the archive mixes CC BY-SA, CC BY 4.0 and CC BY IGO 3.0 rows, and always excludes CC BY-NC-SA rows)](https://opendefinition.org/licenses/cc-by-sa/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nNo data is mirrored here. This collection points at UNOSAT's [`combined/damage-sites`](https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json) table, 5,916,005 rows across 114 crisis events worldwide, already published as a Portolan catalog, the same table this catalog's own `damage-assessments/unosat-gaza-damage` and `unosat-ukraine-damage` slices are filtered from. The recipe below lists the other events in the archive this catalog has not sliced, in 8.7 seconds against the live upstream file.",
+  "license": "other",
+  "keywords": [
+    "reference",
+    "UNOSAT",
+    "damage assessment",
+    "satellite imagery",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "United Nations Satellite Centre (UNOSAT)",
+      "url": "https://unosat.org/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan mirrors: UNOSAT Rapid Mapping Archive",
+      "url": "https://source.coop/portolan-mirrors/unosat",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "UNITAR-UNOSAT, Rapid Mapping Archive",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -178.75,
+          -30.29,
+          178.53,
+          51.55
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T16:14:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T16:14:00Z",
+  "assets": {
+    "upstream-data": {
+      "href": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/damage-sites.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UNOSAT combined damage sites, all events (5,916,005 rows)",
+      "roles": [
+        "source",
+        "data",
+        "external"
+      ],
+      "description": "UNOSAT combined damage sites, all events (5,916,005 rows). Hosted by the upstream Portolan catalog, not by this catalog. This collection holds no data of its own: it points at the upstream and gives a tested query that joins it to this catalog's collections."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Reference layers"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/reference/ref-unosat/collection.json",
+      "type": "application/json",
+      "title": "Reference: UNOSAT Rapid Mapping Archive, combined damage sites"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ref-unosat.png",
+      "type": "image/png",
+      "title": "Reference: UNOSAT Rapid Mapping Archive, combined damage sites icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+      "type": "text/html",
+      "title": "UNOSAT Rapid Mapping Archive: combined damage sites (all events) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendefinition.org/licenses/cc-by-sa/",
+      "type": "text/html",
+      "title": "CC BY-SA (as the source states it; the archive mixes CC BY-SA, CC BY 4.0 and CC BY IGO 3.0 rows, and always excludes CC BY-NC-SA rows)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/reference/ref-unosat/collection.json",
+      "type": "text/html",
+      "title": "Reference: UNOSAT Rapid Mapping Archive, combined damage sites in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+      "type": "application/json",
+      "title": "UNOSAT combined damage sites (upstream Portolan collection)"
+    }
+  ]
+}
