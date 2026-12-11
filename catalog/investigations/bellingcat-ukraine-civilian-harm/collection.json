@@ -53,13 +53,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T16:10:38Z",
+          "2026-12-11T18:13:31Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T16:10:38Z",
+  "updated": "2026-12-11T18:13:31Z",
   "assets": {
     "data": {
       "href": "./bellingcat-ukraine-civilian-harm.parquet",
@@ -68,8 +68,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 301990,
-      "file:checksum": "12206f5bf40e67ee0b9feae0c571c4f3f9f26e0ea612d97b14d427c2345cbddf6011",
+      "file:size": 331101,
+      "file:checksum": "12200ee1df9035b30382aa4a811993a6807eba3136882ca4954709ad1e733d6a68e3",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 2,517 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 2517
@@ -200,6 +200,16 @@
       "name": "weapon_system",
       "type": "varchar",
       "description": "Weapon system Bellingcat attributed to the incident, from the export's `weapon_system` field, as a JSON array of strings. Most records carry [\"Unknown\"]. A record can carry more than one value or none."
+    },
+    {
+      "name": "impact_primary",
+      "type": "varchar",
+      "description": "*Derived.* The first category in `impact`, so a style and a legend show one category a row. Read `impact` for every category the record carries. Null where the record names no impact."
+    },
+    {
+      "name": "source_url",
+      "type": "varchar",
+      "description": "*Derived.* The first value in `sources` that is a URL. This is the shared event-core column that AGENTS.md documents. Bellingcat withholds some sources and writes 'srcHidden' in their place, and this column skips such a value. Null where no source is a URL. Read `sources` for every source the record carries."
     },
     {
       "name": "sources",

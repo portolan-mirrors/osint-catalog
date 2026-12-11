@@ -89,6 +89,20 @@ COLUMNS: list[dict] = [
      "description": ("The raw damage-class code, as text, before decoding. "
                       "Not comparable across events: UNOSAT numbers classes "
                       "differently from one event's domain to the next.")},
+    {"name": "damage_class_label", "type": "varchar",
+     "description": ("*Derived.* One label per `damage_class_code`, so a "
+                      "style and a legend show one entry a class. UNOSAT "
+                      "spells the same class several ways, and "
+                      "'Moderate Damage' and 'Moderately damaged' both "
+                      "carry code 3. This column holds the most common "
+                      "spelling for the code in this slice, in title case. "
+                      "The label is chosen from the spellings that this "
+                      "slice carries, not from a map of UNOSAT's codes, "
+                      "because UNOSAT numbers classes differently from one "
+                      "event to the next. It merges no classes. Group on "
+                      "this column for a chart. Read `damage_class` for the "
+                      "producer's own words. Null where `damage_class` is "
+                      "null.")},
     {"name": "sensor_date", "type": "date",
      "description": "Date of the satellite image the assessment is based on."},
     {"name": "sensor", "type": "varchar",
@@ -146,11 +160,41 @@ def build_slice(collection_id: str, event_codes: list[str]) -> dict:
 
     tmp = mc.tmp_dir(collection_id)
     unsorted = tmp / f"{collection_id}-unsorted.parquet"
+    # One label a code, picked from the spellings this slice carries. The
+    # modal spelling wins, and the row count breaks a tie, then the label
+    # itself, so the result does not change between runs. UNOSAT numbers
+    # classes differently from one event to the next, so a hardcoded map of
+    # its codes would be wrong for a slice this catalog has not built yet.
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE class_label AS
+        WITH spellings AS (
+            SELECT damage_class_code AS code,
+                   damage_class AS label,
+                   count(*) AS n
+            FROM read_parquet('{up["data_url"]}')
+            WHERE event_code IN ({codes_sql}) AND damage_class IS NOT NULL
+            GROUP BY 1, 2
+        ), ranked AS (
+            SELECT code, label, n,
+                   row_number() OVER (
+                       PARTITION BY code ORDER BY n DESC, label ASC) AS rk
+            FROM spellings
+        )
+        SELECT code, label AS canonical FROM ranked WHERE rk = 1
+    """)
+    labels = con.execute(
+        "SELECT code, canonical FROM class_label ORDER BY code").fetchall()
+    mc.log(collection_id,
+           "damage_class_label: " + ", ".join(f"{c}={l}" for c, l in labels))
+
     con.execute(f"""
         COPY (
-            SELECT * EXCLUDE (bbox)
-            FROM read_parquet('{up["data_url"]}')
-            WHERE event_code IN ({codes_sql})
+            SELECT d.* EXCLUDE (bbox),
+                   CASE WHEN d.damage_class IS NULL THEN NULL
+                        ELSE c.canonical END AS damage_class_label
+            FROM read_parquet('{up["data_url"]}') d
+            LEFT JOIN class_label c ON c.code = d.damage_class_code
+            WHERE d.event_code IN ({codes_sql})
         ) TO '{unsorted}' (FORMAT parquet)
     """)
 

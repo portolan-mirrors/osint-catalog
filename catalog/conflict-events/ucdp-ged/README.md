@@ -112,7 +112,7 @@ conversion error in this collection belongs in
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`ucdp-ged.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.parquet) | 37.1 MB |
+| GeoParquet | [`ucdp-ged.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.parquet) | 37.0 MB |
 
 Row count: 417,968 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

@@ -143,7 +143,7 @@ repository, or on the [upstream mirror's own issue tracker]
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`unosat-gaza-damage.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/unosat-gaza-damage.parquet) | 9.4 MB |
+| GeoParquet | [`unosat-gaza-damage.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-gaza-damage/unosat-gaza-damage.parquet) | 9.5 MB |
 
 Row count: 804,562 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

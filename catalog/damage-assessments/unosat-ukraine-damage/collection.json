@@ -67,7 +67,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T16:10:28Z",
+  "updated": "2026-12-11T18:10:29Z",
   "assets": {
     "data": {
       "href": "./unosat-ukraine-damage.parquet",
@@ -76,8 +76,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 359488,
-      "file:checksum": "1220fa1b663d1e18b48ce35f5240e9ed9355302c94f8f72591c51d69bdd7c7f058c9",
+      "file:size": 363029,
+      "file:checksum": "1220dde0a35012fe5d4db18ea74132e2077bb8b8bde57641438d6b60c06794904a2c",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 15,754 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 15754
@@ -204,6 +204,11 @@
       "name": "damage_class_code",
       "type": "varchar",
       "description": "The raw damage-class code, as text, before decoding. Not comparable across events: UNOSAT numbers classes differently from one event's domain to the next."
+    },
+    {
+      "name": "damage_class_label",
+      "type": "varchar",
+      "description": "*Derived.* One label per `damage_class_code`, so a style and a legend show one entry a class. UNOSAT spells the same class several ways, and 'Moderate Damage' and 'Moderately damaged' both carry code 3. This column holds the most common spelling for the code in this slice, in title case. The label is chosen from the spellings that this slice carries, not from a map of UNOSAT's codes, because UNOSAT numbers classes differently from one event to the next. It merges no classes. Group on this column for a chart. Read `damage_class` for the producer's own words. Null where `damage_class` is null."
     },
     {
       "name": "sensor_date",

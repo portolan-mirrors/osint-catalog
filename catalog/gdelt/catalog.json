@@ -7,7 +7,7 @@
   "id": "gdelt",
   "title": "GDELT event archive",
   "description": "The [GDELT Project](https://www.gdeltproject.org/)'s machine-coded event stream, built from news coverage in over 100 languages and updated every 15 minutes. This group holds the full Events 2.0 archive back to 2015, a slice filtered to the CAMEO codes for protest and political violence, an H3 grid aggregate for joining to population data, Mentions records for conflict events, and a slim Global Knowledge Graph (GKG) for the articles behind those events. The full GKG is far larger than this catalog can host and stays `link-only`, with a pointer to GDELT's own BigQuery table. A reader asks this group: how much coverage did an event get, and across how many outlets. GDELT's terms allow redistribution and mirroring with citation, which is why this group can host the full archive rather than only a reference.",
-  "updated": "2026-12-11T16:40:16Z",
+  "updated": "2026-12-11T18:13:31Z",
   "links": [
     {
       "rel": "root",

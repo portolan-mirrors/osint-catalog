@@ -75,20 +75,34 @@ WHERE_PREC: dict[int, tuple[str | None, str]] = {
 # --- type_of_violence: UCDP's three conflict types --------------------------
 # Short codes from the field dictionary (p.6), full definitions from
 # Appendix 1 "UCDP definitions" (p.28-31), quoted.
-TYPE_OF_VIOLENCE: dict[int, str] = {
-    1: ('1: state-based conflict. UCDP defines state-based armed conflict '
+# UCDP's codebook definition for each code. It goes in the column
+# description in collection.json, which is where this catalog puts a long
+# definition. It is too long for a legend or a popup.
+TYPE_OF_VIOLENCE_DEF: dict[int, str] = {
+    1: ('UCDP defines state-based armed conflict '
         'as "a contested incompatibility that concerns government and/or '
         'territory where the use of armed force between two parties, of '
         'which at least one is the government of a state, results in at '
         'least 25 battle-related deaths in a calendar year."'),
-    2: ('2: non-state conflict. UCDP defines a non-state conflict as "the '
+    2: ('UCDP defines a non-state conflict as "the '
         'use of armed force between two organized armed groups, neither of '
         'which is the government of a state, which results in at least 25 '
         'battle-related deaths in a year."'),
-    3: ('3: one-sided violence. UCDP defines one-sided violence as "the use '
+    3: ('UCDP defines one-sided violence as "the use '
         'of armed force by the government of a state or by a formally '
         'organized group against civilians" which results in at least 25 '
         'deaths. Extrajudicial killings in custody are excluded.'),
+}
+
+# The short label that goes in the column. A legend shows one of these. The
+# definitions above were in the column until 2026-12-11, and the value for
+# code 1 was 294 characters, which no legend and no popup can show. Every
+# other short label in this catalog reads like these, such as the
+# geo_precision values exact, locality, adm1, adm2 and country.
+TYPE_OF_VIOLENCE: dict[int, str] = {
+    1: "state-based conflict",
+    2: "non-state conflict",
+    3: "one-sided violence",
 }
 
 # --- event_clarity (p.11) ----------------------------------------------------
@@ -305,6 +319,17 @@ def convert(csv_path: Path, collection_id: str, ucdp_version: str) -> dict:
     # its documented type in ucdp_columns.py, not a timestamp with a
     # redundant 00:00:00.
     df["event_date"] = df["event_date"].dt.date
+
+    # The same class of bug as event_date above. source_url is NULL for every
+    # UCDP row, because UCDP publishes no URL per event. DuckDB's .df() turns
+    # an all-null VARCHAR into an all-NaN pandas column with no string dtype,
+    # and pyarrow then wrote it as an INTEGER column. AGENTS.md documents
+    # source_url as part of the shared event core, and all-conflict-events
+    # unions this collection with gdelt-conflict-events, where the column is
+    # VARCHAR. A union of INTEGER and VARCHAR fails or coerces badly. The
+    # pandas "string" dtype maps to a pyarrow string even when every value is
+    # missing, so the column keeps its documented type.
+    df["source_url"] = df["source_url"].astype("string")
 
     geoms = [Point(lon, lat) for lon, lat in zip(df["longitude"], df["latitude"])]
     gdf = gpd.GeoDataFrame(df, geometry=geoms, crs="OGC:CRS84")

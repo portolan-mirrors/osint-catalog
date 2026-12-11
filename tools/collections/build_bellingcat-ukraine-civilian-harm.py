@@ -73,6 +73,18 @@ COLUMNS = [
                       "export's `weapon_system` field, as a JSON array of strings. "
                       'Most records carry [\"Unknown\"]. A record can carry more than '
                       "one value or none.")},
+    {"name": "impact_primary", "type": "varchar",
+     "description": ("*Derived.* The first category in `impact`, so a style "
+                      "and a legend show one category a row. Read `impact` "
+                      "for every category the record carries. Null where the "
+                      "record names no impact.")},
+    {"name": "source_url", "type": "varchar",
+     "description": ("*Derived.* The first value in `sources` that is a URL. "
+                      "This is the shared event-core column that AGENTS.md "
+                      "documents. Bellingcat withholds some sources and "
+                      "writes 'srcHidden' in their place, and this column "
+                      "skips such a value. Null where no source is a URL. "
+                      "Read `sources` for every source the record carries.")},
     {"name": "sources", "type": "varchar",
      "description": ("Source links Bellingcat cites for the incident, from the "
                       "export's `sources` field, as a JSON array of URL strings. Some "
@@ -109,9 +121,38 @@ def build(src: Path) -> dict:
     """
     records = json.loads(src.read_text(encoding="utf-8"))
     df = pd.DataFrame(records)
+
+    # Derive before the lists become JSON text, while they are still lists.
+    #
+    # impact_primary is the first impact category. A style needs one category
+    # a row. The impact column holds a JSON array, so a style on it draws one
+    # category per combination, and ["Residential", "Commercial"] reads as a
+    # class of its own. The full array stays in impact.
+    #
+    # source_url is the first source that is a URL. It is part of the shared
+    # event core that AGENTS.md documents. Bellingcat withholds some sources
+    # and writes "srcHidden" in their place, so this skips any value that is
+    # not a URL rather than publishing that marker as a link.
+    def _first(x):
+        return x[0] if isinstance(x, list) and x else None
+
+    def _first_url(x):
+        if not isinstance(x, list):
+            return None
+        for v in x:
+            if isinstance(v, str) and v.startswith(("http://", "https://")):
+                return v
+        return None
+
+    df["impact_primary"] = df["impact"].apply(_first)
+    df["source_url"] = df["sources"].apply(_first_url)
+
     for c in JSON_LIST_COLUMNS:
         df[c] = df[c].apply(lambda x: json.dumps(x, ensure_ascii=False) if isinstance(x, list) else x)
     df["date"] = pd.to_datetime(df["date"]).dt.date
+    # Keep the documented string type even if every value is missing.
+    for c in ("impact_primary", "source_url"):
+        df[c] = df[c].astype("string")
     geoms = [Point(lon, lat) if lat is not None and lon is not None else None
              for lat, lon in zip(df["latitude"], df["longitude"])]
     gdf = gpd.GeoDataFrame(df, geometry=geoms, crs="OGC:CRS84")

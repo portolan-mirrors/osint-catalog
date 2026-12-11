@@ -16,6 +16,7 @@ See ucdp_common.py for the where_prec, type_of_violence, event_clarity,
 date_prec and country decoders this module's descriptions refer to.
 """
 from __future__ import annotations
+from ucdp_common import TYPE_OF_VIOLENCE_DEF
 
 CODEBOOK = "https://ucdp.uu.se/downloads/ged/ged261.pdf"
 
@@ -249,9 +250,15 @@ COLUMNS: list[dict] = [
      "description": ("Derived. UCDP's own codebook wording for this row's "
                       f"where_prec code (GED Codebook v26.1, {CODEBOOK}).")},
     {"name": "type_of_violence_desc", "type": "varchar",
-     "description": ("Derived. UCDP's own codebook definition for this "
-                      f"row's type_of_violence code (GED Codebook v26.1 "
-                      f"Appendix 1, {CODEBOOK}).")},
+     "description": ("Derived. The short label for this row's "
+                      "type_of_violence code, which is one of "
+                      "'state-based conflict', 'non-state conflict' or "
+                      "'one-sided violence'. A legend and a popup show this "
+                      "label. UCDP's own definitions follow, from GED "
+                      f"Codebook v26.1 Appendix 1 ({CODEBOOK}). "
+                      + " ".join(
+                          f"Code {k}: {v}"
+                          for k, v in sorted(TYPE_OF_VIOLENCE_DEF.items())))},
     {"name": "event_clarity_desc", "type": "varchar",
      "description": ("Derived. UCDP's own codebook wording for this row's "
                       f"event_clarity code (GED Codebook v26.1, {CODEBOOK}).")},

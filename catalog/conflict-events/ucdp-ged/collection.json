@@ -60,7 +60,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T16:10:09Z",
+  "updated": "2026-12-11T18:13:02Z",
   "assets": {
     "data": {
       "href": "./ucdp-ged.parquet",
@@ -69,8 +69,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 37061637,
-      "file:checksum": "1220825d1f96b8343e019657283281085e35a10a5e448be866a9e96f7ad4d4bf1762",
+      "file:size": 37021788,
+      "file:checksum": "12202551e4c6dfc5e2fc725f239224b12ff82da4676311b7f8c68519c027f793b1b0",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 417,968 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 417968
@@ -435,7 +435,7 @@
     {
       "name": "type_of_violence_desc",
       "type": "varchar",
-      "description": "Derived. UCDP's own codebook definition for this row's type_of_violence code (GED Codebook v26.1 Appendix 1, https://ucdp.uu.se/downloads/ged/ged261.pdf)."
+      "description": "Derived. The short label for this row's type_of_violence code, which is one of 'state-based conflict', 'non-state conflict' or 'one-sided violence'. A legend and a popup show this label. UCDP's own definitions follow, from GED Codebook v26.1 Appendix 1 (https://ucdp.uu.se/downloads/ged/ged261.pdf). Code 1: UCDP defines state-based armed conflict as \"a contested incompatibility that concerns government and/or territory where the use of armed force between two parties, of which at least one is the government of a state, results in at least 25 battle-related deaths in a calendar year.\" Code 2: UCDP defines a non-state conflict as \"the use of armed force between two organized armed groups, neither of which is the government of a state, which results in at least 25 battle-related deaths in a year.\" Code 3: UCDP defines one-sided violence as \"the use of armed force by the government of a state or by a formally organized group against civilians\" which results in at least 25 deaths. Extrajudicial killings in custody are excluded."
     },
     {
       "name": "event_clarity_desc",

@@ -67,10 +67,11 @@ ORDER BY 1;
 - `where_prec` 6: country (5,309 rows)
 - `where_prec` 7: NULL (at sea or in the air) (266 rows)
 
-Events by type of violence, with UCDP's own definition:
+Events by type of violence. The column holds the short label, and
+UCDP's own definition is in the column description in collection.json:
 
 ```sql
-SELECT type_of_violence, any_value(type_of_violence_desc) AS definition,
+SELECT type_of_violence, any_value(type_of_violence_desc) AS label,
        count(*) AS n, sum(fatalities) AS fatalities
 FROM read_parquet('https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.parquet')
 GROUP BY 1
