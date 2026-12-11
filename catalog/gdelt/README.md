@@ -8,17 +8,15 @@ The [GDELT Project](https://www.gdeltproject.org/)'s machine-coded event stream,
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
-| *none built yet* | — | — | — | — | — |
+| [GDELT: conflict and political-violence events (CAMEO slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json) | [GDELT 2.0 events, CAMEO roots 14, 17-20, geolocated](https://www.gdeltproject.org/data.html) | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` | 466,941 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/AGENTS.md) |
 
 ### Planned, not yet built
 
 - `gdelt/gdelt-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)), `mirror`, `open`
-- `gdelt/gdelt-conflict-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)), `mirror`, `open`
 - `gdelt/gdelt-event-grid` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)), `mirror`, `open`
 - `gdelt/gdelt-mentions` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)), `mirror`, `open`
 - `gdelt/gdelt-gkg-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)), `mirror`, `open`
 - `gdelt/gdelt-gkg-locations` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)), `mirror`, `open`
-- `gdelt/gdelt-gkg` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)), `link-only`, `open`
 
 Each built collection you can query in place over HTTP has a GeoParquet or COG file, a
 PMTiles file for maps, and several map styles. Open one in the
@@ -47,12 +45,11 @@ below lists every planned collection, not only what exists today.
 | Collection | Group | License | Class |
 |---|---|---|---|
 | `gdelt/gdelt-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
-| `gdelt/gdelt-conflict-events` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
+| [GDELT: conflict and political-violence events (CAMEO slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
 | `gdelt/gdelt-event-grid` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
 | `gdelt/gdelt-mentions` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
 | `gdelt/gdelt-gkg-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
 | `gdelt/gdelt-gkg-locations` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
-| `gdelt/gdelt-gkg` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
 
 ## The other groups
 
@@ -60,7 +57,7 @@ below lists every planned collection, not only what exists today.
 - [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 7 built of 12 planned
 - [Damage assessments](../damage-assessments/README.md), 2 built of 5 planned
 - [OSINT investigations](../investigations/README.md), 1 built of 4 planned
-- [Conflict signals](../signals/README.md), 0 built of 2 planned
-- [Reference layers](../reference/README.md), 1 built of 8 planned
+- [Conflict signals](../signals/README.md), 1 built of 2 planned
+- [Reference layers](../reference/README.md), 8 built of 8 planned
 
 See the [catalog README](../README.md) for every collection, every license and every mode.

@@ -62,9 +62,22 @@ LAST=(
   "all-conflict-events"
 )
 
+# The gdelt-* builders that --skip-heavy must NOT skip. gdelt-conflict-events
+# is a filtered slice, not the archive: a cold build downloads about 255 MB of
+# zips and takes about 42 minutes, and a warm rebuild takes about 60 seconds.
+# It is meant to run on the maintainer's Mac. The full archive, the H3 grid,
+# Mentions and the GKG subsets are the heavy ones, and GitHub issue 1 tracks
+# them for a cloud workspace.
+NOT_HEAVY="gdelt-conflict-events"
+
 # True when the builder for $1 must not run in this invocation.
 heavy() {
-  [ "$skip_heavy" = true ] && [[ "$1" == gdelt-* ]]
+  [ "$skip_heavy" = true ] || return 1
+  [[ "$1" == gdelt-* ]] || return 1
+  for id in $NOT_HEAVY; do
+    [ "$1" = "$id" ] && return 1
+  done
+  return 0
 }
 
 run_builder() {

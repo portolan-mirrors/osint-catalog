@@ -1,0 +1,334 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "gdelt/gdelt-conflict-events",
+  "title": "GDELT: conflict and political-violence events (CAMEO slice)",
+  "description": "License: [GDELT terms of use](https://www.gdeltproject.org/about.html).\n\nOne row per [GDELT 2.0 Events](https://www.gdeltproject.org/data.html) record whose CAMEO action falls under root code 14 (PROTEST), 17 (COERCE), 18 (ASSAULT), 19 (FIGHT) or 20 (USE UNCONVENTIONAL MASS VIOLENCE), and which GDELT geolocated. 466,941 events from 2016-11-05 to 2026-12-11, across 230 ISO3 countries (0.8% with no ISO3 match). GDELT is a machine-coded event stream built from news coverage in over 100 languages: **a row is a media report of an event, not a verified incident**, and its position is a GDELT-assigned landmark or administrative centroid, not a surveyed location. 35.6% of rows sit on a country or ADM1 (province/state) centroid rather than a real place; see 'Geo precision' below. This catalog has not verified any row. Built for the period 20261101000000 to 20261211163000; the full archive runs from 2015-02-18 and this collection's builder names that wider period as a widenable constant (see its module docstring).",
+  "license": "other",
+  "keywords": [
+    "conflict",
+    "political violence",
+    "protest",
+    "GDELT",
+    "CAMEO",
+    "machine-coded",
+    "news",
+    "events",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "The GDELT Project",
+      "url": "https://www.gdeltproject.org/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: The GDELT Project, gdeltproject.org. Event taxonomy: CAMEO (Conflict and Mediation Event Observations).",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -177.917,
+          -85.6221,
+          180.0,
+          85.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2016-11-05T00:00:00Z",
+          "2026-12-11T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T16:34:22Z",
+  "assets": {
+    "data": {
+      "href": "./gdelt-conflict-events.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GDELT conflict events (466,941 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 16982021,
+      "file:checksum": "12209cdf883b741a69314345af9853fca6ca271ef0034f0db06fb8899dfb4b649fcd",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 466,941 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 466941
+    },
+    "event_codebook": {
+      "href": "https://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf",
+      "type": "application/pdf",
+      "title": "GDELT Event Database Data Format Codebook V2.0 (field order, QuadClass and ActionGeo_Type definitions; resolves 200, 381,630 bytes)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "GDELT Event Database Data Format Codebook V2.0 (field order, QuadClass and ActionGeo_Type definitions; resolves 200, 381,630 bytes). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    },
+    "cameo_eventcodes": {
+      "href": "https://www.gdeltproject.org/data/lookups/CAMEO.eventcodes.txt",
+      "type": "text/plain",
+      "title": "CAMEO event code to description lookup, used to label event_code/event_root_code (resolves 200, 310 codes, GDELT's own domain)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "CAMEO event code to description lookup, used to label event_code/event_root_code (resolves 200, 310 codes, GDELT's own domain). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    },
+    "cameo_goldsteinscale": {
+      "href": "https://www.gdeltproject.org/data/lookups/CAMEO.goldsteinscale.txt",
+      "type": "text/plain",
+      "title": "CAMEO event code to Goldstein scale lookup, documents the per-code constant in goldstein_scale (resolves 200, 3,165 bytes)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "CAMEO event code to Goldstein scale lookup, documents the per-code constant in goldstein_scale (resolves 200, 3,165 bytes). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    },
+    "fips_iso_crosswalk": {
+      "href": "https://datahub.io/core/country-codes/_r/-/data/country-codes.csv",
+      "type": "text/csv",
+      "title": "FIPS-to-ISO 3166 country code crosswalk, used to derive iso3 from GDELT's FIPS 10-4 ActionGeo_CountryCode (third-party, researched; verified resolves and parses 2026-12-11)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "FIPS-to-ISO 3166 country code crosswalk, used to derive iso3 from GDELT's FIPS 10-4 ActionGeo_CountryCode (third-party, researched; verified resolves and parses 2026-12-11). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GDELT event archive"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json",
+      "type": "application/json",
+      "title": "GDELT: conflict and political-violence events (CAMEO slice)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/gdelt-conflict-events.png",
+      "type": "image/png",
+      "title": "GDELT: conflict and political-violence events (CAMEO slice) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.gdeltproject.org/data.html",
+      "type": "text/html",
+      "title": "GDELT 2.0 events, CAMEO roots 14, 17-20, geolocated (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.gdeltproject.org/about.html",
+      "type": "text/html",
+      "title": "GDELT terms of use"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json",
+      "type": "text/html",
+      "title": "GDELT: conflict and political-violence events (CAMEO slice) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 466941,
+  "table:columns": [
+    {
+      "name": "event_id",
+      "type": "bigint",
+      "description": "GDELT's `GlobalEventID`: a unique identifier for this event row in GDELT's master database (Event Codebook V2.0). Not a stable cross-collection key: GDELT's own note says the ID is reset at the GDELT 1.0/2.0 switchover and is not guaranteed sequential by date."
+    },
+    {
+      "name": "event_date",
+      "type": "date",
+      "description": "Derived from GDELT's `Day` field (YYYYMMDD), the date GDELT dates this event to. GDELT's own Event Codebook V2.0 notes this field is daily resolution even though the archive itself updates every 15 minutes; see `date_added` for the 15-minute ingestion time."
+    },
+    {
+      "name": "date_added",
+      "type": "timestamp",
+      "description": "GDELT's `DATEADDED` (YYYYMMDDHHMMSS, UTC): when this row entered GDELT's database, at 15-minute resolution (Event Codebook V2.0)."
+    },
+    {
+      "name": "iso3",
+      "type": "varchar",
+      "description": "Derived. ISO 3166-1 alpha-3 for `action_geo_country_code`, joined from the DataHub country-codes crosswalk (https://datahub.io/core/country-codes). GDELT's own geography fields are FIPS 10-4, not ISO (Event Codebook V2.0: \"Actor country codes are recorded in the FIPS 10-4 country code standard rather than the ISO 3166 standard\"). NULL where the FIPS code has no match in the crosswalk."
+    },
+    {
+      "name": "geo_precision",
+      "type": "varchar",
+      "description": "Derived from `action_geo_type`, normalized to this catalog's shared scale: `country`, `adm1` or `locality`. GDELT's ActionGeo_Type never produces `exact` or `adm2` here: the Event Codebook V2.0 defines only 5 match levels, every one a landmark centroid even at city resolution. See the README's Geo precision table for the measured share of each value."
+    },
+    {
+      "name": "place_name",
+      "type": "varchar",
+      "description": "GDELT's `ActionGeo_FullName`: the human-readable place matched for the action, e.g. 'Kyiv, Ukraine'. Reflects the spelling or transliteration found in the source text (Event Codebook V2.0); the same place can appear under more than one spelling."
+    },
+    {
+      "name": "action_geo_country_code",
+      "type": "varchar",
+      "description": "GDELT's `ActionGeo_CountryCode`: the 2-character FIPS 10-4 country code for the action's location (Event Codebook V2.0). See `iso3` for the ISO equivalent."
+    },
+    {
+      "name": "action_geo_adm1_code",
+      "type": "varchar",
+      "description": "GDELT's `ActionGeo_ADM1Code`: FIPS 10-4 country+ADM1 code for the action's first-level administrative division, where resolved (Event Codebook V2.0)."
+    },
+    {
+      "name": "action_geo_type",
+      "type": "tinyint",
+      "description": "GDELT's `ActionGeo_Type` as published: 1 country, 2 US state, 3 US city or landmark, 4 world city or landmark, 5 world state (ADM1) (Event Codebook V2.0). See `geo_precision` for this catalog's normalized version."
+    },
+    {
+      "name": "event_code",
+      "type": "varchar",
+      "description": "GDELT's raw `EventCode`: the full CAMEO action code, 2 to 4 digits (CAMEO Manual 1.1b3; code list: https://www.gdeltproject.org/data/lookups/CAMEO.eventcodes.txt). See `event_code_desc`."
+    },
+    {
+      "name": "event_code_desc",
+      "type": "varchar",
+      "description": "Derived. The CAMEO label for `event_code`, looked up in GDELT's own CAMEO.eventcodes.txt. NULL if the exact code is not in that list."
+    },
+    {
+      "name": "event_base_code",
+      "type": "varchar",
+      "description": "GDELT's `EventBaseCode`: the level-2 CAMEO root of `event_code` (Event Codebook V2.0)."
+    },
+    {
+      "name": "event_root_code",
+      "type": "varchar",
+      "description": "GDELT's `EventRootCode`: the 2-digit CAMEO root of `event_code`. This collection keeps only rows whose root is 14, 17, 18, 19 or 20; see the README's 'The conflict slice' for every CAMEO root code and why each was kept or dropped."
+    },
+    {
+      "name": "event_root_desc",
+      "type": "varchar",
+      "description": "Derived. The CAMEO root label for `event_root_code`, from GDELT's CAMEO.eventcodes.txt: PROTEST (14), COERCE (17), ASSAULT (18), FIGHT (19) or USE UNCONVENTIONAL MASS VIOLENCE (20)."
+    },
+    {
+      "name": "quad_class",
+      "type": "tinyint",
+      "description": "GDELT's `QuadClass`: 1 Verbal Cooperation, 2 Material Cooperation, 3 Verbal Conflict, 4 Material Conflict (Event Codebook V2.0). See `quad_class_desc`."
+    },
+    {
+      "name": "quad_class_desc",
+      "type": "varchar",
+      "description": "Derived. The label for `quad_class`, from the Event Codebook V2.0's QuadClass definition."
+    },
+    {
+      "name": "goldstein_scale",
+      "type": "double",
+      "description": "GDELT's `GoldsteinScale`: the CAMEO event type's fixed -10 to +10 Goldstein score (the type's theoretical impact on stability, not a measure of this specific instance). Every event of the same `event_code` carries the same score (Event Codebook V2.0; full code-to-score table: https://www.gdeltproject.org/data/lookups/CAMEO.goldsteinscale.txt)."
+    },
+    {
+      "name": "num_mentions",
+      "type": "int",
+      "description": "GDELT's `NumMentions`: total mentions of this event across source documents in the 15-minute update where it was first seen. Legacy field; GDELT recommends the Mentions table (`gdelt-mentions`, not yet built) for the full per-article trajectory (Event Codebook V2.0)."
+    },
+    {
+      "name": "num_sources",
+      "type": "int",
+      "description": "GDELT's `NumSources`: distinct information sources mentioning the event in its first 15-minute update (Event Codebook V2.0)."
+    },
+    {
+      "name": "num_articles",
+      "type": "int",
+      "description": "GDELT's `NumArticles`: distinct source documents mentioning the event in its first 15-minute update. A proxy for media attention, not for the event's real-world severity (Event Codebook V2.0)."
+    },
+    {
+      "name": "avg_tone",
+      "type": "double",
+      "description": "GDELT's `AvgTone`: average sentiment tone (-100 to +100) of the documents mentioning this event in its first 15-minute update (Event Codebook V2.0)."
+    },
+    {
+      "name": "actor1_name",
+      "type": "varchar",
+      "description": "GDELT's `Actor1Name`: the name the CAMEO coder resolved for the first actor. May be blank if GDELT could not identify an actor (Event Codebook V2.0)."
+    },
+    {
+      "name": "actor1_country_code",
+      "type": "varchar",
+      "description": "GDELT's `Actor1CountryCode`: the 3-character CAMEO country code for Actor1's affiliation, where identified (Event Codebook V2.0)."
+    },
+    {
+      "name": "actor2_name",
+      "type": "varchar",
+      "description": "GDELT's `Actor2Name`, the second actor in the dyad (same rules as `actor1_name`)."
+    },
+    {
+      "name": "actor2_country_code",
+      "type": "varchar",
+      "description": "GDELT's `Actor2CountryCode` (same rules as `actor1_country_code`)."
+    },
+    {
+      "name": "fatalities",
+      "type": "bigint",
+      "description": "Always NULL. GDELT's Events table carries no fatality count for any event (Event Codebook V2.0's full 61-field list has none); this column exists only so this collection carries the shared event core AGENTS.md defines. Compare to `ucdp-ged`, which has a real one, when that collection is built."
+    },
+    {
+      "name": "source_url",
+      "type": "varchar",
+      "description": "GDELT's `SOURCEURL`: the URL of the first news report GDELT found this event in. Not always the true first report, by GDELT's own note (Event Codebook V2.0)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
+}

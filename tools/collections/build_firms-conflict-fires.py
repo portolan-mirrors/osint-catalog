@@ -262,9 +262,13 @@ def main() -> int:
     con.execute(f"COPY (SELECT * FROM read_parquet([{file_list}])) TO '{unsorted}' (FORMAT parquet)")
     con.close()
 
-    coll_dir = mc.catalog_dir(CID)
-    coll_dir.mkdir(parents=True, exist_ok=True)
-    final = coll_dir / f"{CID}.parquet"
+    # Data goes to staging/publish, not into catalog/. catalog/ holds metadata
+    # only, and the boundary gate fails on a data file inside it. Every other
+    # builder uses publish_dir for this reason. upload_data.py reads the
+    # staging tree and keys each object by its path below that tree.
+    out_dir = mc.publish_dir(CID)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    final = out_dir / f"{CID}.parquet"
     check = mc.gpio_sort(unsorted, final)
     mc.log(CID, f"gpio check: {check}")
 
@@ -273,12 +277,24 @@ def main() -> int:
 
     zone_rows = "\n".join(
         f"| {z} | {n:,} | {mind} | {maxd} | {frp} |" for z, n, mind, maxd, frp in p["by_zone"])
+    top_zone_id, top_zone_n = p["by_zone"][0][0], p["by_zone"][0][1]
+    top_zone_pct = round(100 * top_zone_n / p["n"])
+    top_zone = "/".join(w.capitalize() for w in top_zone_id.split("-"))
     sensor_rows = ", ".join(f"{s} ({n:,})" for s, n in p["by_sensor"])
     quality_rows = ", ".join(f"{q} ({n:,})" for q, n in p["by_quality"])
     type_rows = ", ".join(f"{('vegetation fire' if t == 0 else 'NRT, unattributed')} ({n:,})"
                            for t, n in p["by_type"])
+    # Link a zone to its damage slice only when that slice is built. Two of the
+    # four, unosat-sudan-damage and unosat-syria-damage, are registry entries
+    # that no builder has run yet. A link to an unbuilt collection points at a
+    # README that does not exist, and the link gate fails on it.
+    def _match_cell(cid: str) -> str:
+        if (mc.CATALOG / "damage-assessments" / cid / "README.md").exists():
+            return f"[{cid}](../../damage-assessments/{cid}/README.md)"
+        return f"`{cid}` (planned, not built yet)"
+
     zones_md = "\n".join(
-        f"| {z['zone']} | {z['start']} | {z['bbox']} | [{z['matches']}](../../damage-assessments/{z['matches']}/README.md) |"
+        f"| {z['zone']} | {z['start']} | {z['bbox']} | {_match_cell(z['matches'])} |"
         for z in ZONES)
 
     description = (
@@ -373,8 +389,14 @@ with the first match in that table's order.
 ## A fire is not a conflict event
 
 **A detection is a thermal signal, nothing more.** Agriculture, industry and
-wildfire all register on this sensor, and crop burning in particular can
-dwarf conflict-related fire counts in some of these zones. This catalog has
+wildfire all register on this sensor, and crop or savanna burning in
+particular can dwarf conflict-related fire counts in some of these zones.
+**{top_zone} is the largest zone in this slice, {top_zone_n:,} of
+{p['n']:,} rows ({top_zone_pct}%)**, mostly ordinary seasonal savanna and
+cropland burning that runs at a scale dwarfing VIIRS counts across most of
+the rest of the world, independent of that zone's conflict. Row counts in
+this slice are not a count of war-related fires anywhere, and are not
+comparable across zones as a measure of conflict intensity. This catalog has
 not verified any individual detection as conflict-related, struck, or
 connected to any reported event in `conflict-events` or
 `damage-assessments`. The filter that built this slice is geographic and
@@ -528,11 +550,13 @@ carries Russian-connected ports with a position; this finds fire detections in
 the ukraine zone within about 25 km of a Russian-connected port, using a
 degree-box prefilter plus `ST_Distance_Sphere` (duckdb-spatial's
 `ST_DWithin_Spheroid` is unusable and `ST_Distance_Spheroid` returns NaN; see
-the root AGENTS.md). This recipe could not be run against a local file at
-build time because `gur-ports` had no built Parquet in this checkout; verify
-it once both collections are built together.
+the root AGENTS.md). A run on 2026-12-11 returned fire detections beside
+Port Zheleznyy Rog and TamanNefteGaz on the Taman peninsula, which are real
+oil terminals. A fire near a port is not evidence of an attack on it. Read it
+as a place to look, and confirm it against another source.
 
 ```sql
+INSTALL spatial; LOAD spatial;
 SELECT f.acq_date, f.frp, p.name AS port, p.country
 FROM read_parquet('{data_url}') f
 JOIN read_parquet('{ports_url}') p

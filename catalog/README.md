@@ -4,7 +4,7 @@
 
 Open-source-intelligence geodata for conflict and political violence, converted to cloud-native GeoParquet, PMTiles and Cloud-Optimized GeoTIFF, so a reported event can be joined to everything else that happened near it. The groups: conflict events (UCDP GED and Candidate, POLECAT, the Crowd Counting Consortium, VIEWS forecasts), the GDELT 2.0 event archive, the shadow fleet and sanctions lists (GUR, OFAC, the UK), satellite damage assessments (UNOSAT slices), OSINT investigations (Bellingcat, CIR Sudan Witness, GeoConfirmed, ICIJ Offshore Leaks), frontlines (DeepStateMap, ISW, both link-only), and conflict signals (a FIRMS fire-detection slice, Ukraine air-raid alerts). A reference group holds no data of its own: it points at the upstream Portolan catalogs this one joins to. Four collection modes state how a collection got here: `mirror`, `slice` of an upstream Portolan catalog, `reference` to one, or `link-only` when a producer's terms forbid mirroring. Licenses differ by collection, from public domain to a producer's own rights-reserved terms; the Licenses section below tabulates every one. The [agent guide](AGENTS.md) documents the join patterns and the rules every collection follows.
 
-22 of 46 planned collections built, 8,970,447 rows, across
+22 of 45 planned collections built, 8,970,447 rows, across
 7 groups.
 
 ## Which collection do I want?
@@ -25,7 +25,6 @@ Open-source-intelligence geodata for conflict and political violence, converted 
 | `gdelt/gdelt-mentions` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT 2.0 Mentions for conflict events; none geometry |
 | `gdelt/gdelt-gkg-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT GKG 2.1 (slim, no GCAM) for conflict-event articles; none geometry |
 | `gdelt/gdelt-gkg-locations` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `mirror` | `open` | GDELT GKG place mentions for conflict-event articles; point geometry |
-| `gdelt/gdelt-gkg` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | `link-only` | `open` | GDELT GKG 2.1, full (link-only for size); none geometry |
 | [GUR shadow fleet: vessels](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: shadow-fleet vessels; multipoint geometry |
 | [GUR shadow fleet: ports visited](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | GUR War & Sanctions: ports called at by listed vessels; point geometry |
 | [GUR shadow fleet: port visits](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/collection.json) | Shadow fleet and sanctions | `mirror` | `rights-reserved` | the record of a sanctioned or shadow-fleet vessel calling at a named port, with a date and a position. It carries GUR's rights-reserved sanctions designation and is the table the catalog's founding join runs against: which ships called near a conflict event. |
@@ -161,7 +160,6 @@ below lists every planned collection, not only what exists today.
 | `gdelt/gdelt-mentions` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
 | `gdelt/gdelt-gkg-conflict` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
 | `gdelt/gdelt-gkg-locations` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
-| `gdelt/gdelt-gkg` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/gdelt.json)) | GDELT event archive | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` |
 | [Bellingcat: civilian harm in Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/collection.json) | OSINT investigations | other | `rights-reserved` |
 | `investigations/cir-sudan-witness` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | other | `rights-reserved` |
 | `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | other | `rights-reserved` |
@@ -202,7 +200,7 @@ Every collection has a mode, stated in the registry and carried on its built
 | `reference` | No data here. The collection points at the upstream Portolan collection and gives a tested DuckDB recipe that joins it to this catalog's collections. |
 | `link-only` | No data here, because the producer's terms forbid mirroring. The collection holds metadata and a link to the producer's own download. |
 
-Of the 46 collections this catalog's registry currently plans: `mirror` (32), `slice` (5), `reference` (8), `link-only` (1).
+Of the 45 collections this catalog's registry currently plans: `mirror` (32), `slice` (5), `reference` (8).
 ## Sources assessed
 
 Every open source considered for this catalog, and what was decided. The research

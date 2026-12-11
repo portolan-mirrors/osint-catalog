@@ -4,32 +4,74 @@ Research date: 2026-12-11. Tags: **[A]** attested on the producer's page,
 **[M]** measured by this project, **[R]** researched elsewhere,
 **UNVERIFIED**.
 
+Verification pass, 2026-12-11: every URL in `tools/sources.d/gdelt.json`
+was checked live. No download URL 404s. Findings are marked **[V]**
+(verified this pass). One finding corrects a size estimate the maintainer
+should see: the GKG archive is about 2.9 TB zipped, not about 1.5 TB.
+
 ## License
 
-"You may redistribute, rehost, republish, and mirror any of the GDELT
-datasets in any form." Citation and a link back are required **[A]**
-(https://www.gdeltproject.org/about.html, read 2026-12-11 by a research
-agent). License class `open`. Re-read the page and quote the full text in
-the registry before publishing.
+**[V]** Re-read in full on https://www.gdeltproject.org/about.html,
+2026-12-11. Exact text: "You may redistribute, rehost, republish, and
+mirror any of the GDELT datasets in any form." ... "any use or
+redistribution of the data must include a citation to the GDELT Project
+and a link to this website (https://www.gdeltproject.org/)." The page
+also states: "all datasets released by the GDELT Project are available
+for unlimited and unrestricted use for any academic, commercial, or
+governmental use of any kind without fee." License class `open` is
+confirmed: the only requirements found are attribution and a link back,
+and the page explicitly allows commercial use. The registry's
+`license_note` for every `gdelt.json` entry now carries this full quote.
 
 ## Streams
 
 | Stream | Unit | Files | Notes |
 |---|---|---|---|
-| Events 2.0 | one coded event (actor 1, action, actor 2) | `YYYYMMDDHHMMSS.export.CSV.zip` every 15 min, from 2015-02-18 | 61 tab-separated columns, no header. CAMEO event codes, Goldstein scale, tone, actor and action geography |
-| Mentions | one article mentioning an event | `.mentions.CSV.zip` | Links `GlobalEventID` to `MentionIdentifier` (the article URL), with confidence and character offsets |
-| GKG 2.1 | one article | `.gkg.csv.zip` | Themes, persons, organizations, locations, tone, GCAM, images. The multi-TB part |
+| Events 2.0 | one coded event (actor 1, action, actor 2) | `YYYYMMDDHHMMSS.export.CSV.zip` every 15 min, from 2015-02-18 | **[V]** 61 tab-separated columns, no header, confirmed by counting every field in the Event Codebook V2.0 PDF. CAMEO event codes, Goldstein scale, tone, actor and action geography |
+| Mentions | one article mentioning an event | `.mentions.CSV.zip` | **[V]** 16 tab-separated columns, confirmed from the same codebook's Mentions Table section. Links `GlobalEventID` to `MentionIdentifier` (the article URL), with confidence and character offsets |
+| GKG 2.1 | one article | `.gkg.csv.zip` | **[V]** 27 tab-separated columns, confirmed by reading the GKG codebook's Extracted Fields section in order. Themes, persons, organizations, locations, tone, GCAM, images. The multi-TB part |
 | Events 1.0 | daily files 1979 to 2015-02 | `http://data.gdeltproject.org/events/` | Not planned now |
 
 Manifests: `http://data.gdeltproject.org/gdeltv2/lastupdate.txt` (latest
 three files, with size and MD5) and `.../masterfilelist.txt` (every file
-since 2015) **[M]**. `http://` redirects (301), so use `curl -L`.
+since 2015) **[M]**, both re-verified 2026-12-11: `lastupdate.txt`
+resolves (200, 3 lines, one row per stream for the most recent 15-minute
+batch); `masterfilelist.txt` resolves (200, 1,220,526 lines,
+130,318,932 bytes, first line `20150218230000`, last line
+`20261211143000` matching the current `lastupdate.txt` batch).
+`http://` redirects (301) to `https://`, confirmed on both files and on
+the documentation PDFs, so use `curl -L`.
 
-Codebooks (link these from `table:columns`):
-- Event codebook V2.0: http://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf
-- GKG codebook V2.1: http://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf
-- CAMEO manual: http://data.gdeltproject.org/documentation/CAMEO.Manual.1.1b3.pdf
-- Column headers: https://github.com/linwoodc3/gdelt2HeaderRows (third party, **[R]**)
+Codebooks (link these from `table:columns`), all re-verified 2026-12-11,
+all resolve 200 on GDELT's own domain:
+- Event codebook V2.0: http://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf (381,630 bytes)
+- GKG codebook V2.1: http://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf (434,652 bytes)
+- CAMEO manual: http://data.gdeltproject.org/documentation/CAMEO.Manual.1.1b3.pdf (791,237 bytes)
+- CAMEO event code list, attested on GDELT's own domain (no longer third
+  party): https://www.gdeltproject.org/data/lookups/CAMEO.eventcodes.txt
+  (200, 311 lines: a header plus 310 codes)
+- Goldstein scale lookup, same domain: https://www.gdeltproject.org/data/lookups/CAMEO.goldsteinscale.txt (200, 3,165 bytes)
+- Column headers: https://github.com/linwoodc3/gdelt2HeaderRows (third party, **[R]**, not re-checked this pass; prefer the attested lookups above)
+
+## FIPS 10-4 vs ISO 3166
+
+**[V]** Confirmed on GDELT's own codebooks, read 2026-12-11. The Event
+Codebook V2.0 states: "Actor country codes are recorded in the FIPS 10-4
+country code standard rather than the ISO 3166 standard used in GKG."
+The GKG Codebook V2.1 adds: "GDELT continues to use the FIPS10-4 codes
+under USG guidance while GNS continues its formal transition to the
+successor Geopolitical Entities, Names, and Codes (GENC) Standard (the
+US Government profile of ISO 3166)." So country codes differ by table
+and are mid-transition even within GDELT's own description.
+
+For a citable public FIPS-to-ISO crosswalk a builder can use: the DataHub
+"Comprehensive country codes" table,
+https://datahub.io/core/country-codes/_r/-/data/country-codes.csv
+(third party, **[R]**, confirmed resolves and parses 2026-12-11; its
+header row includes both `FIPS` and `ISO3166-1-Alpha-2`/`ISO3166-1-Alpha-3`
+columns). FIPS 10-4 itself was withdrawn as a US federal standard in
+2008, so no current government-hosted CSV crosswalk was found; this is
+the best public substitute identified this pass.
 
 ## Measurements (2026-12-11) [M]
 
@@ -58,12 +100,16 @@ Extrapolated to 2015 to the end of 2026, at higher volumes in 2015 to
 
 | Stream | CSV | GDELT zips | Parquet (zstd) |
 |---|---|---|---|
-| Events | 200 to 300 GB | 30 to 45 GB | 20 to 30 GB |
-| GKG | over 10 TB **UNVERIFIED** | about 1.5 TB (3.9 MB per 15 min, from the manifest) | about 1 TB **UNVERIFIED** |
+| Events | 200 to 300 GB **UNVERIFIED** (extrapolated, not measured) | 40.4 GB **[V]**, measured in full from masterfilelist.txt 2026-12-11 (406,820 files, 40,411,480,873 bytes, 2015-02-18 to present) | 20 to 30 GB **UNVERIFIED** |
+| GKG | over 10 TB **UNVERIFIED** | 2.9 TB **[V]**, measured in full from masterfilelist.txt 2026-12-11 (406,825 files, 2,902,316,475,041 bytes, average 7,134,070 bytes/file) — CORRECTS the earlier guess of about 1.5 TB, which was roughly half the real total | about 1 TB **UNVERIFIED** |
 
-The GKG zip downloads returned 0 bytes from the maintainer's network
-(Events and the manifests worked), so the GKG column profile and
-compression ratio are unmeasured. Measure them from the cloud workspace.
+The GKG zip downloads still returned 0 bytes from the maintainer's
+network on 2026-12-11 (Events and the manifests worked), so the GKG
+column profile and compression ratio (CSV and Parquet sizes) remain
+unmeasured. The zipped total above is now measured directly from the
+manifest, which lists the real size of every GKG file ever published,
+so it is a hard number, not an extrapolation; only the CSV and Parquet
+conversions still need the cloud workspace to measure.
 
 ## Build design
 

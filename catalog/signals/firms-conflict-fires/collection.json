@@ -1,0 +1,264 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "signals/firms-conflict-fires",
+  "title": "FIRMS conflict-zone fire detections (VIIRS slice)",
+  "description": "License: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).\n\nA VIIRS fire-detection slice of the NASA FIRMS archive (upstream: [detections](https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), a Portolan catalog this catalog does not mirror), filtered to 4 conflict zones: Gaza/Israel/Lebanon, Ukraine, Sudan and Syria, each from the start date of this catalog's own UNOSAT damage-assessment slice for that area. 7,231,852 detections, 2013-06-04 to 2026-12-10. **A fire detection is a thermal anomaly, not a confirmed strike.** Agriculture, industry and wildfire all register. This catalog has not verified any detection as conflict-related, and the filter below is geographic and temporal, never causal.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "fires",
+    "thermal anomaly",
+    "VIIRS",
+    "FIRMS",
+    "conflict",
+    "Ukraine",
+    "Gaza",
+    "Sudan",
+    "Syria",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "NASA LANCE FIRMS",
+      "url": "https://firms.modaps.eosdis.nasa.gov/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan mirrors: NASA FIRMS catalog",
+      "url": "https://source.coop/portolan-mirrors/firms-catalog",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) part of NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) and NASA's Earth Science Data and Information System (ESDIS).",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          21.8146,
+          8.6825,
+          42.3763,
+          52.3797
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2013-06-04T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T16:40:16Z",
+  "assets": {
+    "data": {
+      "href": "./firms-conflict-fires.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FIRMS conflict-zone fire detections (7,231,852 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 252875144,
+      "file:checksum": "12202c4a421a02691875ea8df3f3803c9ca62e3a63c48be20375506e6193f17fb85f",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 7,231,852 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 7231852
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Conflict signals"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json",
+      "type": "application/json",
+      "title": "FIRMS conflict-zone fire detections (VIIRS slice)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/firms-conflict-fires.png",
+      "type": "image/png",
+      "title": "FIRMS conflict-zone fire detections (VIIRS slice) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "type": "text/html",
+      "title": "NASA FIRMS VIIRS detections in conflict zones (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json",
+      "type": "text/html",
+      "title": "FIRMS conflict-zone fire detections (VIIRS slice) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "derived_from",
+      "href": "https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json",
+      "type": "application/json",
+      "title": "NASA FIRMS VIIRS/MODIS detections (Portolan Mirrors)"
+    }
+  ],
+  "table:row_count": 7231852,
+  "table:columns": [
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Detection centre point, CRS84. From the upstream FIRMS catalog: the centre of the flagged pixel, not the located fire. The true source can be anywhere inside the footprint `scan` and `track` describe, and is often smaller than one pixel. Do not read it as a fire perimeter or an ignition point."
+    },
+    {
+      "name": "acq_datetime",
+      "type": "timestamp",
+      "description": "Acquisition time, UTC, from the upstream's acq_date and acq_time. This is the satellite overpass time: when the fire was SEEN, not when it started or ended."
+    },
+    {
+      "name": "acq_date",
+      "type": "date",
+      "description": "Acquisition date as published, UTC. The column every zone and date filter in this slice runs on."
+    },
+    {
+      "name": "zone",
+      "type": "varchar",
+      "description": "Derived by this builder, not published upstream. One of gaza-israel-lebanon, ukraine, sudan, syria: the conflict zone whose bounding box and start date the row matched. See AGENTS.md for the 4 boxes and the matching UNOSAT damage-assessment collection in this catalog. A row inside more than one zone's box takes the first match in zone-priority order (gaza-israel-lebanon, ukraine, sudan, syria)."
+    },
+    {
+      "name": "zone_start_date",
+      "type": "date",
+      "description": "Derived. The start date this builder used to filter `zone`: the start date of the matching UNOSAT damage-assessment event in tools/sources.d/damage-assessments.json. Every row in the file has acq_date >= zone_start_date by construction."
+    },
+    {
+      "name": "sensor",
+      "type": "varchar",
+      "description": "VIIRS_SNPP, VIIRS_NOAA20 or VIIRS_NOAA21 (MODIS rows are dropped from this slice). 375 m pixel. Confidence encoding and the brightness columns differ by platform generation; see the FIRMS and VIIRS instrument pages (https://www.earthdata.nasa.gov/data/instruments/viirs)."
+    },
+    {
+      "name": "satellite",
+      "type": "varchar",
+      "description": "Suomi-NPP, NOAA-20 or NOAA-21. Each platform has its own overpass times, which affects how many detections a given day can have independent of how much actually burned."
+    },
+    {
+      "name": "instrument",
+      "type": "varchar",
+      "description": "Always 'VIIRS' in this slice (kept from the upstream schema, which also carries MODIS, for consistency with the upstream's own column set)."
+    },
+    {
+      "name": "quality",
+      "type": "varchar",
+      "description": "'sp' (science-quality) or 'nrt' (near-real-time). NRT rows are published within hours and are later replaced by science-quality rows, roughly 3 to 4 months behind; NRT rows also carry no `type`."
+    },
+    {
+      "name": "version",
+      "type": "varchar",
+      "description": "Collection/processing version exactly as FIRMS publishes it, for example '2.0NRT'."
+    },
+    {
+      "name": "bright_ti4",
+      "type": "double",
+      "description": "VIIRS I-4 channel brightness temperature, kelvin."
+    },
+    {
+      "name": "bright_ti5",
+      "type": "double",
+      "description": "VIIRS I-5 channel brightness temperature, kelvin."
+    },
+    {
+      "name": "scan",
+      "type": "double",
+      "description": "Along-scan pixel footprint, metres. Grows away from nadir, so an edge-of-swath detection covers several times the ground a nadir detection does."
+    },
+    {
+      "name": "track",
+      "type": "double",
+      "description": "Along-track pixel footprint, metres. Multiply by `scan` for the approximate ground area the detection represents."
+    },
+    {
+      "name": "frp",
+      "type": "double",
+      "description": "Fire radiative power, megawatts: the rate the pixel radiates energy, which scales with how much is burning. The closest column here to fire intensity; sum it for activity over an area, not just a pixel count. Not comparable pixel-for-pixel across sensors, and suppressed by cloud and heavy smoke."
+    },
+    {
+      "name": "daynight",
+      "type": "varchar",
+      "description": "'D' for a daytime overpass, 'N' for night. Night detections have a cleaner thermal background."
+    },
+    {
+      "name": "confidence",
+      "type": "varchar",
+      "description": "'l' (low), 'n' (nominal) or 'h' (high), VIIRS's own category scale (not numeric, and not the MODIS 0-100 scale, which this slice drops along with MODIS rows). A measure of how sure the detection algorithm is that the pixel is a fire, meant for filtering rather than for weighting."
+    },
+    {
+      "name": "type",
+      "type": "integer",
+      "description": "0 (vegetation fire) or NULL (every NRT row; FIRMS does not attribute type in near-real-time). This slice's filter already drops type 1 (active volcano), 2 (other static source) and 3 (offshore), so only 0 and NULL remain. See the FIRMS FAQ (https://www.earthdata.nasa.gov/data/tools/firms/faq)."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "processing_notes": "Slice of the upstream Portolan FIRMS catalog (https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), upstream id 'detections', upstream updated 2026-12-11T12:07:47Z, upstream license CC0-1.0, read 2026-12-11T16:40:16Z. Filter: sensor LIKE 'VIIRS%' (MODIS dropped); (type = 0 OR type IS NULL); row inside one of 4 zone bounding boxes from that zone's start date onward (zone, bbox, start date and the matching UNOSAT slice in this catalog are in AGENTS.md and in tools/sources.d/signals.json `zones_decision`). No other column is changed from the upstream schema except dropping brightness, bright_t31 and confidence_pct (MODIS-only, always NULL once VIIRS-filtered) and adding `zone` and `zone_start_date`.",
+  "osint:mode": "slice"
+}
