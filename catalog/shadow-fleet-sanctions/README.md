@@ -66,10 +66,10 @@ below lists every planned collection, not only what exists today.
 ## The other groups
 
 - [Conflict events](../conflict-events/README.md), 2 built of 7 planned
-- [GDELT event archive](../gdelt/README.md), 0 built of 7 planned
+- [GDELT event archive](../gdelt/README.md), 1 built of 6 planned
 - [Damage assessments](../damage-assessments/README.md), 2 built of 5 planned
 - [OSINT investigations](../investigations/README.md), 1 built of 4 planned
-- [Conflict signals](../signals/README.md), 0 built of 2 planned
-- [Reference layers](../reference/README.md), 1 built of 8 planned
+- [Conflict signals](../signals/README.md), 1 built of 2 planned
+- [Reference layers](../reference/README.md), 8 built of 8 planned
 
 See the [catalog README](../README.md) for every collection, every license and every mode.
