@@ -45,6 +45,8 @@ import duckdb  # noqa: E402
 import pandas as pd  # noqa: E402
 
 import osintcommon as mc  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import osint_styles as st  # noqa: E402
 
 CID = "gdelt-conflict-events"
 GDELTV2 = "http://data.gdeltproject.org/gdeltv2"
@@ -496,6 +498,156 @@ COLUMNS = [
 ]
 
 
+# Properties the tiles carry. Keep this small: every property is copied
+# into every tile. These are the fields the styles paint by, plus the date
+# and the place name a popup needs.
+TILE_PROPS = ["geo_precision", "event_root_desc", "quad_class_desc",
+              "goldstein_scale", "num_articles", "avg_tone",
+              "event_date", "place_name"]
+
+
+def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
+    """Tile the points. osintcommon applies the catalog's point defaults."""
+    t = mc.tylertoo(
+        parquet, pmtiles, layer=CID,
+        name="GDELT: conflict and political-violence events",
+        description=(f"{p['n']:,} GDELT conflict-coded events, "
+                      f"{p['min_date']} to {p['max_date']}"),
+        attribution=mc.entry(CID).get("attribution") or "The GDELT Project",
+        include=TILE_PROPS)
+    mc.log(CID, f"pmtiles {pmtiles.stat().st_size:,} bytes "
+                f"z{t['zmin']}-{t['zmax']}, largest tile {t['max_tile_bytes']:,} bytes")
+    return t
+
+
+def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+    """6 styles. Every class list and every band comes from the built file.
+
+    tests/test_styles.py fails a match that lists a class which no row
+    holds, and a step with an empty band. So osint_styles.classes() and
+    osint_styles.nonempty_bands() read the data instead of guessing.
+    """
+    cdir = mc.catalog_dir(CID)
+    attribution = mc.entry(CID).get("attribution") or "The GDELT Project"
+
+    def doc(name, layers):
+        return mc.style_doc(CID, pmtiles.name, name, layers, attribution)
+
+    dark, anchor, light = st.hues(CID)
+
+    # Geo precision, the default. A country or ADM1 row sits on a centroid,
+    # not a real place, so it gets the shared gray for an imprecise
+    # position. A locality row gets the group's own purple.
+    precision = st.classes(parquet, "geo_precision")
+    precision_pairs = [(v, st.IMPRECISE if v in ("country", "adm1") else anchor)
+                        for v, _ in precision]
+
+    # CAMEO root. Ordered by severity (14 PROTEST through 20 USE
+    # UNCONVENTIONAL MASS VIOLENCE), not by row count, so the ramp reads as
+    # a scale from least to most violent.
+    roots = st.classes(parquet, "event_root_desc")
+    present_roots = {v for v, _ in roots}
+    root_order = ["PROTEST", "COERCE", "ASSAULT", "FIGHT",
+                  "USE UNCONVENTIONAL MASS VIOLENCE"]
+    ordered_roots = [v for v in root_order if v in present_roots]
+    root_pairs = list(zip(ordered_roots, st.ramp(CID, len(ordered_roots))))
+
+    # QuadClass. This is a conflict-only slice, so only Verbal Conflict (3)
+    # and Material Conflict (4) occur; a match must not list a class no row
+    # holds, so this never writes QuadClass 1 or 2.
+    quads = st.classes(parquet, "quad_class_desc")
+    present_quads = {v for v, _ in quads}
+    quad_order = ["Verbal Conflict", "Material Conflict"]
+    ordered_quads = [v for v in quad_order if v in present_quads]
+    quad_pairs = list(zip(ordered_quads, st.ramp(CID, len(ordered_quads))))
+
+    # Goldstein scale. 9 distinct values, all negative, -10 to -5 in this
+    # slice. Edges at each whole point split the narrow range;
+    # nonempty_bands drops any edge whose band holds no row.
+    gold_edges = st.nonempty_bands(parquet, "goldstein_scale",
+                                   [-10, -9, -8, -7, -6, -5])
+    gold_colors = st.ramp(CID, len(gold_edges) + 1)
+    gold_step = mc.step("goldstein_scale", gold_colors[0],
+                        list(zip(gold_edges, gold_colors[1:])))
+
+    # Media attention. num_articles runs 1 to 400, median 4; a step at 1,
+    # 2, 4, 6, 10, 20 matches the measured distribution.
+    article_edges = st.nonempty_bands(parquet, "num_articles",
+                                      [1, 2, 4, 6, 10, 20])
+    article_colors = st.ramp(CID, len(article_edges) + 1)
+    article_step = mc.step("num_articles", article_colors[0],
+                           list(zip(article_edges, article_colors[1:])))
+
+    # Tone. avg_tone runs -33.33 to 16.88, mean -5.05: this conflict-only
+    # slice skews negative, so the bands centre on -5, not 0. Centring on 0
+    # would put almost every row in one band.
+    tone_edges = st.nonempty_bands(parquet, "avg_tone", [-15, -9, -5, -1, 5])
+    tone_colors = st.ramp(CID, len(tone_edges) + 1)
+    tone_step = mc.step("avg_tone", tone_colors[0],
+                        list(zip(tone_edges, tone_colors[1:])))
+
+    styles = {
+        "precision.json": doc(
+            "Geo precision",
+            st.circles(CID, mc.match("geo_precision", precision_pairs,
+                                     fallback=st.IMPRECISE),
+                       layer_id="precision")),
+        "root.json": doc(
+            "CAMEO root",
+            st.circles(CID, mc.match("event_root_desc", root_pairs,
+                                     fallback=st.IMPRECISE),
+                       layer_id="root")),
+        "quadclass.json": doc(
+            "QuadClass",
+            st.circles(CID, mc.match("quad_class_desc", quad_pairs,
+                                     fallback=st.IMPRECISE),
+                       layer_id="quadclass")),
+        "goldstein.json": doc(
+            "Goldstein scale",
+            st.circles(CID, gold_step, layer_id="goldstein")),
+        "articles.json": doc(
+            "Media attention",
+            st.circles(CID, article_step, layer_id="articles")),
+        "tone.json": doc(
+            "Tone",
+            st.circles(CID, tone_step, layer_id="tone")),
+    }
+    mc.write_style_files(cdir, styles)
+    # write_collection() calls polish_styles() and style_asset() itself, so
+    # this returns the metadata it asks for and not a finished asset.
+
+    titles = {
+        "precision.json": ("Geo precision", True,
+                            "Gray where the position is a country or "
+                            "province (ADM1) centroid, not a real place. "
+                            "Purple where GDELT resolved a locality. The "
+                            "default: 35.6% of rows sit on a centroid, and "
+                            "this is the only style that says so."),
+        "root.json": ("CAMEO root", False,
+                       "Colour by the CAMEO root action: PROTEST, COERCE, "
+                       "ASSAULT, FIGHT or USE UNCONVENTIONAL MASS "
+                       "VIOLENCE, light to dark by severity."),
+        "quadclass.json": ("QuadClass", False,
+                            "Colour by GDELT's QuadClass. Only Verbal "
+                            "Conflict and Material Conflict occur: this "
+                            "slice keeps no verbal- or material-"
+                            "cooperation rows."),
+        "goldstein.json": ("Goldstein scale", False,
+                            "Step colour by the CAMEO event type's fixed "
+                            "Goldstein score. Every value in this slice "
+                            "runs -10 to -5."),
+        "articles.json": ("Media attention", False,
+                           "Step colour by the number of articles GDELT "
+                           "found for the event in its first 15-minute "
+                           "update."),
+        "tone.json": ("Tone", False,
+                       "Step colour by average sentiment tone. Bands "
+                       "centre on -5, this slice's mean tone, not on 0."),
+    }
+    return [{"file": fn, "title": ttl, "default": dflt, "description": desc}
+            for fn, (ttl, dflt, desc) in titles.items()]
+
+
 def main() -> int:
     cache = mc.source_dir(CID)
     zdir = cache / "events-zip"
@@ -581,6 +733,10 @@ def main() -> int:
     adm1_n = next((n for v, n in p["precision"] if v == "adm1"), 0)
     centroid_pct = round(100 * (country_n + adm1_n) / p["n"], 1) if p["n"] else 0
 
+    pmtiles = final.with_suffix(".pmtiles")
+    tiles = tile(final, pmtiles, p)
+    styles = write_styles(final, pmtiles)
+
     mc.write_collection(
         collection_id=CID,
         title="GDELT: conflict and political-violence events (CAMEO slice)",
@@ -611,9 +767,9 @@ def main() -> int:
         columns=COLUMNS,
         data_path=final,
         data_title=f"GDELT conflict events ({p['n']:,} rows)",
-        pmtiles_path=None,
-        pmtiles_title=None,
-        styles=[],
+        pmtiles_path=pmtiles,
+        pmtiles_title=f"GDELT conflict events, vector tiles (z{tiles['zmin']}-{tiles['zmax']})",
+        styles=styles,
         primary_geometry="geometry",
     )
 

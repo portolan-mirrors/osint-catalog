@@ -83,10 +83,21 @@ error in this collection belongs in
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`gur-port-visits.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/gur-port-visits.parquet) | 0.3 MB |
+| PMTiles | [`gur-port-visits.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/gur-port-visits.pmtiles) | 0.5 MB |
 
 Row count: 20,987 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
+
+## Map styles
+
+| Style | What it shows |
+|---|---|
+| Visits per position (default) | One colour. Circle radius scales with the square root of `port_visit_count`, 1 to 506. The default: every row sits exactly on its port's coordinate, so 20,987 rows draw at only 1,286 distinct positions, and a dot sized by count is how this style shows the stacking instead of hiding it. |
+| Russian or foreign port | Dark where `is_russian` is true, light where it is false. |
+| Vessel type | Colour by `vessel_type`, copied from gur-vessels. Crude Oil Tanker is the largest class, 10,184 of 20,987 rows. |
+| Vessel build-year band | Colour by `vessel_build_year` band, copied from gur-vessels. |
+| AIS shutdown recorded | Red where `vessel_ais_shutdown` is true, copied from gur-vessels. 18,962 of 20,987 rows score true: a weak driver, kept as a style and not the default. |
 
 ## Source and license
 

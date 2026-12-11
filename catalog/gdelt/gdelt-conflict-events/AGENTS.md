@@ -28,7 +28,7 @@ Hilbert-sorted, with a bbox covering column.
   centroid, not a surveyed point.
 - `goldstein_scale` and `quad_class_desc` are constants per CAMEO code, not
   a measure of any one event's actual severity (Event Codebook V2.0).
-- This build covers 20261101000000 to 20261211163000 only. A query against
+- This build covers 20261101000000 to 20261211183000 only. A query against
   "the GDELT archive" that assumes 2015-present coverage will silently
   under-count; check `min(event_date)`/`max(event_date)` first.
 

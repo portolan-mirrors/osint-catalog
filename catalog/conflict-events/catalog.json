@@ -7,7 +7,7 @@
   "id": "conflict-events",
   "title": "Conflict events",
   "description": "Coded records of political violence: who did what to whom, where, and when, with a fatality count. The curated anchor is the [Uppsala Conflict Data Program](https://ucdp.uu.se/)'s Georeferenced Event Dataset (GED) and its monthly Candidate release, both hand-coded and CC BY 4.0. [POLECAT](https://dataverse.harvard.edu/dataverse/POLECAT) adds a machine-coded weekly feed under CC0. The [Crowd Counting Consortium](https://ash.harvard.edu/programs/crowd-counting-consortium/) at Harvard Kennedy School and UConn adds US protest events, also CC0. [VIEWS](https://viewsforecasting.org/data/) adds fatality forecasts on [PRIO-GRID](https://grid.prio.org/) cells, under CC BY-SA 4.0, so a forecast can be checked against what UCDP later records. A reader asks this group: what happened here, when, and how many people were hurt. ACLED and the Global Terrorism Database are not mirrored here; their terms forbid a redistributable copy.",
-  "updated": "2026-12-11T18:13:31Z",
+  "updated": "2026-12-11T18:34:34Z",
   "links": [
     {
       "rel": "root",

@@ -4,11 +4,12 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "gdelt/gdelt-conflict-events",
   "title": "GDELT: conflict and political-violence events (CAMEO slice)",
-  "description": "License: [GDELT terms of use](https://www.gdeltproject.org/about.html).\n\nOne row per [GDELT 2.0 Events](https://www.gdeltproject.org/data.html) record whose CAMEO action falls under root code 14 (PROTEST), 17 (COERCE), 18 (ASSAULT), 19 (FIGHT) or 20 (USE UNCONVENTIONAL MASS VIOLENCE), and which GDELT geolocated. 466,941 events from 2016-11-05 to 2026-12-11, across 230 ISO3 countries (0.8% with no ISO3 match). GDELT is a machine-coded event stream built from news coverage in over 100 languages: **a row is a media report of an event, not a verified incident**, and its position is a GDELT-assigned landmark or administrative centroid, not a surveyed location. 35.6% of rows sit on a country or ADM1 (province/state) centroid rather than a real place; see 'Geo precision' below. This catalog has not verified any row. Built for the period 20261101000000 to 20261211163000; the full archive runs from 2015-02-18 and this collection's builder names that wider period as a widenable constant (see its module docstring).",
+  "description": "License: [GDELT terms of use](https://www.gdeltproject.org/about.html).\n\nOne row per [GDELT 2.0 Events](https://www.gdeltproject.org/data.html) record whose CAMEO action falls under root code 14 (PROTEST), 17 (COERCE), 18 (ASSAULT), 19 (FIGHT) or 20 (USE UNCONVENTIONAL MASS VIOLENCE), and which GDELT geolocated. 468,487 events from 2016-11-05 to 2026-12-11, across 230 ISO3 countries (0.8% with no ISO3 match). GDELT is a machine-coded event stream built from news coverage in over 100 languages: **a row is a media report of an event, not a verified incident**, and its position is a GDELT-assigned landmark or administrative centroid, not a surveyed location. 35.6% of rows sit on a country or ADM1 (province/state) centroid rather than a real place; see 'Geo precision' below. This catalog has not verified any row. Built for the period 20261101000000 to 20261211183000; the full archive runs from 2015-02-18 and this collection's builder names that wider period as a widenable constant (see its module docstring).",
   "license": "other",
   "keywords": [
     "conflict",
@@ -61,20 +62,100 @@
       ]
     }
   },
-  "updated": "2026-12-11T16:34:22Z",
+  "updated": "2026-12-11T18:25:14Z",
   "assets": {
     "data": {
       "href": "./gdelt-conflict-events.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "GDELT conflict events (466,941 rows)",
+      "title": "GDELT conflict events (468,487 rows)",
       "roles": [
         "data"
       ],
-      "file:size": 16982021,
-      "file:checksum": "12209cdf883b741a69314345af9853fca6ca271ef0034f0db06fb8899dfb4b649fcd",
-      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 466,941 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "file:size": 17022986,
+      "file:checksum": "1220bc7931512f8f420b9dda5429793b82ec8e86a25d791451db7df263e0c706305b",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 468,487 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
-      "table:row_count": 466941
+      "table:row_count": 468487
+    },
+    "pmtiles": {
+      "href": "./gdelt-conflict-events.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GDELT conflict events, vector tiles (z0-7)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10757009,
+      "file:checksum": "12203b87901a552184afb7e72d009eac9cf0eac1d2f71612083bb06549d456175894",
+      "pmtiles:layers": [
+        "gdelt-conflict-events"
+      ]
+    },
+    "style-precision": {
+      "href": "./styles/precision.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Geo precision",
+      "description": "Gray where the position is a country or province (ADM1) centroid, not a real place. Purple where GDELT resolved a locality. The default: 35.6% of rows sit on a centroid, and this is the only style that says so.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1754,
+      "file:checksum": "12203d1304de007163dd9205d4302e302747fb63bd6d60167bb4f118b0b01f8210ee"
+    },
+    "style-root": {
+      "href": "./styles/root.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "CAMEO root",
+      "description": "Colour by the CAMEO root action: PROTEST, COERCE, ASSAULT, FIGHT or USE UNCONVENTIONAL MASS VIOLENCE, light to dark by severity.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1996,
+      "file:checksum": "1220e64e8343426af8be0f0781612fedab0e9cf4d8909a101e9509ad1d4a8e1006d8"
+    },
+    "style-quadclass": {
+      "href": "./styles/quadclass.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "QuadClass",
+      "description": "Colour by GDELT's QuadClass. Only Verbal Conflict and Material Conflict occur: this slice keeps no verbal- or material-cooperation rows.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1699,
+      "file:checksum": "1220a6bb24fea7f0596f41992c45a12e741b63ed7097015a8d0bc557854165d0db0b"
+    },
+    "style-goldstein": {
+      "href": "./styles/goldstein.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Goldstein scale",
+      "description": "Step colour by the CAMEO event type's fixed Goldstein score. Every value in this slice runs -10 to -5.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1809,
+      "file:checksum": "12208ea4436a5af22dad12af157b47a66c04c4f60ab92958dc8af8e52dc81eb8a1d9"
+    },
+    "style-articles": {
+      "href": "./styles/articles.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Media attention",
+      "description": "Step colour by the number of articles GDELT found for the event in its first 15-minute update.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1877,
+      "file:checksum": "12201c0be2842a370398b02b338887a36fb9a07c41757c6a4406449b0c68a5cdf1d1"
+    },
+    "style-tone": {
+      "href": "./styles/tone.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Tone",
+      "description": "Step colour by average sentiment tone. Bands centre on -5, this slice's mean tone, not on 0.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1860,
+      "file:checksum": "1220efef2fe3244ebd922b2d624914b65ee9785a620b521abc42d3d8bf0eeb8bb5c3"
     },
     "event_codebook": {
       "href": "https://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf",
@@ -167,6 +248,15 @@
       "title": "GDELT terms of use"
     },
     {
+      "rel": "pmtiles",
+      "href": "./gdelt-conflict-events.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GDELT conflict events, vector tiles (z0-7)",
+      "pmtiles:layers": [
+        "gdelt-conflict-events"
+      ]
+    },
+    {
       "rel": "alternate",
       "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json",
       "type": "text/html",
@@ -191,7 +281,7 @@
       "title": "Hosting page on Source Cooperative"
     }
   ],
-  "table:row_count": 466941,
+  "table:row_count": 468487,
   "table:columns": [
     {
       "name": "event_id",

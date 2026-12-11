@@ -1,0 +1,87 @@
+{
+  "version": 8,
+  "name": "Fire detections by VIIRS platform",
+  "metadata": {
+    "portolan:collection": "signals/firms-conflict-fires"
+  },
+  "sources": {
+    "firms-conflict-fires": {
+      "type": "vector",
+      "url": "pmtiles://../firms-conflict-fires.pmtiles",
+      "attribution": "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) part of NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) and NASA's Earth Science Data and Information System (ESDIS)."
+    }
+  },
+  "layers": [
+    {
+      "id": "sensor",
+      "type": "circle",
+      "source": "firms-conflict-fires",
+      "source-layer": "firms-conflict-fires",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "sensor"
+          ],
+          "VIIRS_NOAA20",
+          "#332288",
+          "VIIRS_SNPP",
+          "#88ccee",
+          "VIIRS_NOAA21",
+          "#44aa99",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "sensor"
+          ],
+          "VIIRS_NOAA20",
+          "rgba(255,255,255,0.85)",
+          "VIIRS_SNPP",
+          "rgba(20,20,20,0.6)",
+          "VIIRS_NOAA21",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

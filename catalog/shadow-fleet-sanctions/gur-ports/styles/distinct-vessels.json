@@ -1,0 +1,57 @@
+{
+  "version": 8,
+  "name": "Ports sized by distinct vessels",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/gur-ports"
+  },
+  "sources": {
+    "gur-ports": {
+      "type": "vector",
+      "url": "pmtiles://../gur-ports.pmtiles",
+      "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+    }
+  },
+  "layers": [
+    {
+      "id": "distinct-vessels",
+      "type": "circle",
+      "source": "gur-ports",
+      "source-layer": "gur-ports",
+      "paint": {
+        "circle-color": "#238b8b",
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "sqrt",
+            [
+              "max",
+              [
+                "to-number",
+                [
+                  "get",
+                  "vessel_count"
+                ],
+                0
+              ],
+              0
+            ]
+          ],
+          1.0,
+          3,
+          3.1622776601683795,
+          6,
+          7.0710678118654755,
+          10,
+          14.142135623730951,
+          16,
+          22.494443758403985,
+          24
+        ]
+      }
+    }
+  ]
+}

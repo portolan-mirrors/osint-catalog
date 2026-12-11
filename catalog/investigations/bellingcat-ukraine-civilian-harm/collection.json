@@ -316,5 +316,6 @@
       "description": "Point in WGS84 at latitude/longitude, as geolocated by Bellingcat."
     }
   ],
-  "table:primary_geometry": "geometry"
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
 }

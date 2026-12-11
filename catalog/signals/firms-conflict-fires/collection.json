@@ -4,7 +4,8 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "signals/firms-conflict-fires",
   "title": "FIRMS conflict-zone fire detections (VIIRS slice)",
@@ -69,7 +70,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T16:40:16Z",
+  "updated": "2026-12-11T18:34:21Z",
   "assets": {
     "data": {
       "href": "./firms-conflict-fires.parquet",
@@ -78,11 +79,91 @@
       "roles": [
         "data"
       ],
-      "file:size": 252875144,
-      "file:checksum": "12202c4a421a02691875ea8df3f3803c9ca62e3a63c48be20375506e6193f17fb85f",
+      "file:size": 254986983,
+      "file:checksum": "12207e2930759ac9347dacdfb28834f5a30ac8df46846dfd6f86fde800277cc3d9bf",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 7,231,852 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 7231852
+    },
+    "pmtiles": {
+      "href": "./firms-conflict-fires.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FIRMS conflict-zone fire detections, vector tiles (z0-12)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 414415532,
+      "file:checksum": "122043232ef7264ccde87c7e45ecf6dac9dc10f7501b8b32e04c50f48c64fff28047",
+      "pmtiles:layers": [
+        "firms-conflict-fires"
+      ]
+    },
+    "style-zone": {
+      "href": "./styles/zone.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Conflict zone",
+      "description": "Colour by `zone`. The default. **Sudan holds 76% of this slice's rows, mostly ordinary seasonal savanna and cropland burning, not the war** (see the README \"A fire is not a conflict event\"). Do not read this style's size as a measure of conflict intensity; it mostly shows where fires are common, which in Sudan is unrelated to the fighting.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2019,
+      "file:checksum": "122091fbaae5b159cfc04b7994c90076811bc16f0a808059ede9c285f18b8d8c5045"
+    },
+    "style-frp": {
+      "href": "./styles/frp.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fire radiative power",
+      "description": "Step by `frp` in megawatts, bands 5, 15, 30, 75, 200. frp is heavily skewed (median 5.36, max 1456.64 at build time); these bands split the data rather than using even intervals. A fire detection is a thermal anomaly, not a confirmed strike, so a high value marks a hotter fire, never a bigger attack.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2021,
+      "file:checksum": "1220145ca9d0323dbe8a349ecd47a723a2347ec54018b3f8533e3ebcedbad5e4ec2f"
+    },
+    "style-confidence": {
+      "href": "./styles/confidence.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Confidence",
+      "description": "Colour by `confidence`: low, nominal, high, VIIRS's own category. Meant for filtering, not for weighting a detection's severity.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1893,
+      "file:checksum": "12201bb00cb459d2ce126f14b97ba2369a21b55c52f19c64c6b283c8e7f220b1ba29"
+    },
+    "style-daynight": {
+      "href": "./styles/daynight.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Day or night",
+      "description": "Colour by `daynight`. A night detection is read against a cleaner thermal background, so day and night counts are not directly comparable.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1805,
+      "file:checksum": "12208945d7f001b7d435d1a2d0355f75616978f0e74d2a15b6ca1cbe22d7ed967b82"
+    },
+    "style-year": {
+      "href": "./styles/year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Year",
+      "description": "Colour by `acq_year`, the derived year of `acq_date`, 2013 to 2026. 2026 is a partial year as of this build.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2816,
+      "file:checksum": "12205a84ec4d9a6ee77a5b5b6fb12c0af4252509f47f7efaec009cdc6f5edeaad297"
+    },
+    "style-sensor": {
+      "href": "./styles/sensor.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sensor",
+      "description": "Colour by `sensor`: the 3 VIIRS platforms (Suomi-NPP, NOAA-20, NOAA-21), each with its own overpass times.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1937,
+      "file:checksum": "1220d5a8b82ac2283a65b15de36461d05f9b744ee48a9a45ace4567194c5ccd80f6b"
     }
   },
   "links": [
@@ -135,6 +216,15 @@
       "title": "CC0 1.0 Universal"
     },
     {
+      "rel": "pmtiles",
+      "href": "./firms-conflict-fires.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FIRMS conflict-zone fire detections, vector tiles (z0-12)",
+      "pmtiles:layers": [
+        "firms-conflict-fires"
+      ]
+    },
+    {
       "rel": "alternate",
       "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json",
       "type": "text/html",
@@ -181,6 +271,11 @@
       "name": "acq_date",
       "type": "date",
       "description": "Acquisition date as published, UTC. The column every zone and date filter in this slice runs on."
+    },
+    {
+      "name": "acq_year",
+      "type": "integer",
+      "description": "*Derived.* The year of `acq_date`, as a plain integer column. A map style paints by a real column, not by a date string or a SQL expression, so this exists for the year style; read `acq_date` for the full date. 2013 to 2026; 2026 is a partial year as of this build."
     },
     {
       "name": "zone",
@@ -259,6 +354,6 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "processing_notes": "Slice of the upstream Portolan FIRMS catalog (https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), upstream id 'detections', upstream updated 2026-12-11T12:07:47Z, upstream license CC0-1.0, read 2026-12-11T16:40:16Z. Filter: sensor LIKE 'VIIRS%' (MODIS dropped); (type = 0 OR type IS NULL); row inside one of 4 zone bounding boxes from that zone's start date onward (zone, bbox, start date and the matching UNOSAT slice in this catalog are in AGENTS.md and in tools/sources.d/signals.json `zones_decision`). No other column is changed from the upstream schema except dropping brightness, bright_t31 and confidence_pct (MODIS-only, always NULL once VIIRS-filtered) and adding `zone` and `zone_start_date`.",
+  "processing_notes": "Slice of the upstream Portolan FIRMS catalog (https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), upstream id 'detections', upstream updated 2026-12-11T12:07:47Z, upstream license CC0-1.0, read 2026-12-11T18:34:21Z. Filter: sensor LIKE 'VIIRS%' (MODIS dropped); (type = 0 OR type IS NULL); row inside one of 4 zone bounding boxes from that zone's start date onward (zone, bbox, start date and the matching UNOSAT slice in this catalog are in AGENTS.md and in tools/sources.d/signals.json `zones_decision`). No other column is changed from the upstream schema except dropping brightness, bright_t31 and confidence_pct (MODIS-only, always NULL once VIIRS-filtered) and adding `zone`, `zone_start_date` and `acq_year` (the year of `acq_date`, for the year map style).",
   "osint:mode": "slice"
 }

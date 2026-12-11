@@ -1,0 +1,87 @@
+{
+  "version": 8,
+  "name": "Sensor",
+  "metadata": {
+    "portolan:collection": "damage-assessments/unosat-ukraine-damage"
+  },
+  "sources": {
+    "unosat-ukraine-damage": {
+      "type": "vector",
+      "url": "pmtiles://../unosat-ukraine-damage.pmtiles",
+      "attribution": "UNITAR-UNOSAT, satellite damage assessment for Ukraine"
+    }
+  },
+  "layers": [
+    {
+      "id": "sensor",
+      "type": "circle",
+      "source": "unosat-ukraine-damage",
+      "source-layer": "unosat-ukraine-damage",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "sensor"
+          ],
+          "WorldView-3",
+          "#67000d",
+          "Worldview-2",
+          "#cb181d",
+          "Pleiades",
+          "#fee0d2",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "sensor"
+          ],
+          "WorldView-3",
+          "rgba(255,255,255,0.85)",
+          "Worldview-2",
+          "rgba(255,255,255,0.85)",
+          "Pleiades",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -96,9 +96,11 @@ published Parquet. See AGENTS.md for the queries.
   `type` at all (FIRMS does not attribute it in near-real-time), so a filter
   of `type = 0` alone would silently drop the most recent months. This slice
   keeps `type = 0 OR type IS NULL`.
-- **`zone` and `zone_start_date` are derived**, not published by FIRMS. They
-  record which of the 4 boxes above a row matched and the date that box's
-  filter started from.
+- **`zone`, `zone_start_date` and `acq_year` are derived**, not published by
+  FIRMS. `zone` and `zone_start_date` record which of the 4 boxes above a row
+  matched and the date that box's filter started from. `acq_year` is the year
+  of `acq_date` as a plain integer, so the year map style can paint by a real
+  column instead of a date string.
 - **MODIS rows are dropped.** This slice is VIIRS-only (375 m); the upstream
   also carries MODIS (1 km, back to 2000), which this slice never reads.
 - **No row-group pruning.** The upstream's native GeoParquet geometry column
@@ -127,11 +129,23 @@ with this slice's filter, zones or conversion belongs in
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`firms-conflict-fires.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.parquet) | 252.9 MB |
+| GeoParquet | [`firms-conflict-fires.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.parquet) | 255.0 MB |
+| PMTiles | [`firms-conflict-fires.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.pmtiles) | 414.4 MB |
 
 Row count: 7,231,852 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
+
+## Map styles
+
+| Style | What it shows |
+|---|---|
+| Conflict zone (default) | Colour by `zone`. The default. **Sudan holds 76% of this slice's rows, mostly ordinary seasonal savanna and cropland burning, not the war** (see the README "A fire is not a conflict event"). Do not read this style's size as a measure of conflict intensity; it mostly shows where fires are common, which in Sudan is unrelated to the fighting. |
+| Fire radiative power | Step by `frp` in megawatts, bands 5, 15, 30, 75, 200. frp is heavily skewed (median 5.36, max 1456.64 at build time); these bands split the data rather than using even intervals. A fire detection is a thermal anomaly, not a confirmed strike, so a high value marks a hotter fire, never a bigger attack. |
+| Confidence | Colour by `confidence`: low, nominal, high, VIIRS's own category. Meant for filtering, not for weighting a detection's severity. |
+| Day or night | Colour by `daynight`. A night detection is read against a cleaner thermal background, so day and night counts are not directly comparable. |
+| Year | Colour by `acq_year`, the derived year of `acq_date`, 2013 to 2026. 2026 is a partial year as of this build. |
+| Sensor | Colour by `sensor`: the 3 VIIRS platforms (Suomi-NPP, NOAA-20, NOAA-21), each with its own overpass times. |
 
 ## Source and license
 

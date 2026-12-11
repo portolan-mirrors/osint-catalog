@@ -1,0 +1,87 @@
+{
+  "version": 8,
+  "name": "Confidence",
+  "metadata": {
+    "portolan:collection": "damage-assessments/unosat-gaza-damage"
+  },
+  "sources": {
+    "unosat-gaza-damage": {
+      "type": "vector",
+      "url": "pmtiles://../unosat-gaza-damage.pmtiles",
+      "attribution": "UNITAR-UNOSAT, satellite damage assessment for the Gaza Strip"
+    }
+  },
+  "layers": [
+    {
+      "id": "confidence",
+      "type": "circle",
+      "source": "unosat-gaza-damage",
+      "source-layer": "unosat-gaza-damage",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "confidence"
+          ],
+          "Very High",
+          "#67000d",
+          "Medium",
+          "#cb181d",
+          "Uncertain",
+          "#fee0d2",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "confidence"
+          ],
+          "Very High",
+          "rgba(255,255,255,0.85)",
+          "Medium",
+          "rgba(255,255,255,0.85)",
+          "Uncertain",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

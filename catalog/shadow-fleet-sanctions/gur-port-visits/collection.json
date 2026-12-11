@@ -4,7 +4,8 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "shadow-fleet-sanctions/gur-port-visits",
   "title": "GUR shadow fleet: port visits",
@@ -54,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T16:09:37Z",
+          "2026-12-11T18:34:34Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T16:09:37Z",
+  "updated": "2026-12-11T18:34:34Z",
   "assets": {
     "data": {
       "href": "./gur-port-visits.parquet",
@@ -69,11 +70,80 @@
       "roles": [
         "data"
       ],
-      "file:size": 305466,
-      "file:checksum": "1220508e55c93933a39501891186ac6688c340255f765a659c17567a96d094871d8f",
+      "file:size": 309202,
+      "file:checksum": "1220340449556c6e9a75aed52961cf6e0e6a0635a1f2bb2c02cf9603bbb5ca6df8b3",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 20,987 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 20987
+    },
+    "pmtiles": {
+      "href": "./gur-port-visits.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GUR port visits, vector tiles (z0-7)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 520738,
+      "file:checksum": "1220190f5b1d921ff27fb22d600c676caea6ef4577a500a64bb51bddff2575b9c8ec",
+      "pmtiles:layers": [
+        "gur-port-visits"
+      ]
+    },
+    "style-visits-per-position": {
+      "href": "./styles/visits-per-position.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Visits per position",
+      "description": "One colour. Circle radius scales with the square root of `port_visit_count`, 1 to 506. The default: every row sits exactly on its port's coordinate, so 20,987 rows draw at only 1,286 distinct positions, and a dot sized by count is how this style shows the stacking instead of hiding it.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1245,
+      "file:checksum": "122027e533bf88273e659f62381a893c638b1c2949cb9f4886718e218629e802f33c"
+    },
+    "style-russian": {
+      "href": "./styles/russian.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Russian or foreign port",
+      "description": "Dark where `is_russian` is true, light where it is false.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1618,
+      "file:checksum": "12201b423a3771da053ca22187cfcef3f8c8958bb494a4832f8581aa7343f34c8589"
+    },
+    "style-vessel-type": {
+      "href": "./styles/vessel-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel type",
+      "description": "Colour by `vessel_type`, copied from gur-vessels. Crude Oil Tanker is the largest class, 10,184 of 20,987 rows.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2554,
+      "file:checksum": "1220756dd1763a5601ce4b46f7b5be8f7b82d7dcedd90bb5da6b2283ae9a07c6c6f0"
+    },
+    "style-build-year": {
+      "href": "./styles/build-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel build-year band",
+      "description": "Colour by `vessel_build_year` band, copied from gur-vessels.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1978,
+      "file:checksum": "1220c1019813fe1c1ecebd5b5aa70472b4ecee1d1e06cf8ad9a98f7f2d6674bbcfe5"
+    },
+    "style-ais-shutdown": {
+      "href": "./styles/ais-shutdown.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "AIS shutdown recorded",
+      "description": "Red where `vessel_ais_shutdown` is true, copied from gur-vessels. 18,962 of 20,987 rows score true: a weak driver, kept as a style and not the default.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1646,
+      "file:checksum": "1220c0c13163953cb1859dbdf7d885858871e4457b672b04d7d00a32e21de17bca1c"
     }
   },
   "links": [
@@ -124,6 +194,15 @@
       "href": "https://war-sanctions.gur.gov.ua",
       "type": "text/html",
       "title": "GUR War & Sanctions: vessel port visits: the producer states no license and no terms of use"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./gur-port-visits.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GUR port visits, vector tiles (z0-7)",
+      "pmtiles:layers": [
+        "gur-port-visits"
+      ]
     },
     {
       "rel": "alternate",
@@ -221,6 +300,11 @@
       "name": "vessel_build_year",
       "type": "bigint",
       "description": "Derived. Copied from gur-vessels.build_year at build time, joined on the vessel's gur_id, so a map style can read it without a join. Year the vessel was built. From GUR's 'Build year' field. GUR gives several years when a vessel was rebuilt, as in '2011 / 2015 / 2020'. This column holds the first year. One vessel's page shows 2800, which is GUR's own error, so that row is null. 1487 of 1488 vessels carry a year, from 1965 to 2027. The record in gur-vessels is authoritative; a value here is only a copy taken when this collection was last built."
+    },
+    {
+      "name": "port_visit_count",
+      "type": "bigint",
+      "description": "Derived. Count of rows in this table that share this row's port_id. 20,987 rows sit at only 1,286 distinct positions (every row sits exactly on its port's coordinate), so this is what the default map style's circle radius reads: a bigger circle marks more vessels recorded at that one position. Equal to the matching row's vessel_count in gur-ports. Computed by this catalog for the map style."
     }
   ],
   "table:primary_geometry": "geometry",

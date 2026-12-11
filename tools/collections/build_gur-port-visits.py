@@ -8,10 +8,14 @@ anywhere.
 
 This builder also copies four fields from the vessel's own record in
 gur-vessels onto each row: vessel_type, vessel_ais_shutdown,
-vessel_sanctioned_by and vessel_build_year. The planned map styles for
-this collection need those readings, and a MapLibre style cannot join
-across files, so the copy happens here at build time. gur-vessels must be
-built first; this builder fails if its Parquet is not there.
+vessel_sanctioned_by and vessel_build_year. The map styles for this
+collection need those readings, and a MapLibre style cannot join across
+files, so the copy happens here at build time. gur-vessels must be built
+first; this builder fails if its Parquet is not there. It also adds one
+column of its own, port_visit_count, the number of rows that share a
+row's port_id: every row sits exactly on its port's coordinate, so the
+default map style's circle radius reads this column instead of drawing
+one point per row.
 
 Rights: GUR grants no licence. See docs/HANDOFF.md decision 2.
 """
@@ -28,6 +32,7 @@ import duckdb  # noqa: E402
 import gur_columns as gc  # noqa: E402
 import gur_common as g  # noqa: E402
 import osintcommon as mc  # noqa: E402
+import osint_styles as st  # noqa: E402
 
 CID = "gur-port-visits"
 TABLE = "visits"
@@ -77,14 +82,34 @@ def _derived_vessel_columns() -> list[dict]:
     return out
 
 
+def _derived_style_columns() -> list[dict]:
+    return [{
+        "name": "port_visit_count", "type": "bigint",
+        "description": (
+            "Derived. Count of rows in this table that share this row's "
+            "port_id. 20,987 rows sit at only 1,286 distinct positions "
+            "(every row sits exactly on its port's coordinate), so this is "
+            "what the default map style's circle radius reads: a bigger "
+            "circle marks more vessels recorded at that one position. "
+            "Equal to the matching row's vessel_count in gur-ports. "
+            "Computed by this catalog for the map style.")}]
+
+
 def enrich(visits_path: Path, vessels_path: Path) -> str:
-    """Copy four vessel fields onto each visit row and overwrite visits_path.
+    """Copy four vessel fields onto each visit row, add a style column, and
+    overwrite visits_path.
 
     Reads the vessel's gur_id, vessel_type, ais_shutdown, sanctioned_by and
     build_year from the built gur-vessels Parquet, left-joins them onto
     every visit row on vessel_gur_id = gur_id, and re-sorts and rewrites the
     file at its existing path. Raises with a clear message if gur-vessels
     has not been built yet.
+
+    Also adds `port_visit_count`, the number of rows in this table that
+    share a row's port_id: every row sits exactly on its port's coordinate
+    (docs/style-checkpoint.md), so 20,987 rows draw at only 1,286 distinct
+    positions. This column is what the default map style's circle radius
+    reads, so a reader sees the stacking instead of 1,286 identical dots.
     """
     if not vessels_path.exists():
         raise SystemExit(
@@ -109,6 +134,7 @@ def enrich(visits_path: Path, vessels_path: Path) -> str:
     merged_df = pd.DataFrame(gdf).merge(
         vessel_cols, how="left", left_on="vessel_gur_id", right_on="gur_id"
     ).drop(columns=["gur_id"])
+    merged_df["port_visit_count"] = merged_df.groupby("port_id")["port_id"].transform("count")
     merged = gpd.GeoDataFrame(merged_df, geometry="geometry", crs=gdf.crs)
 
     tmp_dir = mc.tmp_dir(CID)
@@ -155,6 +181,141 @@ def profile(path: Path) -> dict:
             "bbox": list(bbox), "types": types, "busiest": busiest}
 
 
+# Properties the tiles carry. Keep this small: every property is copied
+# into every tile. These are the fields the 5 styles paint by, plus the
+# port name for a popup.
+TILE_PROPS = ["port_name", "port_visit_count", "is_russian", "vessel_type",
+              "vessel_build_year", "vessel_ais_shutdown"]
+
+
+def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
+    """Tile the port-visit points.
+
+    Every row sits exactly on its port's coordinate, so 20,987 rows draw at
+    only 1,286 distinct positions (docs/style-checkpoint.md). Jitter is
+    forbidden (AGENTS.md "never geocode more precisely than the source").
+
+    Measured by decoding the built tileset (tylertoo decode --zoom 7): at
+    the finest zoom, every one of the 506 rows at Ust-Luga, this
+    collection's busiest position, survives as its own overlapping
+    feature; cell-winner thinning does not collapse exact duplicates into
+    one. That is fine for this style, because every one of those features
+    carries the same port_visit_count (see enrich()), so the overlapping
+    circles render at the same, correctly large radius rather than as 506
+    indistinguishable small dots. At the world view (z0), the per-level
+    density budget keeps only 256 of 1,286 positions; decoding confirms
+    the kept ones are exactly the highest-port_visit_count positions
+    (Ust-Luga 506, Primorsk 475, Novorossiysk 446, ...), so the busiest
+    hubs are what a reader sees zoomed out, not an arbitrary sample.
+
+    The flags below spell out `osintcommon.tylertoo`'s "point" block in
+    full, with the smaller cell (`--point-thinning 0.25`) its
+    TILING_DEFAULTS comment asks for on a small GUR collection: passing a
+    bare `--point-thinning` makes that function skip its own defaults
+    (it checks for the flag name first), which left the density budget on
+    and dropped to 256 features at z0 in this tileset's first build.
+    """
+    t = mc.tylertoo(
+        parquet, pmtiles, layer=CID,
+        name="GUR shadow fleet: port visits",
+        description=(f"{p['n']} vessel-port pairs GUR's War and Sanctions "
+                      f"portal records, at {p['ports']} distinct port "
+                      f"positions"),
+        attribution=mc.entry(CID).get("attribution") or "GUR",
+        include=TILE_PROPS,
+        extra=["--no-density-drop", "--point-thinning", "0.25",
+               "--max-compressed-tile-size", "500K",
+               "--valve-scope", "tile", "--size-valve", "drop"])
+    mc.log(CID, f"pmtiles {pmtiles.stat().st_size:,} bytes "
+                f"z{t['zmin']}-{t['zmax']}, largest tile {t['max_tile_bytes']:,} bytes")
+    return t
+
+
+def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+    """5 styles. Every class list and every band comes from the built file."""
+    cdir = mc.catalog_dir(CID)
+    attribution = mc.entry(CID).get("attribution") or "GUR"
+
+    def doc(name, layers):
+        return mc.style_doc(CID, pmtiles.name, name, layers, attribution)
+
+    # Visits per position. One colour; radius scales with the square root
+    # of port_visit_count, 1 to 506, so the reader sees stacking by size
+    # instead of 1,286 identical dots standing in for 20,987 rows.
+    visits_radius = st.sqrt_radius(
+        "port_visit_count", [(1, 3), (10, 6), (50, 10), (200, 16), (506, 24)])
+
+    # Russian or foreign port. Native boolean, no normalization needed.
+    russian_present = {v for v, _ in st.classes(parquet, "is_russian")}
+    russian_tone = {True: st.hues(CID)[0], False: st.hues(CID)[2]}
+    russian_pairs = [(v, russian_tone[v]) for v in (True, False) if v in russian_present]
+
+    # Vessel type, copied from gur-vessels. Crude Oil Tanker is the
+    # largest class, 10,184 of 20,987 rows.
+    types = st.classes(parquet, "vessel_type", limit=10)
+    type_pairs = list(zip([v for v, _ in types], st.ramp(CID, len(types))))
+
+    # Vessel build-year band, copied from gur-vessels.
+    year_edges = st.nonempty_bands(parquet, "vessel_build_year",
+                                   [1970, 1980, 1990, 2000, 2010, 2020])
+    year_colours = st.ramp(CID, len(year_edges) + 1)
+    year_step = mc.step("vessel_build_year", year_colours[0],
+                        list(zip(year_edges, year_colours[1:])))
+
+    # AIS shutdown, copied from gur-vessels. 18,962 rows true against
+    # 2,025 false: high-visit vessels with the flag set multiply it, so
+    # this per-row share is not the same as the 1,297-of-1,488 per-vessel
+    # share in gur-vessels.
+    ais_present = {v for v, _ in st.classes(parquet, "vessel_ais_shutdown")}
+    ais_tone = {True: st.RED_RAMP[3], False: st.hues(CID)[2]}
+    ais_pairs = [(v, ais_tone[v]) for v in (True, False) if v in ais_present]
+
+    styles = {
+        "visits-per-position.json": doc(
+            "Visits per position",
+            st.circles(CID, st.hues(CID)[1], layer_id="visits-per-position",
+                       radius=visits_radius)),
+        "russian.json": doc(
+            "Russian or foreign port",
+            st.circles(CID, mc.match("is_russian", russian_pairs),
+                        layer_id="russian")),
+        "vessel-type.json": doc(
+            "Vessel type",
+            st.circles(CID, mc.match("vessel_type", type_pairs),
+                        layer_id="vessel-type")),
+        "build-year.json": doc(
+            "Vessel build-year band",
+            st.circles(CID, year_step, layer_id="build-year")),
+        "ais-shutdown.json": doc(
+            "Vessel AIS shutdown recorded",
+            st.circles(CID, mc.match("vessel_ais_shutdown", ais_pairs),
+                        layer_id="ais-shutdown")),
+    }
+    mc.write_style_files(cdir, styles)
+
+    titles = {
+        "visits-per-position.json": ("Visits per position", True,
+            "One colour. Circle radius scales with the square root of "
+            "`port_visit_count`, 1 to 506. The default: every row sits "
+            "exactly on its port's coordinate, so 20,987 rows draw at "
+            "only 1,286 distinct positions, and a dot sized by count is "
+            "how this style shows the stacking instead of hiding it."),
+        "russian.json": ("Russian or foreign port", False,
+            "Dark where `is_russian` is true, light where it is false."),
+        "vessel-type.json": ("Vessel type", False,
+            "Colour by `vessel_type`, copied from gur-vessels. Crude Oil "
+            "Tanker is the largest class, 10,184 of 20,987 rows."),
+        "build-year.json": ("Vessel build-year band", False,
+            "Colour by `vessel_build_year` band, copied from gur-vessels."),
+        "ais-shutdown.json": ("AIS shutdown recorded", False,
+            "Red where `vessel_ais_shutdown` is true, copied from "
+            "gur-vessels. 18,962 of 20,987 rows score true: a weak "
+            "driver, kept as a style and not the default."),
+    }
+    return [{"file": fn, "title": ttl, "default": dflt, "description": desc}
+            for fn, (ttl, dflt, desc) in titles.items()]
+
+
 def main() -> int:
     vessels_path = mc.publish_dir("gur-vessels") / "gur-vessels.parquet"
     if not vessels_path.exists():
@@ -173,6 +334,10 @@ def main() -> int:
     types_md = ", ".join(f"{t} ({n})" for t, n in p["types"])
     busiest_md = "\n".join(
         f"| {name} | {country} | {n} |" for name, country, n in p["busiest"])
+
+    pmtiles = built["path"].with_suffix(".pmtiles")
+    tiles = tile(built["path"], pmtiles, p)
+    styles = write_styles(built["path"], pmtiles)
 
     mc.write_collection(
         collection_id=CID,
@@ -201,14 +366,12 @@ def main() -> int:
         bbox=p["bbox"],
         temporal=(mc.now_iso(), None),
         row_count=p["n"],
-        columns=gc.COLUMNS[TABLE] + _derived_vessel_columns(),
+        columns=gc.COLUMNS[TABLE] + _derived_vessel_columns() + _derived_style_columns(),
         data_path=built["path"],
         data_title=f"GUR port visits ({p['n']} rows)",
-        # Styles and tiles follow a style-plan checkpoint with the maintainer,
-        # which has not happened yet (BUILDER_BRIEF "Styles").
-        pmtiles_path=None,
-        pmtiles_title=None,
-        styles=[],
+        pmtiles_path=pmtiles,
+        pmtiles_title=f"GUR port visits, vector tiles (z{tiles['zmin']}-{tiles['zmax']})",
+        styles=styles,
         primary_geometry="geometry",
     )
 

@@ -4,7 +4,8 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "shadow-fleet-sanctions/gur-ports",
   "title": "GUR shadow fleet: ports visited",
@@ -54,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T16:09:39Z",
+          "2026-12-11T18:34:31Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T16:09:39Z",
+  "updated": "2026-12-11T18:34:31Z",
   "assets": {
     "data": {
       "href": "./gur-ports.parquet",
@@ -74,6 +75,75 @@
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 1,286 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 1286
+    },
+    "pmtiles": {
+      "href": "./gur-ports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GUR ports, vector tiles (z0-7)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 339593,
+      "file:checksum": "1220cddd174a9bfb545c8f3a208dc7d32d526fbf1b803ee8db010fdaa249f82b162c",
+      "pmtiles:layers": [
+        "gur-ports"
+      ]
+    },
+    "style-visits": {
+      "href": "./styles/visits.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Visits recorded",
+      "description": "Colour by `vessel_count` band, the number of listed vessels GUR connects to the port, from 1 to 506. The default, because it is the question this collection exists to answer.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1997,
+      "file:checksum": "12208eefcef6c320158cc4d2564f3af4f08204f009e0c3e69ce7bfef9b99298ccc59"
+    },
+    "style-russian": {
+      "href": "./styles/russian.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Russian or foreign",
+      "description": "Dark where `is_russian` is true (126 of 1,286 ports), light where it is false.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1588,
+      "file:checksum": "1220d0c694f246410614be4fddd6870c8571a6894fac41b6e162e69058d1826a6438"
+    },
+    "style-distinct-vessels": {
+      "href": "./styles/distinct-vessels.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Distinct vessels, by size",
+      "description": "One colour. Circle radius scales with the square root of `vessel_count`, the same field as the default style, read through size instead of a colour band.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1220,
+      "file:checksum": "12206aa42dc208186b7c45051b5ef0178838688e0284cb10735f8817508fde9a9331"
+    },
+    "style-country": {
+      "href": "./styles/country.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Country",
+      "description": "Colour by `country`. GUR's own spellings mix case and naming style: 'russia' (126 ports), 'PRC' (121, China), 'Turkey' (100), 'USA' (33, the United States). Shown as published; the 10 most common countries are coloured, the rest fall back to gray.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2318,
+      "file:checksum": "12206c4be9abf9b31a8a57f14ed618c2dc1b01244f3d310463e9a2583b1085f4378c"
+    },
+    "style-backdrop": {
+      "href": "./styles/backdrop.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Every recorded port",
+      "description": "One colour for every port. docs/style-checkpoint.md names 'latest visit year' here, but GUR gives no date anywhere in this collection or in gur-port-visits (see both AGENTS.md files), so this plain backdrop stands in its place.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 864,
+      "file:checksum": "1220fdc1122ced2a9f9ac7780a6e6fc7f912e6e77b81206763d0b827ae830f492418"
     }
   },
   "links": [
@@ -124,6 +194,15 @@
       "href": "https://war-sanctions.gur.gov.ua",
       "type": "text/html",
       "title": "GUR War & Sanctions: ports called at by listed vessels: the producer states no license and no terms of use"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./gur-ports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GUR ports, vector tiles (z0-7)",
+      "pmtiles:layers": [
+        "gur-ports"
+      ]
     },
     {
       "rel": "alternate",

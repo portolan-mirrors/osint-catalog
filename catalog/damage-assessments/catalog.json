@@ -7,7 +7,7 @@
   "id": "damage-assessments",
   "title": "Damage assessments",
   "description": "Satellite-derived assessments of structural damage, compiled by the [United Nations Satellite Centre (UNOSAT)](https://unosat.org/) for active conflicts. UNOSAT already publishes its full Rapid Mapping Archive as a Portolan catalog, so this group hosts `slice` collections, not a re-mirror: the Gaza, Ukraine, Sudan and Syria events only, with the open and share-alike damage layers UNOSAT itself publishes. Each slice links back to the upstream UNOSAT collection and names it as a provider alongside UNOSAT. A planned addition mirrors conflict activations of the [Copernicus Emergency Management Service](https://rapidmapping.emergency.copernicus.eu/). A reader asks this group: was there damage here, and when was it assessed.",
-  "updated": "2026-12-11T18:13:31Z",
+  "updated": "2026-12-11T18:34:34Z",
   "links": [
     {
       "rel": "root",

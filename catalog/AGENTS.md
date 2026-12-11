@@ -17,7 +17,7 @@ sits at the catalog root. A collection id is its path from the root, for example
 |---|---|---|---|---|---:|---|
 | `conflict-events/ucdp-ged` | UCDP Georeferenced Event Dataset (GED) | CC-BY-4.0 | `open` | `mirror` | 417,968 | `https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/ucdp-ged.parquet` |
 | `conflict-events/ucdp-candidate` | UCDP Candidate Events Dataset | CC-BY-4.0 | `open` | `mirror` | 2,418 | `https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/ucdp-candidate.parquet` |
-| `gdelt/gdelt-conflict-events` | GDELT: conflict and political-violence events (CAMEO slice) | other | `open` | `mirror` | 466,941 | `https://data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/gdelt-conflict-events.parquet` |
+| `gdelt/gdelt-conflict-events` | GDELT: conflict and political-violence events (CAMEO slice) | other | `open` | `mirror` | 468,487 | `https://data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/gdelt-conflict-events.parquet` |
 | `shadow-fleet-sanctions/gur-vessels` | GUR shadow fleet: vessels | other | `rights-reserved` | `mirror` | 1,488 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/gur-vessels.parquet` |
 | `shadow-fleet-sanctions/gur-ports` | GUR shadow fleet: ports visited | other | `rights-reserved` | `mirror` | 1,286 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/gur-ports.parquet` |
 | `shadow-fleet-sanctions/gur-port-visits` | GUR shadow fleet: port visits | other | `rights-reserved` | `mirror` | 20,987 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-port-visits/gur-port-visits.parquet` |

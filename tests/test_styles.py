@@ -191,9 +191,21 @@ def main() -> int:
             if con is None or not data.exists():
                 continue
             src = data.as_posix()
-            columns = {r[0] for r in con.execute(
-                "SELECT column_name FROM (DESCRIBE SELECT * FROM read_parquet(?))",
-                [src]).fetchall()}
+            described = con.execute(
+                "SELECT column_name, column_type FROM "
+                "(DESCRIBE SELECT * FROM read_parquet(?))", [src]).fetchall()
+            columns = {r[0] for r in described}
+            # A style reads a tile property, not the Parquet column. tylertoo
+            # writes a DATE column into the tiles as a string, which a decode
+            # of a built archive confirms: sensor_date arrives as VARCHAR
+            # holding '2022-04-25'. A style must therefore match a date with a
+            # JSON string, because JSON has no date. DuckDB returns a Python
+            # date object for the same column, and a string never equals it, so
+            # every date style failed this check and every row looked like a
+            # fallback. Read such a column as text to match the tile.
+            as_text = {r[0] for r in described
+                       if any(k in r[1].upper()
+                              for k in ("DATE", "TIMESTAMP", "TIME"))}
             for layer, expr in coloured(style):
                 field = field_of(expr[1])
                 if field is None:
@@ -219,8 +231,10 @@ def main() -> int:
                     branches = []
                     for i in range(0, len(pairs), 2):
                         branches += pairs[i] if isinstance(pairs[i], list) else [pairs[i]]
+                    sel = (f'CAST("{field}" AS VARCHAR)' if field in as_text
+                           else f'"{field}"')
                     rows = con.execute(
-                        f'SELECT "{field}", count(*) FROM read_parquet(?) WHERE TRUE{flt} GROUP BY 1', [src]
+                        f'SELECT {sel}, count(*) FROM read_parquet(?) WHERE TRUE{flt} GROUP BY 1', [src]
                     ).fetchall()
                     present = {r[0]: r[1] for r in rows}
                     missing = [b for b in branches if b not in present]

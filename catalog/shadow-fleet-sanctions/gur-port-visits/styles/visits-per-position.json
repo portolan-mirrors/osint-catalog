@@ -1,0 +1,57 @@
+{
+  "version": 8,
+  "name": "Visits per position",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/gur-port-visits"
+  },
+  "sources": {
+    "gur-port-visits": {
+      "type": "vector",
+      "url": "pmtiles://../gur-port-visits.pmtiles",
+      "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+    }
+  },
+  "layers": [
+    {
+      "id": "visits-per-position",
+      "type": "circle",
+      "source": "gur-port-visits",
+      "source-layer": "gur-port-visits",
+      "paint": {
+        "circle-color": "#238b8b",
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "sqrt",
+            [
+              "max",
+              [
+                "to-number",
+                [
+                  "get",
+                  "port_visit_count"
+                ],
+                0
+              ],
+              0
+            ]
+          ],
+          1.0,
+          3,
+          3.1622776601683795,
+          6,
+          7.0710678118654755,
+          10,
+          14.142135623730951,
+          16,
+          22.494443758403985,
+          24
+        ]
+      }
+    }
+  ]
+}

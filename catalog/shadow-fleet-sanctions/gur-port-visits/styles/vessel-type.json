@@ -1,0 +1,115 @@
+{
+  "version": 8,
+  "name": "Vessel type",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/gur-port-visits"
+  },
+  "sources": {
+    "gur-port-visits": {
+      "type": "vector",
+      "url": "pmtiles://../gur-port-visits.pmtiles",
+      "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+    }
+  },
+  "layers": [
+    {
+      "id": "vessel-type",
+      "type": "circle",
+      "source": "gur-port-visits",
+      "source-layer": "gur-port-visits",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "vessel_type"
+          ],
+          "Crude Oil Tanker",
+          "#ccece6",
+          "Chemical/Oil Products Tanker",
+          "#a6d6d2",
+          "General cargo ship",
+          "#81c1be",
+          "Oil Products Tanker",
+          "#5baba9",
+          "Bulk Carrier",
+          "#369695",
+          "LNG Tanker",
+          "#1f837f",
+          "Container Ship",
+          "#177366",
+          "Ro-Ro Cargo Ship",
+          "#10644d",
+          "LPG Tanker",
+          "#085434",
+          "Tug",
+          "#00441b",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "vessel_type"
+          ],
+          "Crude Oil Tanker",
+          "rgba(20,20,20,0.6)",
+          "Chemical/Oil Products Tanker",
+          "rgba(20,20,20,0.6)",
+          "General cargo ship",
+          "rgba(20,20,20,0.6)",
+          "Oil Products Tanker",
+          "rgba(20,20,20,0.6)",
+          "Bulk Carrier",
+          "rgba(20,20,20,0.6)",
+          "LNG Tanker",
+          "rgba(20,20,20,0.6)",
+          "Container Ship",
+          "rgba(255,255,255,0.85)",
+          "Ro-Ro Cargo Ship",
+          "rgba(255,255,255,0.85)",
+          "LPG Tanker",
+          "rgba(255,255,255,0.85)",
+          "Tug",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -82,10 +82,21 @@ error in this collection belongs in
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`gur-vessels.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/gur-vessels.parquet) | 0.7 MB |
+| PMTiles | [`gur-vessels.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-vessels/gur-vessels.pmtiles) | 10.4 MB |
 
 Row count: 1,488 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
+
+## Map styles
+
+| Style | What it shows |
+|---|---|
+| Sanctioning bodies (default) | Colour by `sanctioning_bodies`, the count of the six per-authority flags that are true (0 to 2). Red marks a sanctioned vessel. The default, because it is the question this collection exists to answer. Weak: 1,049 of 1,488 vessels score 0, so most of the map reads as one colour. |
+| Vessel type | Colour by `vessel_type`. Crude Oil Tanker is the largest class, 629 of 1,488 vessels. |
+| Build year | Colour by `build_year` band. GUR gives several years for a rebuilt vessel; this column holds the first one. |
+| Current flag | Colour by `flag_current`. GUR's own spellings mix case: 'russian federation' (653 vessels) sits beside 'Sierra Leone' (97) and 'unknown' (295). Shown as published. |
+| AIS shutdown recorded | Red where `ais_shutdown` is true. Weak: 1,297 of 1,488 vessels score true, so this style separates little. |
 
 ## Source and license
 

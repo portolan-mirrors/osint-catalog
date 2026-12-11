@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Fire detections by radiative power",
+  "metadata": {
+    "portolan:collection": "signals/firms-conflict-fires"
+  },
+  "sources": {
+    "firms-conflict-fires": {
+      "type": "vector",
+      "url": "pmtiles://../firms-conflict-fires.pmtiles",
+      "attribution": "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) part of NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) and NASA's Earth Science Data and Information System (ESDIS)."
+    }
+  },
+  "layers": [
+    {
+      "id": "frp",
+      "type": "circle",
+      "source": "firms-conflict-fires",
+      "source-layer": "firms-conflict-fires",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "frp"
+          ],
+          "#ffffd4",
+          5,
+          "#ffd690",
+          15,
+          "#fead4b",
+          30,
+          "#ea8522",
+          75,
+          "#c15c13",
+          200,
+          "#993404"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "frp"
+          ],
+          "rgba(20,20,20,0.6)",
+          5,
+          "rgba(20,20,20,0.6)",
+          15,
+          "rgba(20,20,20,0.6)",
+          30,
+          "rgba(20,20,20,0.6)",
+          75,
+          "rgba(20,20,20,0.6)",
+          200,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

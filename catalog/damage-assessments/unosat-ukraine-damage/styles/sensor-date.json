@@ -1,0 +1,115 @@
+{
+  "version": 8,
+  "name": "Sensor image date",
+  "metadata": {
+    "portolan:collection": "damage-assessments/unosat-ukraine-damage"
+  },
+  "sources": {
+    "unosat-ukraine-damage": {
+      "type": "vector",
+      "url": "pmtiles://../unosat-ukraine-damage.pmtiles",
+      "attribution": "UNITAR-UNOSAT, satellite damage assessment for Ukraine"
+    }
+  },
+  "layers": [
+    {
+      "id": "sensor-date",
+      "type": "circle",
+      "source": "unosat-ukraine-damage",
+      "source-layer": "unosat-ukraine-damage",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "sensor_date"
+          ],
+          "2022-03-14",
+          "#fee0d2",
+          "2022-03-31",
+          "#f3b4aa",
+          "2022-04-24",
+          "#e78782",
+          "2022-04-25",
+          "#dc5b59",
+          "2022-04-28",
+          "#d12e31",
+          "2022-05-02",
+          "#c0151b",
+          "2022-05-07",
+          "#aa1018",
+          "2022-05-08",
+          "#930b14",
+          "2022-05-12",
+          "#7d0511",
+          "2022-06-29",
+          "#67000d",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "sensor_date"
+          ],
+          "2022-03-14",
+          "rgba(20,20,20,0.6)",
+          "2022-03-31",
+          "rgba(20,20,20,0.6)",
+          "2022-04-24",
+          "rgba(20,20,20,0.6)",
+          "2022-04-25",
+          "rgba(20,20,20,0.6)",
+          "2022-04-28",
+          "rgba(255,255,255,0.85)",
+          "2022-05-02",
+          "rgba(255,255,255,0.85)",
+          "2022-05-07",
+          "rgba(255,255,255,0.85)",
+          "2022-05-08",
+          "rgba(255,255,255,0.85)",
+          "2022-05-12",
+          "rgba(255,255,255,0.85)",
+          "2022-06-29",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

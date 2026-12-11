@@ -1,0 +1,87 @@
+{
+  "version": 8,
+  "name": "Geo precision",
+  "metadata": {
+    "portolan:collection": "gdelt/gdelt-conflict-events"
+  },
+  "sources": {
+    "gdelt-conflict-events": {
+      "type": "vector",
+      "url": "pmtiles://../gdelt-conflict-events.pmtiles",
+      "attribution": "Source: The GDELT Project, gdeltproject.org. Event taxonomy: CAMEO (Conflict and Mediation Event Observations)."
+    }
+  },
+  "layers": [
+    {
+      "id": "precision",
+      "type": "circle",
+      "source": "gdelt-conflict-events",
+      "source-layer": "gdelt-conflict-events",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "geo_precision"
+          ],
+          "locality",
+          "#756bb1",
+          "country",
+          "#969696",
+          "adm1",
+          "#969696",
+          "#969696"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "geo_precision"
+          ],
+          "locality",
+          "rgba(255,255,255,0.85)",
+          "country",
+          "rgba(20,20,20,0.6)",
+          "adm1",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -559,5 +559,6 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "osint:source_release": "26.1 (1989-2025)"
+  "osint:source_release": "26.1 (1989-2025)",
+  "osint:mode": "mirror"
 }

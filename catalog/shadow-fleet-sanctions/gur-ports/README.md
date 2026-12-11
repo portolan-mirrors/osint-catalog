@@ -74,10 +74,21 @@ error in this collection belongs in
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`gur-ports.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/gur-ports.parquet) | 0.1 MB |
+| PMTiles | [`gur-ports.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/gur-ports.pmtiles) | 0.3 MB |
 
 Row count: 1,286 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
+
+## Map styles
+
+| Style | What it shows |
+|---|---|
+| Visits recorded (default) | Colour by `vessel_count` band, the number of listed vessels GUR connects to the port, from 1 to 506. The default, because it is the question this collection exists to answer. |
+| Russian or foreign | Dark where `is_russian` is true (126 of 1,286 ports), light where it is false. |
+| Distinct vessels, by size | One colour. Circle radius scales with the square root of `vessel_count`, the same field as the default style, read through size instead of a colour band. |
+| Country | Colour by `country`. GUR's own spellings mix case and naming style: 'russia' (126 ports), 'PRC' (121, China), 'Turkey' (100), 'USA' (33, the United States). Shown as published; the 10 most common countries are coloured, the rest fall back to gray. |
+| Every recorded port | One colour for every port. docs/style-checkpoint.md names 'latest visit year' here, but GUR gives no date anywhere in this collection or in gur-port-visits (see both AGENTS.md files), so this plain backdrop stands in its place. |
 
 ## Source and license
 

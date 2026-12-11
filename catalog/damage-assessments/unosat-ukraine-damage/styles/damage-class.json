@@ -1,0 +1,99 @@
+{
+  "version": 8,
+  "name": "Damage class",
+  "metadata": {
+    "portolan:collection": "damage-assessments/unosat-ukraine-damage"
+  },
+  "sources": {
+    "unosat-ukraine-damage": {
+      "type": "vector",
+      "url": "pmtiles://../unosat-ukraine-damage.pmtiles",
+      "attribution": "UNITAR-UNOSAT, satellite damage assessment for Ukraine"
+    }
+  },
+  "layers": [
+    {
+      "id": "damage-class",
+      "type": "circle",
+      "source": "unosat-ukraine-damage",
+      "source-layer": "unosat-ukraine-damage",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "damage_class_label"
+          ],
+          "Destroyed",
+          "#67000d",
+          "Impact Crater (Damage to Road)",
+          "#8f0a13",
+          "Impact Crater (Damage to Field)",
+          "#b7131a",
+          "Severe Damage",
+          "#d54041",
+          "Moderate Damage",
+          "#ea908a",
+          "Possible Damage",
+          "#fee0d2",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "damage_class_label"
+          ],
+          "Destroyed",
+          "rgba(255,255,255,0.85)",
+          "Impact Crater (Damage to Road)",
+          "rgba(255,255,255,0.85)",
+          "Impact Crater (Damage to Field)",
+          "rgba(255,255,255,0.85)",
+          "Severe Damage",
+          "rgba(20,20,20,0.6)",
+          "Moderate Damage",
+          "rgba(20,20,20,0.6)",
+          "Possible Damage",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

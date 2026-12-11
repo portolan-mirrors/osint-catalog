@@ -548,5 +548,6 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "osint:source_release": "26.0.10, monthly"
+  "osint:source_release": "26.0.10, monthly",
+  "osint:mode": "mirror"
 }

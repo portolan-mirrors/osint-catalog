@@ -22,6 +22,7 @@ A fire detection is a thermal anomaly, not a confirmed strike: see the README.
 from __future__ import annotations
 
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -29,6 +30,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import duckdb  # noqa: E402
 
 import osintcommon as mc  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import osint_styles as st  # noqa: E402
 
 CID = "firms-conflict-fires"
 UPSTREAM_URL = "https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json"
@@ -75,6 +78,12 @@ COLUMNS = [
                       "or ended.")},
     {"name": "acq_date", "type": "date",
      "description": "Acquisition date as published, UTC. The column every zone and date filter in this slice runs on."},
+    {"name": "acq_year", "type": "integer",
+     "description": ("*Derived.* The year of `acq_date`, as a plain integer column. A map "
+                      "style paints by a real column, not by a date string or a SQL "
+                      "expression, so this exists for the year style; read `acq_date` for "
+                      "the full date. 2013 to 2026; 2026 is a partial year as of this "
+                      "build.")},
     {"name": "zone", "type": "varchar",
      "description": ("Derived by this builder, not published upstream. One of gaza-israel-lebanon, "
                       "ukraine, sudan, syria: the conflict zone whose bounding box and start date "
@@ -202,6 +211,161 @@ def profile(path: Path) -> dict:
             "by_sensor": by_sensor, "by_quality": by_quality, "by_type": by_type}
 
 
+# Properties the tiles carry. Keep this small: every property is copied into
+# every tile, and this is the largest collection in the catalog at 7.2 million
+# points. A style paints by a real column, so every field a style below colours
+# by is listed here (zone, frp, confidence, daynight, sensor, acq_year);
+# acq_date is also kept for a popup's full date.
+TILE_PROPS = ["zone", "frp", "confidence", "daynight", "sensor", "acq_date", "acq_year"]
+
+# FRP (fire radiative power) bands, megawatts. frp is heavily skewed (min 0,
+# median 5.36, mean 8.91, max 1456.64 at build time), so these bands split the
+# data instead of using even intervals: roughly the median, then each band
+# about 2 to 3 times the one before, out to the long tail. Checked against the
+# built file with osint_styles.nonempty_bands before use.
+FRP_EDGES = [5, 15, 30, 75, 200]
+
+
+def tile(parquet: Path, pmtiles: Path, p: dict, *, memory: str = "8000MB") -> dict:
+    """Tile the points. osintcommon applies the catalog's point defaults.
+
+    This is the catalog's largest collection: 7.2 million points, 252.9 MB.
+    `tylertoo`'s default memory limit (1500MB) is raised here; see the build
+    report for the wall-clock time this took and the value this used.
+    """
+    start = time.monotonic()
+    t = mc.tylertoo(
+        parquet, pmtiles, layer=CID,
+        name="FIRMS conflict-zone fire detections (VIIRS)",
+        description=(f"{p['n']:,} VIIRS fire detections across 4 conflict zones "
+                      f"(gaza-israel-lebanon, ukraine, sudan, syria), "
+                      f"{p['min_date']} to {p['max_date']}. A fire detection is a "
+                      f"thermal anomaly, not a confirmed strike."),
+        attribution=mc.entry(CID).get("attribution") or "NASA FIRMS",
+        include=TILE_PROPS,
+        memory=memory)
+    elapsed = time.monotonic() - start
+    mc.log(CID, f"tiling took {elapsed:.1f}s with --memory-limit {memory}; "
+                f"pmtiles {pmtiles.stat().st_size:,} bytes z{t['zmin']}-{t['zmax']}, "
+                f"largest tile {t['max_tile_bytes']:,} bytes")
+    return t
+
+
+def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+    """6 styles. Every class list and every band comes from the built file.
+
+    tests/test_styles.py fails a match that lists a class which no row holds,
+    and a step with an empty band. So osint_styles.classes() and
+    osint_styles.nonempty_bands() read the data instead of guessing.
+    """
+    cdir = mc.catalog_dir(CID)
+    attribution = mc.entry(CID).get("attribution") or "NASA FIRMS"
+
+    def doc(name, layers):
+        return mc.style_doc(CID, pmtiles.name, name, layers, attribution)
+
+    # Zone. The default. 4 values, verified against the file.
+    zone = st.classes(parquet, "zone")
+    zone_pairs = list(zip([v for v, _ in zone], st.QUALITATIVE))
+
+    # FRP intensity, as a step. Bands verified non-empty against the file.
+    frp_bands = st.nonempty_bands(parquet, "frp", FRP_EDGES)
+    frp_colors = st.ramp(CID, len(frp_bands) + 1)
+    frp_expr = mc.step("frp", frp_colors[0], list(zip(frp_bands, frp_colors[1:])))
+
+    # Confidence. 3 values. The checkpoint orders the legend low, nominal,
+    # high, not by row count, so this builds the pairs in that fixed order
+    # after checking the file holds exactly these 3 values and no other.
+    conf_set = {v for v, _ in st.classes(parquet, "confidence")}
+    if conf_set != {"l", "n", "h"}:
+        raise SystemExit(f"{CID}: confidence holds {conf_set!r}, not {{'l', 'n', 'h'}} "
+                          f"as docs/style-checkpoint.md records; update the style.")
+    conf_colors = st.ramp(CID, 3)
+    conf_pairs = [("l", conf_colors[0]), ("n", conf_colors[1]), ("h", conf_colors[2])]
+
+    # Day or night. 2 values. Day gets the light end, night the dark end: a
+    # night detection is read against a cleaner thermal background (see the
+    # `daynight` column description), so the darker colour reads as "seen in
+    # the dark" rather than as more severe.
+    dn_set = {v for v, _ in st.classes(parquet, "daynight")}
+    if dn_set != {"D", "N"}:
+        raise SystemExit(f"{CID}: daynight holds {dn_set!r}, not {{'D', 'N'}} "
+                          f"as docs/style-checkpoint.md records; update the style.")
+    dn_colors = st.ramp(CID, 2)
+    dn_pairs = [("D", dn_colors[0]), ("N", dn_colors[1])]
+
+    # Year. Paints by the real acq_year column (see COLUMNS), not by
+    # year(acq_date) computed on the fly: a style paints by a column, never
+    # by a SQL expression. Verified against the file: every year 2013 to
+    # 2026 holds at least 1 row.
+    year = st.classes(parquet, "acq_year")
+    year_vals = sorted(int(v) for v, _ in year)
+    year_colors = st.ramp(CID, len(year_vals))
+    year_pairs = list(zip(year_vals, year_colors))
+    year_expr = mc.match("acq_year", year_pairs, fallback="#d9d9d9")
+
+    # Sensor. 3 values, verified against the file.
+    sensor = st.classes(parquet, "sensor")
+    sensor_pairs = list(zip([v for v, _ in sensor], st.QUALITATIVE))
+
+    styles = {
+        "zone.json": doc(
+            "Fire detections by conflict zone",
+            st.circles(CID, mc.match("zone", zone_pairs), layer_id="zone")),
+        "frp.json": doc(
+            "Fire detections by radiative power",
+            st.circles(CID, frp_expr, layer_id="frp")),
+        "confidence.json": doc(
+            "Fire detections by detection confidence",
+            st.circles(CID, mc.match("confidence", conf_pairs), layer_id="confidence")),
+        "daynight.json": doc(
+            "Fire detections by day or night overpass",
+            st.circles(CID, mc.match("daynight", dn_pairs), layer_id="daynight")),
+        "year.json": doc(
+            "Fire detections by year",
+            st.circles(CID, year_expr, layer_id="year")),
+        "sensor.json": doc(
+            "Fire detections by VIIRS platform",
+            st.circles(CID, mc.match("sensor", sensor_pairs), layer_id="sensor")),
+    }
+    mc.write_style_files(cdir, styles)
+    # write_collection() calls polish_styles() and style_asset() itself, so
+    # this returns the metadata it asks for and not a finished asset.
+
+    titles = {
+        "zone.json": ("Conflict zone", True,
+                       "Colour by `zone`. The default. **Sudan holds 76% of this "
+                       "slice's rows, mostly ordinary seasonal savanna and cropland "
+                       "burning, not the war** (see the README \"A fire is not a "
+                       "conflict event\"). Do not read this style's size as a measure "
+                       "of conflict intensity; it mostly shows where fires are common, "
+                       "which in Sudan is unrelated to the fighting."),
+        "frp.json": ("Fire radiative power", False,
+                      "Step by `frp` in megawatts, bands "
+                      f"{', '.join(str(e) for e in frp_bands)}. frp is heavily "
+                      "skewed (median 5.36, max 1456.64 at build time); these bands "
+                      "split the data rather than using even intervals. A fire "
+                      "detection is a thermal anomaly, not a confirmed strike, so a "
+                      "high value marks a hotter fire, never a bigger attack."),
+        "confidence.json": ("Confidence", False,
+                             "Colour by `confidence`: low, nominal, high, VIIRS's own "
+                             "category. Meant for filtering, not for weighting a "
+                             "detection's severity."),
+        "daynight.json": ("Day or night", False,
+                           "Colour by `daynight`. A night detection is read against a "
+                           "cleaner thermal background, so day and night counts are "
+                           "not directly comparable."),
+        "year.json": ("Year", False,
+                       "Colour by `acq_year`, the derived year of `acq_date`, 2013 "
+                       "to 2026. 2026 is a partial year as of this build."),
+        "sensor.json": ("Sensor", False,
+                         "Colour by `sensor`: the 3 VIIRS platforms (Suomi-NPP, "
+                         "NOAA-20, NOAA-21), each with its own overpass times."),
+    }
+    return [{"file": fn, "title": ttl, "default": dflt, "description": desc}
+            for fn, (ttl, dflt, desc) in titles.items()]
+
+
 def rel(cid: str) -> str:
     return mc.browser_url(f"{mc.coll_path(cid)}/collection.json")
 
@@ -259,7 +423,12 @@ def main() -> int:
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial;")
     file_list = ", ".join(f"'{p}'" for p in year_outputs)
-    con.execute(f"COPY (SELECT * FROM read_parquet([{file_list}])) TO '{unsorted}' (FORMAT parquet)")
+    # acq_year is added here, in the one pass that already merges the cached
+    # year files, rather than as a separate pass over 7.2 million rows. A map
+    # style paints by a real column, not by a SQL expression, so the year
+    # style below needs this rather than year(acq_date) computed on the fly.
+    con.execute(f"COPY (SELECT *, year(acq_date)::INTEGER AS acq_year "
+                f"FROM read_parquet([{file_list}])) TO '{unsorted}' (FORMAT parquet)")
     con.close()
 
     # Data goes to staging/publish, not into catalog/. catalog/ holds metadata
@@ -309,6 +478,10 @@ def main() -> int:
         f"conflict-related, and the filter below is geographic and temporal, never causal."
     )
 
+    pmtiles = final.with_suffix(".pmtiles")
+    tiles = tile(final, pmtiles, p)
+    styles = write_styles(final, pmtiles)
+
     mc.write_collection(
         collection_id=CID,
         title="FIRMS conflict-zone fire detections (VIIRS slice)",
@@ -321,9 +494,9 @@ def main() -> int:
         columns=COLUMNS,
         data_path=final,
         data_title=f"FIRMS conflict-zone fire detections ({p['n']:,} rows)",
-        pmtiles_path=None,
-        pmtiles_title=None,
-        styles=[],
+        pmtiles_path=pmtiles,
+        pmtiles_title=f"FIRMS conflict-zone fire detections, vector tiles (z{tiles['zmin']}-{tiles['zmax']})",
+        styles=styles,
         primary_geometry="geometry",
         extra_links=[mc.derived_from_link(
             UPSTREAM_URL, "NASA FIRMS VIIRS/MODIS detections (Portolan Mirrors)")],
@@ -338,7 +511,8 @@ def main() -> int:
                 f"in tools/sources.d/signals.json `zones_decision`). No other column is changed "
                 f"from the upstream schema except dropping brightness, bright_t31 and "
                 f"confidence_pct (MODIS-only, always NULL once VIIRS-filtered) and adding "
-                f"`zone` and `zone_start_date`."
+                f"`zone`, `zone_start_date` and `acq_year` (the year of `acq_date`, for the "
+                f"year map style)."
             ),
         },
     )
@@ -429,9 +603,11 @@ published Parquet. See AGENTS.md for the queries.
   `type` at all (FIRMS does not attribute it in near-real-time), so a filter
   of `type = 0` alone would silently drop the most recent months. This slice
   keeps `type = 0 OR type IS NULL`.
-- **`zone` and `zone_start_date` are derived**, not published by FIRMS. They
-  record which of the 4 boxes above a row matched and the date that box's
-  filter started from.
+- **`zone`, `zone_start_date` and `acq_year` are derived**, not published by
+  FIRMS. `zone` and `zone_start_date` record which of the 4 boxes above a row
+  matched and the date that box's filter started from. `acq_year` is the year
+  of `acq_date` as a plain integer, so the year map style can paint by a real
+  column instead of a date string.
 - **MODIS rows are dropped.** This slice is VIIRS-only (375 m); the upstream
   also carries MODIS (1 km, back to 2000), which this slice never reads.
 - **No row-group pruning.** The upstream's native GeoParquet geometry column

@@ -4,7 +4,8 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "shadow-fleet-sanctions/gur-vessels",
   "title": "GUR shadow fleet: vessels",
@@ -55,13 +56,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T16:09:42Z",
+          "2026-12-11T18:34:29Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T16:09:42Z",
+  "updated": "2026-12-11T18:34:29Z",
   "assets": {
     "data": {
       "href": "./gur-vessels.parquet",
@@ -70,11 +71,80 @@
       "roles": [
         "data"
       ],
-      "file:size": 740775,
-      "file:checksum": "1220b7f2ad49621a66d7c85602f17a2e952e8849de0f5f389d2bbeb97ca5033abfef",
+      "file:size": 741237,
+      "file:checksum": "12201c4c115b3b892e5dd6011e2e4b01bbfe372a8adc7797d9ef31f4c5db70826ae6",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 1,488 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 1488
+    },
+    "pmtiles": {
+      "href": "./gur-vessels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GUR vessels, vector tiles (z0-5)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10385683,
+      "file:checksum": "1220138f7eb3eb15d662932b630d4a402e72cdf561b7ccda08fa4f44058ed54122dd",
+      "pmtiles:layers": [
+        "gur-vessels"
+      ]
+    },
+    "style-sanctioning-bodies": {
+      "href": "./styles/sanctioning-bodies.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sanctioning bodies",
+      "description": "Colour by `sanctioning_bodies`, the count of the six per-authority flags that are true (0 to 2). Red marks a sanctioned vessel. The default, because it is the question this collection exists to answer. Weak: 1,049 of 1,488 vessels score 0, so most of the map reads as one colour.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1615,
+      "file:checksum": "1220f959525d0369280a5058485a9ee2551030520e5c69421f3a77e992877a4b2e2b"
+    },
+    "style-vessel-type": {
+      "href": "./styles/vessel-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vessel type",
+      "description": "Colour by `vessel_type`. Crude Oil Tanker is the largest class, 629 of 1,488 vessels.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2548,
+      "file:checksum": "12201a8783e498f8840ae86a2de5d1a7c669984d6a0ad4e44bfea407f8d1d43b2e8a"
+    },
+    "style-build-year": {
+      "href": "./styles/build-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Build year",
+      "description": "Colour by `build_year` band. GUR gives several years for a rebuilt vessel; this column holds the first one.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1948,
+      "file:checksum": "12204f5746066a00a3aaf753faaf4afa9fa7fb7edee1aec166a84df4baf494a7b8c6"
+    },
+    "style-flag": {
+      "href": "./styles/flag.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Current flag",
+      "description": "Colour by `flag_current`. GUR's own spellings mix case: 'russian federation' (653 vessels) sits beside 'Sierra Leone' (97) and 'unknown' (295). Shown as published.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2455,
+      "file:checksum": "1220d908236e8fe33dab3356a75ee073c0894ce3ee4acbd050a8a4d27cf8af04448e"
+    },
+    "style-ais-shutdown": {
+      "href": "./styles/ais-shutdown.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "AIS shutdown recorded",
+      "description": "Red where `ais_shutdown` is true. Weak: 1,297 of 1,488 vessels score true, so this style separates little.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1620,
+      "file:checksum": "12207bb38310b95881217346ebc1d202da0f76d727d403557cd6a1c8231cfb7f41b8"
     }
   },
   "links": [
@@ -125,6 +195,15 @@
       "href": "https://war-sanctions.gur.gov.ua",
       "type": "text/html",
       "title": "GUR War & Sanctions: shadow-fleet vessels: the producer states no license and no terms of use"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./gur-vessels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GUR vessels, vector tiles (z0-5)",
+      "pmtiles:layers": [
+        "gur-vessels"
+      ]
     },
     {
       "rel": "alternate",
@@ -357,6 +436,11 @@
       "name": "geometry",
       "type": "geometry",
       "description": "Derived. GUR publishes no coordinate for a vessel itself. This catalog builds a MultiPoint from the coordinates in visited_ports. A vessel with no geocoded visited port gets a null geometry instead of being dropped."
+    },
+    {
+      "name": "sanctioning_bodies",
+      "type": "bigint",
+      "description": "Derived. Count of sanctioned_eu, sanctioned_us, sanctioned_uk, sanctioned_ua, sanctioned_ch and sanctioned_ca that are true for this vessel, from 0 to 6. 1,049 of 1,488 vessels score 0, 433 score 1, and 6 score 2; no vessel scores higher. Computed by this catalog for the map style. GUR publishes no single sanctioning-bodies count."
     }
   ],
   "table:primary_geometry": "geometry",

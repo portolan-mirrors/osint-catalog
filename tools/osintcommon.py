@@ -400,9 +400,28 @@ def tylertoo(parquet: Path, pmtiles: Path, *, layer: str, name: str, description
            "--attribution", attribution, "--spill-dir", spill, "--memory-limit", memory, "-f"]
     extra = list(extra or [])
     kinds = geometry_kinds(parquet)
+    # Add each default flag that `extra` does not already set. This used to
+    # be all or nothing: 1 overriding flag in `extra` dropped the whole block
+    # for that kind. So extra=["--point-thinning", "0.25"], which this
+    # module's own comment invites, also dropped --no-density-drop,
+    # --max-compressed-tile-size, --valve-scope and --size-valve. The tiles
+    # then held 256 features at z0 instead of nearly all of them, and nothing
+    # reported it. Compare flag by flag instead.
     for kind, spec in TILING_DEFAULTS.items():
-        if kind in kinds and not any(f in extra for f in spec["overrides"]):
-            cmd += spec["flags"]
+        if kind not in kinds:
+            continue
+        flags = spec["flags"]
+        i = 0
+        while i < len(flags):
+            flag = flags[i]
+            # A flag either stands alone or takes 1 value. A value never
+            # starts with 2 dashes.
+            takes_value = i + 1 < len(flags) and not str(flags[i + 1]).startswith("--")
+            if flag not in extra:
+                cmd.append(flag)
+                if takes_value:
+                    cmd.append(flags[i + 1])
+            i += 2 if takes_value else 1
     cmd += extra
     for p in include:
         cmd += ["--include-property", p]

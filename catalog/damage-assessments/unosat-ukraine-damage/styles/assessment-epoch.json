@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Assessment epoch",
+  "metadata": {
+    "portolan:collection": "damage-assessments/unosat-ukraine-damage"
+  },
+  "sources": {
+    "unosat-ukraine-damage": {
+      "type": "vector",
+      "url": "pmtiles://../unosat-ukraine-damage.pmtiles",
+      "attribution": "UNITAR-UNOSAT, satellite damage assessment for Ukraine"
+    }
+  },
+  "layers": [
+    {
+      "id": "assessment-epoch",
+      "type": "circle",
+      "source": "unosat-ukraine-damage",
+      "source-layer": "unosat-ukraine-damage",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "assessment_epoch"
+          ],
+          1,
+          "#fee0d2",
+          2,
+          "#67000d",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "assessment_epoch"
+          ],
+          1,
+          "rgba(20,20,20,0.6)",
+          2,
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

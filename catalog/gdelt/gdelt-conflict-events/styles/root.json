@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "CAMEO root",
+  "metadata": {
+    "portolan:collection": "gdelt/gdelt-conflict-events"
+  },
+  "sources": {
+    "gdelt-conflict-events": {
+      "type": "vector",
+      "url": "pmtiles://../gdelt-conflict-events.pmtiles",
+      "attribution": "Source: The GDELT Project, gdeltproject.org. Event taxonomy: CAMEO (Conflict and Mediation Event Observations)."
+    }
+  },
+  "layers": [
+    {
+      "id": "root",
+      "type": "circle",
+      "source": "gdelt-conflict-events",
+      "source-layer": "gdelt-conflict-events",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "event_root_desc"
+          ],
+          "PROTEST",
+          "#dadaeb",
+          "COERCE",
+          "#a8a2ce",
+          "ASSAULT",
+          "#756bb1",
+          "FIGHT",
+          "#5a3697",
+          "USE UNCONVENTIONAL MASS VIOLENCE",
+          "#3f007d",
+          "#969696"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "event_root_desc"
+          ],
+          "PROTEST",
+          "rgba(20,20,20,0.6)",
+          "COERCE",
+          "rgba(20,20,20,0.6)",
+          "ASSAULT",
+          "rgba(255,255,255,0.85)",
+          "FIGHT",
+          "rgba(255,255,255,0.85)",
+          "USE UNCONVENTIONAL MASS VIOLENCE",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

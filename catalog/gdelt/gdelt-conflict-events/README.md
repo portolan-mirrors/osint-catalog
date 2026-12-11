@@ -19,16 +19,16 @@ checked any row against the ground.
 
 | Measure | Value |
 |---|---|
-| Events | 466,941 |
-| Period built | 20261101000000 to 20261211163000 (see the builder's `PERIOD_START_TS`/`PERIOD_END_TS`) |
+| Events | 468,487 |
+| Period built | 20261101000000 to 20261211183000 (see the builder's `PERIOD_START_TS`/`PERIOD_END_TS`) |
 | Event date range | 2016-11-05 to 2026-12-11 |
-| ISO3 countries | 230 (3,943 rows, 0.8%, matched no ISO3) |
-| Distinct source URLs | 167,244 |
+| ISO3 countries | 230 (3,952 rows, 0.8%, matched no ISO3) |
+| Distinct source URLs | 167,818 |
 | Goldstein scale | -10.0 to -5.0, mean -7.89 |
 | Mean tone | -5.05 |
 | Articles per event | mean 4.4, max 400 |
 
-Countries with the most events: USA (158,647), GBR (26,073), IND (25,470), ISR (22,777), RUS (13,638), NGA (13,409), IRN (12,572), AUS (11,216), PAK (10,401), CAN (10,226).
+Countries with the most events: USA (159,133), GBR (26,177), IND (25,552), ISR (22,868), RUS (13,719), NGA (13,454), IRN (12,600), AUS (11,229), PAK (10,416), CAN (10,298).
 
 ## Geo precision
 
@@ -39,9 +39,9 @@ Countries with the most events: USA (158,647), GBR (26,073), IND (25,470), ISR (
 
 | `geo_precision` | Rows |
 |---|---|
-| locality | 300,772 (64.4%) |
-| country | 89,219 (19.1%) |
-| adm1 | 76,950 (16.5%) |
+| locality | 301,777 (64.4%) |
+| country | 89,495 (19.1%) |
+| adm1 | 77,215 (16.5%) |
 
 `geo_precision` is derived from GDELT's own `ActionGeo_Type` (see
 `action_geo_type` in `table:columns`). GDELT's type never reaches this
@@ -82,19 +82,19 @@ Root codes actually present in this build, with their row counts:
 
 | Root | Label | Rows |
 |---|---|---|
-| 19 | FIGHT | 208,431 |
-| 17 | COERCE | 177,494 |
-| 18 | ASSAULT | 52,419 |
-| 14 | PROTEST | 27,571 |
-| 20 | USE UNCONVENTIONAL MASS VIOLENCE | 1,026 |
+| 19 | FIGHT | 209,082 |
+| 17 | COERCE | 178,099 |
+| 18 | ASSAULT | 52,624 |
+| 14 | PROTEST | 27,641 |
+| 20 | USE UNCONVENTIONAL MASS VIOLENCE | 1,041 |
 
 `QuadClass`, GDELT's own coarser grouping (Event Codebook V2.0), for
 reference:
 
 | QuadClass | Label | Rows |
 |---|---|---|
-| 3 | Verbal Conflict | 27,571 |
-| 4 | Material Conflict | 439,370 |
+| 3 | Verbal Conflict | 27,641 |
+| 4 | Material Conflict | 440,846 |
 
 ## Quirks
 
@@ -105,7 +105,7 @@ reference:
   GDELT's own codebook warns `GlobalEventID` resets at the GDELT 1.0/2.0
   switchover and is not guaranteed to sort by date.
 - **A built-for period, not the full archive.** This build covers
-  20261101000000 to 20261211163000 only, for disk reasons (AGENTS.md
+  20261101000000 to 20261211183000 only, for disk reasons (AGENTS.md
   "Environment notes"). The full 2015-present archive and the GDELT H3 grid
   are tracked by [issue #1](https://github.com/portolan-mirrors/osint-catalog/issues/1) and run in a cloud
   workspace.
@@ -136,10 +136,22 @@ collection belongs in [an issue](https://github.com/portolan-mirrors/osint-catal
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`gdelt-conflict-events.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/gdelt-conflict-events.parquet) | 17.0 MB |
+| PMTiles | [`gdelt-conflict-events.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/gdelt-conflict-events.pmtiles) | 10.8 MB |
 
-Row count: 466,941 (`table:row_count` in [collection.json](collection.json)).
+Row count: 468,487 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
+
+## Map styles
+
+| Style | What it shows |
+|---|---|
+| Geo precision (default) | Gray where the position is a country or province (ADM1) centroid, not a real place. Purple where GDELT resolved a locality. The default: 35.6% of rows sit on a centroid, and this is the only style that says so. |
+| CAMEO root | Colour by the CAMEO root action: PROTEST, COERCE, ASSAULT, FIGHT or USE UNCONVENTIONAL MASS VIOLENCE, light to dark by severity. |
+| QuadClass | Colour by GDELT's QuadClass. Only Verbal Conflict and Material Conflict occur: this slice keeps no verbal- or material-cooperation rows. |
+| Goldstein scale | Step colour by the CAMEO event type's fixed Goldstein score. Every value in this slice runs -10 to -5. |
+| Media attention | Step colour by the number of articles GDELT found for the event in its first 15-minute update. |
+| Tone | Step colour by average sentiment tone. Bands centre on -5, this slice's mean tone, not on 0. |
 
 ## Source and license
 

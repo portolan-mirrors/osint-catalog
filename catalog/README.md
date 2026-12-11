@@ -4,7 +4,7 @@
 
 Open-source-intelligence geodata for conflict and political violence, converted to cloud-native GeoParquet, PMTiles and Cloud-Optimized GeoTIFF, so a reported event can be joined to everything else that happened near it. The groups: conflict events (UCDP GED and Candidate, POLECAT, the Crowd Counting Consortium, VIEWS forecasts), the GDELT 2.0 event archive, the shadow fleet and sanctions lists (GUR, OFAC, the UK), satellite damage assessments (UNOSAT slices), OSINT investigations (Bellingcat, CIR Sudan Witness, GeoConfirmed, ICIJ Offshore Leaks), frontlines (DeepStateMap, ISW, both link-only), and conflict signals (a FIRMS fire-detection slice, Ukraine air-raid alerts). A reference group holds no data of its own: it points at the upstream Portolan catalogs this one joins to. Four collection modes state how a collection got here: `mirror`, `slice` of an upstream Portolan catalog, `reference` to one, or `link-only` when a producer's terms forbid mirroring. Licenses differ by collection, from public domain to a producer's own rights-reserved terms; the Licenses section below tabulates every one. The [agent guide](AGENTS.md) documents the join patterns and the rules every collection follows.
 
-22 of 45 planned collections built, 8,970,447 rows, across
+22 of 45 planned collections built, 8,971,993 rows, across
 7 groups.
 
 ## Which collection do I want?
@@ -74,7 +74,7 @@ one per group, list what is actually built today.
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
-| [GDELT: conflict and political-violence events (CAMEO slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json) | [GDELT 2.0 events, CAMEO roots 14, 17-20, geolocated](https://www.gdeltproject.org/data.html) | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` | 466,941 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/AGENTS.md) |
+| [GDELT: conflict and political-violence events (CAMEO slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/gdelt/gdelt-conflict-events/collection.json) | [GDELT 2.0 events, CAMEO roots 14, 17-20, geolocated](https://www.gdeltproject.org/data.html) | [GDELT terms of use](https://www.gdeltproject.org/about.html) | `open` | 468,487 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/gdelt/gdelt-conflict-events/AGENTS.md) |
 
 ### [Shadow fleet and sanctions](shadow-fleet-sanctions/README.md)
 

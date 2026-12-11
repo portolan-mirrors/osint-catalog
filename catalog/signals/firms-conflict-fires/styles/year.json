@@ -1,0 +1,131 @@
+{
+  "version": 8,
+  "name": "Fire detections by year",
+  "metadata": {
+    "portolan:collection": "signals/firms-conflict-fires"
+  },
+  "sources": {
+    "firms-conflict-fires": {
+      "type": "vector",
+      "url": "pmtiles://../firms-conflict-fires.pmtiles",
+      "attribution": "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) part of NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) and NASA's Earth Science Data and Information System (ESDIS)."
+    }
+  },
+  "layers": [
+    {
+      "id": "year",
+      "type": "circle",
+      "source": "firms-conflict-fires",
+      "source-layer": "firms-conflict-fires",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "acq_year"
+          ],
+          2013,
+          "#ffffd4",
+          2014,
+          "#ffefba",
+          2015,
+          "#ffe09f",
+          2016,
+          "#ffd085",
+          2017,
+          "#fec06b",
+          2018,
+          "#feb150",
+          2019,
+          "#fea136",
+          2020,
+          "#f69126",
+          2021,
+          "#e78220",
+          2022,
+          "#d7721b",
+          2023,
+          "#c86315",
+          2024,
+          "#b8530f",
+          2025,
+          "#a9440a",
+          2026,
+          "#993404",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "acq_year"
+          ],
+          2013,
+          "rgba(20,20,20,0.6)",
+          2014,
+          "rgba(20,20,20,0.6)",
+          2015,
+          "rgba(20,20,20,0.6)",
+          2016,
+          "rgba(20,20,20,0.6)",
+          2017,
+          "rgba(20,20,20,0.6)",
+          2018,
+          "rgba(20,20,20,0.6)",
+          2019,
+          "rgba(20,20,20,0.6)",
+          2020,
+          "rgba(20,20,20,0.6)",
+          2021,
+          "rgba(20,20,20,0.6)",
+          2022,
+          "rgba(20,20,20,0.6)",
+          2023,
+          "rgba(20,20,20,0.6)",
+          2024,
+          "rgba(255,255,255,0.85)",
+          2025,
+          "rgba(255,255,255,0.85)",
+          2026,
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

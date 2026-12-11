@@ -20,6 +20,7 @@ import duckdb  # noqa: E402
 import gur_columns as gc  # noqa: E402
 import gur_common as g  # noqa: E402
 import osintcommon as mc  # noqa: E402
+import osint_styles as st  # noqa: E402
 
 CID = "gur-ports"
 TABLE = "ports"
@@ -61,6 +62,133 @@ def profile(path: Path) -> dict:
             "busiest": busiest}
 
 
+# Properties the tiles carry. Keep this small: every property is copied
+# into every tile. These are the fields the 5 styles paint by, plus the
+# name for a popup.
+TILE_PROPS = ["name", "country", "is_russian", "vessel_count"]
+
+
+def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
+    """Tile the port points. Small collection: keep every point at z0.
+
+    `--point-thinning 0.25` follows osintcommon.TILING_DEFAULTS' note for
+    small GUR collections: a finer cell keeps more of 1,286 ports apart at
+    the world view than the catalog's 0.5 default. The rest of the flags
+    below spell out `osintcommon.tylertoo`'s "point" block in full:
+    passing a bare `--point-thinning` makes that function skip adding its
+    own defaults (it checks for the flag name first), which left the
+    per-level density budget on and dropped all but 256 of 1,286 ports at
+    z0 in this tileset's first build.
+    """
+    t = mc.tylertoo(
+        parquet, pmtiles, layer=CID,
+        name="GUR shadow fleet: ports visited",
+        description=(f"{p['n']} ports GUR's War and Sanctions portal "
+                      f"records a listed vessel visiting"),
+        attribution=mc.entry(CID).get("attribution") or "GUR",
+        include=TILE_PROPS,
+        extra=["--no-density-drop", "--point-thinning", "0.25",
+               "--max-compressed-tile-size", "500K",
+               "--valve-scope", "tile", "--size-valve", "drop"])
+    mc.log(CID, f"pmtiles {pmtiles.stat().st_size:,} bytes "
+                f"z{t['zmin']}-{t['zmax']}, largest tile {t['max_tile_bytes']:,} bytes")
+    return t
+
+
+def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+    """5 styles. Every class list and every band comes from the built file.
+
+    `latest visit year`, which docs/style-checkpoint.md names for this
+    collection, does not exist: AGENTS.md already documents that GUR gives
+    no date anywhere in this collection or in gur-port-visits, and this
+    builder's own profile() carries no date field to style on. A plain
+    backdrop style stands in its place; see the report for this
+    disagreement with the checkpoint.
+    """
+    cdir = mc.catalog_dir(CID)
+    attribution = mc.entry(CID).get("attribution") or "GUR"
+
+    def doc(name, layers):
+        return mc.style_doc(CID, pmtiles.name, name, layers, attribution)
+
+    # Visits per port, as a step. vessel_count counts distinct vessel IMOs,
+    # and a checked recipe in AGENTS.md shows it equals the visit-row count
+    # per port in gur-port-visits, because no vessel visits one port twice
+    # in this derived table. So "visits per port" and "distinct vessels"
+    # read the same field; see the radius-based style below for the second.
+    visit_edges = st.nonempty_bands(parquet, "vessel_count",
+                                    [2, 5, 10, 25, 50, 100, 250])
+    visit_colours = st.ramp(CID, len(visit_edges) + 1)
+    visits_step = mc.step("vessel_count", visit_colours[0],
+                         list(zip(visit_edges, visit_colours[1:])))
+
+    # Russian or foreign. Native boolean, no normalization needed. classes()
+    # sorts by count, and False (1,160 ports) outweighs True (126), so the
+    # colour for each value is picked by the value itself, not list order.
+    russian_present = {v for v, _ in st.classes(parquet, "is_russian")}
+    tone = {True: st.hues(CID)[0], False: st.hues(CID)[2]}
+    russian_pairs = [(v, tone[v]) for v in (True, False) if v in russian_present]
+
+    # Country. GUR's own spellings mix case and naming style: 'russia'
+    # (126 ports), 'PRC' (121), 'Turkey' (100), 'USA' (33). The match keys
+    # below are GUR's own values, unchanged; this description and the
+    # README are where a reader sees the normalized name for each one.
+    countries = st.classes(parquet, "country", limit=10)
+    country_pairs = list(zip([v for v, _ in countries], st.ramp(CID, len(countries))))
+
+    styles = {
+        "visits.json": doc(
+            "Ports by visits recorded",
+            st.circles(CID, visits_step, layer_id="visits")),
+        "russian.json": doc(
+            "Russian or foreign port",
+            st.circles(CID, mc.match("is_russian", russian_pairs),
+                        layer_id="russian")),
+        "distinct-vessels.json": doc(
+            "Ports sized by distinct vessels",
+            st.circles(CID, st.hues(CID)[1], layer_id="distinct-vessels",
+                       radius=st.sqrt_radius(
+                           "vessel_count",
+                           [(1, 3), (10, 6), (50, 10), (200, 16), (506, 24)]))),
+        "country.json": doc(
+            "Port by country",
+            st.circles(CID, mc.match("country", country_pairs,
+                                     fallback=st.IMPRECISE),
+                        layer_id="country")),
+        "backdrop.json": doc(
+            "Every recorded port",
+            st.circles(CID, st.hues(CID)[1], layer_id="backdrop")),
+    }
+    mc.write_style_files(cdir, styles)
+
+    titles = {
+        "visits.json": ("Visits recorded", True,
+            "Colour by `vessel_count` band, the number of listed vessels "
+            "GUR connects to the port, from 1 to 506. The default, "
+            "because it is the question this collection exists to answer."),
+        "russian.json": ("Russian or foreign", False,
+            "Dark where `is_russian` is true (126 of 1,286 ports), light "
+            "where it is false."),
+        "distinct-vessels.json": ("Distinct vessels, by size", False,
+            "One colour. Circle radius scales with the square root of "
+            "`vessel_count`, the same field as the default style, read "
+            "through size instead of a colour band."),
+        "country.json": ("Country", False,
+            "Colour by `country`. GUR's own spellings mix case and "
+            "naming style: 'russia' (126 ports), 'PRC' (121, China), "
+            "'Turkey' (100), 'USA' (33, the United States). Shown as "
+            "published; the 10 most common countries are coloured, the "
+            "rest fall back to gray."),
+        "backdrop.json": ("Every recorded port", False,
+            "One colour for every port. docs/style-checkpoint.md names "
+            "'latest visit year' here, but GUR gives no date anywhere in "
+            "this collection or in gur-port-visits (see both AGENTS.md "
+            "files), so this plain backdrop stands in its place."),
+    }
+    return [{"file": fn, "title": ttl, "default": dflt, "description": desc}
+            for fn, (ttl, dflt, desc) in titles.items()]
+
+
 def main() -> int:
     built = g.build_table(TABLE, CID)
     p = profile(built["path"])
@@ -71,6 +199,10 @@ def main() -> int:
     top_md = ", ".join(f"{c} ({n})" for c, n in p["top"])
     busiest_md = "\n".join(
         f"| {name} | {country} | {vc} |" for name, country, vc in p["busiest"])
+
+    pmtiles = built["path"].with_suffix(".pmtiles")
+    tiles = tile(built["path"], pmtiles, p)
+    styles = write_styles(built["path"], pmtiles)
 
     mc.write_collection(
         collection_id=CID,
@@ -102,9 +234,9 @@ def main() -> int:
         columns=gc.COLUMNS[TABLE],
         data_path=built["path"],
         data_title=f"GUR ports ({p['n']} rows)",
-        pmtiles_path=None,
-        pmtiles_title=None,
-        styles=[],
+        pmtiles_path=pmtiles,
+        pmtiles_title=f"GUR ports, vector tiles (z{tiles['zmin']}-{tiles['zmax']})",
+        styles=styles,
         primary_geometry="geometry",
     )
 

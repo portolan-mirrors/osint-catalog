@@ -7,7 +7,7 @@
   "id": "reference",
   "title": "Reference layers",
   "description": "No data of its own. This group holds `collection.json`, a README and an AGENTS.md for each upstream catalog this one joins to, found in the [Portolan registry](https://registry.portolan-sdi.org/v0.1/collections.parquet): [Fieldmaps](https://source.coop/fieldmaps/international) admin boundaries for aggregating events by area, [GHSL](https://source.coop/nlebovits/ghsl) population grids for counting people near an event, [WorldPop H3](https://parquetry.geomermaids.com/worldpop/catalog/catalog.json) for joining to the GDELT H3 grid, [Global Energy Monitor](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/catalog.json) infrastructure for strikes near power plants and terminals, [Overture](https://nlebovits.github.io/overture-portolan/catalog.json) buildings and places, the full [UNOSAT](https://data.source.coop/portolan-mirrors/unosat/catalog.json) and [FIRMS](https://data.source.coop/portolan-mirrors/firms-catalog/catalog.json) archives the damage and fire slices are drawn from, and the sibling [maritime-data-catalog](https://github.com/portolan-mirrors/maritime-data-catalog) for port and zone geometry. Each entry gives a tested DuckDB recipe for the join rather than a copy of the data. A reader asks this group: which admin area, how many people, and what else is nearby, without this catalog re-mirroring data another Portolan catalog already publishes.",
-  "updated": "2026-12-11T18:13:31Z",
+  "updated": "2026-12-11T18:34:34Z",
   "links": [
     {
       "rel": "root",

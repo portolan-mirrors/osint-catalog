@@ -21,13 +21,52 @@ import duckdb  # noqa: E402
 import gur_columns as gc  # noqa: E402
 import gur_common as g  # noqa: E402
 import osintcommon as mc  # noqa: E402
+import osint_styles as st  # noqa: E402
 
 CID = "gur-vessels"
 TABLE = "vessels"
 
+# The six per-authority flags gur_columns.py documents. GUR publishes no
+# single count field, so the style needs one computed column.
+AUTHORITY_FLAGS = ["sanctioned_eu", "sanctioned_us", "sanctioned_uk",
+                    "sanctioned_ua", "sanctioned_ch", "sanctioned_ca"]
+
 
 def rel(cid: str) -> str:
     return mc.browser_url(f"{mc.coll_path(cid)}/collection.json")
+
+
+def add_style_columns(path: Path) -> None:
+    """Add `sanctioning_bodies`, the count the default style paints by.
+
+    Sums the six per-authority flags. GUR gives no single count field, and
+    a MapLibre style cannot sum several properties for a `step` expression
+    the test gate can check, so this catalog computes the count once, at
+    build time, and stores it like the other derived columns. Overwrites
+    `path` with the same sort and GeoParquet settings as build_table.
+    """
+    import geopandas as gpd
+
+    gdf = gpd.read_parquet(path)
+    gdf["sanctioning_bodies"] = gdf[AUTHORITY_FLAGS].fillna(False).astype(int).sum(axis=1)
+
+    tmp_dir = mc.tmp_dir(CID)
+    unsorted = tmp_dir / f"{CID}-styled-unsorted.parquet"
+    gdf.to_parquet(unsorted)
+    mc.gpio_sort(unsorted, path)
+    unsorted.unlink(missing_ok=True)
+
+
+def _derived_style_columns() -> list[dict]:
+    return [{
+        "name": "sanctioning_bodies", "type": "bigint",
+        "description": (
+            "Derived. Count of sanctioned_eu, sanctioned_us, sanctioned_uk, "
+            "sanctioned_ua, sanctioned_ch and sanctioned_ca that are true "
+            "for this vessel, from 0 to 6. 1,049 of 1,488 vessels score 0, "
+            "433 score 1, and 6 score 2; no vessel scores higher. Computed "
+            "by this catalog for the map style. GUR publishes no single "
+            "sanctioning-bodies count.")}]
 
 
 def profile(path: Path) -> dict:
@@ -73,8 +112,135 @@ def profile(path: Path) -> dict:
             "bbox": list(bbox), "types": types, "flags": flags}
 
 
+# Properties the tiles carry. Keep this small: every property is copied into
+# every tile. These are the fields the 5 styles paint by, plus imo and name
+# for a popup.
+TILE_PROPS = ["imo", "name", "vessel_type", "build_year", "flag_current",
+              "ais_shutdown", "sanctioning_bodies"]
+
+
+def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
+    """Tile the vessel MultiPoints. Small collection: keep every point at z0.
+
+    Each vessel is one MultiPoint of its visited ports (AGENTS.md "CRS and
+    geometry"), so a vessel with several ports draws as several points under
+    one feature. Passing a bare `--point-thinning` would also drop
+    `osintcommon.tylertoo`'s whole "point" flags block, since it checks for
+    that flag name before adding its defaults: the first build of this
+    tileset did that by accident, and the per-level density budget it left
+    on dropped all but 256 of 1,468 positioned vessels at z0. The flags
+    below spell out the full point block, with the smaller cell
+    (`--point-thinning 0.25`) osintcommon.TILING_DEFAULTS' comment asks for
+    on a small GUR collection, so every vessel stays visible at z0.
+    """
+    t = mc.tylertoo(
+        parquet, pmtiles, layer=CID,
+        name="GUR shadow fleet: vessels",
+        description=(f"{p['n']} shadow-fleet vessels GUR's War and Sanctions "
+                      f"portal lists, as a MultiPoint of each vessel's "
+                      f"visited ports"),
+        attribution=mc.entry(CID).get("attribution") or "GUR",
+        include=TILE_PROPS,
+        extra=["--no-density-drop", "--point-thinning", "0.25",
+               "--max-compressed-tile-size", "500K",
+               "--valve-scope", "tile", "--size-valve", "drop"])
+    mc.log(CID, f"pmtiles {pmtiles.stat().st_size:,} bytes "
+                f"z{t['zmin']}-{t['zmax']}, largest tile {t['max_tile_bytes']:,} bytes")
+    return t
+
+
+def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+    """5 styles. Every class list and every band comes from the built file."""
+    cdir = mc.catalog_dir(CID)
+    attribution = mc.entry(CID).get("attribution") or "GUR"
+
+    def doc(name, layers):
+        return mc.style_doc(CID, pmtiles.name, name, layers, attribution)
+
+    # Sanctioning bodies, 0 to 2. Red marks a sanctioned vessel (1 or more
+    # authorities); teal marks none, so the rule "red means fatalities,
+    # destruction, or (in this group) a sanctioned vessel" holds.
+    bodies_edges = st.nonempty_bands(parquet, "sanctioning_bodies", [1, 2])
+    bodies_colours = [st.RED_RAMP[2], st.RED_RAMP[4]][:len(bodies_edges)]
+    bodies_step = mc.step("sanctioning_bodies", st.hues(CID)[2],
+                          list(zip(bodies_edges, bodies_colours)))
+
+    # Vessel type. Crude Oil Tanker is the largest class, 629 vessels.
+    types = st.classes(parquet, "vessel_type", limit=10)
+    type_pairs = list(zip([v for v, _ in types], st.ramp(CID, len(types))))
+
+    # Build-year band, 1965 to 2027.
+    year_edges = st.nonempty_bands(parquet, "build_year",
+                                   [1970, 1980, 1990, 2000, 2010, 2020])
+    year_colours = st.ramp(CID, len(year_edges) + 1)
+    year_step = mc.step("build_year", year_colours[0],
+                        list(zip(year_edges, year_colours[1:])))
+
+    # Flag. Mixed case: 'russian federation' (653), 'unknown' (295), title
+    # case for every registry flag such as 'Sierra Leone' (97). The match
+    # keys below are GUR's own spellings, unchanged; this description is
+    # the only place the casing is normalized for a reader.
+    flags = st.classes(parquet, "flag_current", limit=10)
+    flag_pairs = list(zip([v for v, _ in flags], st.ramp(CID, len(flags))))
+
+    # AIS shutdown. 1,297 true against 191 false: a weak driver, kept as a
+    # style and not the default because it separates little. The colour
+    # for each value is picked by the value itself, not classes()'s
+    # count-sorted order, so this stays correct however the counts move.
+    ais_present = {v for v, _ in st.classes(parquet, "ais_shutdown")}
+    ais_tone = {True: st.RED_RAMP[3], False: st.hues(CID)[2]}
+    ais_pairs = [(v, ais_tone[v]) for v in (True, False) if v in ais_present]
+
+    styles = {
+        "sanctioning-bodies.json": doc(
+            "Vessels by sanctioning bodies",
+            st.circles(CID, bodies_step, layer_id="sanctioning-bodies")),
+        "vessel-type.json": doc(
+            "Vessels by type",
+            st.circles(CID, mc.match("vessel_type", type_pairs),
+                        layer_id="vessel-type")),
+        "build-year.json": doc(
+            "Vessels by build-year band",
+            st.circles(CID, year_step, layer_id="build-year")),
+        "flag.json": doc(
+            "Vessels by current flag",
+            st.circles(CID, mc.match("flag_current", flag_pairs),
+                        layer_id="flag")),
+        "ais-shutdown.json": doc(
+            "Vessels with a recorded AIS shutdown",
+            st.circles(CID, mc.match("ais_shutdown", ais_pairs),
+                        layer_id="ais-shutdown")),
+    }
+    mc.write_style_files(cdir, styles)
+
+    titles = {
+        "sanctioning-bodies.json": ("Sanctioning bodies", True,
+            "Colour by `sanctioning_bodies`, the count of the six "
+            "per-authority flags that are true (0 to 2). Red marks a "
+            "sanctioned vessel. The default, because it is the question "
+            "this collection exists to answer. Weak: 1,049 of 1,488 "
+            "vessels score 0, so most of the map reads as one colour."),
+        "vessel-type.json": ("Vessel type", False,
+            "Colour by `vessel_type`. Crude Oil Tanker is the largest "
+            "class, 629 of 1,488 vessels."),
+        "build-year.json": ("Build year", False,
+            "Colour by `build_year` band. GUR gives several years for a "
+            "rebuilt vessel; this column holds the first one."),
+        "flag.json": ("Current flag", False,
+            "Colour by `flag_current`. GUR's own spellings mix case: "
+            "'russian federation' (653 vessels) sits beside 'Sierra "
+            "Leone' (97) and 'unknown' (295). Shown as published."),
+        "ais-shutdown.json": ("AIS shutdown recorded", False,
+            "Red where `ais_shutdown` is true. Weak: 1,297 of 1,488 "
+            "vessels score true, so this style separates little."),
+    }
+    return [{"file": fn, "title": ttl, "default": dflt, "description": desc}
+            for fn, (ttl, dflt, desc) in titles.items()]
+
+
 def main() -> int:
     built = g.build_table(TABLE, CID)
+    add_style_columns(built["path"])
     p = profile(built["path"])
     mc.log(CID, f"{p['n']} vessels, {p['with_geom']} with a derived position, "
                 f"{p['shadow_fleet']} in GUR's shadow-fleet listing, "
@@ -84,6 +250,10 @@ def main() -> int:
     pct_shadow = round(100 * p["shadow_fleet"] / p["n"], 1) if p["n"] else 0
     types_md = ", ".join(f"{t} ({n})" for t, n in p["types"])
     flags_md = ", ".join(f"{f} ({n})" for f, n in p["flags"])
+
+    pmtiles = built["path"].with_suffix(".pmtiles")
+    tiles = tile(built["path"], pmtiles, p)
+    styles = write_styles(built["path"], pmtiles)
 
     mc.write_collection(
         collection_id=CID,
@@ -113,14 +283,12 @@ def main() -> int:
         bbox=p["bbox"],
         temporal=(mc.now_iso(), None),
         row_count=p["n"],
-        columns=gc.COLUMNS[TABLE],
+        columns=gc.COLUMNS[TABLE] + _derived_style_columns(),
         data_path=built["path"],
         data_title=f"GUR vessels ({p['n']} rows)",
-        # Styles and tiles follow a style-plan checkpoint with the maintainer,
-        # which has not happened yet (BUILDER_BRIEF "Styles").
-        pmtiles_path=None,
-        pmtiles_title=None,
-        styles=[],
+        pmtiles_path=pmtiles,
+        pmtiles_title=f"GUR vessels, vector tiles (z{tiles['zmin']}-{tiles['zmax']})",
+        styles=styles,
         primary_geometry="geometry",
     )
 

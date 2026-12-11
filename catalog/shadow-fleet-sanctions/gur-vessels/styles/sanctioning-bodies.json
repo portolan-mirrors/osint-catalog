@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Vessels by sanctioning bodies",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/gur-vessels"
+  },
+  "sources": {
+    "gur-vessels": {
+      "type": "vector",
+      "url": "pmtiles://../gur-vessels.pmtiles",
+      "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+    }
+  },
+  "layers": [
+    {
+      "id": "sanctioning-bodies",
+      "type": "circle",
+      "source": "gur-vessels",
+      "source-layer": "gur-vessels",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "sanctioning_bodies"
+          ],
+          "#ccece6",
+          1,
+          "#fb6a4a",
+          2,
+          "#a50f15"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "sanctioning_bodies"
+          ],
+          "rgba(20,20,20,0.6)",
+          1,
+          "rgba(20,20,20,0.6)",
+          2,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

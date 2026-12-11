@@ -186,7 +186,13 @@ So the default must be a count per position, not a point per visit.
 ### shadow-fleet-sanctions/gur-ports
 
 **visits per port** step · Russian or foreign · distinct vessels ·
-country · latest visit year.
+country · a plain single-colour backdrop.
+
+CORRECTED 2026-12-11. This document listed a latest-visit-year style. No
+such style is possible. `gur-ports` holds no date column, and
+`gur-port-visits` holds only `vessel_build_year`. GUR publishes no date
+for a port call, and the collection's own AGENTS.md already records
+that. A single-colour backdrop takes its place.
 
 `country` mixes `russia`, `PRC` and `USA`. Normalize the label in the
 style, not in the data.

@@ -4,7 +4,8 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "damage-assessments/unosat-gaza-damage",
   "title": "UNOSAT damage assessment: Gaza Strip",
@@ -68,7 +69,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T18:10:50Z",
+  "updated": "2026-12-11T18:30:55Z",
   "assets": {
     "data": {
       "href": "./unosat-gaza-damage.parquet",
@@ -77,11 +78,80 @@
       "roles": [
         "data"
       ],
-      "file:size": 9549153,
-      "file:checksum": "1220feced4d3b74789cde43025b4637eb1feeda89ebd00f72468f6a713de0f972214",
+      "file:size": 9546074,
+      "file:checksum": "122076a0d70e28ecbbd4d5eaa1fa31279e0e6a2e73f2826add28b0ace3d4b0b167b1",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 804,562 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 804562
+    },
+    "pmtiles": {
+      "href": "./unosat-gaza-damage.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UNOSAT Gaza Strip damage assessment, vector tiles (z0-12)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 4572979,
+      "file:checksum": "1220367f4ee1f473becdc1392cdcfd4508a69b2580d63c738c8f315405e4fd2c0d0c",
+      "pmtiles:layers": [
+        "unosat-gaza-damage"
+      ]
+    },
+    "style-damage-class": {
+      "href": "./styles/damage-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Damage class",
+      "description": "Colour by `damage_class_label`, darkest for Destroyed and lightest for Possible Damage. The default: severity is the first question a reader asks of a damage assessment. Rows with no label (not assessed) fall back to grey.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2445,
+      "file:checksum": "1220726cafe336f1fd863575f56934f8eeb85f512e47c0af9d358135e91b091aa0c1"
+    },
+    "style-sensor-date": {
+      "href": "./styles/sensor-date.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sensor image date",
+      "description": "Colour by the exact date of the satellite image, oldest lightest to newest darkest.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3588,
+      "file:checksum": "1220e142ef64f66f7f4542f9d94aaf5ccbf5ea162b552e100d46c1812fa01684c6f4"
+    },
+    "style-assessment-epoch": {
+      "href": "./styles/assessment-epoch.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Assessment epoch",
+      "description": "Colour by `assessment_epoch`. This is strong here: Gaza carries 10 distinct epochs across its 2 wars.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2249,
+      "file:checksum": "1220854ab71fb7616e14681cf59fe996fcc4675efd4852c5c1a689dddc8a3f05bc04"
+    },
+    "style-confidence": {
+      "href": "./styles/confidence.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Confidence",
+      "description": "Colour by the analyst's confidence in the damage call, darkest for Very High.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1708,
+      "file:checksum": "1220faac311c19931a11ca43e4d4d608b8fc6e3e3187ceb9773e595e712ebd504aaa"
+    },
+    "style-sensor": {
+      "href": "./styles/sensor.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sensor",
+      "description": "Colour by the satellite sensor that took the image. 6 sensors appear in this slice.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2017,
+      "file:checksum": "1220b1bedb084b94aa2b8ca0510979ae23e3869877769a8693c279e8ae63c676f154"
     }
   },
   "links": [
@@ -132,6 +202,15 @@
       "href": "https://opendefinition.org/licenses/cc-by-sa/",
       "type": "text/html",
       "title": "CC BY-SA (as the source HDX datasets state it, no version)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./unosat-gaza-damage.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UNOSAT Gaza Strip damage assessment, vector tiles (z0-12)",
+      "pmtiles:layers": [
+        "unosat-gaza-damage"
+      ]
     },
     {
       "rel": "alternate",

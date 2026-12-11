@@ -133,10 +133,21 @@ repository, or on the [upstream mirror's own issue tracker]
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`unosat-ukraine-damage.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/unosat-ukraine-damage.parquet) | 0.4 MB |
+| PMTiles | [`unosat-ukraine-damage.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-ukraine-damage/unosat-ukraine-damage.pmtiles) | 0.3 MB |
 
 Row count: 15,754 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
+
+## Map styles
+
+| Style | What it shows |
+|---|---|
+| Damage class (default) | Colour by `damage_class_label`, darkest for Destroyed and lightest for Possible Damage. The default: severity is the first question a reader asks of a damage assessment. Rows with no label (not assessed) fall back to grey. |
+| Sensor image date | Colour by the exact date of the satellite image, oldest lightest to newest darkest. This slice spans about 3 months, so it separates less than the Gaza slice does. |
+| Assessment epoch | Colour by `assessment_epoch`. This slice carries only 2 epochs, so this style separates little, unlike Gaza's 10 epochs. |
+| Confidence | Colour by the analyst's confidence in the damage call, darkest for Very High. |
+| Sensor | Colour by the satellite sensor that took the image. 3 sensors appear in this slice. |
 
 ## Source and license
 

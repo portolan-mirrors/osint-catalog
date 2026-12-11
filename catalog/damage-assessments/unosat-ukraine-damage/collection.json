@@ -4,7 +4,8 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "id": "damage-assessments/unosat-ukraine-damage",
   "title": "UNOSAT damage assessment: Ukraine",
@@ -67,7 +68,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T18:10:29Z",
+  "updated": "2026-12-11T18:30:26Z",
   "assets": {
     "data": {
       "href": "./unosat-ukraine-damage.parquet",
@@ -81,6 +82,75 @@
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 15,754 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 15754
+    },
+    "pmtiles": {
+      "href": "./unosat-ukraine-damage.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UNOSAT Ukraine damage assessment, vector tiles (z0-12)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 278220,
+      "file:checksum": "122015d1891ed55a26b51e3d93add03c6e991078d24f56d64747b427f9bf9df65f5e",
+      "pmtiles:layers": [
+        "unosat-ukraine-damage"
+      ]
+    },
+    "style-damage-class": {
+      "href": "./styles/damage-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Damage class",
+      "description": "Colour by `damage_class_label`, darkest for Destroyed and lightest for Possible Damage. The default: severity is the first question a reader asks of a damage assessment. Rows with no label (not assessed) fall back to grey.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2161,
+      "file:checksum": "1220f6332299431b3f6f020faaaf8aa7f3743f1869dd27f1ead2be4ad297b4103553"
+    },
+    "style-sensor-date": {
+      "href": "./styles/sensor-date.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sensor image date",
+      "description": "Colour by the exact date of the satellite image, oldest lightest to newest darkest. This slice spans about 3 months, so it separates less than the Gaza slice does.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2461,
+      "file:checksum": "1220c9398542b4fa70d40f60d01d2b8720f9c063bc49466dbae9e4f33fe47a65667a"
+    },
+    "style-assessment-epoch": {
+      "href": "./styles/assessment-epoch.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Assessment epoch",
+      "description": "Colour by `assessment_epoch`. This slice carries only 2 epochs, so this style separates little, unlike Gaza's 10 epochs.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1603,
+      "file:checksum": "1220f7df25939d54f7064ff83836ec4f3d0c73ce2decf2f88a4e540373beecdeb1a9"
+    },
+    "style-confidence": {
+      "href": "./styles/confidence.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Confidence",
+      "description": "Colour by the analyst's confidence in the damage call, darkest for Very High.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1716,
+      "file:checksum": "1220ca53e5b36641e23469bb7141468d51d8b394b60e4f5219a400098667d65775eb"
+    },
+    "style-sensor": {
+      "href": "./styles/sensor.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sensor",
+      "description": "Colour by the satellite sensor that took the image. 3 sensors appear in this slice.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1712,
+      "file:checksum": "1220ac0dfa2572c97d22419cd502d5000c99806ae810683f75bb8602a12521d9dbd1"
     }
   },
   "links": [
@@ -131,6 +201,15 @@
       "href": "https://opendefinition.org/licenses/cc-by-sa/",
       "type": "text/html",
       "title": "CC BY-SA (as the source HDX datasets state it, no version)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./unosat-ukraine-damage.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UNOSAT Ukraine damage assessment, vector tiles (z0-12)",
+      "pmtiles:layers": [
+        "unosat-ukraine-damage"
+      ]
     },
     {
       "rel": "alternate",

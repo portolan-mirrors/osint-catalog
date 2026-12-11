@@ -25,12 +25,154 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import osintcommon as mc  # noqa: E402
 import unosat_common as uc  # noqa: E402
+import osint_styles as st  # noqa: E402
 
 CID = "unosat-ukraine-damage"
 
 # UNOSAT's own event code for the Ukraine complex emergency that began
 # 24 February 2022, as carried in the upstream combined/damage-sites table.
 EVENT_CODES = ["CE20220223UKR"]
+
+# Severity order for the damage_class_label style, darkest first. Shared with
+# build_unosat-gaza-damage.py's own copy of the same reasoning (that file is
+# a separate builder and cannot import this one, so the list is kept here
+# too). The brief fixes the 2 ends: Destroyed is darkest, Possible Damage is
+# lightest. This slice carries only 6 of the 8 labels Gaza carries; the
+# order below still places each by the same judgment. An impact crater is a
+# confirmed direct hit, so it sits near Destroyed.
+DAMAGE_SEVERITY_ORDER = [
+    "Destroyed",
+    "Impact Crater (Damage to Road)",
+    "Impact Crater (Damage to Field)",
+    "Severe Damage",
+    "Moderate Damage",
+    "Possible Damage",
+    "Possible Damage from adjacent impact, debris",
+    "No Visible Damage",
+]
+
+# Confidence order for the confidence style, most confident (darkest) first.
+CONFIDENCE_ORDER = ["Very High", "Medium", "Uncertain"]
+
+# Properties the tiles carry. Keep this small: every property is copied into
+# every tile. These are exactly the fields the 5 styles paint by. Unlike
+# Gaza, this slice holds 1 event code, so a popup needs no event_code.
+TILE_PROPS = ["damage_class_label", "sensor_date", "assessment_epoch",
+              "confidence", "sensor"]
+
+
+def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
+    """Tile the points. osintcommon applies the catalog's point defaults."""
+    t = mc.tylertoo(
+        parquet, pmtiles, layer=CID,
+        name="UNOSAT damage assessment: Ukraine",
+        description=(f"{p['n']} UNOSAT satellite damage-assessment points "
+                      f"in Ukraine, {p['min_date']} to {p['max_date']}"),
+        attribution=mc.entry(CID).get("attribution") or "UNITAR-UNOSAT",
+        include=TILE_PROPS)
+    mc.log(CID, f"pmtiles {pmtiles.stat().st_size:,} bytes "
+                f"z{t['zmin']}-{t['zmax']}, largest tile {t['max_tile_bytes']:,} bytes")
+    return t
+
+
+def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+    """5 styles. Every class list and every band comes from the built file.
+
+    tests/test_styles.py fails a match that lists a class no row holds, so
+    osint_styles.classes() reads the data instead of guessing. The group's
+    hue is a red ramp only (docs/style-checkpoint.md "Palette"), so every
+    style here, not only the default, is a shade of that same red ramp.
+    """
+    cdir = mc.catalog_dir(CID)
+    attribution = mc.entry(CID).get("attribution") or "UNITAR-UNOSAT"
+
+    def doc(name, layers):
+        return mc.style_doc(CID, pmtiles.name, name, layers, attribution)
+
+    # Damage class, on the label, not the raw damage_class. This slice
+    # carries only 6 of the 8 labels Gaza carries (no No Visible Damage, no
+    # Possible Damage from adjacent impact, debris), verified against the
+    # built file. damage_class_label is null for some rows (not assessed);
+    # those fall back to grey.
+    present_labels = [v for v, _ in st.classes(parquet, "damage_class_label")]
+    label_order = [lbl for lbl in DAMAGE_SEVERITY_ORDER if lbl in present_labels]
+    label_colors = list(reversed(st.ramp(CID, len(label_order))))
+    damage_pairs = list(zip(label_order, label_colors))
+
+    # Sensor image date. Colour by the exact capture date, oldest lightest to
+    # newest darkest. This slice spans only 3 months, so this style, like
+    # assessment epoch below, separates less than it does for Gaza.
+    dates = sorted(v for v, _ in st.classes(parquet, "sensor_date"))
+    date_pairs = list(zip([d.isoformat() for d in dates], st.ramp(CID, len(dates))))
+
+    # Assessment epoch. Ordered by epoch number, which is not a chronology
+    # (see AGENTS.md "Quirks that change a query"). Lower epoch is lighter.
+    epochs = sorted(int(v) for v, _ in st.classes(parquet, "assessment_epoch"))
+    epoch_pairs = list(zip(epochs, st.ramp(CID, len(epochs))))
+
+    # Confidence. Most confident is darkest.
+    present_conf = [v for v, _ in st.classes(parquet, "confidence")]
+    conf_order = [c for c in CONFIDENCE_ORDER if c in present_conf]
+    conf_pairs = list(zip(conf_order, reversed(st.ramp(CID, len(conf_order)))))
+
+    # Sensor. A nominal category with no severity order, so this orders by
+    # row count instead, most-used sensor darkest.
+    sensor_vals = [v for v, _ in st.classes(parquet, "sensor")]
+    sensor_pairs = list(zip(sensor_vals, reversed(st.ramp(CID, len(sensor_vals)))))
+
+    styles = {
+        "damage-class.json": doc(
+            "Damage class",
+            st.circles(CID, mc.match("damage_class_label", damage_pairs),
+                        layer_id="damage-class")),
+        "sensor-date.json": doc(
+            "Sensor image date",
+            st.circles(CID, mc.match("sensor_date", date_pairs),
+                        layer_id="sensor-date")),
+        "assessment-epoch.json": doc(
+            "Assessment epoch",
+            st.circles(CID, mc.match("assessment_epoch", epoch_pairs),
+                        layer_id="assessment-epoch")),
+        "confidence.json": doc(
+            "Confidence",
+            st.circles(CID, mc.match("confidence", conf_pairs),
+                        layer_id="confidence")),
+        "sensor.json": doc(
+            "Sensor",
+            st.circles(CID, mc.match("sensor", sensor_pairs),
+                        layer_id="sensor")),
+    }
+    mc.write_style_files(cdir, styles)
+    # write_collection() calls polish_styles() and style_asset() itself, so
+    # this returns the metadata it asks for, not a finished asset.
+
+    titles = {
+        "damage-class.json": ("Damage class", True,
+                               "Colour by `damage_class_label`, darkest for "
+                               "Destroyed and lightest for Possible Damage. "
+                               "The default: severity is the first question "
+                               "a reader asks of a damage assessment. Rows "
+                               "with no label (not assessed) fall back to "
+                               "grey."),
+        "sensor-date.json": ("Sensor image date", False,
+                              "Colour by the exact date of the satellite "
+                              "image, oldest lightest to newest darkest. "
+                              "This slice spans about 3 months, so it "
+                              "separates less than the Gaza slice does."),
+        "assessment-epoch.json": ("Assessment epoch", False,
+                                   "Colour by `assessment_epoch`. This "
+                                   "slice carries only 2 epochs, so this "
+                                   "style separates little, unlike Gaza's "
+                                   "10 epochs."),
+        "confidence.json": ("Confidence", False,
+                             "Colour by the analyst's confidence in the "
+                             "damage call, darkest for Very High."),
+        "sensor.json": ("Sensor", False,
+                         "Colour by the satellite sensor that took the "
+                         "image. 3 sensors appear in this slice."),
+    }
+    return [{"file": fn, "title": ttl, "default": dflt, "description": desc}
+            for fn, (ttl, dflt, desc) in titles.items()]
 
 
 def rel(cid: str) -> str:
@@ -53,6 +195,10 @@ def main() -> int:
         for dc, code, n in p["damage_class"])
     sensor_md = "\n".join(f"| {s or '*(null)*'} | {n:,} |" for s, n in p["sensor"])
     confidence_md = "\n".join(f"| {c or '*(null)*'} | {n:,} |" for c, n in p["confidence"])
+
+    pmtiles = built["path"].with_suffix(".pmtiles")
+    tiles = tile(built["path"], pmtiles, p)
+    styles = write_styles(built["path"], pmtiles)
 
     mc.write_collection(
         collection_id=CID,
@@ -81,9 +227,9 @@ def main() -> int:
         columns=uc.COLUMNS,
         data_path=built["path"],
         data_title=f"UNOSAT Ukraine damage assessment ({p['n']} rows)",
-        pmtiles_path=None,  # STYLES AND TILES ARE DEFERRED: maintainer checkpoint pending.
-        pmtiles_title=None,
-        styles=[],
+        pmtiles_path=pmtiles,
+        pmtiles_title=f"UNOSAT Ukraine damage assessment, vector tiles (z{tiles['zmin']}-{tiles['zmax']})",
+        styles=styles,
         primary_geometry="geometry",
         extra_links=[mc.derived_from_link(
             uc.UPSTREAM_COLLECTION_URL,

@@ -1,0 +1,99 @@
+{
+  "version": 8,
+  "name": "Vessels by build-year band",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/gur-vessels"
+  },
+  "sources": {
+    "gur-vessels": {
+      "type": "vector",
+      "url": "pmtiles://../gur-vessels.pmtiles",
+      "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+    }
+  },
+  "layers": [
+    {
+      "id": "build-year",
+      "type": "circle",
+      "source": "gur-vessels",
+      "source-layer": "gur-vessels",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "build_year"
+          ],
+          "#ccece6",
+          1970,
+          "#94ccc8",
+          1980,
+          "#5baba9",
+          1990,
+          "#238b8b",
+          2000,
+          "#177366",
+          2010,
+          "#0c5c40",
+          2020,
+          "#00441b"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "build_year"
+          ],
+          "rgba(20,20,20,0.6)",
+          1970,
+          "rgba(20,20,20,0.6)",
+          1980,
+          "rgba(20,20,20,0.6)",
+          1990,
+          "rgba(20,20,20,0.6)",
+          2000,
+          "rgba(255,255,255,0.85)",
+          2010,
+          "rgba(255,255,255,0.85)",
+          2020,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 8,
+  "name": "Every recorded port",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/gur-ports"
+  },
+  "sources": {
+    "gur-ports": {
+      "type": "vector",
+      "url": "pmtiles://../gur-ports.pmtiles",
+      "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+    }
+  },
+  "layers": [
+    {
+      "id": "backdrop",
+      "type": "circle",
+      "source": "gur-ports",
+      "source-layer": "gur-ports",
+      "paint": {
+        "circle-color": "#238b8b",
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ]
+      }
+    }
+  ]
+}

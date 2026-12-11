@@ -1,0 +1,115 @@
+{
+  "version": 8,
+  "name": "Port by country",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/gur-ports"
+  },
+  "sources": {
+    "gur-ports": {
+      "type": "vector",
+      "url": "pmtiles://../gur-ports.pmtiles",
+      "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+    }
+  },
+  "layers": [
+    {
+      "id": "country",
+      "type": "circle",
+      "source": "gur-ports",
+      "source-layer": "gur-ports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "country"
+          ],
+          "russia",
+          "#ccece6",
+          "PRC",
+          "#a6d6d2",
+          "Turkey",
+          "#81c1be",
+          "India",
+          "#5baba9",
+          "Greece",
+          "#369695",
+          "Brazil",
+          "#1f837f",
+          "USA",
+          "#177366",
+          "Italy",
+          "#10644d",
+          "UAE",
+          "#085434",
+          "Iran",
+          "#00441b",
+          "#969696"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "country"
+          ],
+          "russia",
+          "rgba(20,20,20,0.6)",
+          "PRC",
+          "rgba(20,20,20,0.6)",
+          "Turkey",
+          "rgba(20,20,20,0.6)",
+          "India",
+          "rgba(20,20,20,0.6)",
+          "Greece",
+          "rgba(20,20,20,0.6)",
+          "Brazil",
+          "rgba(20,20,20,0.6)",
+          "USA",
+          "rgba(255,255,255,0.85)",
+          "Italy",
+          "rgba(255,255,255,0.85)",
+          "UAE",
+          "rgba(255,255,255,0.85)",
+          "Iran",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

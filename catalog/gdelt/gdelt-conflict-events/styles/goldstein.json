@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Goldstein scale",
+  "metadata": {
+    "portolan:collection": "gdelt/gdelt-conflict-events"
+  },
+  "sources": {
+    "gdelt-conflict-events": {
+      "type": "vector",
+      "url": "pmtiles://../gdelt-conflict-events.pmtiles",
+      "attribution": "Source: The GDELT Project, gdeltproject.org. Event taxonomy: CAMEO (Conflict and Mediation Event Observations)."
+    }
+  },
+  "layers": [
+    {
+      "id": "goldstein",
+      "type": "circle",
+      "source": "gdelt-conflict-events",
+      "source-layer": "gdelt-conflict-events",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "goldstein_scale"
+          ],
+          "#dadaeb",
+          -9,
+          "#a8a2ce",
+          -8,
+          "#756bb1",
+          -7,
+          "#5a3697",
+          -5,
+          "#3f007d"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "goldstein_scale"
+          ],
+          "rgba(20,20,20,0.6)",
+          -9,
+          "rgba(20,20,20,0.6)",
+          -8,
+          "rgba(255,255,255,0.85)",
+          -7,
+          "rgba(255,255,255,0.85)",
+          -5,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

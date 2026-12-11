@@ -1,0 +1,115 @@
+{
+  "version": 8,
+  "name": "Vessels by current flag",
+  "metadata": {
+    "portolan:collection": "shadow-fleet-sanctions/gur-vessels"
+  },
+  "sources": {
+    "gur-vessels": {
+      "type": "vector",
+      "url": "pmtiles://../gur-vessels.pmtiles",
+      "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
+    }
+  },
+  "layers": [
+    {
+      "id": "flag",
+      "type": "circle",
+      "source": "gur-vessels",
+      "source-layer": "gur-vessels",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "flag_current"
+          ],
+          "russian federation",
+          "#ccece6",
+          "unknown",
+          "#a6d6d2",
+          "Sierra Leone",
+          "#81c1be",
+          "Cameroon",
+          "#5baba9",
+          "Panama",
+          "#369695",
+          "Liberia",
+          "#1f837f",
+          "Equatorial Guinea",
+          "#177366",
+          "Oman",
+          "#10644d",
+          "Marshall Islands",
+          "#085434",
+          "Barbados",
+          "#00441b",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "flag_current"
+          ],
+          "russian federation",
+          "rgba(20,20,20,0.6)",
+          "unknown",
+          "rgba(20,20,20,0.6)",
+          "Sierra Leone",
+          "rgba(20,20,20,0.6)",
+          "Cameroon",
+          "rgba(20,20,20,0.6)",
+          "Panama",
+          "rgba(20,20,20,0.6)",
+          "Liberia",
+          "rgba(20,20,20,0.6)",
+          "Equatorial Guinea",
+          "rgba(255,255,255,0.85)",
+          "Oman",
+          "rgba(255,255,255,0.85)",
+          "Marshall Islands",
+          "rgba(255,255,255,0.85)",
+          "Barbados",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}
