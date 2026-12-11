@@ -1,22 +1,31 @@
 #!/usr/bin/env python3
-"""Shared build steps for ucdp-ged and ucdp-candidate.
+"""Shared build steps for ucdp-ged, ucdp-candidate and
+ucdp-violent-political-protest.
 
-Both collections are UCDP Georeferenced Event Dataset (GED)-schema CSVs from
-the Uppsala Conflict Data Program: GED 26.1 is the annual archive
+All 3 collections are UCDP Georeferenced Event Dataset (GED)-schema CSVs
+from the Uppsala Conflict Data Program: GED 26.1 is the annual archive
 (1989-2025, 49 raw columns); the Candidate feed carries the identical 49
-columns for the current year, ahead of the next annual GED release. This
-module holds what both builders share: the UCDP country name -> ISO3
-lookup, the where_prec -> catalog geo_precision mapping (AGENTS.md "The
-shared event core"), the other coded-column decoders, and the CSV-to-
-GeoParquet conversion through osintcommon.gpio_sort.
+columns for the current year, ahead of the next annual GED release; the
+Violent Political Protest (VPP) GED carries the same 49 columns for UCDP's
+4th, separately-defined category (violent political protest,
+type_of_violence 4), 2011-2025. This module holds what all 3 builders
+share: the UCDP country name -> ISO3 lookup, the where_prec -> catalog
+geo_precision mapping (AGENTS.md "The shared event core"), the other
+coded-column decoders, and the CSV-to-GeoParquet conversion through
+osintcommon.gpio_sort.
 
 Source: UCDP Georeferenced Event Dataset Codebook, Version 26.1
-(https://ucdp.uu.se/downloads/ged/ged261.pdf), read 2026-12-11. Every
-mapping and decoded description below quotes or closely paraphrases that
-document; the exact page/section is named in each description. Verified
-against the real downloaded CSVs (ged261-csv.zip -> GEDEvent_v26_1.csv,
-417,968 rows, 0 null latitude/longitude; GEDEvent_v26_0_10.csv, 2,418 rows,
-0 null latitude/longitude).
+(https://ucdp.uu.se/downloads/ged/ged261.pdf), read 2026-12-11, plus the
+UCDP VPP Dataset Codebook v.20.1
+(https://ucdp.uu.se/downloads/vpp/vpp_codebook_v20_1.pdf, read 2026-12-11)
+for the type_of_violence code 4 definition, which the main GED codebook
+does not carry. Every mapping and decoded description below quotes or
+closely paraphrases one of these 2 documents; the exact page/section is
+named in each description. Verified against the real downloaded CSVs
+(ged261-csv.zip -> GEDEvent_v26_1.csv, 417,968 rows, 0 null
+latitude/longitude; GEDEvent_v26_0_10.csv, 2,418 rows, 0 null
+latitude/longitude; GEDEvent_v26_1_4_1101_2512.csv, 1,429 rows, 0 null
+latitude/longitude, every row type_of_violence 4).
 """
 from __future__ import annotations
 
@@ -72,9 +81,21 @@ WHERE_PREC: dict[int, tuple[str | None, str]] = {
         "so it is not guessed."),
 }
 
-# --- type_of_violence: UCDP's three conflict types --------------------------
-# Short codes from the field dictionary (p.6), full definitions from
-# Appendix 1 "UCDP definitions" (p.28-31), quoted.
+# --- type_of_violence: UCDP's conflict types --------------------------------
+# Short codes 1-3 from the GED Codebook v26.1 field dictionary (p.6), full
+# definitions from Appendix 1 "UCDP definitions" (p.28-31), quoted. Code 4
+# (violent political protest) is NOT in the main GED codebook's field
+# dictionary (confirmed 2026-12-11: ged261.pdf p.6 lists only codes 1-3; no
+# row in ucdp-ged 26.1's own 417,968 rows carries type_of_violence 4). It is
+# a separate UCDP product, the Violent Political Protest (VPP) dataset,
+# documented in its own codebook (UCDP VPP Dataset Codebook v.20.1,
+# https://ucdp.uu.se/downloads/vpp/vpp_codebook_v20_1.pdf, read 2026-12-11,
+# section 2 "Definition of Violent Political Protest"), whose definition is
+# quoted below. UCDP's downloads page citation for GED 26.1 now reads
+# "Organized violence 1989-2025, and violent political protests" (2026
+# Journal of Peace Research article), so this dict carries code 4 too, ready
+# for the day VPP rows are folded into the main GED release; as of this
+# catalog's 26.1 mirror they are not.
 # UCDP's codebook definition for each code. It goes in the column
 # description in collection.json, which is where this catalog puts a long
 # definition. It is too long for a legend or a popup.
@@ -92,6 +113,22 @@ TYPE_OF_VIOLENCE_DEF: dict[int, str] = {
         'of armed force by the government of a state or by a formally '
         'organized group against civilians" which results in at least 25 '
         'deaths. Extrajudicial killings in custody are excluded.'),
+    4: ('UCDP defines a violent political protest as '
+        '"a contested incompatibility that concerns government and/or '
+        'territory where the use of armed force in civil protest between '
+        'two parties, of which one is the government of a state and the '
+        'other an informally organized protest group, results in at least '
+        '25 deaths in one calendar year." (UCDP VPP Dataset Codebook '
+        'v.20.1, section 2.) Civil protest is "a manifestation of active '
+        'opposition that is non-military organized, including '
+        'demonstrations, riots, boycotts, sit-ins, strikes, looting etc."; '
+        'an informally organized protest group is "any group without a '
+        'formally organized structure, which uses force in civil protest '
+        'and that is organized around a common goal." VPP cases are '
+        'mutually exclusive with UCDP\'s other 3 categories: not state-based '
+        '(the protest group is not a formally organized armed actor), and '
+        'not one-sided violence (the non-state actor here is armed, unlike '
+        'a one-sided perpetrator-on-unarmed-civilians case).'),
 }
 
 # The short label that goes in the column. A legend shows one of these. The
@@ -103,6 +140,7 @@ TYPE_OF_VIOLENCE: dict[int, str] = {
     1: "state-based conflict",
     2: "non-state conflict",
     3: "one-sided violence",
+    4: "violent political protest",
 }
 
 # --- event_clarity (p.11) ----------------------------------------------------
@@ -136,9 +174,10 @@ DATE_PREC: dict[int, str] = {
 # ISO short names, and keeps some historical names in parentheses (e.g.
 # "DR Congo (Zaire)", "Myanmar (Burma)"). country_id is the Gleditsch and
 # Ward numeric code, not an ISO code, so it is not usable for iso3 either.
-# This dict is the full set of distinct `country` values found in both
+# This dict is the full set of distinct `country` values found in the
 # downloaded CSVs (126 in GED 26.1, all 48 in Candidate 26.0.10 are a
-# subset), hand-matched to ISO 3166-1 alpha-3 and checked against pycountry's
+# subset; VPP 26.1.4's 31 countries added 1 new entry, Kazakhstan),
+# hand-matched to ISO 3166-1 alpha-3 and checked against pycountry's
 # alpha_3 registry. pycountry's own fuzzy name search was tried first and
 # rejected: it mismatches at least one entry in this exact list ("Niger"
 # fuzzy-matches "Nigeria"), so every code below was chosen and verified by
@@ -160,7 +199,7 @@ ISO3_BY_COUNTRY: dict[str, str] = {
     "Guinea-Bissau": "GNB", "Guyana": "GUY", "Haiti": "HTI",
     "Honduras": "HND", "India": "IND", "Indonesia": "IDN", "Iran": "IRN",
     "Iraq": "IRQ", "Israel": "ISR", "Italy": "ITA", "Ivory Coast": "CIV",
-    "Jamaica": "JAM", "Jordan": "JOR", "Kenya": "KEN",
+    "Jamaica": "JAM", "Jordan": "JOR", "Kazakhstan": "KAZ", "Kenya": "KEN",
     "Kingdom of eSwatini (Swaziland)": "SWZ", "Kuwait": "KWT",
     "Kyrgyzstan": "KGZ", "Laos": "LAO", "Lebanon": "LBN", "Lesotho": "LSO",
     "Liberia": "LBR", "Libya": "LBY", "Madagascar (Malagasy)": "MDG",

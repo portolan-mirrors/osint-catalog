@@ -481,8 +481,10 @@ null geometry.
 - This collection must be built after `gur-vessels`. The builder raises a
   clear error if the `gur-vessels` Parquet is missing.
 - `vessel_sanctioned_by` is a JSON array of strings, stored as text. Count
-  its elements with `regexp_extract_all`, shown below, not with `len()`,
-  which returns the character count of the text.
+  its elements with `from_json`, shown below, not with `len()`, which
+  returns the character count of the text. Parse the array as JSON. A
+  regular expression that counts quoted runs gives a wrong count when a
+  name holds an escaped quote.
 - Filter `geometry IS NOT NULL` before any spatial predicate.
 
 ## Recipes
@@ -524,7 +526,7 @@ reading the style plan asks for, with no join at all:
 
 ```sql
 SELECT port_name, vessel_name,
-       len(regexp_extract_all(vessel_sanctioned_by, '"[^"]+"')) AS sanctioning_bodies
+       len(from_json(vessel_sanctioned_by, '["VARCHAR"]')) AS sanctioning_bodies
 FROM read_parquet('{data}')
 WHERE vessel_sanctioned_by IS NOT NULL
 ORDER BY sanctioning_bodies DESC

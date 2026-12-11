@@ -1,0 +1,335 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "signals/ukraine-air-raid-alerts",
+  "title": "Ukraine air-raid alerts, by oblast",
+  "description": "License: [MIT License](https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset/blob/main/LICENSE).\n\nUkraine's official air-raid alert history (the ukrainealarm API, before September 2026 the @air_alert_ua Telegram channel), mirrored from [Vadimkin/ukrainian-air-raid-sirens-dataset](https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset) (MIT), 2022-03-15 to 2026-12-11. **A row in this tiled map layer is 1 Ukrainian oblast, not 1 alert**: 25 oblasts with all-time totals -- 65,554 oblast-wide alerts, 86,732 hours under oblast-wide alert, 120,721 raion-level and 21,720 hromada-level alerts kept as separate counts. The month-by-month breakdown is a second, non-spatial asset (`monthly-alerts`), and every individual alert interval as published is a third (`raw-alerts`, 207,995 rows). Geometry is always the oblast's own boundary (Fieldmaps Ukraine ADM1), never a raion or hromada boundary, even for an alert raised at that finer level; see the README.",
+  "license": "MIT",
+  "keywords": [
+    "air raid alerts",
+    "sirens",
+    "Ukraine",
+    "ukrainealarm",
+    "oblast",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Vadym Klymenko (Vadimkin) and contributors",
+      "url": "https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Ukrainian Air Raid Sirens Dataset, Vadym Klymenko (Vadimkin) and contributors (https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset).",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          22.1371,
+          45.1814,
+          40.2278,
+          52.3797
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-03-15T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T20:55:03Z",
+  "assets": {
+    "data": {
+      "href": "./ukraine-air-raid-alerts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Ukraine air-raid alerts by oblast, all-time totals (25 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3759312,
+      "file:checksum": "122026de362445abc4df540afeaaa3f37c96bf8cc80ebecaa322866dbafec7f477b6",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 25 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 25
+    },
+    "pmtiles": {
+      "href": "./ukraine-air-raid-alerts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Ukraine air-raid alerts by oblast, vector tiles (z0-1)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 23380,
+      "file:checksum": "1220392522aa72ace87c21a18344001ff694c9498b38020edc0d9107d91eb767025d",
+      "pmtiles:layers": [
+        "ukraine-air-raid-alerts"
+      ]
+    },
+    "style-hours-oblast-level": {
+      "href": "./styles/hours-oblast-level.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Hours under oblast-wide alert",
+      "description": "Step by `hours_oblast_level` (bands 500, 1500, 3000, 6000), total hours of oblast-level alert, all time. The default: the source's own recommended, not-deliberately-double-counted measure (its README: compute hours from oblast-wide alerts only, because raion and hromada alerts of the same oblast overlap it). Luhanska oblast reads near zero because the source excludes its permanent, undocumented alert (in effect since 2022-04-04) as a discrete interval.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1044,
+      "file:checksum": "12208a7df84a21601a061be2556e818e71ef48e9a4dd641e6ede370a22deee3fd573"
+    },
+    "style-alerts-oblast-level": {
+      "href": "./styles/alerts-oblast-level.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Number of oblast-wide alerts",
+      "description": "Step by `alerts_oblast_level` (bands 500, 1500, 3000, 5000), count of alert intervals raised at the whole-oblast level, all time.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1045,
+      "file:checksum": "12209268807cacbd98316bc89d4782b10e7df4892cac88c88d59628edcc1450b2547"
+    },
+    "style-alerts-hromada-level": {
+      "href": "./styles/alerts-hromada-level.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Hromada-level alert count",
+      "description": "Step by `alerts_hromada_level` (bands 1000, 3000, 6000). Hromada-level alerts (the finest granularity the source publishes) became common only from December 2025, so a low value in an oblast can mean this granularity was simply not used yet there, not that the oblast was quiet.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1008,
+      "file:checksum": "12205c782d1b0c14bb88909abb991d6f03ba31656ee4ffc48dedbe0c9d602e88246a"
+    },
+    "style-alerts-red": {
+      "href": "./styles/alerts-red.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Alerts that reached Red",
+      "description": "Step by `alerts_red` (bands 50, 200, 600, 1500), count of alert intervals, any level, whose `alert_level` reached Red. The source only began recording a level in September 2026, so this undercounts the full history by construction.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1019,
+      "file:checksum": "1220de9a2a5cd79df28e1c8c98c4a46fb76a1d15019713792c59f758a9bb5eed4655"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 181445,
+      "file:checksum": "1220a5ead019dcc892d444f14c106457d19e181b351aa58825b21542c0c72cfe0cd7"
+    },
+    "source-official-csv": {
+      "href": "https://raw.githubusercontent.com/Vadimkin/ukrainian-air-raid-sirens-dataset/main/datasets/official_data_en.csv",
+      "type": "text/csv",
+      "title": "Official air-raid alert history, English (source CSV)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "Official air-raid alert history, English (source CSV). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    },
+    "monthly-alerts": {
+      "href": "./ukraine-air-raid-alerts-monthly.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Monthly alert counts and hours per oblast (1,363 rows, no geometry)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 13267,
+      "file:checksum": "122030fd9f8101379028c391abaeae7856eba6dbdfc80541d1f476228113c456142c",
+      "description": "Parquet with no geometry column. 1,363 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:row_count": 1363
+    },
+    "raw-alerts": {
+      "href": "./ukraine-air-raid-alerts-raw.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Every official alert interval as published (207,995 rows, no geometry)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2408580,
+      "file:checksum": "1220c68c10f51120c459624576a285d73aacb4708b30b0cb56efeb592da3062275c2",
+      "description": "Parquet with no geometry column. 207,995 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:row_count": 207995
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Conflict signals"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/signals/ukraine-air-raid-alerts/collection.json",
+      "type": "application/json",
+      "title": "Ukraine air-raid alerts, by oblast"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ukraine-air-raid-alerts.png",
+      "type": "image/png",
+      "title": "Ukraine air-raid alerts, by oblast icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset",
+      "type": "text/html",
+      "title": "Ukraine air-raid alert history (official dataset) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset/blob/main/LICENSE",
+      "type": "text/html",
+      "title": "MIT License"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./ukraine-air-raid-alerts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Ukraine air-raid alerts by oblast, vector tiles (z0-1)",
+      "pmtiles:layers": [
+        "ukraine-air-raid-alerts"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/ukraine-air-raid-alerts/collection.json",
+      "type": "text/html",
+      "title": "Ukraine air-raid alerts, by oblast in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "derived_from",
+      "href": "https://data.source.coop/fieldmaps/subnational/iso3/ukr/collection.json",
+      "type": "application/json",
+      "title": "FieldMaps: Ukraine (UKR) admin boundaries (geometry join source)"
+    }
+  ],
+  "table:row_count": 25,
+  "table:columns": [
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "The oblast's own ADM1 boundary, CRS84, from the Fieldmaps Ukraine subnational catalog (https://data.source.coop/fieldmaps/subnational/iso3/ukr/adm1_polygons.parquet), joined by name. The source gives no geometry of its own; this is the coarsest level this collection ever uses, even for a row whose alerts were mostly raion- or hromada-level (see `alerts_raion_level` and `alerts_hromada_level` below). Never read this polygon as the shape of where an alert applied below the oblast."
+    },
+    {
+      "name": "oblast",
+      "type": "varchar",
+      "description": "The source's own `oblast` column, unchanged (e.g. 'Vinnytska oblast', 'Kyiv City'). 25 distinct values. Crimea and Sevastopol, 2 of Ukraine's 27 oblast-level units, never appear: the source's own README states that permanent alerts (Crimea since 2022-12-10, Luhansk oblast since 2022-04-04) are not included as discrete intervals. Luhanska oblast does appear, with 1 row from before that date."
+    },
+    {
+      "name": "adm1_pcode",
+      "type": "varchar",
+      "description": "*Derived.* The matched Fieldmaps `adm1_pcode` (e.g. 'UKR.002'), the join key back to the Fieldmaps subnational catalog and to `monthly-alerts`."
+    },
+    {
+      "name": "alerts_oblast_level",
+      "type": "integer",
+      "description": "Count of alert intervals whose `level` is 'oblast' (the whole oblast was under alert at once), all time. This is the source's own recommended measure for an oblast total: its README's Quick Start computes hours from 'oblast-wide alerts only', because 'raion and hromada alerts of the same oblast overlap' the oblast-wide ones and each other. Alerts raised only at raion or hromada level are in the next 2 columns, never added in here."
+    },
+    {
+      "name": "hours_oblast_level",
+      "type": "double",
+      "description": "Sum, in hours, of (finished_at - started_at) over the same oblast-level alerts as `alerts_oblast_level`, all time. *Derived*, from a query this builder ran. Some frontline areas carry individual alerts lasting many days (checked against the published file 2026-12-11: the longest single interval in the whole source is over 600 days, in a hromada on the Kharkiv front); this is the source's own data, not a parsing fault."
+    },
+    {
+      "name": "alerts_raion_level",
+      "type": "integer",
+      "description": "Count of alert intervals whose `level` is 'raion', all time, for this oblast. Raion-level alerts became common only from December 2025 (the source's README: most alerts now go out per raion, not per oblast); a low or zero count does not mean a quiet oblast, it can mean this granularity simply was not used yet. Not summed into `alerts_oblast_level`: a raion alert and its enclosing oblast alert, if any, can both be active for the same real siren."
+    },
+    {
+      "name": "alerts_hromada_level",
+      "type": "integer",
+      "description": "Count of alert intervals whose `level` is 'hromada', all time, for this oblast. Same caveats as `alerts_raion_level`, one level finer."
+    },
+    {
+      "name": "alerts_red",
+      "type": "integer",
+      "description": "Count of alert intervals, any level, in this oblast whose `alert_level` is 'red' (the alert reached Red at some point). The source only started recording a level at all in September 2026, so this is a partial-period count, not a full-history one; see `alert_level` on the raw-alerts asset."
+    },
+    {
+      "name": "alerts_yellow",
+      "type": "integer",
+      "description": "Count of alert intervals, any level, in this oblast whose `alert_level` is 'yellow'. Same partial-period caveat as `alerts_red`."
+    },
+    {
+      "name": "first_alert_date",
+      "type": "date",
+      "description": "*Derived.* The earliest `started_at` date recorded for this oblast, any level."
+    },
+    {
+      "name": "last_alert_date",
+      "type": "date",
+      "description": "*Derived.* The latest `started_at` date recorded for this oblast, any level, as of this build."
+    },
+    {
+      "name": "months_active",
+      "type": "integer",
+      "description": "*Derived.* Count of distinct calendar months (UTC) with at least 1 recorded alert, any level, for this oblast."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "processing_notes": "Mirror of the official dataset's English CSV (https://raw.githubusercontent.com/Vadimkin/ukrainian-air-raid-sirens-dataset/main/datasets/official_data_en.csv), read 2026-12-11T20:55:03Z. 3 Parquet assets: (1) this `data` asset, 1 row per oblast, all-time totals, with the Fieldmaps Ukraine ADM1 polygon (https://data.source.coop/fieldmaps/subnational/iso3/ukr/adm1_polygons.parquet) joined by name (' oblast' suffix stripped; 'Kyiv City' -> 'Kyiv'; 0 unmatched name(s) at this build); (2) `monthly-alerts`, the same measures broken out by oblast and calendar month, no geometry; (3) `raw-alerts`, every alert interval exactly as published, no geometry. See tools/sources.d/signals.json `design_decision` for the full reasoning and tools/collections/build_ukraine-air-raid-alerts.py for the queries.",
+  "osint:mode": "mirror"
+}

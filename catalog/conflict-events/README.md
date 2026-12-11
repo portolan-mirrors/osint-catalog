@@ -10,13 +10,13 @@ Coded records of political violence: who did what to whom, where, and when, with
 |---|---|---|---|---:|---|
 | [UCDP Georeferenced Event Dataset (GED)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/collection.json) | [UCDP Georeferenced Event Dataset (GED) Global 26.1](https://ucdp.uu.se/downloads/) | [license](https://creativecommons.org/licenses/by/4.0/) | `open` | 417,968 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-ged/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-ged/AGENTS.md) |
 | [UCDP Candidate Events Dataset](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/collection.json) | [UCDP Candidate Events Dataset 26.0.x (monthly)](https://ucdp.uu.se/downloads/) | [license](https://creativecommons.org/licenses/by/4.0/) | `open` | 2,418 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-candidate/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-candidate/AGENTS.md) |
+| [UCDP Violent Political Protest (VPP) GED](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-violent-political-protest/collection.json) | [UCDP Violent Political Protest GED](https://ucdp.uu.se/downloads/) | [license](https://creativecommons.org/licenses/by/4.0/) | `open` | 1,429 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-violent-political-protest/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/ucdp-violent-political-protest/AGENTS.md) |
+| [Crowd Counting Consortium (CCC) U.S. protest events](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/crowd-counting-consortium/collection.json) | [Crowd Counting Consortium protest events (US, 2017-)](https://dataverse.harvard.edu/dataverse/crowdcountingconsortium) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `open` | 63,147 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/crowd-counting-consortium/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/crowd-counting-consortium/AGENTS.md) |
+| [PRIO-GRID cells](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/priogrid-cells/collection.json) | [PRIO-GRID 0.5 degree cells](https://grid.prio.org/) | [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) | `open` | 259,200 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/priogrid-cells/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/conflict-events/priogrid-cells/AGENTS.md) |
 
 ### Planned, not yet built
 
-- `conflict-events/ucdp-violent-political-protest` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `open`
 - `conflict-events/polecat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `noncommercial`
-- `conflict-events/crowd-counting-consortium` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `open`
-- `conflict-events/priogrid-cells` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `open`
 - `conflict-events/views-forecasts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)), `mirror`, `share-alike`
 
 Each built collection you can query in place over HTTP has a GeoParquet or COG file, a
@@ -47,19 +47,19 @@ below lists every planned collection, not only what exists today.
 |---|---|---|---|
 | [UCDP Georeferenced Event Dataset (GED)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-ged/collection.json) | Conflict events | [license](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | [UCDP Candidate Events Dataset](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-candidate/collection.json) | Conflict events | [license](https://creativecommons.org/licenses/by/4.0/) | `open` |
-| `conflict-events/ucdp-violent-political-protest` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC-BY-4.0 | `open` |
+| [UCDP Violent Political Protest (VPP) GED](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-violent-political-protest/collection.json) | Conflict events | [license](https://creativecommons.org/licenses/by/4.0/) | `open` |
 | `conflict-events/polecat` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC0-1.0, but see license_note: the record's own notesText restricts use | `noncommercial` |
-| `conflict-events/crowd-counting-consortium` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC0-1.0 | `open` |
-| `conflict-events/priogrid-cells` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | ODC-By-1.0 | `open` |
+| [Crowd Counting Consortium (CCC) U.S. protest events](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/crowd-counting-consortium/collection.json) | Conflict events | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `open` |
+| [PRIO-GRID cells](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/priogrid-cells/collection.json) | Conflict events | [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) | `open` |
 | `conflict-events/views-forecasts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/conflict-events.json)) | Conflict events | CC-BY-SA-4.0 | `share-alike` |
 
 ## The other groups
 
 - [GDELT event archive](../gdelt/README.md), 1 built of 6 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 7 built of 12 planned
-- [Damage assessments](../damage-assessments/README.md), 2 built of 5 planned
-- [OSINT investigations](../investigations/README.md), 1 built of 4 planned
-- [Conflict signals](../signals/README.md), 1 built of 2 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 10 built of 12 planned
+- [Damage assessments](../damage-assessments/README.md), 4 built of 5 planned
+- [OSINT investigations](../investigations/README.md), 3 built of 4 planned
+- [Conflict signals](../signals/README.md), 2 built of 2 planned
 - [Reference layers](../reference/README.md), 8 built of 8 planned
 
 See the [catalog README](../README.md) for every collection, every license and every mode.

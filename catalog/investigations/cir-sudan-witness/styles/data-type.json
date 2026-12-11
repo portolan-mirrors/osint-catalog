@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Incidents by evidence type",
+  "metadata": {
+    "portolan:collection": "investigations/cir-sudan-witness"
+  },
+  "sources": {
+    "cir-sudan-witness": {
+      "type": "vector",
+      "url": "pmtiles://../cir-sudan-witness.pmtiles",
+      "attribution": "could not verify. No attribution wording is given on the datasets page or in the FeatureServer/DCAT metadata that could be read by automated means."
+    }
+  },
+  "layers": [
+    {
+      "id": "data-type",
+      "type": "circle",
+      "source": "cir-sudan-witness",
+      "source-layer": "cir-sudan-witness",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "data_type"
+          ],
+          "CIR VERIFIED",
+          "#332288",
+          "SATELLITE",
+          "#88ccee",
+          "ANONYMOUS",
+          "#44aa99",
+          "TESTIMONY",
+          "#117733",
+          "PRIVATE SUBMISSION",
+          "#999933",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "data_type"
+          ],
+          "CIR VERIFIED",
+          "rgba(255,255,255,0.85)",
+          "SATELLITE",
+          "rgba(20,20,20,0.6)",
+          "ANONYMOUS",
+          "rgba(20,20,20,0.6)",
+          "TESTIMONY",
+          "rgba(255,255,255,0.85)",
+          "PRIVATE SUBMISSION",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

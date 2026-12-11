@@ -1,0 +1,392 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "investigations/cir-sudan-witness",
+  "title": "CIR Sudan Witness incidents",
+  "description": "**No license is granted.** All rights remain with Centre for Information Resilience (CIR). This catalog publishes the data for research, journalism and sanctions-compliance use, with the producer's attribution. The producer publishes no license and no terms of use for this data. See the producer's own page: https://sudanwitness.info-res.org/datasets. Takedown on request: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\nOne row per incident that the Centre for Information Resilience (CIR) records on its [Sudan Witness Data Hub](https://sudanwitness.info-res.org/datasets), drawn from open-source reporting and satellite imagery and verified and geolocated by CIR analysts. 2162 incidents from 2020-12-01 to 2026-10-28, every one carrying a latitude and longitude. Damage (1185), Conflict activity (656), Harm to persons (250), Other (71) by `map_category`. 279 are recorded airstrikes. Almost every row is in Sudan; a few fall just across a neighbouring border: Chad (6), Ethiopia (3), Rwanda (1), Saudi Arabia (1), Kenya (1), Egypt (1), Central African Republic (1). `description` is CIR's free-text account of the incident and may name individual people; this catalog carries it exactly as published and does not parse, enrich, geocode, cross-reference or index it, and adds no derived column about anyone it names. Positions are as CIR geolocated them and this catalog has not verified them.",
+  "license": "other",
+  "keywords": [
+    "Sudan",
+    "civilian harm",
+    "CIR",
+    "Centre for Information Resilience",
+    "investigations",
+    "open-source intelligence",
+    "conflict",
+    "license:rights-reserved"
+  ],
+  "providers": [
+    {
+      "name": "Centre for Information Resilience (CIR)",
+      "url": "https://www.info-res.org/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "could not verify. No attribution wording is given on the datasets page or in the FeatureServer/DCAT metadata that could be read by automated means.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          18.523553,
+          -1.930833,
+          39.609318,
+          24.467184
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T21:08:37Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T21:08:37Z",
+  "assets": {
+    "data": {
+      "href": "./cir-sudan-witness.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "CIR Sudan Witness incidents (2162 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 213655,
+      "file:checksum": "12205f3669b44a29aad8aa1002df3f51f8148a0668f095a14d581667c1eaa6629ff0",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 2,162 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 2162
+    },
+    "pmtiles": {
+      "href": "./cir-sudan-witness.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "CIR Sudan Witness incidents, vector tiles (z0-12)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 666089,
+      "file:checksum": "122041ec0d1c5bf7aaca6fc4db7ac6d9462f4450bd8121909633a4efbba02826be0c",
+      "pmtiles:layers": [
+        "cir-sudan-witness"
+      ]
+    },
+    "style-category": {
+      "href": "./styles/category.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Incident category",
+      "description": "Colour by CIR's own top-level category (`map_category`): Damage, Conflict activity, Harm to persons, Other. The default, because what kind of incident this is is the first question a reader asks.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1917,
+      "file:checksum": "1220c21269cff3c4197b8fc610386d1c4a08aee92363e073939cfc90015c004b5216"
+    },
+    "style-severity": {
+      "href": "./styles/severity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Content-warning level",
+      "description": "Colour by CIR's content-warning scale for the linked media, from 1 (None) to 6 (Extremely Graphic). Check this before following a `link`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2164,
+      "file:checksum": "1220f565c85d21caf77015153e0f834ef5e1a63e6e2351dcd949cf68b9e953f946e8"
+    },
+    "style-airstrike": {
+      "href": "./styles/airstrike.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Airstrikes",
+      "description": "Red where CIR recorded `airstrike` as true.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1668,
+      "file:checksum": "1220fe93c534c0569dd47b627c94694a52ba9546a4b932bb62822ef775b7a0f725a3"
+    },
+    "style-data-type": {
+      "href": "./styles/data-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Evidence type",
+      "description": "Colour by how CIR substantiated the record: verified open-source media, satellite imagery, or another type.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2026,
+      "file:checksum": "122072a31eef6deee6ecf30b6a48ff5a73dec88a5aa650d95b78400b94b1e8ebe890"
+    },
+    "style-single": {
+      "href": "./styles/single.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Every incident",
+      "description": "One colour for every incident, for a backdrop under another layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 950,
+      "file:checksum": "122093b138f45b6f47dd700ec9aa5ef83daa295a644f9571162e78c4d2aec4844266"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 143932,
+      "file:checksum": "12205aba8543ca47b8591e3ced6724df88d0b4e38a4716f22b5e0a09f9a92f2900e4"
+    },
+    "wfs": {
+      "href": "https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/SUW_Incidents/FeatureServer/WFSServer?service=wfs&request=getcapabilities",
+      "type": "application/xml",
+      "title": "SUW_Incidents WFS GetCapabilities (verified HTTP 200, 2026-12-11)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "SUW_Incidents WFS GetCapabilities (verified HTTP 200, 2026-12-11). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    },
+    "featureserver": {
+      "href": "https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/SUW_Incidents/FeatureServer/0",
+      "type": "application/json",
+      "title": "SUW_Incidents ArcGIS FeatureServer layer 0 (incidents, point, 2,162 features)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "SUW_Incidents ArcGIS FeatureServer layer 0 (incidents, point, 2,162 features). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    },
+    "fires-featureserver": {
+      "href": "https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/Fires_Sudan/FeatureServer/0",
+      "type": "application/json",
+      "title": "Fires_Sudan ArcGIS FeatureServer layer 0 (fires, point, 1,351 features)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "Fires_Sudan ArcGIS FeatureServer layer 0 (fires, point, 1,351 features). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    },
+    "geojson-download": {
+      "href": "https://sudanwitness.info-res.org/api/download/v1/items/a6ddabdbfd6c4bd582cc03efb6976608/geojson?layers=0",
+      "type": "application/json",
+      "title": "SUW_Incidents GeoJSON export (ArcGIS Hub async download job; verified HTTP 202 accepted, 2026-12-11)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "SUW_Incidents GeoJSON export (ArcGIS Hub async download job; verified HTTP 202 accepted, 2026-12-11). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OSINT investigations"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/investigations/cir-sudan-witness/collection.json",
+      "type": "application/json",
+      "title": "CIR Sudan Witness incidents"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/cir-sudan-witness.png",
+      "type": "image/png",
+      "title": "CIR Sudan Witness incidents icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://sudanwitness.info-res.org/datasets",
+      "type": "text/html",
+      "title": "CIR Sudan Witness incidents (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://sudanwitness.info-res.org/datasets",
+      "type": "text/html",
+      "title": "CIR Sudan Witness incidents: the producer states no license and no terms of use"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./cir-sudan-witness.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "CIR Sudan Witness incidents, vector tiles (z0-12)",
+      "pmtiles:layers": [
+        "cir-sudan-witness"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/cir-sudan-witness/collection.json",
+      "type": "text/html",
+      "title": "CIR Sudan Witness incidents in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 2162,
+  "table:columns": [
+    {
+      "name": "entry_number",
+      "type": "varchar",
+      "description": "CIR's own record id for this incident, from the source's `Entry_Number` field (e.g. `SUW1436`). The natural key for a row; see AGENTS.md Keys."
+    },
+    {
+      "name": "verified_date",
+      "type": "date",
+      "description": "Date CIR verified for the incident, from the source's `D_Verified_Date` field (ArcGIS epoch-millisecond date, day precision)."
+    },
+    {
+      "name": "map_category",
+      "type": "varchar",
+      "description": "CIR's own top-level category for the incident, from the source's `Map_category` field: `Damage`, `Conflict activity`, `Harm to persons` or `Other`. One value per row."
+    },
+    {
+      "name": "description",
+      "type": "varchar",
+      "description": "CIR's free-text brief description of the incident, from the source's `C_Brief_Description` field, carried exactly as published. This field may name individuals (local officials, witnesses, reported casualties). This catalog does not parse, enrich, geocode, cross-reference or index this field, and adds no derived column about any person it names."
+    },
+    {
+      "name": "country",
+      "type": "varchar",
+      "description": "Country CIR recorded for the incident, from the source's `D_Country` field. Almost all rows are Sudan; a handful fall just across a neighbouring border (Chad, Ethiopia, Central African Republic, Egypt, Kenya, Rwanda, Saudi Arabia, confirmed live by a grouped count 2026-12-11)."
+    },
+    {
+      "name": "state",
+      "type": "varchar",
+      "description": "Sudanese state (or equivalent) CIR recorded, from the source's `D_States` field, which carries the state's English and Arabic names together (e.g. 'Khartoum (ولاية خرطوم Wilāyat Kharṭūm)'). Null where CIR recorded none."
+    },
+    {
+      "name": "city",
+      "type": "varchar",
+      "description": "City or settlement CIR recorded, from the source's `D_City` field. Null where CIR recorded none."
+    },
+    {
+      "name": "location_status",
+      "type": "varchar",
+      "description": "How confidently CIR placed this incident, from the source's `D_Location_status` field: `Geolocated` (the large majority), `Most likely location/not beyond all doubt`, `Defined area`, or `Claimed/presumed`. A few rows carry more than one value, comma-joined, exactly as CIR published them."
+    },
+    {
+      "name": "forms_of_violence",
+      "type": "varchar",
+      "description": "Form(s) of violence CIR recorded, from the source's `E_Forms_of_violence` field, as a comma-joined list of CIR's own category text (e.g. 'Bombing Explosion & Gunfire,Damage'). A row can carry more than one value or none."
+    },
+    {
+      "name": "harm_to_persons",
+      "type": "varchar",
+      "description": "Harm to persons CIR recorded, from the source's `E_Harm_to_Persons` field, as a comma-joined list (e.g. 'Death,Physical Harm & Injury'). Null where CIR recorded no harm to persons."
+    },
+    {
+      "name": "military_activity",
+      "type": "varchar",
+      "description": "Activity of military, police or armed groups CIR recorded, from the source's `E_Activities_of_military_police_and_armed_groups` field. Null for most rows."
+    },
+    {
+      "name": "location_or_nature",
+      "type": "varchar",
+      "description": "What kind of place or facility was affected, from the source's `E_Location_Or_Nature` field (e.g. 'Residential', 'Commercial Facilities')."
+    },
+    {
+      "name": "visible_perpetrators",
+      "type": "varchar",
+      "description": "Perpetrator CIR recorded as visible or verified in the source media, from the source's `E_Visible_Verified_Perpetrators` field. Null for most rows."
+    },
+    {
+      "name": "airstrike",
+      "type": "boolean",
+      "description": "True when CIR recorded this incident as an airstrike, from the source's `E_Airstrikes` field ('true'/'false' text in the source, parsed to boolean here)."
+    },
+    {
+      "name": "graphic_content_level",
+      "type": "varchar",
+      "description": "CIR's own content-warning scale for the linked source media, from the source's `B_Grapic_Content_level` field, one of '1 - None' through '6 - Extremely Graphic'. Check this before following `link`."
+    },
+    {
+      "name": "data_type",
+      "type": "varchar",
+      "description": "What kind of evidence underlies this record, from the source's `B_Data_Type` field: `CIR VERIFIED` (open-source media CIR verified), `SATELLITE` (satellite imagery analysis), or rarely `ANONYMOUS`, `TESTIMONY` or `PRIVATE SUBMISSION`."
+    },
+    {
+      "name": "cir_status",
+      "type": "varchar",
+      "description": "CIR's own review status for the record, from the source's `A_CIR_Status` field. Every row in this build reads 'Reviewed - Verified'."
+    },
+    {
+      "name": "link",
+      "type": "varchar",
+      "description": "Source media link CIR cites for the incident, from the source's `Link` field. Check `graphic_content_level` before following it."
+    },
+    {
+      "name": "latitude",
+      "type": "double",
+      "description": "Latitude in WGS84, from the source's `D_Latitude` field, as geolocated by CIR."
+    },
+    {
+      "name": "longitude",
+      "type": "double",
+      "description": "Longitude in WGS84, from the source's `D_Longitude` field, as geolocated by CIR."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point in WGS84 at latitude/longitude, as geolocated by CIR."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
+}

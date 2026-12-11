@@ -1,0 +1,79 @@
+{
+  "version": 8,
+  "name": "Events by the 10 largest VPP conflicts",
+  "metadata": {
+    "portolan:collection": "conflict-events/ucdp-violent-political-protest"
+  },
+  "sources": {
+    "ucdp-violent-political-protest": {
+      "type": "vector",
+      "url": "pmtiles://../ucdp-violent-political-protest.pmtiles",
+      "attribution": "Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se"
+    }
+  },
+  "layers": [
+    {
+      "id": "top-conflicts",
+      "type": "circle",
+      "source": "ucdp-violent-political-protest",
+      "source-layer": "ucdp-violent-political-protest",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "conflict_name"
+          ],
+          "n/a",
+          "#e6550d",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "conflict_name"
+          ],
+          "n/a",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -15,5 +15,8 @@ Self: `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanc
 | `shadow-fleet-sanctions/gur-masters` | GUR shadow fleet: ship masters | other | `rights-reserved` | `mirror` | 545 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-masters/gur-masters.parquet` |
 | `shadow-fleet-sanctions/ofac-sdn-vessels-aircraft` | OFAC SDN list: vessels and aircraft | other | `open` | `mirror` | 1,906 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/ofac-sdn-vessels-aircraft.parquet` |
 | `shadow-fleet-sanctions/uk-sanctions-list` | UK Sanctions List: ships | OGL-UK-3.0 | `open` | `mirror` | 694 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/uk-sanctions-list/uk-sanctions-list.parquet` |
+| `shadow-fleet-sanctions/gur-weapon-components` | GUR: enterprises supplying foreign weapon components | other | `rights-reserved` | `mirror` | 685 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-weapon-components/gur-weapon-components.parquet` |
+| `shadow-fleet-sanctions/gur-unmanned-systems` | GUR: Russian UAV manufacturers | other | `rights-reserved` | `mirror` | 179 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-unmanned-systems/gur-unmanned-systems.parquet` |
+| `shadow-fleet-sanctions/gur-rostec` | GUR: Rostec-linked entities | other | `rights-reserved` | `mirror` | 836 | `https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-rostec/gur-rostec.parquet` |
 
 A collection id is its path from the catalog root, as the Portolan spec requires for a nested collection: `shadow-fleet-sanctions/gur-vessels`, not `gur-vessels`.

@@ -1,14 +1,18 @@
-"""Column documentation shared by ucdp-ged and ucdp-candidate.
+"""Column documentation shared by ucdp-ged, ucdp-candidate and
+ucdp-violent-political-protest.
 
-Both collections carry the identical 49-column UCDP GED schema (verified
-against the real downloaded CSVs, 2026-12-11: both have exactly the same
+All 3 collections carry the identical 49-column UCDP GED schema (verified
+against the real downloaded CSVs, 2026-12-11: all 3 have exactly the same
 header, in the same order), plus the columns this catalog adds. One list
-serves both builders.
+serves all 3 builders.
 
 Every description below is either:
 - **attested**: UCDP's own wording from the GED Codebook, Version 26.1
-  (https://ucdp.uu.se/downloads/ged/ged261.pdf, read 2026-12-11), quoted or
-  closely paraphrased, with the page noted where it helps;
+  (https://ucdp.uu.se/downloads/ged/ged261.pdf, read 2026-12-11), or, for
+  type_of_violence code 4, the UCDP VPP Dataset Codebook v.20.1
+  (https://ucdp.uu.se/downloads/vpp/vpp_codebook_v20_1.pdf, read
+  2026-12-11), quoted or closely paraphrased, with the page noted where it
+  helps;
 - **derived**: a column this catalog computes, marked "Derived." per
   osintcommon.HOST_PROVIDER's convention, with the rule stated.
 
@@ -19,6 +23,7 @@ from __future__ import annotations
 from ucdp_common import TYPE_OF_VIOLENCE_DEF
 
 CODEBOOK = "https://ucdp.uu.se/downloads/ged/ged261.pdf"
+VPP_CODEBOOK = "https://ucdp.uu.se/downloads/vpp/vpp_codebook_v20_1.pdf"
 
 TABLE_SUMMARY = {
     "ucdp-ged": (
@@ -34,6 +39,16 @@ TABLE_SUMMARY = {
         "`code_status` marks which are still under review, and every row "
         "can be revised, replaced or dropped when UCDP folds it into the "
         "next annual GED."
+    ),
+    "ucdp-violent-political-protest": (
+        "One row per event in the UCDP Violent Political Protest (VPP) GED, "
+        "UCDP's 4th, separately-defined category of organized violence "
+        "(type_of_violence 4): a contested incompatibility over government "
+        "or territory where armed force used in civil protest, between a "
+        "state government and an informally organized protest group, "
+        "kills at least 25 people in a calendar year, 2011 to 2025. "
+        "Mutually exclusive with the state-based, non-state and one-sided "
+        "categories ucdp-ged and ucdp-candidate carry."
     ),
 }
 

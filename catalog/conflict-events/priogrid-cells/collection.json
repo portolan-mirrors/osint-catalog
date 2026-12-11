@@ -1,0 +1,280 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "conflict-events/priogrid-cells",
+  "title": "PRIO-GRID cells",
+  "description": "License: [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/).\n\nThe PRIO-GRID 0.5 x 0.5 decimal degree global cell grid, 259,200 cells (720 columns x 360 rows), as polygons keyed by `gid`. A join layer, not an event layer: UCDP's GED, Candidate and Violent Political Protest collections in this catalog, and VIEWS' fatality forecasts once built, all carry a `priogrid_gid` column that joins to this collection's `gid`. This collection carries only the cell geometry and PRIO-GRID's own grid-identifier columns (`gid`, `col`, `row`, `xcoord`, `ycoord`); none of PRIO-GRID's attached variable tables (land area, accessibility, socioeconomic, resource, landuse, climate) are included, because fetching those requires a login this catalog does not have (see AGENTS.md).",
+  "license": "ODC-By-1.0",
+  "keywords": [
+    "grid",
+    "PRIO-GRID",
+    "spatial join",
+    "conflict research",
+    "reference grid",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Peace Research Institute Oslo (PRIO)",
+      "url": "https://www.prio.org/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Peace Research Institute Oslo (PRIO), PRIO-GRID, grid.prio.org",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1989-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T20:56:29Z",
+  "assets": {
+    "data": {
+      "href": "./priogrid-cells.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "PRIO-GRID cells (259,200 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3431865,
+      "file:checksum": "1220b419024a414470a9e09596fe7b61fc5d548599600fa163413c2256f6b1ebb608",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 259,200 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 259200
+    },
+    "pmtiles": {
+      "href": "./priogrid-cells.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "PRIO-GRID cells, vector tiles (z0-3)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 9149516,
+      "file:checksum": "1220794968b731f450c32831da09730f1ca3b6988347ad5d1255fa495a9aebc43e9d",
+      "pmtiles:layers": [
+        "priogrid-cells"
+      ]
+    },
+    "style-cells": {
+      "href": "./styles/cells.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Cell grid",
+      "description": "A single flat fill over every cell, so the 0.5 degree grid itself is visible. The default: this collection is a join layer, not a reading, so there is no more informative default.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 628,
+      "file:checksum": "1220e8a43742e94fa2f6cb010edf4303c2263deae42ff0281c0fad9e88fd48eab33c"
+    },
+    "style-row-band": {
+      "href": "./styles/row-band.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Latitude row",
+      "description": "Colour by `row`, PRIO-GRID's own row number (1 = southernmost). Shows the grid's latitude structure; carries no PRIO-GRID measurement.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 851,
+      "file:checksum": "12206f321069327d2a8c3add978d6f090be88c342f4a24e74d2a7e6be391aa73cffd"
+    },
+    "style-col-band": {
+      "href": "./styles/col-band.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Longitude column",
+      "description": "Colour by `col`, PRIO-GRID's own column number (1 = westernmost). Shows the grid's longitude structure; carries no PRIO-GRID measurement.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 856,
+      "file:checksum": "1220fff371b1b71700b5ea88ee9e8e0f74d686242d615141d259b7d92cf4096794bb"
+    },
+    "style-parity": {
+      "href": "./styles/parity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Checkerboard",
+      "description": "Colour by the derived `parity` column, alternating every cell: the clearest single view of where one 0.5 degree cell ends and the next begins.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 814,
+      "file:checksum": "1220bb625f0b0f998bc20ae1161c67ae87e8413fff058da0f7b671bec5286cedb87e"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 1795070,
+      "file:checksum": "1220aac1f43ab6e83306d9251b170c8d65278a246762c331c141172ed733f0725178"
+    },
+    "shapefile": {
+      "href": "https://raw.githubusercontent.com/prio-data/priogrid/legacy/Extensions/priogrid_cellshp.zip",
+      "type": "application/zip",
+      "title": "PRIO-GRID v2.0 cell shapefile (full global grid)",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "PRIO-GRID v2.0 cell shapefile (full global grid). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Conflict events"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/priogrid-cells/collection.json",
+      "type": "application/json",
+      "title": "PRIO-GRID cells"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/priogrid-cells.png",
+      "type": "image/png",
+      "title": "PRIO-GRID cells icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://grid.prio.org/",
+      "type": "text/html",
+      "title": "PRIO-GRID 0.5 degree cells (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/by/1-0/",
+      "type": "text/html",
+      "title": "ODC-By 1.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./priogrid-cells.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "PRIO-GRID cells, vector tiles (z0-3)",
+      "pmtiles:layers": [
+        "priogrid-cells"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/priogrid-cells/collection.json",
+      "type": "text/html",
+      "title": "PRIO-GRID cells in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 259200,
+  "table:columns": [
+    {
+      "name": "gid",
+      "type": "bigint",
+      "description": "PRIO-GRID's own cell identifier. Starts at 1 in the south-western corner (180W, 90S) and increases by 1 for each column to the east, until reaching 720 (column 720, row 1); the next row starts again at 721. The full grid holds 259,200 cells (720 columns x 360 rows) and this collection carries every one of them. PRIO's own public release instead keeps only the 64,818 terrestrial cells (PRIO-GRID v.2.0 Codebook, https://grid.prio.org/extensions/PRIO-GRID-Codebook.pdf, p.3, 5); this collection carries the full grid so that a sea or coastal `priogrid_gid` in another collection (for example a UCDP event coded `where_prec` 7, at sea or in the air) still has a cell to join against."
+    },
+    {
+      "name": "col",
+      "type": "bigint",
+      "description": "Column number for the grid cell. Column 1 is the westernmost column, between 180W and 179.5W. One column per half degree: 720 columns in PRIO-GRID. (PRIO-GRID v.2.0 Codebook, https://grid.prio.org/extensions/PRIO-GRID-Codebook.pdf, p.5.)"
+    },
+    {
+      "name": "row",
+      "type": "bigint",
+      "description": "Row number for the grid cell. Row 1 is the southernmost row, between 90S and 89.5S, and row 360 is the northernmost row in the full grid. (PRIO-GRID v.2.0 Codebook, https://grid.prio.org/extensions/PRIO-GRID-Codebook.pdf, p.6.)"
+    },
+    {
+      "name": "xcoord",
+      "type": "double",
+      "description": "Longitude in decimal degrees for the centroid of the grid cell. Negative coordinates are west of the Prime Meridian. (PRIO-GRID v.2.0 Codebook, https://grid.prio.org/extensions/PRIO-GRID-Codebook.pdf, p.6.)"
+    },
+    {
+      "name": "ycoord",
+      "type": "double",
+      "description": "Latitude in decimal degrees for the centroid of the grid cell. Negative coordinates are south of the Equator. (PRIO-GRID v.2.0 Codebook, https://grid.prio.org/extensions/PRIO-GRID-Codebook.pdf, p.6.)"
+    },
+    {
+      "name": "parity",
+      "type": "varchar",
+      "description": "Derived. 'even' when (col + row) is even, 'odd' otherwise. Carries no PRIO-GRID meaning: it exists only so a style can paint a visible checkerboard over the grid, which is otherwise a single uniform fill."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. The 0.5 x 0.5 decimal degree cell polygon, in CRS84 (longitude, latitude), read from PRIO's own shapefile."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:source_release": "2.0 (full global grid, 259,200 cells; join-key geometry only)",
+  "osint:mode": "mirror"
+}

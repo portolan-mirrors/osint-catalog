@@ -1,0 +1,82 @@
+{
+  "version": 8,
+  "name": "Damage assessment footprints",
+  "metadata": {
+    "portolan:collection": "damage-assessments/unosat-sudan-damage"
+  },
+  "sources": {
+    "unosat-sudan-damage": {
+      "type": "vector",
+      "url": "pmtiles://../unosat-sudan-damage.pmtiles",
+      "attribution": "UNITAR-UNOSAT, satellite damage assessment for El Fasher, North Darfur, Sudan"
+    }
+  },
+  "layers": [
+    {
+      "id": "overview",
+      "type": "fill",
+      "source": "unosat-sudan-damage",
+      "source-layer": "unosat-sudan-damage",
+      "paint": {
+        "fill-color": "#cb181d",
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "overview-outline",
+      "type": "line",
+      "source": "unosat-sudan-damage",
+      "source-layer": "unosat-sudan-damage",
+      "paint": {
+        "line-color": "#cb181d",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "overview-dot",
+      "type": "circle",
+      "source": "unosat-sudan-damage",
+      "source-layer": "unosat-sudan-damage",
+      "paint": {
+        "circle-color": "#cb181d",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8
+      },
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Point"
+      ]
+    }
+  ]
+}

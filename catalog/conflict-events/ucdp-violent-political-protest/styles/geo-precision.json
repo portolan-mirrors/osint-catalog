@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Events by location precision",
+  "metadata": {
+    "portolan:collection": "conflict-events/ucdp-violent-political-protest"
+  },
+  "sources": {
+    "ucdp-violent-political-protest": {
+      "type": "vector",
+      "url": "pmtiles://../ucdp-violent-political-protest.pmtiles",
+      "attribution": "Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se"
+    }
+  },
+  "layers": [
+    {
+      "id": "geo-precision",
+      "type": "circle",
+      "source": "ucdp-violent-political-protest",
+      "source-layer": "ucdp-violent-political-protest",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "geo_precision"
+          ],
+          "exact",
+          "#7f2704",
+          "locality",
+          "#c4460a",
+          "country",
+          "#969696",
+          "adm1",
+          "#fdd0a2",
+          "adm2",
+          "#ee7e3f",
+          "#969696"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "geo_precision"
+          ],
+          "exact",
+          "rgba(255,255,255,0.85)",
+          "locality",
+          "rgba(255,255,255,0.85)",
+          "country",
+          "rgba(20,20,20,0.6)",
+          "adm1",
+          "rgba(20,20,20,0.6)",
+          "adm2",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

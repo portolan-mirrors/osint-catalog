@@ -1,0 +1,38 @@
+{
+  "version": 8,
+  "name": "Checkerboard",
+  "metadata": {
+    "portolan:collection": "conflict-events/priogrid-cells"
+  },
+  "sources": {
+    "priogrid-cells": {
+      "type": "vector",
+      "url": "pmtiles://../priogrid-cells.pmtiles",
+      "attribution": "Source: Peace Research Institute Oslo (PRIO), PRIO-GRID, grid.prio.org"
+    }
+  },
+  "layers": [
+    {
+      "id": "parity",
+      "type": "fill",
+      "source": "priogrid-cells",
+      "source-layer": "priogrid-cells",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "parity"
+          ],
+          "even",
+          "#fdd0a2",
+          "odd",
+          "#7f2704",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.5,
+        "fill-outline-color": "rgba(0,0,0,0.25)"
+      }
+    }
+  ]
+}

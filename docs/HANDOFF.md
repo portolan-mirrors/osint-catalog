@@ -2,10 +2,19 @@
 
 ## Status (2026-12-11)
 
-Scaffold only. The repository holds the agent instructions, a build brief,
-cited research dossiers, a draft registry, and the code, tests and v0.1
-data of the unpublished `gur-shadow-fleet` build. There are no builders,
-no `catalog/`, and nothing is published.
+Published. The catalog is live at
+<https://source.coop/portolan-mirrors/osint-catalog>, and the bytes are at
+<https://data.source.coop/portolan-mirrors/osint-catalog/catalog.json>.
+
+The first publish carried 22 of the 45 planned collections, 1,857,604
+rows, 24 data files and 191 metadata files. rashid 0.4.0 reports 0 errors
+on the local tree, and `tests/run_all.py` passes every gate. The host
+honours range requests and sends permissive CORS headers.
+
+18 collections carry a geometry and a thumbnail. chiitiler draws each one
+from the collection's own MapLibre style over the Protomaps basemap that
+tiles.portolan-sdi.org serves. See `docs/thumbnail-framing.tsv` for the
+framing of each, and for the 2 weak results.
 
 The research was done by web agents on 2026-12-11 and is uneven. Check
 every claim marked **UNVERIFIED** in `docs/research/` on the source page

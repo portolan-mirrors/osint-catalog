@@ -9,10 +9,7 @@ Near-real-time indicators that something is happening on the ground, short of a 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
 | [FIRMS conflict-zone fire detections (VIIRS slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json) | [NASA FIRMS VIIRS detections in conflict zones](https://firms.modaps.eosdis.nasa.gov/) | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | `open` | 117,135 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/AGENTS.md) |
-
-### Planned, not yet built
-
-- `signals/ukraine-air-raid-alerts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)), `mirror`, `open`
+| [Ukraine air-raid alerts, by oblast](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/ukraine-air-raid-alerts/collection.json) | [Ukraine air-raid alert history (official dataset)](https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset) | [MIT License](https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset/blob/main/LICENSE) | `open` | 25 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/ukraine-air-raid-alerts/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/ukraine-air-raid-alerts/AGENTS.md) |
 
 Each built collection you can query in place over HTTP has a GeoParquet or COG file, a
 PMTiles file for maps, and several map styles. Open one in the
@@ -41,15 +38,15 @@ below lists every planned collection, not only what exists today.
 | Collection | Group | License | Class |
 |---|---|---|---|
 | [FIRMS conflict-zone fire detections (VIIRS slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json) | Conflict signals | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | `open` |
-| `signals/ukraine-air-raid-alerts` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/signals.json)) | Conflict signals | MIT | `open` |
+| [Ukraine air-raid alerts, by oblast](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/ukraine-air-raid-alerts/collection.json) | Conflict signals | [MIT License](https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset/blob/main/LICENSE) | `open` |
 
 ## The other groups
 
-- [Conflict events](../conflict-events/README.md), 2 built of 7 planned
+- [Conflict events](../conflict-events/README.md), 5 built of 7 planned
 - [GDELT event archive](../gdelt/README.md), 1 built of 6 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 7 built of 12 planned
-- [Damage assessments](../damage-assessments/README.md), 2 built of 5 planned
-- [OSINT investigations](../investigations/README.md), 1 built of 4 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 10 built of 12 planned
+- [Damage assessments](../damage-assessments/README.md), 4 built of 5 planned
+- [OSINT investigations](../investigations/README.md), 3 built of 4 planned
 - [Reference layers](../reference/README.md), 8 built of 8 planned
 
 See the [catalog README](../README.md) for every collection, every license and every mode.

@@ -1,0 +1,273 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "investigations/icij-offshore-leaks",
+  "title": "ICIJ Offshore Leaks: entities",
+  "description": "License: [CC BY-SA 3.0 (contents); database structure under ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1.0/)](http://creativecommons.org/licenses/by-sa/3.0/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nOne row per **entity** node in the [ICIJ Offshore Leaks Database](https://offshoreleaks.icij.org/pages/database): \"a legal entity, such as a company, trust, or foundation, registered in an offshore jurisdiction\" (ICIJ's own definition, [offshoreleaks.icij.org/schema/oldb/entity](https://offshoreleaks.icij.org/schema/oldb/entity)). 814344 entities from the combined Offshore Leaks, Panama Papers, Bahamas Leaks, Paradise Papers and Pandora Papers releases: Panama Papers (213634), Bahamas Leaks (175888), Offshore Leaks (105516), Paradise Papers - Malta corporate registry (83896), Paradise Papers - Nevis corporate registry (70501), Paradise Papers - Aruba corporate registry (49047), Paradise Papers - Barbados corporate registry (40838), Paradise Papers - Appleby (24936). 806780 (99.1%) carry a `jurisdiction`; 504991 (62.0%) carry a `country_codes`, which can differ from the jurisdiction of registration. This collection carries **no geometry**: ICIJ publishes no coordinate for an entity, only free-text addresses and country-level fields, and this catalog does not geocode beyond what the source itself resolves to (see 'Scope and geometry' below). ICIJ's own [FAQ](https://offshoreleaks.icij.org/pages/faq) states: \"there are legitimate uses for offshore companies and trusts. We do not intend to suggest or imply that any individuals, companies or other entities included in the ICIJ Offshore Leaks Database have broken the law or otherwise acted improperly,\" and asks a reader to confirm identity before relying on a name match, since many entities and people share the same or similar names.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "offshore finance",
+    "shell companies",
+    "Panama Papers",
+    "Paradise Papers",
+    "Pandora Papers",
+    "ICIJ",
+    "investigations",
+    "open-source intelligence",
+    "sanctions compliance",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "International Consortium of Investigative Journalists (ICIJ)",
+      "url": "https://www.icij.org/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Always cite the International Consortium of Investigative Journalists when using this data. (https://offshoreleaks.icij.org/pages/database)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T21:08:40Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T21:08:40Z",
+  "assets": {
+    "data": {
+      "href": "./icij-offshore-leaks.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "ICIJ Offshore Leaks entities (814344 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 21923023,
+      "file:checksum": "12209be5e37888c3d941f08c309baf7caca5f7cc59faea4a1ddd4d89a8ddd237f2fd",
+      "description": "Parquet with no geometry column. 814,344 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:row_count": 814344
+    },
+    "csv": {
+      "href": "https://offshoreleaks-data.icij.org/offshoreleaks/csv/full-oldb.LATEST.zip",
+      "type": "application/zip",
+      "title": "Full CSV export",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "Full CSV export. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OSINT investigations"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/investigations/icij-offshore-leaks/collection.json",
+      "type": "application/json",
+      "title": "ICIJ Offshore Leaks: entities"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/icij-offshore-leaks.png",
+      "type": "image/png",
+      "title": "ICIJ Offshore Leaks: entities icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://offshoreleaks.icij.org/pages/database",
+      "type": "text/html",
+      "title": "ICIJ Offshore Leaks Database (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "type": "text/html",
+      "title": "CC BY-SA 3.0 (contents); database structure under ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1.0/)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/icij-offshore-leaks/collection.json",
+      "type": "text/html",
+      "title": "ICIJ Offshore Leaks: entities in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 814344,
+  "table:columns": [
+    {
+      "name": "node_id",
+      "type": "bigint",
+      "description": "ICIJ's own node id for this entity, from the source's `node_id` field. The primary key: unique across every row of this table (verified at build time)."
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "The entity's registered name, from the source's `name` field. Not a reliable unique key: many entities across different jurisdictions and leaks share a generic name (see AGENTS.md Keys)."
+    },
+    {
+      "name": "original_name",
+      "type": "varchar",
+      "description": "The entity's name as it appears in the original source document, from the source's `original_name` field, where this differs from `name` (e.g. different transliteration or formatting)."
+    },
+    {
+      "name": "former_name",
+      "type": "varchar",
+      "description": "A previous name recorded for the entity, from the source's `former_name` field. Null for most rows."
+    },
+    {
+      "name": "jurisdiction",
+      "type": "varchar",
+      "description": "ICIJ's own short code for the jurisdiction (country or territory) where the entity is registered, from the source's `jurisdiction` field (e.g. `BVI`, `BAH`, `XXX` for 'Undetermined'). These are ICIJ's own codes, not ISO 3166: some are 2 letters, some 3, and lengths are not consistent across jurisdictions. Use `jurisdiction_description` for the plain-language name, and `country_codes`/`countries` for the entity's associated country or countries, which can differ from where it is registered."
+    },
+    {
+      "name": "jurisdiction_description",
+      "type": "varchar",
+      "description": "Plain-language name of `jurisdiction`, from the source's `jurisdiction_description` field (e.g. 'British Virgin Islands')."
+    },
+    {
+      "name": "company_type",
+      "type": "varchar",
+      "description": "The legal form of the entity, from the source's `company_type` field (e.g. 'Business Company Limited by Shares', 'International Trust'), in the registering provider's own terms. Null for most rows: this field is only populated for a minority of source registries."
+    },
+    {
+      "name": "address",
+      "type": "varchar",
+      "description": "The entity's registered address as it appears in the original document ICIJ obtained, from the source's `address` field, a single free-text string with no separate street/city/postal fields."
+    },
+    {
+      "name": "internal_id",
+      "type": "varchar",
+      "description": "An internal reference for the entity from the provider or registry ICIJ obtained the record from, from the source's `internal_id` field. Its format and uniqueness scope vary by provider and are not documented by ICIJ on the pages this builder could reach; null for about half of rows."
+    },
+    {
+      "name": "incorporation_date",
+      "type": "date",
+      "description": "Date the entity was incorporated, from the source's `incorporation_date` field (originally a `DD-Mon-YYYY` string, parsed to a date here)."
+    },
+    {
+      "name": "inactivation_date",
+      "type": "date",
+      "description": "Date the entity became inactive, from the source's `inactivation_date` field. Null where the entity is still active or ICIJ recorded no date."
+    },
+    {
+      "name": "struck_off_date",
+      "type": "date",
+      "description": "Date the entity was struck off its registry, from the source's `struck_off_date` field."
+    },
+    {
+      "name": "dorm_date",
+      "type": "date",
+      "description": "Date the entity became dormant, from the source's `dorm_date` field."
+    },
+    {
+      "name": "status",
+      "type": "varchar",
+      "description": "The entity's status as last recorded by its registry or provider, from the source's `status` field (e.g. 'Active', 'Defaulted', 'Dissolved', 'Struck Off'). Null for a majority of rows: this field is only populated for a minority of source registries."
+    },
+    {
+      "name": "service_provider",
+      "type": "varchar",
+      "description": "The offshore service provider through which the entity was registered, from the source's `service_provider` field (e.g. 'Mossack Fonseca', 'Appleby'). This is what distinguishes the Panama Papers (Mossack Fonseca), Paradise Papers (Appleby and others) and Pandora Papers (14 different providers) releases within this combined table; see also `source_id`."
+    },
+    {
+      "name": "ibc_ruc",
+      "type": "varchar",
+      "description": "A company reference number some source registries record for the entity, from the source's `ibcRUC` field. Its exact meaning and format vary by registry and are not documented by ICIJ on the pages this builder could reach; present on about 69% of rows."
+    },
+    {
+      "name": "country_codes",
+      "type": "varchar",
+      "description": "Country or countries ICIJ associated with the entity (which can differ from `jurisdiction`, the place of registration), from the source's `country_codes` field. Semicolon-joined when more than one (confirmed at build time: comma is never used as the separator). Null for about 38% of rows."
+    },
+    {
+      "name": "countries",
+      "type": "varchar",
+      "description": "Plain-language name(s) of `country_codes`, from the source's `countries` field, semicolon-joined when more than one."
+    },
+    {
+      "name": "source_id",
+      "type": "varchar",
+      "description": "Which of ICIJ's leak investigations this entity comes from, from the source's `sourceID` field (e.g. 'Panama Papers', 'Bahamas Leaks', 'Paradise Papers - Malta corporate registry', 'Pandora Papers - Alemán, Cordero, Galindo & Lee (Alcogal)'). See `valid_until` for how current each source's data is."
+    },
+    {
+      "name": "valid_until",
+      "type": "varchar",
+      "description": "ICIJ's own statement of how current this row's source data is, from the source's `valid_until` field (free text, e.g. 'The Panama Papers data is current through 2015'). Present on nearly every row (99.97% in this build)."
+    },
+    {
+      "name": "note",
+      "type": "varchar",
+      "description": "ICIJ's own free-text annotation for the entity, from the source's `note` field, carried exactly as published. Most often records a status change (e.g. a strike-off or discontinuation date); occasionally records a finding from ICIJ's own published reporting, which can name a real person in that context. This catalog does not parse, enrich, geocode, cross-reference or index this field, and adds no derived column about anyone it names."
+    }
+  ],
+  "osint:mode": "mirror"
+}

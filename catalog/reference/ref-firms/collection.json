@@ -7,7 +7,7 @@
   ],
   "id": "reference/ref-firms",
   "title": "Reference: NASA FIRMS all-time fire detection count (A5 grid)",
-  "description": "License: [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/).\n\nNo data is mirrored here. This collection points at NASA FIRMS' active fire detections, already published as a Portolan catalog at [https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json](https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), and documents a tested DuckDB recipe that counts all-time fire detections in the NASA A5 grid cells (resolution 8, of 229,536 cells worldwide) overlapping this catalog's own `damage-assessments/unosat-gaza-damage` points from 2023-11-26. The recipe ran in 14.9 seconds against the live upstream aggregate file; the raw per-detection table took 75-141 seconds for the same area in testing, so this recipe reads the aggregate instead.",
+  "description": "License: [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/).\n\nNo data is mirrored here. This collection points at NASA FIRMS' active fire detections, already published as a Portolan catalog at [https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json](https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), and documents a tested DuckDB recipe that counts all-time fire detections in the NASA A5 grid cells (resolution 8, of 229,536 cells worldwide) overlapping this catalog's own `damage-assessments/unosat-gaza-damage` points from 2023-11-26. The recipe ran in 20.5 seconds against the live upstream aggregate file; the raw per-detection table took 75-141 seconds for the same area in testing, so this recipe reads the aggregate instead.",
   "license": "CC0-1.0",
   "keywords": [
     "reference",
@@ -48,23 +48,23 @@
     "spatial": {
       "bbox": [
         [
-          34.0,
-          31.0,
-          35.0,
-          32.0
+          -179.9999,
+          -89.6907,
+          179.9988,
+          87.4687
         ]
       ]
     },
     "temporal": {
       "interval": [
         [
-          "2026-12-11T20:18:50Z",
+          "2026-12-11T20:42:28Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T20:18:50Z",
+  "updated": "2026-12-11T20:42:28Z",
   "assets": {
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -73,8 +73,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 252131,
-      "file:checksum": "1220a544d9fd7cebbeef4e71549f570fc8c3830502d9708f5695f48ed57d23541e4b"
+      "file:size": 377791,
+      "file:checksum": "1220f059038b1b9dd6f08545e11a7568ea5628d8609db13756437e9662cd7ef0e03e"
     },
     "upstream-data": {
       "href": "https://data.source.coop/portolan-mirrors/firms-catalog/detections/alltime-r8.parquet",

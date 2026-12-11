@@ -1,0 +1,40 @@
+{
+  "version": 8,
+  "name": "Cells by latitude row",
+  "metadata": {
+    "portolan:collection": "conflict-events/priogrid-cells"
+  },
+  "sources": {
+    "priogrid-cells": {
+      "type": "vector",
+      "url": "pmtiles://../priogrid-cells.pmtiles",
+      "attribution": "Source: Peace Research Institute Oslo (PRIO), PRIO-GRID, grid.prio.org"
+    }
+  },
+  "layers": [
+    {
+      "id": "row-band",
+      "type": "fill",
+      "source": "priogrid-cells",
+      "source-layer": "priogrid-cells",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "row"
+          ],
+          "#fdd0a2",
+          90,
+          "#ee7e3f",
+          180,
+          "#c4460a",
+          270,
+          "#7f2704"
+        ],
+        "fill-opacity": 0.8,
+        "fill-outline-color": "rgba(0,0,0,0.25)"
+      }
+    }
+  ]
+}

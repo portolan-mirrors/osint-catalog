@@ -1,0 +1,83 @@
+{
+  "version": 8,
+  "name": "Events with reported property damage",
+  "metadata": {
+    "portolan:collection": "conflict-events/crowd-counting-consortium"
+  },
+  "sources": {
+    "crowd-counting-consortium": {
+      "type": "vector",
+      "url": "pmtiles://../crowd-counting-consortium.pmtiles",
+      "attribution": "Source: Crowd Counting Consortium, crowdcounting.org"
+    }
+  },
+  "layers": [
+    {
+      "id": "property-damage",
+      "type": "circle",
+      "source": "crowd-counting-consortium",
+      "source-layer": "crowd-counting-consortium",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "property_damage_any"
+          ],
+          1,
+          "#7f2704",
+          0,
+          "#fdd0a2",
+          "#fdd0a2"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "property_damage_any"
+          ],
+          1,
+          "rgba(255,255,255,0.85)",
+          0,
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

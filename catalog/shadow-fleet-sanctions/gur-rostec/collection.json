@@ -1,0 +1,201 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "shadow-fleet-sanctions/gur-rostec",
+  "title": "GUR: Rostec-linked entities",
+  "description": "**No license is granted.** All rights remain with Defence Intelligence of Ukraine (GUR), War & Sanctions portal. This catalog publishes the data for research, journalism and sanctions-compliance use, with the producer's attribution. The producer publishes no license and no terms of use for this data. See the producer's own page: https://war-sanctions.gur.gov.ua/en/rostec. Takedown on request: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\nOne row per legal entity Ukraine's Defence Intelligence (GUR) lists on its [Rostec](https://war-sanctions.gur.gov.ua/en/rostec) section, part of its 'Aggressor's Military-Industrial Complex' pages. 836 entities. GUR links every one to Russia's state-owned Rostec conglomerate, which the portal says manages enterprises producing more than half of Russia's weapons and military equipment; a row here is that affiliation, not a separate sanctions designation. 504 rows also carry a sanctioning-jurisdiction list of their own. This table carries no geometry: GUR gives an entity's registration number and a description, not a position.",
+  "license": "other",
+  "keywords": [
+    "sanctions",
+    "Rostec",
+    "military-industrial complex",
+    "Russia",
+    "Ukraine",
+    "GUR",
+    "defence",
+    "license:rights-reserved"
+  ],
+  "providers": [
+    {
+      "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+      "url": "https://war-sanctions.gur.gov.ua",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T20:58:51Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T20:58:51Z",
+  "assets": {
+    "data": {
+      "href": "./gur-rostec.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GUR Rostec-linked entities (836 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 174313,
+      "file:checksum": "1220f070f2c0b390054f4bc43603c9a2f662c6394c4f5e22e0ed5924e778bfb1e7d2",
+      "description": "Parquet with no geometry column. 836 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:row_count": 836
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shadow fleet and sanctions"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-rostec/collection.json",
+      "type": "application/json",
+      "title": "GUR: Rostec-linked entities"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/gur-rostec.png",
+      "type": "image/png",
+      "title": "GUR: Rostec-linked entities icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://war-sanctions.gur.gov.ua/en/rostec",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: Rostec-affiliated enterprises (lead) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://war-sanctions.gur.gov.ua/en/rostec",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: Rostec-affiliated enterprises (lead): the producer states no license and no terms of use"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-rostec/collection.json",
+      "type": "text/html",
+      "title": "GUR: Rostec-linked entities in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 836,
+  "table:columns": [
+    {
+      "name": "gur_id",
+      "type": "varchar",
+      "description": "GUR's internal id for this entity. It is the number in the entity's GUR profile URL, .../rostec/{gur_id}."
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "Entity name. From the card's 'Name' field."
+    },
+    {
+      "name": "registration_number",
+      "type": "varchar",
+      "description": "State registration number GUR lists for the entity. GUR's card sometimes labels this 'Registration Number / TIN' with both values joined by ' / ', sometimes 'Registration Number' alone when it gives no TIN. This column holds the registration-number half of either form."
+    },
+    {
+      "name": "tin",
+      "type": "varchar",
+      "description": "Tax identification number GUR lists for the entity, split out of the same 'Registration Number / TIN' field as registration_number, or from a standalone 'TIN' field when GUR gives no registration number. This is the entity's own corporate tax id, not a person's; AGENTS.md's personal-data rule governs gur-masters' individual dob/tin fields, not this one."
+    },
+    {
+      "name": "sanctions",
+      "type": "varchar",
+      "description": "The sanctioning jurisdictions GUR lists for this entity, as a JSON array of strings, split on the card's own ', ' separator. Null when the card's 'Sanctions' field is blank, which most rostec entities' cards are: GUR lists Rostec affiliation itself as the basis for inclusion here, not a sanctions designation."
+    },
+    {
+      "name": "description",
+      "type": "varchar",
+      "description": "Free text GUR publishes about the entity, as a JSON array of paragraph strings in the order GUR shows them. Split on the card's own '<br>' breaks."
+    },
+    {
+      "name": "photo_url",
+      "type": "varchar",
+      "description": "URL of the entity's logo image on GUR's own upload path, when the card shows one."
+    },
+    {
+      "name": "source_url",
+      "type": "varchar",
+      "description": "URL of this entity's GUR profile page."
+    },
+    {
+      "name": "scrape_date",
+      "type": "varchar",
+      "description": "Date this catalog scraped the GUR listing, in ISO 8601. This catalog's own record of when it fetched the page, not a date GUR publishes."
+    }
+  ],
+  "osint:mode": "mirror"
+}

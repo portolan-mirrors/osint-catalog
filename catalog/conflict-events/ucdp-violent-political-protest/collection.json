@@ -1,0 +1,563 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "conflict-events/ucdp-violent-political-protest",
+  "title": "UCDP Violent Political Protest (VPP) GED",
+  "description": "License: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).\n\nOne row per event in the UCDP Violent Political Protest (VPP) GED, UCDP's 4th, separately-defined category of organized violence (type_of_violence 4): a contested incompatibility over government or territory where armed force used in civil protest, between a state government and an informally organized protest group, kills at least 25 people in a calendar year, 2011 to 2025. Mutually exclusive with the state-based, non-state and one-sided categories ucdp-ged and ucdp-candidate carry. 1,429 events across 31 countries and 39 UCDP conflicts, 2011-01-01 to 2025-12-31, with 8,485 total fatalities (the `best` estimate, summed). Every row carries UCDP's own columns plus this catalog's shared conflict-events core: `event_id`, `event_date`, `iso3`, `geo_precision`, `fatalities` and a `source_url` that is always NULL (UCDP cites a source by name and date, not a URL). geo_precision is normalized from UCDP's own `where_prec` code; see the README for the exact mapping. Positions are as UCDP coded them and this catalog has not verified them.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "conflict",
+    "organized violence",
+    "fatalities",
+    "UCDP",
+    "political violence",
+    "violent political protest",
+    "civil protest",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Uppsala Conflict Data Program (UCDP), Uppsala University",
+      "url": "https://ucdp.uu.se/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -86.878042,
+          -25.968899,
+          140.673531,
+          48.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2011-01-01T00:00:00Z",
+          "2025-12-31T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T20:53:13Z",
+  "assets": {
+    "data": {
+      "href": "./ucdp-violent-political-protest.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UCDP VPP 26.1.4 (1,429 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 244265,
+      "file:checksum": "12209d051b239cfe3f4625d7971c26241830c96aeead42713bbd31c7cf0eb2d12fe5",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 1,429 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1429
+    },
+    "pmtiles": {
+      "href": "./ucdp-violent-political-protest.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UCDP VPP, vector tiles (z0-7)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 199665,
+      "file:checksum": "1220f73664fba47930c1378bc13c198fcc37ba9600aed51ffceef4486f81cf325a2d",
+      "pmtiles:layers": [
+        "ucdp-violent-political-protest"
+      ]
+    },
+    "style-fatalities": {
+      "href": "./styles/fatalities.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fatalities",
+      "description": "Colour and radius by `fatalities` (UCDP's `best` estimate), square-root scaled. The default, because fatalities is the first question a reader asks of a conflict-events collection.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2054,
+      "file:checksum": "122089ea1001ebe7bf8fe53cc4b202174c756cc02a6293a0a2fc4938dd68f26d142b"
+    },
+    "style-geo-precision": {
+      "href": "./styles/geo-precision.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Location precision",
+      "description": "Colour by `geo_precision`. Gray marks a `country` row, UCDP's own country centroid, and also marks a NULL row (where_prec 5: a linear feature or fuzzy polygon): neither is a located point, so neither gets a ramp colour.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2020,
+      "file:checksum": "1220f7ea1831d68df46051290277c1bc5cfd9775924d9b5b1c77d5924b62110d8d38"
+    },
+    "style-year-band": {
+      "href": "./styles/year-band.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Year",
+      "description": "Colour by `year`, 2011 to 2025.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1687,
+      "file:checksum": "12203885ec1c3e120ff5135493bf4c258e8fd4d7d10fb5e3311c3f776c31af9f37cd"
+    },
+    "style-region": {
+      "href": "./styles/region.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Region",
+      "description": "Colour by UCDP's own `region`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1913,
+      "file:checksum": "1220c2386b52c5e67402a85b305aaedaa60acf5b8be6d2fba5ed0ccae01b8f53fb42"
+    },
+    "style-top-conflicts": {
+      "href": "./styles/top-conflicts.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Top 10 conflicts",
+      "description": "Colour by `conflict_name`, the 10 largest of the 39 VPP conflicts in this release by row count. Every other conflict falls back to gray.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1648,
+      "file:checksum": "122006c80c2f742926a43cfa8564e8ecfc7d1b910cbeeb395807a8d565ef2066a2fa"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 198649,
+      "file:checksum": "1220a20ebc2602db612a0bc66c7cd95e8a4cea75eb21d86148f2a057221ed7d7ac24"
+    },
+    "csv": {
+      "href": "https://ucdp.uu.se/downloads/vpp/GEDEvent_v26_1_4_1101_2512.csv",
+      "type": "text/csv",
+      "title": "VPP 26.1.4 CSV",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "VPP 26.1.4 CSV. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Conflict events"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-violent-political-protest/collection.json",
+      "type": "application/json",
+      "title": "UCDP Violent Political Protest (VPP) GED"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ucdp-violent-political-protest.png",
+      "type": "image/png",
+      "title": "UCDP Violent Political Protest (VPP) GED icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ucdp.uu.se/downloads/",
+      "type": "text/html",
+      "title": "UCDP Violent Political Protest GED (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "CC-BY-4.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./ucdp-violent-political-protest.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UCDP VPP, vector tiles (z0-7)",
+      "pmtiles:layers": [
+        "ucdp-violent-political-protest"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/ucdp-violent-political-protest/collection.json",
+      "type": "text/html",
+      "title": "UCDP Violent Political Protest (VPP) GED in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 1429,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "bigint",
+      "description": "A unique numeric ID identifying each event. UCDP's codebook: rely on `id`, not `relid`, for persistent event identification across dataset versions."
+    },
+    {
+      "name": "relid",
+      "type": "varchar",
+      "description": "UCDP's structured event key, country-year-type-dyad-sequence. Can change when an event is revised; use `id` instead for a stable key."
+    },
+    {
+      "name": "year",
+      "type": "bigint",
+      "description": "The year of the event."
+    },
+    {
+      "name": "active_year",
+      "type": "boolean",
+      "description": "True if the event belongs to an active conflict, dyad or actor-year, false otherwise. UCDP's codebook field dictionary calls this an integer 1/0 column, but the real CSV encodes it as the text 'true'/'false'; this catalog keeps the file's own true/false representation rather than the codebook's stated type."
+    },
+    {
+      "name": "code_status",
+      "type": "varchar",
+      "description": "Status flag from UCDP's API. In the Candidate feed this distinguishes events still under review ('Check', 'Check dyad', 'Check deaths', etc.) from events fully coded ('Clear'). In the annual GED release it is always 'Clear'."
+    },
+    {
+      "name": "type_of_violence",
+      "type": "bigint",
+      "description": "UCDP's conflict-type code: 1 state-based conflict, 2 non-state conflict, 3 one-sided violence. See type_of_violence_desc for UCDP's quoted definition of each code."
+    },
+    {
+      "name": "conflict_dset_id",
+      "type": "varchar",
+      "description": "UCDP's codebook: 'only used in older versions of the dataset ... should not be used in the API 26.1 version.' Present in this CSV release regardless; kept as UCDP publishes it. Stored as text, not a number: in the Candidate feed a row still under review can carry a placeholder such as 'XXX771' instead of a number."
+    },
+    {
+      "name": "conflict_new_id",
+      "type": "bigint",
+      "description": "UCDP's conflict identification code, unique across state-based, non-state and one-sided conflicts, compatible with the UCDP/PRIO Armed Conflict Dataset, UCDP Non-State Dataset and UCDP One-Sided Violence Dataset versions 17.1 and later."
+    },
+    {
+      "name": "conflict_name",
+      "type": "varchar",
+      "description": "Name of the UCDP conflict the event belongs to. For non-state conflicts and one-sided violence, the same as dyad_name."
+    },
+    {
+      "name": "dyad_dset_id",
+      "type": "varchar",
+      "description": "Legacy identifier; same caveat as conflict_dset_id, including the placeholder-text quirk in the Candidate feed."
+    },
+    {
+      "name": "dyad_new_id",
+      "type": "bigint",
+      "description": "UCDP's conflict-dyad identification code."
+    },
+    {
+      "name": "dyad_name",
+      "type": "varchar",
+      "description": "Name of the conflict dyad creating the event, the two sides separated by an ASCII dash, e.g. 'Government of Russia - Caucasus Emirate'."
+    },
+    {
+      "name": "side_a_dset_id",
+      "type": "varchar",
+      "description": "Legacy identifier; same caveat as conflict_dset_id, including the placeholder-text quirk in the Candidate feed."
+    },
+    {
+      "name": "side_a_new_id",
+      "type": "bigint",
+      "description": "A unique ID of side A. Not the Gleditsch and Ward number; see gwnoa for that."
+    },
+    {
+      "name": "side_a",
+      "type": "varchar",
+      "description": "Name of Side A in the dyad. In state-based conflicts always a government; in one-sided violence always the perpetrating party."
+    },
+    {
+      "name": "side_b_dset_id",
+      "type": "varchar",
+      "description": "Legacy identifier; same caveat as conflict_dset_id, including the placeholder-text quirk in the Candidate feed."
+    },
+    {
+      "name": "side_b_new_id",
+      "type": "bigint",
+      "description": "A unique ID of side B. Not the Gleditsch and Ward number; see gwnob for that."
+    },
+    {
+      "name": "side_b",
+      "type": "varchar",
+      "description": "Name of Side B in the dyad. In state-based conflicts always the rebel movement or rivaling government; in one-sided violence always 'civilians'."
+    },
+    {
+      "name": "number_of_sources",
+      "type": "bigint",
+      "description": "Number of total sources consulted for the event. Systematically available from 2014 onward; -1 for older events, which does not mean the source is unknown (see source_article)."
+    },
+    {
+      "name": "source_article",
+      "type": "varchar",
+      "description": "Citation text (name, date, title) of the source material the event is drawn from. Available for every event. Not a URL; see source_url."
+    },
+    {
+      "name": "source_office",
+      "type": "varchar",
+      "description": "Name of the organization that published the source material. Empty for older events."
+    },
+    {
+      "name": "source_date",
+      "type": "varchar",
+      "description": "Date the source material was published. UCDP uses 1753-01-01 as a default placeholder when the date is missing."
+    },
+    {
+      "name": "source_headline",
+      "type": "varchar",
+      "description": "Title of the source material. Empty for older events."
+    },
+    {
+      "name": "source_original",
+      "type": "varchar",
+      "description": "Type or name of the person or organization the information originates from in the original report, e.g. 'police', 'eyewitnesses'."
+    },
+    {
+      "name": "where_prec",
+      "type": "bigint",
+      "description": "UCDP's geo-precision code, 1 (exact) to 7 (at sea or in the air). See geo_precision for this catalog's normalized value and where_prec_desc for UCDP's own wording of each code (https://ucdp.uu.se/downloads/ged/ged261.pdf)."
+    },
+    {
+      "name": "where_coordinates",
+      "type": "varchar",
+      "description": "Name of the location assigned to the event, standardized and normalized by UCDP."
+    },
+    {
+      "name": "where_description",
+      "type": "varchar",
+      "description": "UCDP's free-text comment on the coded location, sometimes empty; can note the area of a capital or an unlocated village name."
+    },
+    {
+      "name": "adm_1",
+      "type": "varchar",
+      "description": "Name of the first-order (largest) administrative division where the event took place."
+    },
+    {
+      "name": "adm_2",
+      "type": "varchar",
+      "description": "Name of the second-order administrative division where the event took place."
+    },
+    {
+      "name": "latitude",
+      "type": "double",
+      "description": "Latitude in decimal degrees, to 6 decimal places."
+    },
+    {
+      "name": "longitude",
+      "type": "double",
+      "description": "Longitude in decimal degrees, to 6 decimal places."
+    },
+    {
+      "name": "geom_wkt",
+      "type": "varchar",
+      "description": "UCDP's own OGC well-known-text point for the event location (no SRID). This catalog's `geometry` column is built from latitude/longitude, not parsed from this field."
+    },
+    {
+      "name": "priogrid_gid",
+      "type": "bigint",
+      "description": "The PRIO-GRID cell id containing the event, compatible with PRIO-GRID 1 and 2. UCDP's codebook warns every point is assigned to the PRIO-GRID cell that contains it, even when that differs from the country the cell is officially assigned to: do not subset PRIO-GRID by country before joining on this id."
+    },
+    {
+      "name": "country",
+      "type": "varchar",
+      "description": "Name of the country where the event took place, in UCDP's own Gleditsch-and-Ward-style naming, which can differ from current ISO country names and keep a historical name in parentheses, e.g. 'DR Congo (Zaire)'. See iso3 for this catalog's normalized code."
+    },
+    {
+      "name": "country_id",
+      "type": "bigint",
+      "description": "Gleditsch and Ward number of the country. Not an ISO code; see iso3."
+    },
+    {
+      "name": "region",
+      "type": "varchar",
+      "description": "UCDP's region for the event: Africa, Americas, Asia, Europe or Middle East."
+    },
+    {
+      "name": "event_clarity",
+      "type": "bigint",
+      "description": "1 (high) when the source reporting lets the coder identify the event in full as a single incident; 2 (lower) when the source already aggregates multiple incidents over more than a day into one total. See event_clarity_desc for UCDP's quoted wording."
+    },
+    {
+      "name": "date_prec",
+      "type": "bigint",
+      "description": "UCDP's date-precision code, 1 (exact date) to 5 (within a year). See date_prec_desc for UCDP's quoted wording."
+    },
+    {
+      "name": "date_start",
+      "type": "timestamp",
+      "description": "Earliest possible date the event took place. This catalog's event_date is date_start, cast to DATE."
+    },
+    {
+      "name": "date_end",
+      "type": "timestamp",
+      "description": "Last possible date the event took place. The gap to date_start is set by date_prec."
+    },
+    {
+      "name": "deaths_a",
+      "type": "bigint",
+      "description": "Best estimate of deaths sustained by side A. Always 0 for one-sided violence events."
+    },
+    {
+      "name": "deaths_b",
+      "type": "bigint",
+      "description": "Best estimate of deaths sustained by side B. Always 0 for one-sided violence events."
+    },
+    {
+      "name": "deaths_civilians",
+      "type": "bigint",
+      "description": "Best estimate of civilian deaths: collateral deaths in state-based or non-state fighting between side A and side B, or civilians killed by side A in one-sided violence."
+    },
+    {
+      "name": "deaths_unknown",
+      "type": "bigint",
+      "description": "Best estimate of deaths of persons whose civilian or combatant status could not be determined."
+    },
+    {
+      "name": "best",
+      "type": "bigint",
+      "description": "UCDP's best (most likely) estimate of total fatalities; always the sum of deaths_a, deaths_b, deaths_civilians and deaths_unknown. This catalog's fatalities column copies this value."
+    },
+    {
+      "name": "high",
+      "type": "bigint",
+      "description": "Highest reliable estimate of total fatalities."
+    },
+    {
+      "name": "low",
+      "type": "bigint",
+      "description": "Lowest reliable estimate of total fatalities."
+    },
+    {
+      "name": "gwnoa",
+      "type": "varchar",
+      "description": "Gleditsch and Ward number for Side A, when Side A is a state. Empty when Side A is not a state. UCDP's own type is text, not numeric: a multi-state coalition side holds more than one number, semicolon-separated, e.g. '2;200;900' for an Australia/UK/US coalition side."
+    },
+    {
+      "name": "gwnob",
+      "type": "varchar",
+      "description": "Gleditsch and Ward number for Side B, when Side B is a state. Empty when Side B is not a state. Same semicolon-separated-list quirk as gwnoa."
+    },
+    {
+      "name": "event_id",
+      "type": "varchar",
+      "description": "Derived. This collection's event key: '<collection-id>-' || id, e.g. 'ucdp-ged-12345'. Unique within this collection. The shared conflict-events core key (AGENTS.md 'The shared event core')."
+    },
+    {
+      "name": "event_date",
+      "type": "date",
+      "description": "Derived. Alias of date_start, cast to DATE. The shared conflict-events core date column. UCDP reports a date range (date_start to date_end) whose width date_prec gives; see date_prec_desc."
+    },
+    {
+      "name": "iso3",
+      "type": "varchar",
+      "description": "Derived. ISO 3166-1 alpha-3 code for `country`, hand-matched by this catalog against UCDP's own Gleditsch-and-Ward-style country names (e.g. 'Myanmar (Burma)' to MMR, 'DR Congo (Zaire)' to COD). The shared conflict-events core country column. The full mapping is ucdp_common.ISO3_BY_COUNTRY."
+    },
+    {
+      "name": "geo_precision",
+      "type": "varchar",
+      "description": "Derived. The shared conflict-events core precision column, normalized from where_prec: exact (code 1), locality (2), adm2 (3), adm1 (4), country (6). NULL for where_prec 5 (a linear feature or fuzzy polygon) and 7 (at sea or in the air): this catalog's five-value scale has no tier for either, so neither is guessed. See where_prec_desc and the README's mapping table."
+    },
+    {
+      "name": "where_prec_desc",
+      "type": "varchar",
+      "description": "Derived. UCDP's own codebook wording for this row's where_prec code (GED Codebook v26.1, https://ucdp.uu.se/downloads/ged/ged261.pdf)."
+    },
+    {
+      "name": "type_of_violence_desc",
+      "type": "varchar",
+      "description": "Derived. The short label for this row's type_of_violence code, which is one of 'state-based conflict', 'non-state conflict' or 'one-sided violence'. A legend and a popup show this label. UCDP's own definitions follow, from GED Codebook v26.1 Appendix 1 (https://ucdp.uu.se/downloads/ged/ged261.pdf). Code 1: UCDP defines state-based armed conflict as \"a contested incompatibility that concerns government and/or territory where the use of armed force between two parties, of which at least one is the government of a state, results in at least 25 battle-related deaths in a calendar year.\" Code 2: UCDP defines a non-state conflict as \"the use of armed force between two organized armed groups, neither of which is the government of a state, which results in at least 25 battle-related deaths in a year.\" Code 3: UCDP defines one-sided violence as \"the use of armed force by the government of a state or by a formally organized group against civilians\" which results in at least 25 deaths. Extrajudicial killings in custody are excluded. Code 4: UCDP defines a violent political protest as \"a contested incompatibility that concerns government and/or territory where the use of armed force in civil protest between two parties, of which one is the government of a state and the other an informally organized protest group, results in at least 25 deaths in one calendar year.\" (UCDP VPP Dataset Codebook v.20.1, section 2.) Civil protest is \"a manifestation of active opposition that is non-military organized, including demonstrations, riots, boycotts, sit-ins, strikes, looting etc.\"; an informally organized protest group is \"any group without a formally organized structure, which uses force in civil protest and that is organized around a common goal.\" VPP cases are mutually exclusive with UCDP's other 3 categories: not state-based (the protest group is not a formally organized armed actor), and not one-sided violence (the non-state actor here is armed, unlike a one-sided perpetrator-on-unarmed-civilians case)."
+    },
+    {
+      "name": "event_clarity_desc",
+      "type": "varchar",
+      "description": "Derived. UCDP's own codebook wording for this row's event_clarity code (GED Codebook v26.1, https://ucdp.uu.se/downloads/ged/ged261.pdf)."
+    },
+    {
+      "name": "date_prec_desc",
+      "type": "varchar",
+      "description": "Derived. UCDP's own codebook wording for this row's date_prec code (GED Codebook v26.1, https://ucdp.uu.se/downloads/ged/ged261.pdf)."
+    },
+    {
+      "name": "fatalities",
+      "type": "bigint",
+      "description": "Derived. Alias of best. The shared conflict-events core fatality column."
+    },
+    {
+      "name": "source_url",
+      "type": "varchar",
+      "description": "Derived. Always NULL. UCDP cites a source by name, office and date (source_article, source_office, source_date), not by URL, so this catalog has no URL to put here. The shared conflict-events core carries this column only where the source has it."
+    },
+    {
+      "name": "ucdp_version",
+      "type": "varchar",
+      "description": "Derived. The UCDP release this row was mirrored from: '26.1' in ucdp-ged, or the current monthly version (e.g. '26.0.10') in ucdp-candidate. Candidate rows are preliminary and get revised, replaced or dropped in the next annual GED; this column records which snapshot a row came from."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point in CRS84 (longitude, latitude), built from latitude and longitude. Every row in both downloaded releases has one: neither has a null latitude or longitude."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:source_release": "26.1.4 (2011-2025)",
+  "osint:mode": "mirror"
+}

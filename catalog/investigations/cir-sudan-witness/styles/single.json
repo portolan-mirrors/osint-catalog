@@ -1,0 +1,43 @@
+{
+  "version": 8,
+  "name": "Every recorded incident",
+  "metadata": {
+    "portolan:collection": "investigations/cir-sudan-witness"
+  },
+  "sources": {
+    "cir-sudan-witness": {
+      "type": "vector",
+      "url": "pmtiles://../cir-sudan-witness.pmtiles",
+      "attribution": "could not verify. No attribution wording is given on the datasets page or in the FeatureServer/DCAT metadata that could be read by automated means."
+    }
+  },
+  "layers": [
+    {
+      "id": "single",
+      "type": "circle",
+      "source": "cir-sudan-witness",
+      "source-layer": "cir-sudan-witness",
+      "paint": {
+        "circle-color": "#4292c6",
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ]
+      }
+    }
+  ]
+}

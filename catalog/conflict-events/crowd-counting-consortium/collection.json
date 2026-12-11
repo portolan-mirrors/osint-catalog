@@ -1,0 +1,661 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "conflict-events/crowd-counting-consortium",
+  "title": "Crowd Counting Consortium (CCC) U.S. protest events",
+  "description": "License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).\n\nOne row per US protest event (demonstration, march, rally, strike, counter-protest and similar actions) recorded by the Crowd Counting Consortium's current (Phase 3, 2025-) data, 63,147 events across 55 states and territories, 2025-01-01 to 2026-05-31. Coordinates are a city/town centroid, never a street address or landmark, even where the `location` column names one (see the README). Every row carries CCC's own columns plus this catalog's shared conflict-events core: `event_id`, `event_date`, `iso3`, `geo_precision` (always `locality`), `fatalities` and `source_url`. Positions and details are as reported and this catalog has not verified them.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "protest",
+    "demonstration",
+    "United States",
+    "civil unrest",
+    "crowd counting consortium",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "Crowd Counting Consortium (Harvard Kennedy School / UConn)",
+      "url": "https://ash.harvard.edu/programs/crowd-counting-consortium/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Crowd Counting Consortium, crowdcounting.org",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -170.703031,
+          -14.273223,
+          144.838565,
+          71.290556
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-01-01T00:00:00Z",
+          "2026-05-31T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T21:05:16Z",
+  "assets": {
+    "data": {
+      "href": "./crowd-counting-consortium.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Crowd Counting Consortium Phase 3 (63,147 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3586543,
+      "file:checksum": "12200e336932e048f482d5e0f3720eb0dbf5984f3440452ded6d2aef4aa7d4d9f1e8",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 63,147 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 63147
+    },
+    "pmtiles": {
+      "href": "./crowd-counting-consortium.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Crowd Counting Consortium, vector tiles (z0-6)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1222350,
+      "file:checksum": "12200177546d8271116f30b17509c02c3b1e5551e0988c5a0ebd2715d2f55480577b",
+      "pmtiles:layers": [
+        "crowd-counting-consortium"
+      ]
+    },
+    "style-valence": {
+      "href": "./styles/valence.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Political valence",
+      "description": "Colour by `valence_label`: left-wing, right-wing or other/neither, CCC's own coder judgment. The default: it is the first reading of US protest data a reader asks for.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1763,
+      "file:checksum": "1220d8535124700eb80db2dfc937bc321d8497e587f187d4028eb2a9e5836602142f"
+    },
+    "style-event-type": {
+      "href": "./styles/event-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Event type",
+      "description": "Colour by `event_type`, the 10 largest of the many semicolon-joined combinations CCC records (demonstration, march, rally, strike and more). Every other combination falls back to gray.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2554,
+      "file:checksum": "12206f469eb65a84f257f4cf118c3a3e7260c322950783e1aa7e573de80c0da68d59"
+    },
+    "style-crowd-size": {
+      "href": "./styles/crowd-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Crowd size",
+      "description": "Colour by `size_cat_label`, CCC's own order-of-magnitude crowd-size category.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1935,
+      "file:checksum": "1220a668c45a7f6e88e992bd72ff4bc5c3c00093309291a94d34a2b9ebc2fcf901a9"
+    },
+    "style-property-damage": {
+      "href": "./styles/property-damage.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Property damage",
+      "description": "Colour by `property_damage_any`: whether protesters reportedly caused any property damage.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1643,
+      "file:checksum": "12209d93a86879e078d55e56b4749ba7b5fbf2af1c0ef50374fb8875ff02676597f6"
+    },
+    "style-fatalities": {
+      "href": "./styles/fatalities.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fatalities",
+      "description": "Colour by the derived `fatalities` column. Red, this catalog's palette reserves it for fatalities and destruction only. Only 5 of 63,147 rows carry any.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1523,
+      "file:checksum": "1220f0396863f96b4fedd526698f5a5397479f0269246382fb0d56ca09dc9f38d6ba"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 226350,
+      "file:checksum": "1220223812ffd364d8dee5460a44c3b4f3defa2e753cc34e8b45ff53ee0630a37531"
+    },
+    "csv": {
+      "href": "https://dataverse.harvard.edu/api/access/datafile/14226873",
+      "type": "text/csv",
+      "title": "CCC Phase 3 (2025-) public CSV",
+      "roles": [
+        "source",
+        "external"
+      ],
+      "description": "CCC Phase 3 (2025-) public CSV. The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Conflict events"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/conflict-events/crowd-counting-consortium/collection.json",
+      "type": "application/json",
+      "title": "Crowd Counting Consortium (CCC) U.S. protest events"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/crowd-counting-consortium.png",
+      "type": "image/png",
+      "title": "Crowd Counting Consortium (CCC) U.S. protest events icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://dataverse.harvard.edu/dataverse/crowdcountingconsortium",
+      "type": "text/html",
+      "title": "Crowd Counting Consortium protest events (US, 2017-) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "type": "text/html",
+      "title": "CC0 1.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./crowd-counting-consortium.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Crowd Counting Consortium, vector tiles (z0-6)",
+      "pmtiles:layers": [
+        "crowd-counting-consortium"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/conflict-events/crowd-counting-consortium/collection.json",
+      "type": "text/html",
+      "title": "Crowd Counting Consortium (CCC) U.S. protest events in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 63147,
+  "table:columns": [
+    {
+      "name": "date",
+      "type": "date",
+      "description": "Date of event. When an event spans multiple days, each day is captured as a separate record."
+    },
+    {
+      "name": "locality",
+      "type": "varchar",
+      "description": "Name of the locality (city or town) in which the event took place, as the coder entered it. When the event location is only given as a county, the county seat is recorded. An online event is associated with a locality if organizers give one, or the state capital if described as statewide, or Washington DC if national or international."
+    },
+    {
+      "name": "state",
+      "type": "varchar",
+      "description": "Two-letter USPS postal abbreviation for the state or US territory in which the event took place, as the coder entered it. This catalog's `iso3` is built from this column, not from `resolved_state` (see the README quirk on `resolved_state`'s known glitches)."
+    },
+    {
+      "name": "resolved_locality",
+      "type": "varchar",
+      "description": "Name of the locality, as resolved by running `locality`/`state` through the Google Maps Geocoding API."
+    },
+    {
+      "name": "resolved_state",
+      "type": "varchar",
+      "description": "Postal abbreviation of the state or territory, as resolved by the Google Maps Geocoding API. Carries known glitches for US territories in this release (e.g. a Puerto Rico locality resolving to a city name such as 'San Juan' or 'Mayagüez' here instead of 'PR', and 1 occurrence each of mismatched character encoding for 'Mayagüez'): use `state`, not this column, for anything that needs a clean 2-letter code."
+    },
+    {
+      "name": "resolved_county",
+      "type": "varchar",
+      "description": "Name of the county in which the event occurred, as resolved by the Google Maps Geocoding API."
+    },
+    {
+      "name": "fips_code",
+      "type": "varchar",
+      "description": "5-digit FIPS code for the county (or LA parish, AK borough, independent city, DC, or US territory). Kept as text so a leading zero is not dropped."
+    },
+    {
+      "name": "location",
+      "type": "varchar",
+      "description": "Where available, additional detail on where within the locality the action took place: a street address, an intersection, a landmark, or the name of a school or institution. Phase 3's renamed equivalent of Phase 2's `location_detail`. This is text only: see the module docstring and `lat`/`lon` below for why this catalog does not geocode from it."
+    },
+    {
+      "name": "title",
+      "type": "varchar",
+      "description": "Title of the action when one is given, usually from a flyer or announcement."
+    },
+    {
+      "name": "event_type",
+      "type": "varchar",
+      "description": "Form(s) the event took (e.g. demonstration, march, rally, strike, counter-protest, sit-in, vigil, civil disobedience), semicolon-separated when more than one applies. See CCC's Phase 3 Coding Guidelines for the full list of labels."
+    },
+    {
+      "name": "organizations",
+      "type": "varchar",
+      "description": "Semicolon-separated name(s) of organization(s) that participated in or organized the event."
+    },
+    {
+      "name": "participants",
+      "type": "varchar",
+      "description": "Semicolon-separated text descriptors of participants (e.g. 'students; faculty; staff'), usually from press reports."
+    },
+    {
+      "name": "notables",
+      "type": "varchar",
+      "description": "Semicolon-separated names of notable individuals who participated, with an official title where relevant."
+    },
+    {
+      "name": "targets",
+      "type": "varchar",
+      "description": "Semicolon-separated institution(s) or individual(s) at whom protesters' demands or claims are directed."
+    },
+    {
+      "name": "claims_summary",
+      "type": "varchar",
+      "description": "Coder's summary phrase(s) of the event's main claims or demands, beginning with 'for', 'against' or 'in [action] [of/with/for]'."
+    },
+    {
+      "name": "claims_verbatim",
+      "type": "varchar",
+      "description": "Verbatim text captured from signs, banners, t-shirts, flags, chants or shouts at the event, comma-separated. Generated programmatically from a combined claims field, so occasional errors of omission or commission occur."
+    },
+    {
+      "name": "issue_tags_summary",
+      "type": "varchar",
+      "description": "Semicolon-separated political-issue tags attached by running regular expressions over `claims_summary`."
+    },
+    {
+      "name": "issue_tags_verbatim",
+      "type": "varchar",
+      "description": "Semicolon-separated political-issue tags attached by running regular expressions over `claims_verbatim`."
+    },
+    {
+      "name": "issues",
+      "type": "varchar",
+      "description": "Semicolon-separated political-issue tags, the concatenation of `issue_tags_summary` and `issue_tags_verbatim`. Phase 3's apparent rename of Phase 2's `issue_tags` column, inferred from the parallel field names and Phase 2's documented rule for building it; not restated verbatim in the Phase 3 guidelines read for this build."
+    },
+    {
+      "name": "valence",
+      "type": "bigint",
+      "description": "Coder's judgment of the political orientation of the event's participants: 2 right-wing, 1 left-wing, 0 other/neither. See `valence_label`."
+    },
+    {
+      "name": "conf",
+      "type": "bigint",
+      "description": "1 when a coder has seen a report confirming the event actually occurred (as opposed to only a report that it was planned or announced in advance); NULL (blank in the source) otherwise. A small number of rows (20 in this release) hold a literal 0, which CCC's Phase 3 guidelines do not explain; this catalog keeps the value as published rather than reinterpreting it."
+    },
+    {
+      "name": "macroevent",
+      "type": "varchar",
+      "description": "Unique id linking a counter-protest (or counter-protests) to the event it countered, composed of a date, a location, and a brief descriptor, hyphen-separated (e.g. '20220624-phoenix-abortion'). NULL when not relevant."
+    },
+    {
+      "name": "online",
+      "type": "bigint",
+      "description": "1 for an online-only event, 0 for in-person. Generated from location and event-type information in the source data."
+    },
+    {
+      "name": "size_text",
+      "type": "varchar",
+      "description": "Words or phrases journalists or eyewitnesses used to describe crowd size (e.g. 'more than 100', 'dozens'), or the source type when only that is known ('count pic', 'count vid', 'count FB', 'eyewitness')."
+    },
+    {
+      "name": "size_low",
+      "type": "double",
+      "description": "Lowest crowd-size estimate, converted from `size_text` by CCC's own fixed rules (e.g. 'hundreds' becomes 200, 'several' becomes 3). NULL where unknown."
+    },
+    {
+      "name": "size_high",
+      "type": "double",
+      "description": "Highest crowd-size estimate, converted from `size_text` by the same rules as `size_low`. NULL where unknown."
+    },
+    {
+      "name": "size_mean",
+      "type": "double",
+      "description": "Average of `size_low` and `size_high`, rounded up. NULL where unknown."
+    },
+    {
+      "name": "size_cat",
+      "type": "bigint",
+      "description": "Ordered order-of-magnitude category derived from `size_mean`: 0 unknown, 1 1-99, 2 100-999, 3 1,000-9,999, 4 10,000+. See `size_cat_label`."
+    },
+    {
+      "name": "participant_measures",
+      "type": "varchar",
+      "description": "Text describing notable actions taken by protest participants, including interactions with police or counter-protesters."
+    },
+    {
+      "name": "police_measures",
+      "type": "varchar",
+      "description": "Text describing the presence of, and notable actions taken by, police in response to the event."
+    },
+    {
+      "name": "participant_injuries",
+      "type": "varchar",
+      "description": "Count of participants reportedly injured, or an ambiguous phrase ('unspecified', 'more than 3') where no exact count was reported. A few rows carry a longer free-text note instead of a count or a recognized phrase (a producer data-entry pattern also seen in `police_injuries`, `participant_deaths` and `police_deaths`); kept as published."
+    },
+    {
+      "name": "police_injuries",
+      "type": "varchar",
+      "description": "Count of police or law-enforcement officers reportedly injured, or an ambiguous phrase, with the same free-text quirk noted under `participant_injuries`."
+    },
+    {
+      "name": "arrests",
+      "type": "varchar",
+      "description": "Count of participants reportedly arrested or detained, or an ambiguous phrase ('more than 5', 'unclear') where no exact count was reported."
+    },
+    {
+      "name": "property_damage",
+      "type": "varchar",
+      "description": "Text briefly describing any property damage protesters reportedly caused (e.g. 'graffiti', 'toppled statue')."
+    },
+    {
+      "name": "arrests_any",
+      "type": "bigint",
+      "description": "1 if any arrests occurred, 0 otherwise. Derived by CCC from `arrests`."
+    },
+    {
+      "name": "participant_casualties_any",
+      "type": "bigint",
+      "description": "1 if any participant casualty (injury or death) was reportedly associated with the event, 0 otherwise. Phase 3's apparent rename of Phase 2's `injuries_crowd_any`, inferred from the parallel field name and position; not restated verbatim in the Phase 3 guidelines read for this build."
+    },
+    {
+      "name": "police_casualties_any",
+      "type": "bigint",
+      "description": "1 if any police casualty (injury or death) was reportedly associated with the event, 0 otherwise. Phase 3's apparent rename of Phase 2's `injuries_police_any`, inferred the same way as `participant_casualties_any`."
+    },
+    {
+      "name": "property_damage_any",
+      "type": "bigint",
+      "description": "1 if protesters reportedly caused any property damage, 0 otherwise. Derived by CCC from `property_damage`."
+    },
+    {
+      "name": "participant_deaths",
+      "type": "varchar",
+      "description": "Reported count of participants who died as a result of participating (natural causes during the event, or death caused by police or counter-protesters). Kept as text, not cast to a number: a small number of rows in this release (12) hold non-numeric free text here instead of a count (e.g. a stray narrative sentence, or the single word 'bookmark'), a producer data-entry quirk this catalog does not attempt to correct. This collection's derived `fatalities` column sums only the rows where this field parses as a number; see the README."
+    },
+    {
+      "name": "police_deaths",
+      "type": "varchar",
+      "description": "Reported count of police officers who died while policing the event. Same free-text quirk as `participant_deaths` (1 row in this release)."
+    },
+    {
+      "name": "repeater",
+      "type": "bigint",
+      "description": "1 when the event is part of a recurring series CCC tracks (added to the dataset in July 2026); NULL (blank in the source) otherwise."
+    },
+    {
+      "name": "notes",
+      "type": "varchar",
+      "description": "Any additional free-text information the coder chose to capture."
+    },
+    {
+      "name": "source1",
+      "type": "varchar",
+      "description": "URL of source 1, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 1 sources are recorded for the row."
+    },
+    {
+      "name": "source2",
+      "type": "varchar",
+      "description": "URL of source 2, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 2 sources are recorded for the row."
+    },
+    {
+      "name": "source3",
+      "type": "varchar",
+      "description": "URL of source 3, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 3 sources are recorded for the row."
+    },
+    {
+      "name": "source4",
+      "type": "varchar",
+      "description": "URL of source 4, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 4 sources are recorded for the row."
+    },
+    {
+      "name": "source5",
+      "type": "varchar",
+      "description": "URL of source 5, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 5 sources are recorded for the row."
+    },
+    {
+      "name": "source6",
+      "type": "varchar",
+      "description": "URL of source 6, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 6 sources are recorded for the row."
+    },
+    {
+      "name": "source7",
+      "type": "varchar",
+      "description": "URL of source 7, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 7 sources are recorded for the row."
+    },
+    {
+      "name": "source8",
+      "type": "varchar",
+      "description": "URL of source 8, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 8 sources are recorded for the row."
+    },
+    {
+      "name": "source9",
+      "type": "varchar",
+      "description": "URL of source 9, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 9 sources are recorded for the row."
+    },
+    {
+      "name": "source10",
+      "type": "varchar",
+      "description": "URL of source 10, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 10 sources are recorded for the row."
+    },
+    {
+      "name": "source11",
+      "type": "varchar",
+      "description": "URL of source 11, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 11 sources are recorded for the row."
+    },
+    {
+      "name": "source12",
+      "type": "varchar",
+      "description": "URL of source 12, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 12 sources are recorded for the row."
+    },
+    {
+      "name": "source13",
+      "type": "varchar",
+      "description": "URL of source 13, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 13 sources are recorded for the row."
+    },
+    {
+      "name": "source14",
+      "type": "varchar",
+      "description": "URL of source 14, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 14 sources are recorded for the row."
+    },
+    {
+      "name": "source15",
+      "type": "varchar",
+      "description": "URL of source 15, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 15 sources are recorded for the row."
+    },
+    {
+      "name": "source16",
+      "type": "varchar",
+      "description": "URL of source 16, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 16 sources are recorded for the row."
+    },
+    {
+      "name": "source17",
+      "type": "varchar",
+      "description": "URL of source 17, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 17 sources are recorded for the row."
+    },
+    {
+      "name": "source18",
+      "type": "varchar",
+      "description": "URL of source 18, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 18 sources are recorded for the row."
+    },
+    {
+      "name": "source19",
+      "type": "varchar",
+      "description": "URL of source 19, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 19 sources are recorded for the row."
+    },
+    {
+      "name": "source20",
+      "type": "varchar",
+      "description": "URL of source 20, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 20 sources are recorded for the row."
+    },
+    {
+      "name": "source21",
+      "type": "varchar",
+      "description": "URL of source 21, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 21 sources are recorded for the row."
+    },
+    {
+      "name": "source22",
+      "type": "varchar",
+      "description": "URL of source 22, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 22 sources are recorded for the row."
+    },
+    {
+      "name": "source23",
+      "type": "varchar",
+      "description": "URL of source 23, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 23 sources are recorded for the row."
+    },
+    {
+      "name": "source24",
+      "type": "varchar",
+      "description": "URL of source 24, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 24 sources are recorded for the row."
+    },
+    {
+      "name": "source25",
+      "type": "varchar",
+      "description": "URL of source 25, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 25 sources are recorded for the row."
+    },
+    {
+      "name": "source26",
+      "type": "varchar",
+      "description": "URL of source 26, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 26 sources are recorded for the row."
+    },
+    {
+      "name": "source27",
+      "type": "varchar",
+      "description": "URL of source 27, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 27 sources are recorded for the row."
+    },
+    {
+      "name": "source28",
+      "type": "varchar",
+      "description": "URL of source 28, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 28 sources are recorded for the row."
+    },
+    {
+      "name": "source29",
+      "type": "varchar",
+      "description": "URL of source 29, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 29 sources are recorded for the row."
+    },
+    {
+      "name": "source30",
+      "type": "varchar",
+      "description": "URL of source 30, or a short description where the source is not a web page (e.g. 'eyewitness', 'correspondence'). NULL where fewer than 30 sources are recorded for the row."
+    },
+    {
+      "name": "event_id",
+      "type": "varchar",
+      "description": "Derived. This collection's event key: 'crowd-counting-consortium-' plus a 6-digit sequential number assigned at build time, in a fixed sort order (`date`, `locality`, `state`, `lat`, `lon`, `title`). CCC publishes no row-level id of its own. Because the number comes from a sort order, not a producer key, it is not guaranteed stable across a rebuild that picks up a revised CCC file: do not treat it as a permanent foreign key the way UCDP's `event_id` is. A composite of `date`, `location` and `title` is a steadier match key across rebuilds."
+    },
+    {
+      "name": "event_date",
+      "type": "date",
+      "description": "Derived. Alias of `date`. The shared conflict-events core date column."
+    },
+    {
+      "name": "iso3",
+      "type": "varchar",
+      "description": "Derived. ISO 3166-1 alpha-3 code built from `state` (not `resolved_state`; see its quirk note): 'USA' for all 50 states and DC, or the territory's own code for American Samoa, Guam, Puerto Rico and the US Virgin Islands. The shared conflict-events core country column."
+    },
+    {
+      "name": "geo_precision",
+      "type": "varchar",
+      "description": "Derived. Always 'locality' in this collection: CCC's own Phase 2 Data Dictionary states that `lat`/`lon` are 'resolved by Google Maps Geocoding API' from 'the name of the city or town', 'not based on address or landmark-level information where that is given' -- even when `location` carries a specific address or landmark. This catalog does not geocode any more precisely than CCC's own coordinate, so no row here is ever 'exact'. The shared conflict-events core precision column."
+    },
+    {
+      "name": "fatalities",
+      "type": "bigint",
+      "description": "Derived. `participant_deaths` plus `police_deaths`, each read as a number where it parses and as 0 otherwise (see those 2 columns' free-text quirk). The shared conflict-events core fatality column. Because a handful of rows hold unparseable free text instead of a real count in one of those 2 source columns, `fatalities` can undercount a row whose true death count CCC recorded only as text; see the README for the exact row count affected."
+    },
+    {
+      "name": "source_url",
+      "type": "varchar",
+      "description": "Derived. Alias of `source1`. The shared conflict-events core source column. Not always a URL: CCC's own `source_n` definition allows a short description ('eyewitness', 'correspondence') where the source is not a web page."
+    },
+    {
+      "name": "valence_label",
+      "type": "varchar",
+      "description": "Derived. The short label for this row's `valence` code: 'left-wing', 'right-wing' or 'other/neither'."
+    },
+    {
+      "name": "size_cat_label",
+      "type": "varchar",
+      "description": "Derived. The short label for this row's `size_cat` code: 'unknown', '1-99', '100-999', '1,000-9,999' or '10,000+'."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point in CRS84 (longitude, latitude), built from `lat`/`lon`. NULL for the small number of rows (2 in this release) where CCC itself has no coordinate."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "osint:source_release": "Phase 3, 2025-",
+  "osint:mode": "mirror"
+}

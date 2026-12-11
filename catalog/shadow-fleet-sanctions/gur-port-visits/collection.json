@@ -55,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T18:52:44Z",
+          "2026-12-11T21:04:40Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T18:52:44Z",
+  "updated": "2026-12-11T21:04:40Z",
   "assets": {
     "data": {
       "href": "./gur-port-visits.parquet",

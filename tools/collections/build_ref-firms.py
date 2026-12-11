@@ -89,7 +89,11 @@ def main() -> int:
         ),
         keywords=["reference", "FIRMS", "active fire", "A5 grid", "Gaza",
                   mc.license_keyword(CID)],
-        bbox=[34.0, 31.0, 35.0, 32.0],
+        # The upstream extent, and not the Gaza window the recipe uses.
+        # The asset is the global aggregate, so a reader who follows this
+        # pointer reaches every fire on Earth. A Gaza bbox told the browser
+        # that the pointer covers 1 degree of it.
+        bbox=[-179.9999, -89.6907, 179.9988, 87.4687],
         temporal=(mc.now_iso(), None),
         row_count=None,
         columns=[],

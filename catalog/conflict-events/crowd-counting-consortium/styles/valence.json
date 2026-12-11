@@ -1,0 +1,87 @@
+{
+  "version": 8,
+  "name": "Events by political valence",
+  "metadata": {
+    "portolan:collection": "conflict-events/crowd-counting-consortium"
+  },
+  "sources": {
+    "crowd-counting-consortium": {
+      "type": "vector",
+      "url": "pmtiles://../crowd-counting-consortium.pmtiles",
+      "attribution": "Source: Crowd Counting Consortium, crowdcounting.org"
+    }
+  },
+  "layers": [
+    {
+      "id": "valence",
+      "type": "circle",
+      "source": "crowd-counting-consortium",
+      "source-layer": "crowd-counting-consortium",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "valence_label"
+          ],
+          "other/neither",
+          "#fdd0a2",
+          "left-wing",
+          "#e6550d",
+          "right-wing",
+          "#7f2704",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "valence_label"
+          ],
+          "other/neither",
+          "rgba(20,20,20,0.6)",
+          "left-wing",
+          "rgba(20,20,20,0.6)",
+          "right-wing",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

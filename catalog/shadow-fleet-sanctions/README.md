@@ -15,14 +15,14 @@ Vessels, companies, masters and aircraft under sanction or suspected of evading 
 | [GUR shadow fleet: ship masters](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-masters/collection.json) | [GUR War & Sanctions: ship masters (dob and tin dropped)](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 545 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-masters/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-masters/AGENTS.md) |
 | [OFAC SDN list: vessels and aircraft](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/collection.json) | [OFAC SDN and Consolidated lists: vessels and aircraft](https://sanctionslist.ofac.treas.gov/) | [US Government work (17 U.S.C. 105)](https://www.usa.gov/government-copyright) | `open` | 1,906 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/ofac-sdn-vessels-aircraft/AGENTS.md) |
 | [UK Sanctions List: ships](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/uk-sanctions-list/collection.json) | [UK Sanctions List (FCDO): designated ships and entities](https://www.gov.uk/government/publications/the-uk-sanctions-list) | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | `open` | 694 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/uk-sanctions-list/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/uk-sanctions-list/AGENTS.md) |
+| [GUR: enterprises supplying foreign weapon components](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-weapon-components/collection.json) | [GUR War & Sanctions: foreign components in Russian weapons (lead)](https://war-sanctions.gur.gov.ua) | other | `rights-reserved` | 685 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-weapon-components/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-weapon-components/AGENTS.md) |
+| [GUR: Russian UAV manufacturers](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-unmanned-systems/collection.json) | [GUR War & Sanctions: Russian UAV-manufacturer enterprises (lead)](https://war-sanctions.gur.gov.ua/en/uav/companies) | other | `rights-reserved` | 179 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-unmanned-systems/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-unmanned-systems/AGENTS.md) |
+| [GUR: Rostec-linked entities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-rostec/collection.json) | [GUR War & Sanctions: Rostec-affiliated enterprises (lead)](https://war-sanctions.gur.gov.ua/en/rostec) | other | `rights-reserved` | 836 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-rostec/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/shadow-fleet-sanctions/gur-rostec/AGENTS.md) |
 
 ### Planned, not yet built
 
 - `shadow-fleet-sanctions/sanctioned-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
 - `shadow-fleet-sanctions/gur-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
-- `shadow-fleet-sanctions/gur-weapon-components` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
-- `shadow-fleet-sanctions/gur-unmanned-systems` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
-- `shadow-fleet-sanctions/gur-rostec` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)), `mirror`, `rights-reserved`
 
 Each built collection you can query in place over HTTP has a GeoParquet or COG file, a
 PMTiles file for maps, and several map styles. Open one in the
@@ -59,17 +59,17 @@ below lists every planned collection, not only what exists today.
 | [UK Sanctions List: ships](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/uk-sanctions-list/collection.json) | Shadow fleet and sanctions | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | `open` |
 | `shadow-fleet-sanctions/sanctioned-vessels` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |
 | `shadow-fleet-sanctions/gur-aircraft` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |
-| `shadow-fleet-sanctions/gur-weapon-components` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |
-| `shadow-fleet-sanctions/gur-unmanned-systems` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |
-| `shadow-fleet-sanctions/gur-rostec` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/shadow-fleet-sanctions.json)) | Shadow fleet and sanctions | other | `rights-reserved` |
+| [GUR: enterprises supplying foreign weapon components](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-weapon-components/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
+| [GUR: Russian UAV manufacturers](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-unmanned-systems/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
+| [GUR: Rostec-linked entities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-rostec/collection.json) | Shadow fleet and sanctions | other | `rights-reserved` |
 
 ## The other groups
 
-- [Conflict events](../conflict-events/README.md), 2 built of 7 planned
+- [Conflict events](../conflict-events/README.md), 5 built of 7 planned
 - [GDELT event archive](../gdelt/README.md), 1 built of 6 planned
-- [Damage assessments](../damage-assessments/README.md), 2 built of 5 planned
-- [OSINT investigations](../investigations/README.md), 1 built of 4 planned
-- [Conflict signals](../signals/README.md), 1 built of 2 planned
+- [Damage assessments](../damage-assessments/README.md), 4 built of 5 planned
+- [OSINT investigations](../investigations/README.md), 3 built of 4 planned
+- [Conflict signals](../signals/README.md), 2 built of 2 planned
 - [Reference layers](../reference/README.md), 8 built of 8 planned
 
 See the [catalog README](../README.md) for every collection, every license and every mode.

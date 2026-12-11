@@ -54,11 +54,11 @@ below lists every planned collection, not only what exists today.
 
 ## The other groups
 
-- [Conflict events](../conflict-events/README.md), 2 built of 7 planned
+- [Conflict events](../conflict-events/README.md), 5 built of 7 planned
 - [GDELT event archive](../gdelt/README.md), 1 built of 6 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 7 built of 12 planned
-- [Damage assessments](../damage-assessments/README.md), 2 built of 5 planned
-- [OSINT investigations](../investigations/README.md), 1 built of 4 planned
-- [Conflict signals](../signals/README.md), 1 built of 2 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 10 built of 12 planned
+- [Damage assessments](../damage-assessments/README.md), 4 built of 5 planned
+- [OSINT investigations](../investigations/README.md), 3 built of 4 planned
+- [Conflict signals](../signals/README.md), 2 built of 2 planned
 
 See the [catalog README](../README.md) for every collection, every license and every mode.

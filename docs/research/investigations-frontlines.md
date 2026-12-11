@@ -82,6 +82,13 @@ terms forbid redistribution get `link-only`. Send the drafts in
   individual directly, but `C_Brief_Description` is free text and should
   be checked for named individuals before use, per AGENTS.md.
 - Points: airstrikes, fires and other incidents, from April 2023.
+  **Correction (build, 2026-12-11):** this undercounts the actual coverage.
+  Built `cir-sudan-witness` from the full `SUW_Incidents` layer (2,162
+  rows) spans `D_Verified_Date` 2020-12-01 to 2026-10-28, not from April
+  2023. Verified directly against the FeatureServer's own min/max
+  statistics query at build time. Almost all rows are in Sudan; a handful
+  (14 of 2,162) fall just across a neighbouring border (Chad, Ethiopia,
+  Central African Republic, Egypt, Kenya, Rwanda, Saudi Arabia).
 - Prefer the WFS or FeatureServer; both confirmed live. Record the
   endpoint and layer names in the registry (done).
 - CIR's Eyes on Russia map (about 32,000 pins **[R]**) has no download.

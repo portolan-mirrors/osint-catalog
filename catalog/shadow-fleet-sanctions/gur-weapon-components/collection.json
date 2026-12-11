@@ -1,0 +1,201 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "shadow-fleet-sanctions/gur-weapon-components",
+  "title": "GUR: enterprises supplying foreign weapon components",
+  "description": "**No license is granted.** All rights remain with Defence Intelligence of Ukraine (GUR), War & Sanctions portal. This catalog publishes the data for research, journalism and sanctions-compliance use, with the producer's attribution. The producer publishes no license and no terms of use for this data. See the producer's own page: https://war-sanctions.gur.gov.ua. Takedown on request: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\nOne row per legal entity Ukraine's Defence Intelligence (GUR) names on its [Components in weapons: involved enterprises](https://war-sanctions.gur.gov.ua/en/components/companies) section as producing, supplying or distributing a foreign-made component GUR has found inside a named Russian weapon. 685 entities linked to 33 distinct weapon units between them. **This collection mirrors the enterprise-centred view of GUR's lead, not its weapon-centred view** at [/en/components/weapon](https://war-sanctions.gur.gov.ua/en/components/weapon), which breaks each weapon down into individual parts and their makers; that view's pages use inconsistent ids not suited to a reliable per-component table, and were not parsed here. This table carries no geometry: GUR gives an entity's weapon links and a description, not a position.",
+  "license": "other",
+  "keywords": [
+    "sanctions",
+    "weapon components",
+    "dual-use goods",
+    "military-industrial complex",
+    "Russia",
+    "Ukraine",
+    "GUR",
+    "license:rights-reserved"
+  ],
+  "providers": [
+    {
+      "name": "Defence Intelligence of Ukraine (GUR), War & Sanctions portal",
+      "url": "https://war-sanctions.gur.gov.ua",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-11T20:58:53Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T20:58:53Z",
+  "assets": {
+    "data": {
+      "href": "./gur-weapon-components.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GUR weapon-component enterprises (685 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 191255,
+      "file:checksum": "12207cc2a031264aedcd1235f5250d4b83fe4fb7cf2db40dbafb0df0a3eb966c76ba",
+      "description": "Parquet with no geometry column. 685 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:row_count": 685
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Shadow fleet and sanctions"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-weapon-components/collection.json",
+      "type": "application/json",
+      "title": "GUR: enterprises supplying foreign weapon components"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/gur-weapon-components.png",
+      "type": "image/png",
+      "title": "GUR: enterprises supplying foreign weapon components icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://war-sanctions.gur.gov.ua",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: foreign components in Russian weapons (lead) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://war-sanctions.gur.gov.ua",
+      "type": "text/html",
+      "title": "GUR War & Sanctions: foreign components in Russian weapons (lead): the producer states no license and no terms of use"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-weapon-components/collection.json",
+      "type": "text/html",
+      "title": "GUR: enterprises supplying foreign weapon components in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 685,
+  "table:columns": [
+    {
+      "name": "gur_id",
+      "type": "varchar",
+      "description": "GUR's internal id for this entity. It is the number in the entity's GUR profile URL, .../components/companies/{gur_id}."
+    },
+    {
+      "name": "name",
+      "type": "varchar",
+      "description": "Entity name. From the card's 'Name' field."
+    },
+    {
+      "name": "registration_number",
+      "type": "varchar",
+      "description": "State registration number GUR lists for the entity. From the card's 'Registration number' field."
+    },
+    {
+      "name": "tin",
+      "type": "varchar",
+      "description": "Tax identification number. From the card's 'TIN' field."
+    },
+    {
+      "name": "weapons",
+      "type": "varchar",
+      "description": "The weapon units GUR links this entity's components to, as a JSON array of strings, split on the card's own ', ' separator inside its 'Weapons' field. GUR renders this as one comma-joined string rather than separate items, so a weapon name that itself contains ', ' would be split wrongly; no name in the 685 enterprises checked on 2026-12-11 does."
+    },
+    {
+      "name": "description",
+      "type": "varchar",
+      "description": "Free text GUR publishes about the entity and its role supplying each listed weapon, as a JSON array of paragraph strings in the order GUR shows them."
+    },
+    {
+      "name": "photo_url",
+      "type": "varchar",
+      "description": "URL of the entity's logo image on GUR's own upload path, when the card shows one."
+    },
+    {
+      "name": "source_url",
+      "type": "varchar",
+      "description": "URL of this entity's GUR profile page."
+    },
+    {
+      "name": "scrape_date",
+      "type": "varchar",
+      "description": "Date this catalog scraped the GUR listing, in ISO 8601. This catalog's own record of when it fetched the page, not a date GUR publishes."
+    }
+  ],
+  "osint:mode": "mirror"
+}

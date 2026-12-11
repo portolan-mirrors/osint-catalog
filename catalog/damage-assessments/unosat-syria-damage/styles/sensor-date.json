@@ -1,0 +1,135 @@
+{
+  "version": 8,
+  "name": "Sensor image date",
+  "metadata": {
+    "portolan:collection": "damage-assessments/unosat-syria-damage"
+  },
+  "sources": {
+    "unosat-syria-damage": {
+      "type": "vector",
+      "url": "pmtiles://../unosat-syria-damage.pmtiles",
+      "attribution": "UNITAR-UNOSAT, satellite damage assessment for Syria"
+    }
+  },
+  "layers": [
+    {
+      "id": "sensor-date",
+      "type": "circle",
+      "source": "unosat-syria-damage",
+      "source-layer": "unosat-syria-damage",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "sensor_date"
+          ],
+          "2014-04-21",
+          "#fee0d2",
+          "2015-05-29",
+          "#f7c3b8",
+          "2015-09-26",
+          "#efa79e",
+          "2016-04-02",
+          "#e88a84",
+          "2016-04-19",
+          "#e16e6b",
+          "2016-05-25",
+          "#da5151",
+          "2016-06-27",
+          "#d23537",
+          "2016-06-30",
+          "#cb181d",
+          "2016-07-06",
+          "#bd151b",
+          "2016-08-01",
+          "#ae1118",
+          "2016-09-18",
+          "#a00e16",
+          "2017-01-06",
+          "#920a14",
+          "2017-02-07",
+          "#840712",
+          "2017-10-21",
+          "#75030f",
+          "2017-11-09",
+          "#67000d",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "sensor_date"
+          ],
+          "2014-04-21",
+          "rgba(20,20,20,0.6)",
+          "2015-05-29",
+          "rgba(20,20,20,0.6)",
+          "2015-09-26",
+          "rgba(20,20,20,0.6)",
+          "2016-04-02",
+          "rgba(20,20,20,0.6)",
+          "2016-04-19",
+          "rgba(20,20,20,0.6)",
+          "2016-05-25",
+          "rgba(20,20,20,0.6)",
+          "2016-06-27",
+          "rgba(255,255,255,0.85)",
+          "2016-06-30",
+          "rgba(255,255,255,0.85)",
+          "2016-07-06",
+          "rgba(255,255,255,0.85)",
+          "2016-08-01",
+          "rgba(255,255,255,0.85)",
+          "2016-09-18",
+          "rgba(255,255,255,0.85)",
+          "2017-01-06",
+          "rgba(255,255,255,0.85)",
+          "2017-02-07",
+          "rgba(255,255,255,0.85)",
+          "2017-10-21",
+          "rgba(255,255,255,0.85)",
+          "2017-11-09",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

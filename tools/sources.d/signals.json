@@ -94,14 +94,18 @@
   {
    "id": "ukraine-air-raid-alerts",
    "group": "signals",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "mirror",
    "geometry": "polygon",
-   "source_name": "Ukraine air-raid alert history (official and volunteer)",
+   "source_name": "Ukraine air-raid alert history (official dataset)",
    "source_page": "https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset",
    "license": "MIT",
    "license_class": "open",
+   "license_url": "https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset/blob/main/LICENSE",
+   "license_title": "MIT License",
+   "attribution": "Ukrainian Air Raid Sirens Dataset, Vadym Klymenko (Vadimkin) and contributors (https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset).",
+   "attribution_note": "The repository's own README asks only 'If you use the data in a publication, please link to this repository', under the MIT license (no other attribution text is specified); this attribution string does that.",
    "providers": [
     {
      "name": "Vadym Klymenko (Vadimkin) and contributors",
@@ -112,8 +116,18 @@
      ]
     }
    ],
-   "source_assets": [],
-   "join_role": "names joined to Fieldmaps subnational UKR ADM1-3"
+   "source_assets": [
+    {
+     "key": "source-official-csv",
+     "href": "https://raw.githubusercontent.com/Vadimkin/ukrainian-air-raid-sirens-dataset/main/datasets/official_data_en.csv",
+     "type": "text/csv",
+     "title": "Official air-raid alert history, English (source CSV)",
+     "roles": ["source"]
+    }
+   ],
+   "verified": "2026-12-11",
+   "join_role": "Geometry is the Fieldmaps Ukraine ADM1 (oblast) polygon, joined by stripping the ' oblast' suffix from the source's own `oblast` column ('Kyiv City' -> 'Kyiv'). All 25 oblast names in the official dataset matched a Fieldmaps ADM1 name on the first try (checked 2026-12-11; 0 unmatched. Crimea and Sevastopol, 2 of Fieldmaps' 27 ADM1 units, hold no rows in the source, consistent with the source's own 'permanent alerts are not included' note). ADM2 (raion, 139 units) and ADM3/ADM4 (hromada, 1,769 units) were not attempted: Fieldmaps' hromada names (e.g. 'Ordzhonikidzevska') do not share a format with the source's own hromada names (e.g. 'Umanska terytorialna hromada'), and a fuzzy match risks a wrong polygon, which AGENTS.md's 'do not geocode more precisely than the source' forbids outright rather than risk. The source's own `level`, `raion` and `hromada` columns are kept at full fidelity in the raw-alerts table; only the tiled, styled map layer is capped at oblast geometry.",
+   "design_decision": "DECIDED 2026-12-11. The source is an interval table (started_at/finished_at per place and level), not a polygon table, and the dossier (docs/research/signals-damage.md 'Ukraine air-raid alerts') records the intended shape as 'polygons, with alert hours and counts per admin area per month, plus the raw alert table as a tabular asset'. Implemented as 3 Parquet assets in 1 collection: (1) the tiled/styled `data` asset, 1 row per oblast (25 rows, all-time totals: alerts and hours at oblast level, alert counts at raion and hromada level, red/yellow counts, first/last alert date), with the Fieldmaps ADM1 polygon attached by name -- this is the only asset with geometry, chosen as 1-row-per-oblast rather than 1-row-per-oblast-per-month because tiling ~1,400 near-duplicate monthly polygons per oblast would stack almost-identical features at one location with no time filter in a static style, so only the last-drawn month would ever render; (2) `monthly-alerts`, the oblast x calendar-month breakdown the dossier asked for (counts and hours by level, no geometry: join it to the `data` asset by `oblast` or `adm1_pcode` to map any single month); (3) `raw-alerts`, every official alert interval exactly as published (level, oblast, raion, hromada, started_at, finished_at, source, alert_level, alert_level_source), no geometry, for full fidelity. A row in the tiled `data` asset and in `monthly-alerts` is an aggregate, not an alert; a row in `raw-alerts` is 1 alert interval -- 1 continuous period, as the producer recorded it, during which an alert was in effect for 1 named place at 1 level. 'alert interval', not 'alert event': the source gives a start and an end, never an instantaneous event. Only the official dataset (not the volunteer eTryvoga-sourced CSVs) was mirrored: it is the source the producer's README calls authoritative since September 2026 (the ukrainealarm API, the same system behind Ukraine's own air-raid app) and it alone carries the raion/hromada granularity and the alert_level (red/yellow) column; the volunteer CSVs are oblast-level only and linked from the README instead of mirrored, to keep this build's scope to 1 well-documented table rather than 2 partially-overlapping ones. An alert's duration is assigned whole to the calendar month `started_at` falls in, even when it crosses a month boundary, which `monthly-alerts`' own column descriptions state plainly. `alerts_oblast_level`/`hours_oblast_level` are the recommended, not-deliberately-double-counted measure (the source's own Quick Start: 'oblast-wide alerts only: raion and hromada alerts of the same oblast overlap'); raion- and hromada-level alerts are kept as separate counts, never summed into the oblast measure, so no total in this collection double-counts an overlapping alert."
   }
  ]
 }

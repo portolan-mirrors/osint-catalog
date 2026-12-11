@@ -332,14 +332,14 @@
    ],
    "source_assets": [],
    "verified": "2026-12-11",
-   "notes": "Checked 2026-12-11: there is no distinct 'aircraft' section on the current site. The full main-navigation list (read from https://war-sanctions.gur.gov.ua/en) is: Components in Weapons (weapon, components, companies), Logistics of War (ships, shadow-fleet, captains), Aggressor's Military-Industrial Complex (tools, uav/companies, rostec, executives, scientists/persons), Agents of Influence (propaganda/persons). https://war-sanctions.gur.gov.ua/en/transport/aircraft returns 404. BUILDER_BRIEF step 7 names 'aircraft' as a lead alongside components/unmanned/Rostec, but no such section was found; it may have existed at an earlier site version and been retired, or the brief may have meant the aircraft covered under 'components' (engines, parts). Recommend the maintainer either drop this lead or fold it into gur-weapon-components pending a direct check of the full site map.",
+   "notes": "Checked 2026-12-11: there is no distinct 'aircraft' section on the current site. The full main-navigation list (read from https://war-sanctions.gur.gov.ua/en) is: Components in Weapons (weapon, components, companies), Logistics of War (ships, shadow-fleet, captains), Aggressor's Military-Industrial Complex (tools, uav/companies, rostec, executives, scientists/persons), Agents of Influence (propaganda/persons). https://war-sanctions.gur.gov.ua/en/transport/aircraft returns 404. BUILDER_BRIEF step 7 names 'aircraft' as a lead alongside components/unmanned/Rostec, but no such section was found; it may have existed at an earlier site version and been retired, or the brief may have meant the aircraft covered under 'components' (engines, parts). Recommend the maintainer either drop this lead or fold it into gur-weapon-components pending a direct check of the full site map. Reconfirmed 2026-12-11: GET to https://war-sanctions.gur.gov.ua/en/transport/aircraft still returns 404. Not built. No row of invented data exists for this lead; builder agent recommends the maintainer drop the lead or fold it into gur-weapon-components, per the existing note above.",
    "license_note": "No license, terms-of-use or copyright statement found anywhere on https://war-sanctions.gur.gov.ua: checked the homepage (/en) and the Rostec section footer on 2026-12-11; both footers show only navigation and social links, no legal text. Maintainer decision 2026-12-11: publish rights-reserved with attribution, research-use notice and a takedown contact. Best available takedown contact: war-sanctions@gur.gov.ua, reported by statewatch.org.ua covering the portal's 2026 relaunch (https://statewatch.org.ua/en/publications/novyny/sanktsii/hur-perezapustylo-portal-viyna-i-sanktsii); not itself seen on a GUR-owned page, so treat as researched, not attested, until confirmed directly on the site.",
    "attribution": "Source: Defence Intelligence of Ukraine (GUR), War & Sanctions portal, war-sanctions.gur.gov.ua"
   },
   {
    "id": "gur-weapon-components",
    "group": "shadow-fleet-sanctions",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "mirror",
    "geometry": "none",
@@ -370,7 +370,7 @@
   {
    "id": "gur-unmanned-systems",
    "group": "shadow-fleet-sanctions",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "mirror",
    "geometry": "none",
@@ -397,7 +397,7 @@
   {
    "id": "gur-rostec",
    "group": "shadow-fleet-sanctions",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "mirror",
    "geometry": "none",

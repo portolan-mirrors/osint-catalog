@@ -1,0 +1,115 @@
+{
+  "version": 8,
+  "name": "Events by the 10 largest event types",
+  "metadata": {
+    "portolan:collection": "conflict-events/crowd-counting-consortium"
+  },
+  "sources": {
+    "crowd-counting-consortium": {
+      "type": "vector",
+      "url": "pmtiles://../crowd-counting-consortium.pmtiles",
+      "attribution": "Source: Crowd Counting Consortium, crowdcounting.org"
+    }
+  },
+  "layers": [
+    {
+      "id": "event-type",
+      "type": "circle",
+      "source": "crowd-counting-consortium",
+      "source-layer": "crowd-counting-consortium",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "event_type"
+          ],
+          "demonstration",
+          "#fdd0a2",
+          "protest",
+          "#f8b581",
+          "rally",
+          "#f39960",
+          "demonstration; march",
+          "#ee7e3f",
+          "rally; march",
+          "#e9631e",
+          "demonstration; protest",
+          "#db500c",
+          "counter-protest",
+          "#c4460a",
+          "march",
+          "#ad3b08",
+          "protest; demonstration",
+          "#963106",
+          "protest; march",
+          "#7f2704",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.85,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          1.6,
+          6,
+          3,
+          10,
+          5,
+          14,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "event_type"
+          ],
+          "demonstration",
+          "rgba(20,20,20,0.6)",
+          "protest",
+          "rgba(20,20,20,0.6)",
+          "rally",
+          "rgba(20,20,20,0.6)",
+          "demonstration; march",
+          "rgba(20,20,20,0.6)",
+          "rally; march",
+          "rgba(20,20,20,0.6)",
+          "demonstration; protest",
+          "rgba(20,20,20,0.6)",
+          "counter-protest",
+          "rgba(255,255,255,0.85)",
+          "march",
+          "rgba(255,255,255,0.85)",
+          "protest; demonstration",
+          "rgba(255,255,255,0.85)",
+          "protest; march",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -39,7 +39,7 @@
   {
    "id": "cir-sudan-witness",
    "group": "investigations",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "mirror",
    "geometry": "point",
@@ -127,10 +127,10 @@
   {
    "id": "icij-offshore-leaks",
    "group": "investigations",
-   "built": false,
+   "built": true,
    "tier": 3,
    "mode": "mirror",
-   "geometry": "point",
+   "geometry": "none",
    "source_name": "ICIJ Offshore Leaks Database",
    "source_page": "https://offshoreleaks.icij.org/pages/database",
    "license": "ODbL-1.0",
@@ -157,7 +157,10 @@
    "verified": "2026-12-11",
    "terms_quote": "'Always cite the International Consortium of Investigative Journalists when using this data.' The same page states the database structure is licensed under the Open Database License (ODbL 1.0, http://opendatacommons.org/licenses/odbl/1.0/) and its contents under Creative Commons Attribution-ShareAlike (CC BY-SA 3.0, http://creativecommons.org/licenses/by-sa/3.0/). Source: https://offshoreleaks.icij.org/pages/database, confirmed live HTTP 200.",
    "attribution": "Always cite the International Consortium of Investigative Journalists when using this data. (https://offshoreleaks.icij.org/pages/database)",
-   "notes": "Geocoding approach is an open decision (HANDOFF 1). Endpoint confirmed live 2026-12-11: HTTP 200, application/zip, 73,067,934 bytes, last-modified 2026-12-07. The full zip was not downloaded (too large); instead its central directory and the first rows of nodes-addresses.csv were read via partial HTTP range requests (under 100 KB fetched). nodes-addresses.csv columns: node_id, address, name, countries, country_codes, sourceID, valid_until, note. 'address' is a single free-text string with no separate street/city/postal fields; 'countries' and 'country_codes' are structured and reliable at country level; 'name' is usually empty for address records; there are no coordinates. This confirms the free-text nature of addresses for HANDOFF open decision 1: country-level geocoding from country_codes is straightforward, while street-level geocoding would require parsing the free-text 'address' field. The zip also contains nodes-entities.csv, nodes-officers.csv, nodes-intermediaries.csv, nodes-others.csv and relationships.csv (not inspected in this pass)."
+   "notes": "Geocoding approach is an open decision (HANDOFF 1). Endpoint confirmed live 2026-12-11: HTTP 200, application/zip, 73,067,934 bytes, last-modified 2026-12-07. The full zip was not downloaded (too large); instead its central directory and the first rows of nodes-addresses.csv were read via partial HTTP range requests (under 100 KB fetched). nodes-addresses.csv columns: node_id, address, name, countries, country_codes, sourceID, valid_until, note. 'address' is a single free-text string with no separate street/city/postal fields; 'countries' and 'country_codes' are structured and reliable at country level; 'name' is usually empty for address records; there are no coordinates. This confirms the free-text nature of addresses for HANDOFF open decision 1: country-level geocoding from country_codes is straightforward, while street-level geocoding would require parsing the free-text 'address' field. The zip also contains nodes-entities.csv, nodes-officers.csv, nodes-intermediaries.csv, nodes-others.csv and relationships.csv (not inspected in this pass).",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "license_title": "CC BY-SA 3.0 (contents); database structure under ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1.0/)",
+   "changes_note": "Changes from the source: format conversion to Parquet with zstd compression and snake_case column names; incorporation_date, inactivation_date, struck_off_date and dorm_date parsed from the source's DD-Mon-YYYY text to a DATE type. This collection carries no geometry and no PMTiles (see the README 'Scope and geometry'). Every value is as ICIJ published it; this mirror only mirrors the nodes-entities.csv table of ICIJ's full export (see the README 'Scope and geometry')."
   }
  ]
 }

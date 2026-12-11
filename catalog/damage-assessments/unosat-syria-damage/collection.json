@@ -1,0 +1,331 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "damage-assessments/unosat-syria-damage",
+  "title": "UNOSAT damage assessment: Syria",
+  "description": "License: [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nA slice of the upstream Portolan [UNOSAT Rapid Mapping Archive](https://source.coop/portolan-mirrors/unosat)'s [combined/damage-sites](https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json) collection, filtered to UNOSAT's event code for the Syrian civil war complex emergency that began 4 June 2013, `CE20130604SYR`. 315025 damage-assessment points from 11 source layers, of which 315025 carry a position. Every row's `damage_class` is carried exactly as the upstream decoded it; UNOSAT states plainly that it does not normalize these labels across events, and this catalog does not invent a scheme either. Positions are as UNOSAT published them, from satellite imagery, and this catalog has not verified any of them.",
+  "license": "other",
+  "keywords": [
+    "damage assessment",
+    "satellite imagery",
+    "Syria",
+    "civil war",
+    "UNOSAT",
+    "humanitarian",
+    "conflict",
+    "license:share-alike"
+  ],
+  "providers": [
+    {
+      "name": "United Nations Satellite Centre (UNOSAT)",
+      "url": "https://unosat.org/",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Portolan mirrors: UNOSAT Rapid Mapping Archive",
+      "url": "https://source.coop/portolan-mirrors/unosat",
+      "roles": [
+        "processor"
+      ]
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open-source-intelligence geodata (conflict and political-violence events, the GDELT event archive, the Russian shadow fleet and sanctions lists, satellite damage assessments, OSINT investigations, frontlines and conflict signals such as fires and air-raid alerts) as cloud-native GeoParquet, PMTiles and COGs with documentation and map styles, built so a reported event can be joined to any of it. Converts formats, makes geometry valid in CRS84 and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/osint-catalog"
+    }
+  ],
+  "attribution": "UNITAR-UNOSAT, satellite damage assessment for Syria",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          36.070347,
+          32.586705,
+          40.179915,
+          36.282903
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2014-04-21T00:00:00Z",
+          "2017-11-09T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-11T20:47:35Z",
+  "assets": {
+    "data": {
+      "href": "./unosat-syria-damage.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UNOSAT Syria damage assessment (315025 rows)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 4026389,
+      "file:checksum": "122083e2fcf435774db40d17e258b40408361952ea36db23faeb4f154c4c2b14ddcc",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 315,025 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 315025
+    },
+    "pmtiles": {
+      "href": "./unosat-syria-damage.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UNOSAT Syria damage assessment, vector tiles (z0-12)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1959543,
+      "file:checksum": "122033d0dfcaf1f4e9c023fc4a6e1b94850a2894d94abdf06b6e1f3e80a686a4f651",
+      "pmtiles:layers": [
+        "unosat-syria-damage"
+      ]
+    },
+    "style-damage-class": {
+      "href": "./styles/damage-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Damage class",
+      "description": "Colour by `damage_class_label`, darkest for Destroyed and lightest for Possible Damage. The default: severity is the first question a reader asks of a damage assessment. Rows with no label (not assessed) fall back to grey.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2153,
+      "file:checksum": "1220326b1a1c0e492fb719ba342e373321d25c5adc609fee19e50ebe2f6c6a32dbde"
+    },
+    "style-sensor-date": {
+      "href": "./styles/sensor-date.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sensor image date",
+      "description": "Colour by the exact date of the satellite image, oldest lightest to newest darkest. This slice spans the whole 2013-2018 UNOSAT coverage of the event, so dates separate well.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2966,
+      "file:checksum": "1220dab0d7a94726fc448849bc9fcc79749fc763725dbb092c605e4c32b2e1cf3df3"
+    },
+    "style-assessment-epoch": {
+      "href": "./styles/assessment-epoch.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Assessment epoch",
+      "description": "Colour by `assessment_epoch`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1836,
+      "file:checksum": "1220f2f558fc963487c27a5d4833d6577cbfd4968660858c3850bed0b7f408a3f050"
+    },
+    "style-confidence": {
+      "href": "./styles/confidence.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Confidence",
+      "description": "Colour by the analyst's confidence in the damage call, darkest for Very High.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1704,
+      "file:checksum": "12206712b0133f26d57eca59d45e905adb5f86c708a55d09b3232d8138b75466afef"
+    },
+    "style-sensor": {
+      "href": "./styles/sensor.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sensor",
+      "description": "Colour by the satellite sensor that took the image.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1910,
+      "file:checksum": "1220396386528229703713833caa0c8a2d208824020b546efc4a9da034f0c6e0d179"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 160319,
+      "file:checksum": "1220947fd1e82f94c03478790e886b0d6f76b1a58706ada8cea65897e0948187247f"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "OSINT catalog"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Damage assessments"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-syria-damage/collection.json",
+      "type": "application/json",
+      "title": "UNOSAT damage assessment: Syria"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/unosat-syria-damage.png",
+      "type": "image/png",
+      "title": "UNOSAT damage assessment: Syria icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.humdata.org/organization/unosat",
+      "type": "text/html",
+      "title": "UNOSAT damage assessments: Syria (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendefinition.org/licenses/cc-by-sa/",
+      "type": "text/html",
+      "title": "CC BY-SA (as the source HDX datasets state it, no version)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./unosat-syria-damage.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "UNOSAT Syria damage assessment, vector tiles (z0-12)",
+      "pmtiles:layers": [
+        "unosat-syria-damage"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/damage-assessments/unosat-syria-damage/collection.json",
+      "type": "text/html",
+      "title": "UNOSAT damage assessment: Syria in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/osint-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/osint-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "derived_from",
+      "href": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
+      "type": "application/json",
+      "title": "UNOSAT damage sites, all events (upstream Portolan collection)"
+    }
+  ],
+  "table:row_count": 315025,
+  "table:columns": [
+    {
+      "name": "event",
+      "type": "varchar",
+      "description": "The upstream event subcatalog id this row's assessment belongs to, for example ce20231007pse. From the upstream combined collection's own 'event' column."
+    },
+    {
+      "name": "event_code",
+      "type": "varchar",
+      "description": "UNOSAT's own event code for the complex emergency this row's assessment covers, for example CE20231007PSE. This is the column this slice is filtered on; see AGENTS.md for the exact filter."
+    },
+    {
+      "name": "collection",
+      "type": "varchar",
+      "description": "The upstream per-event collection id that is this row's true source, for example ce20231007pse-damage-sites. For a source column's exact production, look up this id in the upstream UNOSAT Portolan catalog (https://data.source.coop/portolan-mirrors/unosat/)."
+    },
+    {
+      "name": "source_layer",
+      "type": "varchar",
+      "description": "The original layer name within source_file, as UNOSAT published it."
+    },
+    {
+      "name": "source_file",
+      "type": "varchar",
+      "description": "The original HDX source file name this row came from."
+    },
+    {
+      "name": "license",
+      "type": "varchar",
+      "description": "The license of this row's own HDX dataset, kept per row because the upstream combined table mixes rows from differently licensed HDX datasets of the same event. See the collection's license notice for the distinct values this slice carries."
+    },
+    {
+      "name": "damage_class",
+      "type": "varchar",
+      "description": "The decoded damage-class label: read from the source geodatabase domain where one exists, else the raw text label. Carried verbatim, not normalized. UNOSAT's domains and text exports spell the same class differently across events and exports (for example 'Moderate Damage' and 'Moderately damaged' both carry code 3 in this slice). Null where the source held a numeric code with no domain to decode it. See the README's 'Damage classes' section for every distinct value this slice carries, with counts."
+    },
+    {
+      "name": "damage_class_code",
+      "type": "varchar",
+      "description": "The raw damage-class code, as text, before decoding. Not comparable across events: UNOSAT numbers classes differently from one event's domain to the next."
+    },
+    {
+      "name": "damage_class_label",
+      "type": "varchar",
+      "description": "*Derived.* One label per `damage_class_code`, so a style and a legend show one entry a class. UNOSAT spells the same class several ways, and 'Moderate Damage' and 'Moderately damaged' both carry code 3. This column holds the most common spelling for the code in this slice, in title case. The label is chosen from the spellings that this slice carries, not from a map of UNOSAT's codes, because UNOSAT numbers classes differently from one event to the next. It merges no classes. Group on this column for a chart. Read `damage_class` for the producer's own words. Null where `damage_class` is null."
+    },
+    {
+      "name": "sensor_date",
+      "type": "date",
+      "description": "Date of the satellite image the assessment is based on."
+    },
+    {
+      "name": "sensor",
+      "type": "varchar",
+      "description": "Satellite sensor or platform that acquired the image, for example WorldView-3."
+    },
+    {
+      "name": "confidence",
+      "type": "varchar",
+      "description": "The analyst's confidence in the damage call, for example Very High, Medium or Uncertain."
+    },
+    {
+      "name": "assessment_epoch",
+      "type": "integer",
+      "description": "Which epoch of a wide multi-epoch layer this row's class, date, sensor and confidence came from. 1 means the layer's unnumbered base columns. Null for an ordinary single-epoch layer."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point location of the assessed structure or site, as MultiPoint in CRS84 (longitude, latitude), carried from the upstream slice with no further geocoding. The upstream states this geometry as EPSG:4326, 2D, not repaired."
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "processing_notes": "Slice of the upstream Portolan collection https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json (upstream id 'combined/damage-sites', upstream `updated` 2026-11-22T09:39:07Z). Filter: WHERE event_code = 'CE20130604SYR' against the upstream's combined/damage-sites GeoParquet, read over HTTP; no other row, column or value change, except that the upstream's own covering `bbox` struct column is dropped and replaced by this file's own Hilbert-sort bbox column. The whole upstream table (5,916,005 rows catalog-wide) was never downloaded: only the matching row groups were read. Built as a points-only slice, matching this entry's own `geometry: point`; the upstream subcatalog's 2 open damage-area polygon collections for this event are not carried here (see README 'Quirks').",
+  "osint:mode": "slice"
+}

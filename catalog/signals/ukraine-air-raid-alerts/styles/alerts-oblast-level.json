@@ -1,0 +1,42 @@
+{
+  "version": 8,
+  "name": "Oblasts by number of oblast-wide alerts",
+  "metadata": {
+    "portolan:collection": "signals/ukraine-air-raid-alerts"
+  },
+  "sources": {
+    "ukraine-air-raid-alerts": {
+      "type": "vector",
+      "url": "pmtiles://../ukraine-air-raid-alerts.pmtiles",
+      "attribution": "Ukrainian Air Raid Sirens Dataset, Vadym Klymenko (Vadimkin) and contributors (https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset)."
+    }
+  },
+  "layers": [
+    {
+      "id": "alerts-oblast-level",
+      "type": "fill",
+      "source": "ukraine-air-raid-alerts",
+      "source-layer": "ukraine-air-raid-alerts",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "alerts_oblast_level"
+          ],
+          "#ffffd4",
+          500,
+          "#fecc7e",
+          1500,
+          "#fe9929",
+          3000,
+          "#cc6616",
+          5000,
+          "#993404"
+        ],
+        "fill-opacity": 0.8,
+        "fill-outline-color": "rgba(0,0,0,0.25)"
+      }
+    }
+  ]
+}

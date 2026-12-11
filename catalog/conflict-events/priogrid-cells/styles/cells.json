@@ -1,0 +1,27 @@
+{
+  "version": 8,
+  "name": "Cell grid",
+  "metadata": {
+    "portolan:collection": "conflict-events/priogrid-cells"
+  },
+  "sources": {
+    "priogrid-cells": {
+      "type": "vector",
+      "url": "pmtiles://../priogrid-cells.pmtiles",
+      "attribution": "Source: Peace Research Institute Oslo (PRIO), PRIO-GRID, grid.prio.org"
+    }
+  },
+  "layers": [
+    {
+      "id": "cells",
+      "type": "fill",
+      "source": "priogrid-cells",
+      "source-layer": "priogrid-cells",
+      "paint": {
+        "fill-color": "#e6550d",
+        "fill-opacity": 0.35,
+        "fill-outline-color": "rgba(0,0,0,0.25)"
+      }
+    }
+  ]
+}

@@ -76,7 +76,7 @@
   {
    "id": "ucdp-violent-political-protest",
    "group": "conflict-events",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "mirror",
    "geometry": "point",
@@ -104,7 +104,10 @@
    ],
    "citation": "Svensson, Isak, Susanne Schaftenaar & Marie Allansson (2022). Violent Political Protest: Introducing a New Uppsala Conflict Data Program Data Set on Organized Violence, 1989-2019. Journal of Conflict Resolution. https://doi.org/10.1177/00220027221109791 (exact text from the download page's cite box, read 2026-12-11)",
    "verified": "2026-12-11",
-   "notes": "URL resolves (200, 1,210,790 bytes, last-modified 2026-04-07). Downloads page confirms version badge 'version 26.1.4.1101.2512', matching this asset exactly: current. Coverage per the page: individual violent-protest events, 2011-2025."
+   "notes": "URL resolves (200, 1,210,790 bytes, last-modified 2026-04-07). Downloads page confirms version badge 'version 26.1.4.1101.2512', matching this asset exactly: current. Coverage per the page: individual violent-protest events, 2011-2025.",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se",
+   "release": "26.1.4 (2011-2025)"
   },
   {
    "id": "polecat",
@@ -136,7 +139,7 @@
   {
    "id": "crowd-counting-consortium",
    "group": "conflict-events",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "mirror",
    "geometry": "point",
@@ -154,16 +157,27 @@
      ]
     }
    ],
-   "source_assets": [],
+   "source_assets": [
+    {
+     "key": "csv",
+     "href": "https://dataverse.harvard.edu/api/access/datafile/14226873",
+     "type": "text/csv",
+     "title": "CCC Phase 3 (2025-) public CSV"
+    }
+   ],
    "license_note": "Confirmed 2026-12-11 via the Dataverse API for the current dataset, doi:10.7910/DVN/RI9JFU ('Crowd Counting Consortium U.S. Protest Event Data, 2025-'): license field is {\"name\":\"CC0 1.0\",\"uri\":\"http://creativecommons.org/publicdomain/zero/1.0\"}, with no restricting notesText (unlike POLECAT on the same platform). ash.harvard.edu/programs/crowd-counting-consortium confirms Harvard Dataverse as the canonical host ('The data and associated documentation are shared via the Harvard Dataverse') and gives this citation guidance: 'Please include a citation to the Crowd Counting Consortium such as: Crowd Counting Consortium, crowdcounting.org, accessed [date].' dataverse.harvard.edu/dataverse/crowdcountingconsortium returns an AWS WAF bot-challenge (HTTP 202) to a plain GET; the Dataverse REST API is not challenged.",
-   "notes": "The Dataverse collection holds three period datasets, not one: 2017-2020 (doi:10.7910/DVN/6OPP7H), 2021-2024 (doi:10.7910/DVN/9MMYDI), and 2025- (doi:10.7910/DVN/RI9JFU, published 2026-09-10, last update 2026-09-10). The current (2025-) dataset is 2 files: a coding-guidelines .docx and ccc-phase3-public.csv (47,231,658 bytes). No update to that dataset is recorded since 2026-09-10 as of this check (2026-12-11), so 'monthly' in the dossier describes the project's intended cadence, not a confirmed recent Dataverse update.",
-   "citation": "Crowd Counting Consortium, crowdcounting.org, accessed 2026-12-11. (per ash.harvard.edu's citation guidance, read 2026-12-11)",
-   "verified": "2026-12-11"
+   "notes": "The Dataverse collection holds three period datasets, not one: 2017-2020 (doi:10.7910/DVN/6OPP7H), 2021-2024 (doi:10.7910/DVN/9MMYDI), and 2025- (doi:10.7910/DVN/RI9JFU, published 2026-09-10, last update 2026-09-10). The current (2025-) dataset is 2 files: a coding-guidelines .docx and ccc-phase3-public.csv (47,231,658 bytes). No update to that dataset is recorded since 2026-09-10 as of this check (2026-12-11), so 'monthly' in the dossier describes the project's intended cadence, not a confirmed recent Dataverse update. BUILD VERIFICATION 2026-12-11: downloaded ccc-phase3-public.csv via the Dataverse direct-download API (https://dataverse.harvard.edu/api/access/datafile/14226873, no auth required, 302 redirect to a signed S3 URL): 63,147 rows, 2025-01-01 to 2026-05-31, 55 states/territories (50 states, DC, AS, GU, PR, VI). lat/lon NULL for only 2 rows. Confirmed via the Phase 2 Data Dictionary (https://dataverse.harvard.edu/api/access/datafile/10808409) that lat/lon are geocoded to city/town only (Google Maps Geocoding API), never to the address/landmark text in `location`: this catalog's geo_precision is 'locality' for every row, never 'exact'. Also confirmed the raw CSV needs explicit CSV column types (DuckDB's sniffer otherwise guesses DOUBLE for participant_deaths and fails on row 27,277's free-text value).",
+   "citation": "Crowd Counting Consortium, crowdcounting.org, accessed 2026-12-11.",
+   "verified": "2026-12-11",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_title": "CC0 1.0",
+   "attribution": "Source: Crowd Counting Consortium, crowdcounting.org",
+   "release": "Phase 3, 2025-"
   },
   {
    "id": "priogrid-cells",
    "group": "conflict-events",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "mirror",
    "geometry": "polygon",
@@ -181,11 +195,22 @@
      ]
     }
    ],
-   "source_assets": [],
+   "source_assets": [
+    {
+     "key": "shapefile",
+     "href": "https://raw.githubusercontent.com/prio-data/priogrid/legacy/Extensions/priogrid_cellshp.zip",
+     "type": "application/zip",
+     "title": "PRIO-GRID v2.0 cell shapefile (full global grid)"
+    }
+   ],
    "license_note": "Confirmed 2026-12-11 on github.com/prio-data/priogrid LICENSE.md: the code is MIT, and 'the PRIO-GRID dataset innovations' are ODC-By v.1.0; source variables keep their own licenses. grid.prio.org (the data portal: Map, Download, API, Codebook, Extensions) states no license text itself in the portion read; it is a JS app and did not fully render for an automated fetch, so this is confirmed from the GitHub LICENSE.md, not the portal page directly.",
-   "notes": "Production distribution is PRIO-GRID 2.0 (grid.prio.org, confirmed live 2026-12-11). github.com/prio-data/priogrid's README separately describes 'PRIOGRID v.3.0.2' as 'a Beta version': a newer, not-yet-production release. Use 2.0 as the current version unless the maintainer wants the 3.0.2 beta. 0.5 degree cells, 259,200 globally, per the dossier (not independently re-verified this pass).",
+   "notes": "RE-VERIFIED 2026-12-11 (this build pass). prio.org/data/40, PRIO's current download page, lists only PRIO-GRID 3.0.0/3.0.1/3.0.2 (Beta) files; every one of its three cdn.cloud.prio.org download links redirects (HTTP 302) to a Microsoft login.microsoftonline.com OAuth sign-in, so none is downloadable without an account this catalog does not have. grid.prio.org (the v2.0 interactive portal) is a JavaScript single-page app with no plain static download link found by an automated fetch. Instead, this build mirrors the real PRIO-GRID v2.0 cell shapefile that PRIO's own GitHub repository carries, publicly, with no login: github.com/prio-data/priogrid, `legacy` branch, `Extensions/priogrid_cellshp.zip` (fetched via raw.githubusercontent.com, 200 OK, 5,581,811 bytes). Verified by opening it: an Esri shapefile, 259,200 features (not just the 64,818 terrestrial subset PRIO's codebook says its own portal releases), columns gid/xcoord/ycoord/col/row/geom, gid 1 at the SW corner (-180,-90) through gid 259200 at the NE corner (179.5-180E, 89.5-90N), col 1-720, row 1-360 -- an exact match for the PRIO-GRID v.2.0 Codebook's documented grid structure (0.5x0.5 decimal degrees, gid 1 at col 1/row 1 in the SW corner, incrementing by column then by row; Tollefsen, Bahgat, Nordkvelle & Buhaug 2015, PRIO-GRID v.2.0 Codebook, grid.prio.org/extensions/PRIO-GRID-Codebook.pdf, p.3, 5-6). This is the join-key geometry layer only: gid, col, row, xcoord, ycoord and the cell polygon. None of PRIO-GRID's attached variable tables (land area, accessibility, socioeconomic, resource, landuse, climate) are included, since fetching those requires the same login-gated portal/API access this catalog does not have. Production distribution is PRIO-GRID 2.0 (grid.prio.org, confirmed live 2026-12-11). github.com/prio-data/priogrid's README separately describes 'PRIOGRID v.3.0.2' as 'a Beta version': a newer, not-yet-production release. Use 2.0 as the current version unless the maintainer wants the 3.0.2 beta. 0.5 degree cells, 259,200 globally, per the dossier (not independently re-verified this pass).",
    "citation": "Tollefsen, Andreas Forø; Håvard Strand & Halvard Buhaug (2012) PRIO-GRID: A Unified Spatial Data Structure, Journal of Peace Research 49(2): 363–374. (researched via search, not read directly on grid.prio.org this pass; confirm on the site's About/Codebook page before publishing)",
-   "verified": "2026-12-11"
+   "verified": "2026-12-11",
+   "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "license_title": "ODC-By 1.0",
+   "attribution": "Source: Peace Research Institute Oslo (PRIO), PRIO-GRID, grid.prio.org",
+   "release": "2.0 (full global grid, 259,200 cells; join-key geometry only)"
   },
   {
    "id": "views-forecasts",

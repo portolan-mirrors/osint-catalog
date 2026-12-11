@@ -81,7 +81,7 @@
   {
    "id": "unosat-sudan-damage",
    "group": "damage-assessments",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "slice",
    "geometry": "polygon",
@@ -107,6 +107,11 @@
     }
    ],
    "source_assets": [],
+   "attribution": "UNITAR-UNOSAT, satellite damage assessment for El Fasher, North Darfur, Sudan",
+   "license_url": "https://opendefinition.org/licenses/cc-by-sa/",
+   "license_title": "CC BY-SA (the upstream collection's `license` field reads 'other', but its `license` link resolves to this)",
+   "license_note": "This slice carries no per-row `license` column (unlike the Gaza, Ukraine and Syria slices): the upstream `ce20230415sdn-other-polygons` collection publishes one license for the whole collection, not a per-row one, and every row of it is CC-BY-SA.",
+   "changes_note": "Changes from the source: this slice reads the upstream's `ce20230415sdn-other-polygons` collection whole (no row filter: the whole upstream collection is this one event) and drops its covering `bbox` struct column in favor of this file's own Hilbert-sort bbox. The upstream's `Date` column is renamed to snake_case `date` (BUILDER_BRIEF.md \"snake_case column names\"); no other column is renamed. Geometry is carried unchanged from the upstream's own GeoParquet MultiPolygon geometry column. No column in this collection is marked *Derived.*",
    "upstream": "https://data.source.coop/portolan-mirrors/unosat/complex-emergencies/ce20230415sdn/ce20230415sdn-other-polygons/collection.json",
    "verified": "2026-12-11",
    "upstream_notes": "CORRECTED 2026-12-11: CE20230415SDN is NOT in combined/damage-sites. A direct DuckDB query against damage-sites.parquet (GROUP BY event_code) returned zero rows for this event_code, and the only Sudan row present is the unrelated flood event FL20240826SDN. The 'upstream' field above was changed from combined/damage-sites/collection.json to the correct source: complex-emergencies/ce20230415sdn/ce20230415sdn-other-polygons/collection.json, 23,646 polygon features of damaged structures in El Fasher, North Darfur (from the El Fasher Damage Assessment Overview HDX dataset). Its collection.json 'license' field reads 'other', but its 'license' link resolves to https://opendefinition.org/licenses/cc-by-sa/, i.e. CC BY-SA, which is open enough for this slice. `geometry: polygon` on this registry entry was already correct.",
@@ -116,7 +121,7 @@
   {
    "id": "unosat-syria-damage",
    "group": "damage-assessments",
-   "built": false,
+   "built": true,
    "tier": 2,
    "mode": "slice",
    "geometry": "point",
@@ -142,10 +147,15 @@
     }
    ],
    "source_assets": [],
+   "attribution": "UNITAR-UNOSAT, satellite damage assessment for Syria",
+   "license_url": "https://opendefinition.org/licenses/cc-by-sa/",
+   "license_title": "CC BY-SA (as the source HDX datasets state it, no version)",
+   "license_note": "Every row in this slice carries its own `license` column, copied unchanged from the upstream combined table: all 315,025 rows in this slice are CC-BY-SA. The upstream's combined/damage-sites table otherwise mixes CC-BY-SA, CC-BY-4.0 and CC-BY-IGO-3.0 rows catalog-wide (confirmed by direct DuckDB query 2026-12-11) and always leaves out CC-BY-NC-SA rows, so `share-alike` is this catalog's correct class for every row this slice carries.",
+   "changes_note": "Changes from the source: this slice applies its own filter (event_code) to the upstream Portolan combined/damage-sites table, read over HTTP, and drops the upstream's own covering `bbox` column in favor of this file's own Hilbert-sort bbox. No column is renamed (the upstream's columns were already snake_case) and no geometry is rebuilt: geometry is carried unchanged from the upstream's own GeoParquet geometry column. No column in this collection is marked *Derived.*: every value is exactly as the upstream Portolan mirror publishes it.",
    "upstream": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json",
    "verified": "2026-12-11",
    "upstream_notes": "Verified 2026-12-11. combined/damage-sites carries CE20130604SYR as 315,025 point rows, all CC-BY-SA; its CC-BY-NC-SA-3.0 damage-sites variant (complex-emergencies/ce20130604syr/ce20130604syr-damage-sites-cc_by_nc_sa_3_0-epsg_4326) is correctly excluded from the combined table. The subcatalog also publishes two open damage-area polygon collections, confirmed by fetching each collection.json directly: ce20130604syr-damage-areas-cc_by_4_0 (license CC-BY-4.0) and ce20130604syr-damage-areas-cc_by_sa (license CC-BY-SA); there is no NC-SA damage-areas variant. The subcatalog also has shelters and shelter-areas layers under both CC-BY-SA and CC-BY-NC-SA-3.0; only the CC-BY-SA shelter layers would be open enough to add, and none are in scope for a damage slice, so leave them out.",
-   "slice_filter": "event_code = 'CE20130604SYR' read from combined/damage-sites (points; already CC-BY-SA only); plus damage-area polygons from complex-emergencies/ce20130604syr/ce20130604syr-damage-areas-cc_by_4_0/collection.json and complex-emergencies/ce20130604syr/ce20130604syr-damage-areas-cc_by_sa/collection.json. Do not add the shelters, shelter-areas, or the CC-BY-NC-SA-3.0 damage-sites variant."
+   "slice_filter": "event_code = 'CE20130604SYR' read from combined/damage-sites (points; already CC-BY-SA only); plus damage-area polygons from complex-emergencies/ce20130604syr/ce20130604syr-damage-areas-cc_by_4_0/collection.json and complex-emergencies/ce20130604syr/ce20130604syr-damage-areas-cc_by_sa/collection.json. Do not add the shelters, shelter-areas, or the CC-BY-NC-SA-3.0 damage-sites variant. BUILT 2026-12-11 as a points-only slice (combined/damage-sites only), matching this entry's own `geometry: point`: the 2 open damage-area polygon collections are a much larger, raw ArcGIS export, unlike the clean, shared schema combined/damage-sites gives every event, and are left as a lead for a future polygon-layer build, not silently dropped (same treatment as the Gaza and Ukraine slices' own un-added damage-area polygons)."
   },
   {
    "id": "copernicus-ems-conflict",

@@ -1,16 +1,16 @@
 """Shared build step for the UNOSAT damage-assessment slices.
 
-`unosat-gaza-damage` and `unosat-ukraine-damage` (damage-assessments group)
-are both `mode: slice` collections (AGENTS.md "Three collection modes").
-Neither re-mirrors UNOSAT's data: the upstream already exists as a Portolan
-catalog at https://data.source.coop/portolan-mirrors/unosat, and each slice
-reads the upstream `combined/damage-sites` GeoParquet over HTTP with DuckDB,
-filters it to one area's UNOSAT event code(s), and writes only the matching
-rows. The upstream holds 5,916,005 rows catalog-wide; this module never
-downloads it whole (docs/BUILDER_BRIEF.md "Slices of other Portolan
-catalogs").
+`unosat-gaza-damage`, `unosat-ukraine-damage` and `unosat-syria-damage`
+(damage-assessments group) are all `mode: slice` collections (AGENTS.md
+"Three collection modes"). Neither re-mirrors UNOSAT's data: the upstream
+already exists as a Portolan catalog at
+https://data.source.coop/portolan-mirrors/unosat, and each slice reads the
+upstream `combined/damage-sites` GeoParquet over HTTP with DuckDB, filters
+it to one area's UNOSAT event code(s), and writes only the matching rows.
+The upstream holds 5,916,005 rows catalog-wide; this module never downloads
+it whole (docs/BUILDER_BRIEF.md "Slices of other Portolan catalogs").
 
-Both slices share:
+These three slices share:
 
 - the same upstream collection (`UPSTREAM_COLLECTION_URL` below);
 - the same 13 carried-forward columns (`COLUMNS` below), documented from the
@@ -26,6 +26,15 @@ Only `bbox` is dropped from the upstream's 14 columns. It is the upstream's
 own GeoParquet covering-bbox struct; `osintcommon.gpio_sort` writes a fresh
 one sized to each slice's own extent, so carrying the upstream's copy
 forward would be a second, larger, and wrong covering box.
+
+`unosat-sudan-damage` is a fourth, differently shaped slice. Its upstream
+event, CE20230415SDN, has no row in `combined/damage-sites` at all (verified
+2026-12-11 by a direct DuckDB query; see tools/sources.d/damage-assessments.json
+"upstream_notes"). It reads a different upstream collection,
+`complex-emergencies/ce20230415sdn/ce20230415sdn-other-polygons`, whose own
+7-column schema has no `event_code` and no `damage_class`: the whole upstream
+collection is this one event, so `build_polygon_slice()` below takes every
+row, with no filter and no `class_label` step. See that function's docstring.
 """
 from __future__ import annotations
 
@@ -249,4 +258,133 @@ def profile(path: Path) -> dict:
         "min_epoch": row[7], "max_epoch": row[8], "n_epochs": row[9],
         "bbox": list(bbox), "by_event": by_event, "by_license": by_license,
         "damage_class": damage_class, "sensor": sensor, "confidence": confidence,
+    }
+
+
+# --- unosat-sudan-damage: a different upstream, a different shape ----------
+# CE20230415SDN (the El Fasher, North Darfur damage assessment) is not in
+# combined/damage-sites (verified 2026-12-11; see tools/sources.d/
+# damage-assessments.json "upstream_notes"). Its own upstream collection
+# holds every row for this one event, with no event_code, damage_class or
+# per-row license column, and its primary geometry is MultiPolygon, not
+# MultiPoint. The functions above (fetch_upstream, build_slice, COLUMNS,
+# profile) all assume combined/damage-sites' shape and cannot be reused
+# as-is, so this section is a second, parallel, short pair of functions
+# rather than a bent fit of the first pair.
+
+SUDAN_UPSTREAM_COLLECTION_URL = (
+    "https://data.source.coop/portolan-mirrors/unosat/complex-emergencies/"
+    "ce20230415sdn/ce20230415sdn-other-polygons/collection.json"
+)
+
+# table:columns for unosat-sudan-damage. Descriptions are attested from the
+# upstream collection's own `table:columns` (fetched live 2026-12-11) and its
+# description text. `bbox`, the upstream's 7th column, is dropped for the same
+# reason as COLUMNS above: osintcommon.gpio_sort writes a fresh one.
+# `Date` is renamed to the catalog's snake_case `date`: unlike
+# combined/damage-sites' columns, the upstream's own column here is not
+# already snake_case (BUILDER_BRIEF.md "snake_case column names").
+SUDAN_COLUMNS: list[dict] = [
+    {"name": "latitude", "type": "double",
+     "description": ("Latitude of the polygon, as the upstream's own "
+                      "`latitude` column carries it (likely a centroid or "
+                      "label point; the upstream does not say which).")},
+    {"name": "longitude", "type": "double",
+     "description": ("Longitude of the polygon, as the upstream's own "
+                      "`longitude` column carries it.")},
+    {"name": "date", "type": "date",
+     "description": ("Date of the satellite image the assessment is based "
+                      "on. From the upstream's `Date` column, renamed to "
+                      "snake_case.")},
+    {"name": "source_layer", "type": "varchar",
+     "description": "Name of the layer in the source file that this row came from."},
+    {"name": "source_file", "type": "varchar",
+     "description": "Name of the file downloaded from HDX that this row came from."},
+    {"name": "geometry", "type": "geometry",
+     "description": ("Polygon footprint of the assessed structure or site, "
+                      "as MultiPolygon in CRS84 (longitude, latitude), "
+                      "carried from the upstream with no further geocoding "
+                      "or repair.")},
+]
+
+
+def fetch_collection(url: str, *, force: bool = False) -> dict:
+    """Fetch any upstream Portolan collection.json and resolve its one data asset.
+
+    Generalizes `fetch_upstream()` above for a slice that reads a collection
+    other than combined/damage-sites. Assumes a single data-role parquet
+    asset, as every UNOSAT per-event collection publishes one.
+    """
+    up = mc.upstream_collection(url, force=force)
+    coll = up["collection"]
+    base = url.rsplit("/", 1)[0]
+    data_key = next(k for k, a in coll["assets"].items() if "data" in a.get("roles", []))
+    href = coll["assets"][data_key]["href"]
+    up["data_url"] = f"{base}/{href.removeprefix('./')}"
+    return up
+
+
+def build_polygon_slice(collection_id: str, upstream_url: str) -> dict:
+    """Read a whole upstream polygon collection, with no row filter.
+
+    Used by `unosat-sudan-damage`: its upstream `ce20230415sdn-other-polygons`
+    collection carries only the El Fasher damage assessment (CE20230415SDN),
+    with no `event_code` column to filter on (tools/sources.d/
+    damage-assessments.json "schema_note"), so the whole upstream collection
+    is this one event and every row is kept. `Date` is renamed to `date`; no
+    other column is renamed, dropped or added (no `damage_class_label` step:
+    the upstream has no `damage_class` to label).
+    """
+    up = fetch_collection(upstream_url)
+
+    con = duckdb.connect()
+    con.execute("SET enable_progress_bar=false; INSTALL spatial; LOAD spatial; "
+                "INSTALL httpfs; LOAD httpfs;")
+
+    tmp = mc.tmp_dir(collection_id)
+    unsorted = tmp / f"{collection_id}-unsorted.parquet"
+    con.execute(f"""
+        COPY (
+            SELECT * EXCLUDE (bbox, "Date"), "Date" AS date
+            FROM read_parquet('{up["data_url"]}')
+        ) TO '{unsorted}' (FORMAT parquet)
+    """)
+
+    out_dir = mc.publish_dir(collection_id)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    final = out_dir / f"{collection_id}.parquet"
+    check = mc.gpio_sort(unsorted, final)
+    unsorted.unlink(missing_ok=True)
+    con.close()
+
+    return {"path": final, "upstream": up, "check": check}
+
+
+def profile_polygons(path: Path) -> dict:
+    """Every number the Sudan slice's README and AGENTS.md quote, from one DuckDB pass."""
+    con = duckdb.connect()
+    con.execute("INSTALL spatial; LOAD spatial;")
+    q = f"SELECT * FROM read_parquet('{path}')"
+    row = con.execute(f"""
+        SELECT count(*) AS n,
+               count(geometry) AS with_geom,
+               sum(CASE WHEN ST_NPoints(geometry) = 0 THEN 1 ELSE 0 END) AS empty_geom,
+               count(DISTINCT source_layer) AS n_layers,
+               min(date) AS min_date,
+               max(date) AS max_date
+        FROM ({q})""").fetchone()
+    bbox = con.execute(f"""
+        SELECT min(ST_XMin(geometry)), min(ST_YMin(geometry)),
+               max(ST_XMax(geometry)), max(ST_YMax(geometry))
+        FROM ({q}) WHERE geometry IS NOT NULL AND ST_NPoints(geometry) > 0""").fetchone()
+    by_layer = con.execute(f"""
+        SELECT source_layer, source_file, count(*) AS n
+        FROM ({q}) GROUP BY ALL ORDER BY n DESC""").fetchall()
+    by_date = con.execute(f"""
+        SELECT date, count(*) AS n FROM ({q}) GROUP BY ALL ORDER BY date""").fetchall()
+    con.close()
+    return {
+        "n": row[0], "with_geom": row[1], "empty_geom": row[2], "n_layers": row[3],
+        "min_date": row[4], "max_date": row[5], "bbox": list(bbox),
+        "by_layer": by_layer, "by_date": by_date,
     }

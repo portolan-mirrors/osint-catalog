@@ -9,12 +9,12 @@ Incident-level records built by named investigative teams from verified open-sou
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
 | [Bellingcat: civilian harm in Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/collection.json) | [Bellingcat: Civilian Harm in Ukraine (TimeMap)](https://ukraine.bellingcat.com/) | other | `rights-reserved` | 2,517 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/bellingcat-ukraine-civilian-harm/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/bellingcat-ukraine-civilian-harm/AGENTS.md) |
+| [CIR Sudan Witness incidents](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/cir-sudan-witness/collection.json) | [CIR Sudan Witness incidents](https://sudanwitness.info-res.org/datasets) | other | `rights-reserved` | 2,162 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/cir-sudan-witness/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/cir-sudan-witness/AGENTS.md) |
+| [ICIJ Offshore Leaks: entities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/icij-offshore-leaks/collection.json) | [ICIJ Offshore Leaks Database](https://offshoreleaks.icij.org/pages/database) | [CC BY-SA 3.0 (contents); database structure under ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1.0/)](http://creativecommons.org/licenses/by-sa/3.0/) | `share-alike` | 814,344 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/icij-offshore-leaks/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/investigations/icij-offshore-leaks/AGENTS.md) |
 
 ### Planned, not yet built
 
-- `investigations/cir-sudan-witness` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)), `mirror`, `rights-reserved`
 - `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)), `mirror`, `rights-reserved`
-- `investigations/icij-offshore-leaks` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)), `mirror`, `share-alike`
 
 Each built collection you can query in place over HTTP has a GeoParquet or COG file, a
 PMTiles file for maps, and several map styles. Open one in the
@@ -43,17 +43,17 @@ below lists every planned collection, not only what exists today.
 | Collection | Group | License | Class |
 |---|---|---|---|
 | [Bellingcat: civilian harm in Ukraine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/bellingcat-ukraine-civilian-harm/collection.json) | OSINT investigations | other | `rights-reserved` |
-| `investigations/cir-sudan-witness` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | other | `rights-reserved` |
+| [CIR Sudan Witness incidents](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/cir-sudan-witness/collection.json) | OSINT investigations | other | `rights-reserved` |
 | `investigations/geoconfirmed` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | other | `rights-reserved` |
-| `investigations/icij-offshore-leaks` (not yet built; [registry entry](https://github.com/portolan-mirrors/osint-catalog/blob/main/tools/sources.d/investigations.json)) | OSINT investigations | ODbL-1.0 | `share-alike` |
+| [ICIJ Offshore Leaks: entities](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/investigations/icij-offshore-leaks/collection.json) | OSINT investigations | [CC BY-SA 3.0 (contents); database structure under ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1.0/)](http://creativecommons.org/licenses/by-sa/3.0/) | `share-alike` |
 
 ## The other groups
 
-- [Conflict events](../conflict-events/README.md), 2 built of 7 planned
+- [Conflict events](../conflict-events/README.md), 5 built of 7 planned
 - [GDELT event archive](../gdelt/README.md), 1 built of 6 planned
-- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 7 built of 12 planned
-- [Damage assessments](../damage-assessments/README.md), 2 built of 5 planned
-- [Conflict signals](../signals/README.md), 1 built of 2 planned
+- [Shadow fleet and sanctions](../shadow-fleet-sanctions/README.md), 10 built of 12 planned
+- [Damage assessments](../damage-assessments/README.md), 4 built of 5 planned
+- [Conflict signals](../signals/README.md), 2 built of 2 planned
 - [Reference layers](../reference/README.md), 8 built of 8 planned
 
 See the [catalog README](../README.md) for every collection, every license and every mode.
