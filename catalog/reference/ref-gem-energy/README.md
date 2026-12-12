@@ -18,20 +18,20 @@ pipelines, extraction fields and oil/gas power plants, not used here.
 ## What the recipe found
 
 For every Russian port in `shadow-fleet-sanctions/gur-ports`, the nearest
-LNG terminal within 150 km, in 3.2 seconds:
+LNG terminal within 150 km, in 2.2 seconds:
 
 | GUR port | Country | LNG terminal | Status | Distance (km) |
 |---|---|---|---|---|
-| Vysotsk | russia | T1 | idled | 0.8 |
-| Vysotsk | russia | T2 | idled | 0.8 |
-| Vysotsk | russia | Expansion | idled | 0.8 |
-| Belokamenka | russia | T3 | proposed | 3.8 |
-| Belokamenka | russia | T1 | proposed | 3.8 |
-| Belokamenka | russia | T2 | proposed | 3.8 |
-| Roslyakovo | russia | T3 | proposed | 5.3 |
-| Roslyakovo | russia | T1 | proposed | 5.3 |
-| Roslyakovo | russia | T2 | proposed | 5.3 |
-| Tuapse | russia | None | shelved | 5.5 |
+| Vysotsk | russia | T1 | idled | 0.9 |
+| Vysotsk | russia | Expansion | idled | 0.9 |
+| Vysotsk | russia | T2 | idled | 0.9 |
+| Belokamenka | russia | T2 | proposed | 1.3 |
+| Belokamenka | russia | T3 | proposed | 1.3 |
+| Belokamenka | russia | T1 | proposed | 1.3 |
+| Roslyakovo | russia | T1 | proposed | 2.9 |
+| Roslyakovo | russia | T3 | proposed | 2.9 |
+| Roslyakovo | russia | T2 | proposed | 2.9 |
+| Severomorsk | russia | T1 | proposed | 5.6 |
 
 A Russian port sitting beside an active LNG terminal is a plausible call
 reason worth checking against `shadow-fleet-sanctions/gur-port-visits`.

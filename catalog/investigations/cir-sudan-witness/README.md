@@ -23,7 +23,7 @@ of a reported incident, not an independent verification by this catalog.
 | Recorded airstrikes | 279 |
 | At latitude 0, longitude 0 | 0 |
 | No description recorded | 0 |
-| Countries recorded | 8 (almost all Sudan; Chad (6), Ethiopia (3), Saudi Arabia (1), Rwanda (1), Kenya (1), Egypt (1), Central African Republic (1) elsewhere) |
+| Countries recorded | 8 (almost all Sudan; Chad (6), Ethiopia (3), Rwanda (1), Saudi Arabia (1), Kenya (1), Egypt (1), Central African Republic (1) elsewhere) |
 
 By `map_category`: Damage (1185), Conflict activity (656), Harm to persons (250), Other (71).
 
@@ -44,7 +44,7 @@ published Parquet. See AGENTS.md for the queries.
   punctuation (e.g. `Bombing Explosion & Gunfire`), so a naive split on comma
   is the right approach but the result is CIR's own free-text category
   names, not a fixed code list.
-- **A few rows record a country other than Sudan** (Chad (6), Ethiopia (3), Saudi Arabia (1), Rwanda (1), Kenya (1), Egypt (1), Central African Republic (1)): CIR's
+- **A few rows record a country other than Sudan** (Chad (6), Ethiopia (3), Rwanda (1), Saudi Arabia (1), Kenya (1), Egypt (1), Central African Republic (1)): CIR's
   Sudan coverage area extends slightly across the border where reported
   activity was near it.
 - **`location_status` can carry more than one value**, comma-joined (a

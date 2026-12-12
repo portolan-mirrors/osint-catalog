@@ -8,7 +8,7 @@ Self: `https://data.source.coop/portolan-mirrors/osint-catalog/signals/catalog.j
 
 | id | Collection | License | Class | Mode | Rows | Data file |
 |---|---|---|---|---|---:|---|
-| `signals/firms-conflict-fires` | FIRMS conflict-zone fire detections (VIIRS slice) | CC0-1.0 | `open` | `slice` | 117,135 | `https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.parquet` |
+| `signals/firms-conflict-fires` | FIRMS conflict-zone fire detections (VIIRS slice) | CC0-1.0 | `open` | `slice` | 127,209 | `https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.parquet` |
 | `signals/ukraine-air-raid-alerts` | Ukraine air-raid alerts, by oblast | MIT | `open` | `mirror` | 25 | `https://data.source.coop/portolan-mirrors/osint-catalog/signals/ukraine-air-raid-alerts/ukraine-air-raid-alerts.parquet` |
 
 A collection id is its path from the catalog root, as the Portolan spec requires for a nested collection: `signals/firms-conflict-fires`, not `firms-conflict-fires`.

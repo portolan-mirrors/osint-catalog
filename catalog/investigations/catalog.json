@@ -7,7 +7,7 @@
   "id": "investigations",
   "title": "OSINT investigations",
   "description": "Incident-level records built by named investigative teams from verified open-source footage and documents, rather than from a government or news feed. [Bellingcat](https://www.bellingcat.com/)'s Civilian Harm in Ukraine TimeMap anchors the group. The [Centre for Information Resilience](https://www.info-res.org/)'s Sudan Witness project and [GeoConfirmed](https://geoconfirmed.org/)'s geolocated footage add incidents for Sudan and for multiple conflicts. The [ICIJ Offshore Leaks Database](https://offshoreleaks.icij.org/pages/database) adds the corporate and ownership trail behind sanctioned entities, under ODbL and CC BY-SA. Bellingcat, CIR and GeoConfirmed publish no license for their exports, so those collections carry the `rights-reserved` class, with attribution and a takedown contact. A reader asks this group: who documented this incident, and what footage or record backs it.",
-  "updated": "2026-12-12T07:24:24Z",
+  "updated": "2026-12-12T10:02:58Z",
   "links": [
     {
       "rel": "root",

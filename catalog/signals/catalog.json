@@ -7,7 +7,7 @@
   "id": "signals",
   "title": "Conflict signals",
   "description": "Near-real-time indicators that something is happening on the ground, short of a coded event record. [NASA's Fire Information for Resource Management System (FIRMS)](https://firms.modaps.eosdis.nasa.gov/) already exists as a Portolan catalog, so this group hosts a `slice`: VIIRS fire detections filtered to four conflict-zone bounding boxes (Ukraine, Gaza-Israel-Lebanon, Sudan, Myanmar), open under CC0. The group also mirrors a Ukraine air-raid alert history compiled from official and volunteer sources under the MIT license. A reader asks this group: was there a fire or an alert here around the time of the event, as a signal to check against the conflict-events and damage-assessments groups.",
-  "updated": "2026-12-12T07:24:24Z",
+  "updated": "2026-12-12T10:02:58Z",
   "links": [
     {
       "rel": "root",

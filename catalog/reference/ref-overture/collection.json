@@ -7,7 +7,7 @@
   ],
   "id": "reference/ref-overture",
   "title": "Reference: Overture Maps divisions (place names and centroids)",
-  "description": "License: [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nNo data is mirrored here. This collection points at Overture Maps' `divisions` theme, already published as a Portolan catalog at [https://nlebovits.github.io/overture-portolan/divisions/division/collection.json](https://nlebovits.github.io/overture-portolan/divisions/division/collection.json), and documents a tested DuckDB recipe that finds, for every `conflict-events/ucdp-ged` event in Ukraine, the nearest of 27 named Ukrainian oblast points. This is a nearest-point approximation, not a point-in-polygon match: see 'Why divisions, not buildings' below for why. The recipe ran in 8.7 seconds against the live upstream file.",
+  "description": "License: [Open Data Commons Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nNo data is mirrored here. This collection points at Overture Maps' `divisions` theme, already published as a Portolan catalog at [https://nlebovits.github.io/overture-portolan/divisions/division/collection.json](https://nlebovits.github.io/overture-portolan/divisions/division/collection.json), and documents a tested DuckDB recipe that finds, for every `conflict-events/ucdp-ged` event in Ukraine, the nearest of 27 named Ukrainian oblast points. This is a nearest-point approximation, not a point-in-polygon match: see 'Why divisions, not buildings' below for why. The recipe ran in 7.0 seconds against the live upstream file.",
   "license": "ODbL-1.0",
   "keywords": [
     "reference",
@@ -51,13 +51,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-12T07:20:43Z",
+          "2026-12-12T10:02:58Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-12T07:20:43Z",
+  "updated": "2026-12-12T10:02:58Z",
   "assets": {
     "thumbnail": {
       "href": "./thumbnail.png",

@@ -24,6 +24,7 @@ TESTS = [
     "test_queries.py",     # documented SQL; skips under CI_LIGHT unless OSINT_QUERY_REMOTE=1
     "test_raster_samples.py",  # documented Python/rasterio recipes for the COG collections
     "test_readme_counts_match.py",  # a README count disagrees with table:row_count
+    "test_spatial_axis_order.py",  # a distance recipe omits geometry_always_xy
 ]
 
 # These report, and they do not fail the run yet.

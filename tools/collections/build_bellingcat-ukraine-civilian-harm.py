@@ -508,6 +508,7 @@ Load the spatial extension first:
 
 ```text
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 ```
 
 Reproduce every number in the README:
@@ -550,6 +551,7 @@ lon/lat `'OGC:CRS84'`, never `'EPSG:4326'`, which swaps the axes:
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT b.id, b.date, b.location, p.name AS nearest_port, p.country,
        round(ST_Distance_Sphere(b.geometry, p.geometry), 0) AS metres
 FROM read_parquet('{data}') b

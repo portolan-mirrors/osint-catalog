@@ -34,6 +34,7 @@ before `ST_Distance_Sphere`, per the catalog's performance rule.
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SET geometry_always_xy = true;
 
 WITH gp AS (
     SELECT port_id, name, country, geometry

@@ -54,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-12T07:28:56Z",
+          "2026-12-12T10:01:16Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-12T07:28:56Z",
+  "updated": "2026-12-12T10:01:16Z",
   "assets": {
     "data": {
       "href": "./bellingcat-ukraine-civilian-harm.parquet",
@@ -326,5 +326,6 @@
       "description": "Point in WGS84 at latitude/longitude, as geolocated by Bellingcat."
     }
   ],
-  "table:primary_geometry": "geometry"
+  "table:primary_geometry": "geometry",
+  "osint:mode": "mirror"
 }

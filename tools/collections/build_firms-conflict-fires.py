@@ -552,7 +552,11 @@ def main() -> int:
 
     unsorted = tmp / f"{CID}.unsorted.parquet"
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    # proximity_query calls ST_Distance_Sphere, which reads the axis order
+    # from this setting. This catalog stores longitude first. Without the
+    # setting the function assumes latitude first and selects the wrong
+    # fires. See tests/test_spatial_axis_order.py.
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     file_list = ", ".join(f"'{p}'" for p in year_outputs)
     # acq_year is added here, in the one pass that already merges the cached
     # year files, rather than as a separate pass over 7.2 million rows. A map
@@ -847,6 +851,7 @@ Load the spatial extension first:
 
 ```text
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 ```
 
 Reproduce the per-zone counts in the README:
@@ -882,6 +887,7 @@ as a place to look, and confirm it against another source.
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT f.acq_date, f.frp, p.name AS port, p.country
 FROM read_parquet('{data_url}') f
 JOIN read_parquet('{ports_url}') p

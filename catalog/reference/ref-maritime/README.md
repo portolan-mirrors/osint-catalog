@@ -31,21 +31,21 @@ shadow-fleet data: a port identifier, independent of GUR's own naming.
 ## What the recipe found
 
 The nearest UN/LOCODE port to each of this catalog's 126
-Russian `shadow-fleet-sanctions/gur-ports` rows, in 7.0
+Russian `shadow-fleet-sanctions/gur-ports` rows, in 6.7
 seconds:
 
 | GUR port | UN/LOCODE | LOCODE name | Distance (m) |
 |---|---|---|---|
 | Kholmsk | `RUKHO` | Kholmsk | 0 |
-| Yuzhnaya Ozereyevka Terminal | `RUCPC` | Cpc Terminal | 15 |
-| Vladivostok | `RUVVO` | Vladivostok | 552 |
-| Tuapse | `RUTUA` | Tuapse | 595 |
-| Prigorodnoye | `RUPGN` | Prigorodnoye | 614 |
-| Kozmino | `RUKZM` | Kozmino Port | 693 |
-| Belushya Bay | `RUBEL` | Belushye | 845 |
-| Pionerskiy | `RUPNY` | Pionerskiy | 867 |
-| Dudinka | `RUDUD` | Dudinka | 936 |
-| Vanino | `RUVNN` | Vanino | 1,036 |
+| Yuzhnaya Ozereyevka Terminal | `RUCPC` | Cpc Terminal | 13 |
+| Belushya Bay | `RUBEL` | Belushye | 295 |
+| Tuapse | `RUTUA` | Tuapse | 450 |
+| Prigorodnoye | `RUPGN` | Prigorodnoye | 471 |
+| Kozmino | `RUKZM` | Kozmino Port | 526 |
+| Vanino | `RUVNN` | Vanino | 707 |
+| Vitino | `RUVIT` | Vitino | 721 |
+| Vladivostok | `RUVVO` | Vladivostok | 723 |
+| Dudinka | `RUDUD` | Dudinka | 750 |
 
 Several matches land within a few hundred metres or less, which is close
 enough to treat GUR's own coordinate and the independently sourced

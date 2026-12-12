@@ -45,6 +45,7 @@ spatial function, per the catalog's performance rule.
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SET geometry_always_xy = true;
 
 WITH oblasts AS (
     SELECT names.primary AS oblast_name, population, geometry AS centroid

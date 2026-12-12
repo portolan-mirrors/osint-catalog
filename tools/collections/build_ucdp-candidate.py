@@ -395,6 +395,7 @@ Load the spatial extension first:
 
 ```text
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 ```
 
 Reproduce every number in the README:

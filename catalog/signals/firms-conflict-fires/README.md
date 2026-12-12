@@ -28,8 +28,8 @@ collection; use this slice only for the 4 zones below.
 |---|---|---|---|
 | gaza-israel-lebanon | 2023-10-07 | (34.2188, 29.4906, 36.6237, 34.6921) | [unosat-gaza-damage](../../damage-assessments/unosat-gaza-damage/README.md) |
 | ukraine | 2022-02-24 | (22.1371, 44.3846, 40.2278, 52.3797) | [unosat-ukraine-damage](../../damage-assessments/unosat-ukraine-damage/README.md) |
-| sudan | 2023-04-15 | (21.8146, 8.6825, 38.8468, 22.2249) | `unosat-sudan-damage` (planned, not built yet) |
-| syria | 2013-06-04 | (35.6136, 32.3111, 42.3763, 37.3206) | `unosat-syria-damage` (planned, not built yet) |
+| sudan | 2023-04-15 | (21.8146, 8.6825, 38.8468, 22.2249) | [unosat-sudan-damage](../../damage-assessments/unosat-sudan-damage/README.md) |
+| syria | 2013-06-04 | (35.6136, 32.3111, 42.3763, 37.3206) | [unosat-syria-damage](../../damage-assessments/unosat-syria-damage/README.md) |
 
 Each zone is exactly one of the 4 areas `tools/sources.d/damage-assessments.json`
 already slices from UNOSAT (Gaza, Ukraine, Sudan, Syria), so a fire here can be
@@ -68,8 +68,8 @@ An earlier version of this collection filtered by a bounding box, a start
 date and the sensor. Nothing in that filter was about conflict, so the Sudan
 box held every vegetation fire in Sudan. That version held 7,231,852 rows,
 and 76% of them were Sudanese seasonal burning. The present filter keeps
-117,135 rows. **Ukraine is the largest zone, 91,406 rows
-(78%).**
+127,209 rows. **Ukraine is the largest zone, 102,462 rows
+(81%).**
 
 Row counts are still not a measure of conflict intensity. A zone with more
 reported events gives more anchors, so it keeps more fires.
@@ -78,7 +78,7 @@ reported events gives more anchors, so it keeps more fires.
 
 | Measure | Value |
 |---|---|
-| Detections | 117,135 |
+| Detections | 127,209 |
 | Zones | 4 |
 | Date range | 2013-06-04 to 2026-12-10 |
 
@@ -86,12 +86,12 @@ By zone:
 
 | Zone | Detections | From | To | Mean FRP (MW) |
 |---|---|---|---|---|
-| ukraine | 91,406 | 2022-02-24 | 2026-12-08 | 6.5 |
-| syria | 16,349 | 2013-06-04 | 2026-12-10 | 9.2 |
-| sudan | 5,543 | 2023-04-15 | 2026-12-08 | 8.2 |
-| gaza-israel-lebanon | 3,837 | 2023-10-07 | 2026-12-03 | 7.3 |
+| ukraine | 102,462 | 2022-02-24 | 2026-12-08 | 6.7 |
+| syria | 16,219 | 2013-06-04 | 2026-12-10 | 9.1 |
+| sudan | 4,770 | 2023-04-15 | 2026-12-08 | 8.1 |
+| gaza-israel-lebanon | 3,758 | 2023-10-07 | 2026-12-02 | 7.1 |
 
-Sensor: VIIRS_SNPP (48,183), VIIRS_NOAA20 (41,619), VIIRS_NOAA21 (27,333). Quality: sp (88,713), nrt (28,422). Type: vegetation fire (88,713), NRT, unattributed (28,422).
+Sensor: VIIRS_SNPP (51,750), VIIRS_NOAA20 (45,168), VIIRS_NOAA21 (30,291). Quality: sp (95,886), nrt (31,323). Type: vegetation fire (95,886), NRT, unattributed (31,323).
 
 Every number above comes from a DuckDB query the builder runs over the
 published Parquet. See AGENTS.md for the queries.
@@ -135,10 +135,10 @@ with this slice's filter, zones or conversion belongs in
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`firms-conflict-fires.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.parquet) | 4.7 MB |
-| PMTiles | [`firms-conflict-fires.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.pmtiles) | 11.8 MB |
+| GeoParquet | [`firms-conflict-fires.parquet`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.parquet) | 5.1 MB |
+| PMTiles | [`firms-conflict-fires.pmtiles`](https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.pmtiles) | 12.6 MB |
 
-Row count: 117,135 (`table:row_count` in [collection.json](collection.json)).
+Row count: 127,209 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
 

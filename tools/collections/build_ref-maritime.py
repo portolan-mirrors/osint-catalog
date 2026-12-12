@@ -36,7 +36,7 @@ UPSTREAM_DATA = "https://data.source.coop/portolan-mirrors/maritime-data-catalog
 
 def run_recipe() -> dict:
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;")
+    con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs; SET geometry_always_xy = true;")
     ports = mc.publish_dir("gur-ports") / "gur-ports.parquet"
     t0 = time.monotonic()
     rows = con.execute(f"""
@@ -201,6 +201,7 @@ before `ST_Distance_Sphere`, per the catalog's performance rule.
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SET geometry_always_xy = true;
 
 WITH gp AS (
     SELECT port_id, name, country, geometry

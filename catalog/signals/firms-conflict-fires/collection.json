@@ -9,7 +9,7 @@
   ],
   "id": "signals/firms-conflict-fires",
   "title": "FIRMS conflict-zone fire detections (VIIRS slice)",
-  "description": "License: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).\n\nA VIIRS fire-detection slice of the NASA FIRMS archive (upstream: [detections](https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), a Portolan catalog this catalog does not mirror), filtered to 4 conflict zones: Gaza/Israel/Lebanon, Ukraine, Sudan and Syria, each from the start date of this catalog's own UNOSAT damage-assessment slice for that area. 117,135 detections, 2013-06-04 to 2026-12-10. **A fire detection is a thermal anomaly, not a confirmed strike.** Agriculture, industry and wildfire all register. This catalog has not verified any detection as conflict-related, and the filter below is geographic and temporal, never causal.",
+  "description": "License: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).\n\nA VIIRS fire-detection slice of the NASA FIRMS archive (upstream: [detections](https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), a Portolan catalog this catalog does not mirror), filtered to 4 conflict zones: Gaza/Israel/Lebanon, Ukraine, Sudan and Syria, each from the start date of this catalog's own UNOSAT damage-assessment slice for that area. 127,209 detections, 2013-06-04 to 2026-12-10. **A fire detection is a thermal anomaly, not a confirmed strike.** Agriculture, industry and wildfire all register. This catalog has not verified any detection as conflict-related, and the filter below is geographic and temporal, never causal.",
   "license": "CC0-1.0",
   "keywords": [
     "fires",
@@ -70,20 +70,20 @@
       ]
     }
   },
-  "updated": "2026-12-11T20:04:20Z",
+  "updated": "2026-12-12T10:02:31Z",
   "assets": {
     "data": {
       "href": "./firms-conflict-fires.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "FIRMS conflict-zone fire detections (117,135 rows)",
+      "title": "FIRMS conflict-zone fire detections (127,209 rows)",
       "roles": [
         "data"
       ],
-      "file:size": 4686048,
-      "file:checksum": "1220d4fd2bd9803c5784a05632d1fddf3b9bb71c58760e6479102c1ad646f91c77df",
-      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 117,135 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
+      "file:size": 5057291,
+      "file:checksum": "1220c2f7d73da01d357db5c4bf46bff6e7d451ec7fcbba5a92d65c96d897c2604798",
+      "description": "GeoParquet 2.0, CRS84 longitude and latitude. 127,209 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
-      "table:row_count": 117135
+      "table:row_count": 127209
     },
     "pmtiles": {
       "href": "./firms-conflict-fires.pmtiles",
@@ -92,8 +92,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 11827841,
-      "file:checksum": "12205d04afeb245ec077de9e76ea6dd218b985a2a3be016c6ca72f8a6420d8572d42",
+      "file:size": 12635818,
+      "file:checksum": "1220c50ea7b46fdf32ad9b53ed3772cd8a578f5d0a0801b699019bf90f87838f2d36",
       "pmtiles:layers": [
         "firms-conflict-fires"
       ]
@@ -265,7 +265,7 @@
       "title": "NASA FIRMS VIIRS/MODIS detections (Portolan Mirrors)"
     }
   ],
-  "table:row_count": 117135,
+  "table:row_count": 127209,
   "table:columns": [
     {
       "name": "geometry",
@@ -384,6 +384,6 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "processing_notes": "Slice of the upstream Portolan FIRMS catalog (https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), upstream id 'detections', upstream updated 2026-12-11T12:07:47Z, upstream license CC0-1.0, read 2026-12-11T20:04:20Z. Filter: sensor LIKE 'VIIRS%' (MODIS dropped); (type = 0 OR type IS NULL); row inside one of 4 zone bounding boxes from that zone's start date onward (zone, bbox, start date and the matching UNOSAT slice in this catalog are in AGENTS.md and in tools/sources.d/signals.json `zones_decision`). No other column is changed from the upstream schema except dropping brightness, bright_t31 and confidence_pct (MODIS-only, always NULL once VIIRS-filtered) and adding `zone`, `zone_start_date` and `acq_year` (the year of `acq_date`, for the year map style).",
+  "processing_notes": "Slice of the upstream Portolan FIRMS catalog (https://data.source.coop/portolan-mirrors/firms-catalog/detections/collection.json), upstream id 'detections', upstream updated 2026-12-12T05:58:43Z, upstream license CC0-1.0, read 2026-12-12T10:02:31Z. Filter: sensor LIKE 'VIIRS%' (MODIS dropped); (type = 0 OR type IS NULL); row inside one of 4 zone bounding boxes from that zone's start date onward (zone, bbox, start date and the matching UNOSAT slice in this catalog are in AGENTS.md and in tools/sources.d/signals.json `zones_decision`). No other column is changed from the upstream schema except dropping brightness, bright_t31 and confidence_pct (MODIS-only, always NULL once VIIRS-filtered) and adding `zone`, `zone_start_date` and `acq_year` (the year of `acq_date`, for the year map style).",
   "osint:mode": "slice"
 }

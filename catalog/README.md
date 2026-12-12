@@ -4,7 +4,7 @@
 
 Open-source-intelligence geodata for conflict and political violence, converted to cloud-native GeoParquet, PMTiles and Cloud-Optimized GeoTIFF, so a reported event can be joined to everything else that happened near it. The groups: conflict events (UCDP GED and Candidate, POLECAT, the Crowd Counting Consortium, VIEWS forecasts), the GDELT 2.0 event archive, the shadow fleet and sanctions lists (GUR, OFAC, the UK), satellite damage assessments (UNOSAT slices), OSINT investigations (Bellingcat, CIR Sudan Witness, GeoConfirmed, ICIJ Offshore Leaks), frontlines (DeepStateMap, ISW, both link-only), and conflict signals (a FIRMS fire-detection slice, Ukraine air-raid alerts). A reference group holds no data of its own: it points at the upstream Portolan catalogs this one joins to. Four collection modes state how a collection got here: `mirror`, `slice` of an upstream Portolan catalog, `reference` to one, or `link-only` when a producer's terms forbid mirroring. Licenses differ by collection, from public domain to a producer's own rights-reserved terms; the Licenses section below tabulates every one. The [agent guide](AGENTS.md) documents the join patterns and the rules every collection follows.
 
-37 of 45 planned collections built, 4,811,127 rows, across
+37 of 45 planned collections built, 4,821,201 rows, across
 7 groups.
 
 ## Which collection do I want?
@@ -118,7 +118,7 @@ one per group, list what is actually built today.
 
 | Collection | Source | License | Class | Rows | Docs |
 |---|---|---|---|---:|---|
-| [FIRMS conflict-zone fire detections (VIIRS slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json) | [NASA FIRMS VIIRS detections in conflict zones](https://firms.modaps.eosdis.nasa.gov/) | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | `open` | 117,135 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/AGENTS.md) |
+| [FIRMS conflict-zone fire detections (VIIRS slice)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/collection.json) | [NASA FIRMS VIIRS detections in conflict zones](https://firms.modaps.eosdis.nasa.gov/) | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | `open` | 127,209 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/firms-conflict-fires/AGENTS.md) |
 | [Ukraine air-raid alerts, by oblast](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/osint-catalog/signals/ukraine-air-raid-alerts/collection.json) | [Ukraine air-raid alert history (official dataset)](https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset) | [MIT License](https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset/blob/main/LICENSE) | `open` | 25 | [README](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/ukraine-air-raid-alerts/README.md) · [agent guide](https://github.com/portolan-mirrors/osint-catalog/blob/main/catalog/signals/ukraine-air-raid-alerts/AGENTS.md) |
 
 ### [Reference layers](reference/README.md)

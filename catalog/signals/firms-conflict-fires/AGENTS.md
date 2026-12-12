@@ -61,6 +61,7 @@ Load the spatial extension first:
 
 ```text
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 ```
 
 Reproduce the per-zone counts in the README:
@@ -96,6 +97,7 @@ as a place to look, and confirm it against another source.
 
 ```sql
 INSTALL spatial; LOAD spatial;
+SET geometry_always_xy = true;
 SELECT f.acq_date, f.frp, p.name AS port, p.country
 FROM read_parquet('https://data.source.coop/portolan-mirrors/osint-catalog/signals/firms-conflict-fires/firms-conflict-fires.parquet') f
 JOIN read_parquet('https://data.source.coop/portolan-mirrors/osint-catalog/shadow-fleet-sanctions/gur-ports/gur-ports.parquet') p

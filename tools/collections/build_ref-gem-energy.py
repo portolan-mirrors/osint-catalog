@@ -32,7 +32,7 @@ NEAR_KM = 150
 
 def run_recipe() -> dict:
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;")
+    con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs; SET geometry_always_xy = true;")
     ports = mc.publish_dir("gur-ports") / "gur-ports.parquet"
     t0 = time.monotonic()
     rows = con.execute(f"""
@@ -157,6 +157,7 @@ Tested against the live upstream file and this catalog's own published
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SET geometry_always_xy = true;
 
 WITH ports AS (
     SELECT port_id, name, country, geometry
