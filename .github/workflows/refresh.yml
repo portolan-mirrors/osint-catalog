@@ -124,10 +124,12 @@ jobs:
       # same scripts publish.yml already uses for a human-triggered publish.
       - name: Publish the staged data and metadata
         if: steps.diff.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+        # The write prefix and the endpoint come from catalog.publish.yaml.
+        # The runner has no named AWS profile, so this step clears it.
+        # Do not point these scripts at a regional bucket. See the note in
+        # publish.yml.
         env:
           PUBLISH_PROFILE: ""
-          PUBLISH_ENDPOINT_URL: ""
-          PUBLISH_WRITE_PREFIX: s3://us-west-2.opendata.source.coop/portolan-mirrors/osint-catalog
         run: |
           python tools/upload_data.py --confirm
           python tools/publish.py --confirm

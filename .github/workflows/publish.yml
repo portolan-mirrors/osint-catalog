@@ -66,14 +66,17 @@ jobs:
           sts-endpoint: https://data.source.coop/.sts
           aws-region: us-west-2
 
-      # Through the OIDC role, write the real bucket directly: no gateway
-      # endpoint, no named profile (the same door geoboundaries-catalog's
-      # catalog.publish.yaml documents for CI).
+      # The write prefix and the endpoint come from catalog.publish.yaml.
+      # Only the profile changes. The runner has no named AWS profile, so
+      # this step clears it and boto3 reads the OIDC session instead.
+      #
+      # Do not set PUBLISH_WRITE_PREFIX to a regional bucket such as
+      # s3://us-west-2.opendata.source.coop/. Source Cooperative issues
+      # these credentials for the data proxy only. AWS rejects them at a
+      # regional bucket with InvalidAccessKeyId (run 48959797442).
       - name: Publish the metadata
         env:
           PUBLISH_PROFILE: ""
-          PUBLISH_ENDPOINT_URL: ""
-          PUBLISH_WRITE_PREFIX: s3://us-west-2.opendata.source.coop/portolan-mirrors/osint-catalog
         run: |
           python tools/publish.py            # dry run, printed to the log
           python tools/publish.py --confirm

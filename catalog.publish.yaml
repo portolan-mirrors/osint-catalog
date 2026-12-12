@@ -5,10 +5,13 @@
 # Source Cooperative serves these objects: data.source.coop returns raw bytes,
 # source.coop renders the human-facing page.
 
-# Local publishes use `source-coop login` credentials through endpoint_url.
-# CI with an approved IAM role writes to
-# s3://us-west-2.opendata.source.coop/portolan-mirrors/osint-catalog
-# with no endpoint_url instead.
+# Local publishes and CI both write through endpoint_url, the Source
+# Cooperative data proxy. Local runs use the profile below. CI clears the
+# profile and signs in with GitHub OIDC.
+#
+# Source Cooperative issues both kinds of credential for the proxy only.
+# A regional bucket such as s3://us-west-2.opendata.source.coop/ rejects
+# them with InvalidAccessKeyId.
 write_prefix: s3://portolan-mirrors/osint-catalog
 
 public_base: https://data.source.coop/portolan-mirrors/osint-catalog
