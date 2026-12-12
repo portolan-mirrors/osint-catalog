@@ -473,6 +473,55 @@ def publish() -> bool:
 # --------------------------------------------------------------------------
 # One collection, start to finish
 # --------------------------------------------------------------------------
+def seed(cid: str, cfg: dict, state: dict) -> str:
+    """Record an already published collection as the refresh baseline.
+
+    A collection with no state entry is always due, because decide_due()
+    cannot tell a new collection from a published one. That rule is right
+    for a new collection. It is wrong for a collection this catalog already
+    built and published, and it makes the first scheduled run re-extract
+    every one of them at once.
+
+    This records what a successful run would have recorded, and it extracts
+    nothing. It reads the probe, the staged GeoParquet and the published
+    `updated` date. Run it once, after the first manual build.
+    """
+    if not (mc.catalog_dir(cid) / "collection.json").exists():
+        print(f"{cid:38s} skipped   not built yet")
+        return "skipped"
+
+    entry = state.setdefault(cid, {})
+    recorded = []
+
+    # The probe value, so the next run compares against today's source.
+    # The `none` and `derived` probes have no value to compare.
+    if cfg["probe"] not in ("none", "derived"):
+        value, detail = PROBES[cfg["probe"]](cfg)
+        if value is None:
+            print(f"{cid:38s} SKIPPED   probe failed ({detail}); run --seed again")
+            return "probe-failed"
+        entry["last_probe_value"] = value
+        recorded.append("probe")
+
+    # The date the published version was built, not now. min_days counts
+    # from the real version date.
+    updated = collection_updated(cid)
+    if updated:
+        entry["last_version_date"] = updated
+        recorded.append("version date")
+
+    # The row hash, so the next extract can tell an unchanged source from a
+    # changed one and roll back instead of publishing an identical version.
+    parquet = current_data_file(cid)
+    if parquet is not None:
+        entry["last_row_hash"] = row_hash(parquet)
+        recorded.append("row hash")
+
+    entry["last_checked"] = now_iso()
+    print(f"{cid:38s} seeded    probe={cfg['probe']:20s} {', '.join(recorded)}")
+    return "seeded"
+
+
 def process(cid: str, cfg: dict, state: dict, *, force: bool, dry_run: bool, do_publish: bool) -> str:
     due, reason, probe_value = decide_due(cid, cfg, state, force=force)
     if dry_run:
@@ -542,6 +591,12 @@ def main() -> int:
                      help="comma-separated collection ids; default is every entry in tools/refresh.json")
     ap.add_argument("--force", action="store_true",
                      help="ignore the probe and min_days; still skips a version whose row hash is unchanged")
+    ap.add_argument("--seed", action="store_true",
+                    help="Record the current build as the refresh baseline and "
+                         "change nothing else. Extracts nothing, publishes "
+                         "nothing. Use once, when a collection is already built "
+                         "and published but tools/refresh_state.json has no "
+                         "entry for it.")
     ap.add_argument("--no-publish", action="store_true",
                      help="extract and gate, but do not call upload_data.py/publish.py (for local testing)")
     args = ap.parse_args()
@@ -554,6 +609,18 @@ def main() -> int:
 
     state = load_state()
     results: dict[str, str] = {}
+
+    if args.seed:
+        for cid in ids:
+            results[cid] = seed(cid, config[cid], state)
+        save_state(state)
+        counts: dict[str, int] = {}
+        for r in results.values():
+            counts[r] = counts.get(r, 0) + 1
+        print("\n" + ", ".join(f"{n} {k}" for k, n in sorted(counts.items())))
+        print(f"wrote {STATE_PATH.relative_to(ROOT)}; commit it")
+        return 0 if not counts.get("probe-failed") else 1
+
     for cid in ids:
         results[cid] = process(
             cid, config[cid], state,

@@ -1,1 +1,141 @@
-{}
+{
+ "all-conflict-events": {
+  "last_checked": "2026-12-12T11:00:59Z",
+  "last_row_hash": "8789280896500264895300057:952348",
+  "last_version_date": "2026-12-12T07:24:24Z"
+ },
+ "bellingcat-ukraine-civilian-harm": {
+  "last_checked": "2026-12-12T11:00:49Z",
+  "last_row_hash": "23541582791212589648756:2517",
+  "last_version_date": "2026-12-12T10:01:16Z"
+ },
+ "cir-sudan-witness": {
+  "last_checked": "2026-12-12T11:00:51Z",
+  "last_probe_value": "1796993977357",
+  "last_row_hash": "19583300737879555205130:2162",
+  "last_version_date": "2026-12-12T10:01:19Z"
+ },
+ "crowd-counting-consortium": {
+  "last_checked": "2026-12-12T11:00:52Z",
+  "last_probe_value": "2026-09-10T19:23:58Z",
+  "last_row_hash": "585313818885278334348230:63147",
+  "last_version_date": "2026-12-12T07:12:41Z"
+ },
+ "firms-conflict-fires": {
+  "last_checked": "2026-12-12T11:00:58Z",
+  "last_probe_value": "2026-12-12T05:58:43Z",
+  "last_row_hash": "1172080539524476130939090:127209",
+  "last_version_date": "2026-12-12T10:02:31Z"
+ },
+ "gdelt-conflict-events": {
+  "last_checked": "2026-12-12T11:00:53Z",
+  "last_probe_value": "39572 a986a2dc9ce76b8fbe9eca5a669c90a1 http://data.gdeltproject.org/gdeltv2/20261212110000.export.CSV.zip\n44697 e3436649b08bae39f4cc2e7afb55d331 http://data.gdeltproject.org/gdeltv2/20261212110000.mentions.CSV.zip\n2119778 dfd7626fbc56f40ebfb95b6bc9f8e660 http://data.gdeltproject.org/gdeltv2/20261212110000.gkg.csv.zip",
+  "last_row_hash": "4325486735187348819673754:468815",
+  "last_version_date": "2026-12-11T18:53:52Z"
+ },
+ "gur-companies": {
+  "last_checked": "2026-12-12T11:00:49Z",
+  "last_row_hash": "13885730664215956083955:1529",
+  "last_version_date": "2026-12-11T16:09:33Z"
+ },
+ "gur-masters": {
+  "last_checked": "2026-12-12T11:00:49Z",
+  "last_row_hash": "4949582781865170892898:545",
+  "last_version_date": "2026-12-11T16:09:34Z"
+ },
+ "gur-port-visits": {
+  "last_checked": "2026-12-12T11:00:49Z",
+  "last_row_hash": "192909307532965198956653:20987",
+  "last_version_date": "2026-12-12T07:21:04Z"
+ },
+ "gur-ports": {
+  "last_checked": "2026-12-12T11:00:49Z",
+  "last_row_hash": "11844036619017215971357:1286",
+  "last_version_date": "2026-12-12T07:20:57Z"
+ },
+ "gur-rostec": {
+  "last_checked": "2026-12-12T11:00:49Z",
+  "last_row_hash": "7522976476703549005941:836",
+  "last_version_date": "2026-12-11T20:58:51Z"
+ },
+ "gur-unmanned-systems": {
+  "last_checked": "2026-12-12T11:00:49Z",
+  "last_row_hash": "1565149635823341500549:179",
+  "last_version_date": "2026-12-11T20:58:52Z"
+ },
+ "gur-vessels": {
+  "last_checked": "2026-12-12T11:00:49Z",
+  "last_row_hash": "13841470588065445738438:1488",
+  "last_version_date": "2026-12-12T07:20:51Z"
+ },
+ "gur-weapon-components": {
+  "last_checked": "2026-12-12T11:00:49Z",
+  "last_row_hash": "6359867299249922782031:685",
+  "last_version_date": "2026-12-11T20:58:53Z"
+ },
+ "ofac-sdn-vessels-aircraft": {
+  "last_checked": "2026-12-12T11:00:51Z",
+  "last_probe_value": "Thu, 10 Dec 2026 15:01:56 GMT",
+  "last_row_hash": "17321708771382622978812:1906",
+  "last_version_date": "2026-12-11T16:10:35Z"
+ },
+ "sanctioned-vessels": {
+  "last_checked": "2026-12-12T11:00:59Z",
+  "last_row_hash": "21921701607867548076486:2377",
+  "last_version_date": "2026-12-12T07:21:09Z"
+ },
+ "ucdp-candidate": {
+  "last_checked": "2026-12-12T11:00:53Z",
+  "last_probe_value": "GEDEvent_v26_0_10.csv",
+  "last_row_hash": "22311998862862623165882:2418",
+  "last_version_date": "2026-12-12T07:20:18Z"
+ },
+ "ucdp-ged": {
+  "last_checked": "2026-12-12T11:00:53Z",
+  "last_probe_value": "ged261-csv.zip",
+  "last_row_hash": "3852357876280652169063153:417968",
+  "last_version_date": "2026-12-12T07:22:03Z"
+ },
+ "ucdp-violent-political-protest": {
+  "last_checked": "2026-12-12T11:00:53Z",
+  "last_probe_value": "GEDEvent_v26_1_4_1101_2512.csv",
+  "last_row_hash": "13720559890074503809514:1429",
+  "last_version_date": "2026-12-12T07:20:32Z"
+ },
+ "uk-sanctions-list": {
+  "last_checked": "2026-12-12T11:00:51Z",
+  "last_probe_value": "Fri, 11 Dec 2026 12:04:59 GMT",
+  "last_row_hash": "6361351905396405794069:694",
+  "last_version_date": "2026-12-11T16:10:37Z"
+ },
+ "ukraine-air-raid-alerts": {
+  "last_checked": "2026-12-12T11:00:52Z",
+  "last_probe_value": "9161062d8cfb89850a72368c861044276dde5f16@2026-12-11T15:40:08Z",
+  "last_row_hash": "173435018016019173177:25",
+  "last_version_date": "2026-12-12T07:17:51Z"
+ },
+ "unosat-gaza-damage": {
+  "last_checked": "2026-12-12T11:00:55Z",
+  "last_probe_value": "2026-11-22T09:39:07Z",
+  "last_row_hash": "7424292172243158919440865:804562",
+  "last_version_date": "2026-12-12T07:19:15Z"
+ },
+ "unosat-sudan-damage": {
+  "last_checked": "2026-12-12T11:00:57Z",
+  "last_probe_value": "2026-11-22T09:20:02Z",
+  "last_row_hash": "217966901373815337116652:23646",
+  "last_version_date": "2026-12-12T07:19:32Z"
+ },
+ "unosat-syria-damage": {
+  "last_checked": "2026-12-12T11:00:57Z",
+  "last_probe_value": "2026-11-22T09:39:07Z",
+  "last_row_hash": "2894840097025240043200667:315025",
+  "last_version_date": "2026-12-12T07:19:43Z"
+ },
+ "unosat-ukraine-damage": {
+  "last_checked": "2026-12-12T11:00:56Z",
+  "last_probe_value": "2026-11-22T09:39:07Z",
+  "last_row_hash": "144682143292239560210608:15754",
+  "last_version_date": "2026-12-12T07:19:26Z"
+ }
+}

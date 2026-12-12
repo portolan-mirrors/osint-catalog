@@ -26,6 +26,7 @@ a collection as a subprocess, exactly as `tools/build_all.sh` already does.
 ## Running it
 
 ```
+python3 tools/refresh.py --seed      # adopt the current build as the baseline
 python3 tools/refresh.py --dry-run
 python3 tools/refresh.py --dry-run --collections gur-vessels,ofac-sdn-vessels-aircraft
 python3 tools/refresh.py --force --collections cir-sudan-witness
@@ -37,6 +38,27 @@ python3 tools/refresh.py                # the scheduled run: every due collectio
 collection's (see "Being polite to GUR" below) and a derived collection's
 (which reads only local `collection.json` files). It changes nothing on
 disk and calls no builder.
+
+### Seeding the state
+
+`decide_due()` treats a collection with no state entry as due. That rule
+is right for a new collection. It is wrong for a collection this catalog
+already built and published by hand, because the first scheduled run then
+re-extracts every one of them in one job.
+
+`--seed` records what a successful run would have recorded, and it
+extracts nothing:
+
+- the current probe value, so the next run compares against today's source
+- `last_version_date`, taken from the published `collection.json`
+  `updated` date, so `min_days` counts from the real version date
+- `last_row_hash` of the staged GeoParquet, so the next extract can tell
+  an unchanged source from a changed one
+
+Run it once, after the first manual build, and commit
+`tools/refresh_state.json`. Check the result with `--dry-run`. Every
+seeded collection should report "not due". A collection that is not built
+yet is skipped, and it stays due until a builder runs.
 
 ## Probes
 
