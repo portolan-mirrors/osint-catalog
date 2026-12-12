@@ -59,7 +59,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T20:56:29Z",
+  "updated": "2026-12-12T07:21:30Z",
   "assets": {
     "data": {
       "href": "./priogrid-cells.parquet",
@@ -241,7 +241,7 @@
     {
       "name": "gid",
       "type": "bigint",
-      "description": "PRIO-GRID's own cell identifier. Starts at 1 in the south-western corner (180W, 90S) and increases by 1 for each column to the east, until reaching 720 (column 720, row 1); the next row starts again at 721. The full grid holds 259,200 cells (720 columns x 360 rows) and this collection carries every one of them. PRIO's own public release instead keeps only the 64,818 terrestrial cells (PRIO-GRID v.2.0 Codebook, https://grid.prio.org/extensions/PRIO-GRID-Codebook.pdf, p.3, 5); this collection carries the full grid so that a sea or coastal `priogrid_gid` in another collection (for example a UCDP event coded `where_prec` 7, at sea or in the air) still has a cell to join against."
+      "description": "PRIO-GRID's own cell identifier. Starts at 1 in the south-western corner (180W, 90S) and increases by 1 for each column to the east, until reaching 720 (column 720, row 1); the next row starts again at 721. The full grid holds `259,200` cells (720 columns x 360 rows) and this collection carries every one of them. PRIO's own public release instead keeps only the `64,818` terrestrial cells (PRIO-GRID v.2.0 Codebook, https://grid.prio.org/extensions/PRIO-GRID-Codebook.pdf, p.3, 5); this collection carries the full grid so that a sea or coastal `priogrid_gid` in another collection (for example a UCDP event coded `where_prec` 7, at sea or in the air) still has a cell to join against."
     },
     {
       "name": "col",
@@ -275,6 +275,6 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "osint:source_release": "2.0 (full global grid, 259,200 cells; join-key geometry only)",
+  "osint:source_release": "2.0 (full global grid, `259,200` cells; join-key geometry only)",
   "osint:mode": "mirror"
 }

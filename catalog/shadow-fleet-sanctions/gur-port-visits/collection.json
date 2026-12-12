@@ -55,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T21:04:40Z",
+          "2026-12-12T07:21:04Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T21:04:40Z",
+  "updated": "2026-12-12T07:21:04Z",
   "assets": {
     "data": {
       "href": "./gur-port-visits.parquet",
@@ -93,7 +93,7 @@
       "href": "./styles/visits-per-position.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Visits per position",
-      "description": "One colour. Circle radius scales with the square root of `port_visit_count`, 1 to 506. The default: every row sits exactly on its port's coordinate, so 20,987 rows draw at only 1,286 distinct positions, and a dot sized by count is how this style shows the stacking instead of hiding it.",
+      "description": "One colour. Circle radius scales with the square root of `port_visit_count`, 1 to 506. The default, because every row sits exactly on its port's coordinate. 20,987 rows draw at only 1,286 distinct positions. A dot sized by count shows the stacking instead of hiding it.",
       "roles": [
         "style",
         "default"
@@ -138,7 +138,7 @@
       "href": "./styles/ais-shutdown.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "AIS shutdown recorded",
-      "description": "Red where `vessel_ais_shutdown` is true, copied from gur-vessels. 18,962 of 20,987 rows score true: a weak driver, kept as a style and not the default.",
+      "description": "Red where `vessel_ais_shutdown` is true, copied from gur-vessels. 18,962 of 20,987 rows score true. A weak driver, kept as a style and not the default.",
       "roles": [
         "style"
       ],
@@ -314,7 +314,7 @@
     {
       "name": "port_visit_count",
       "type": "bigint",
-      "description": "Derived. Count of rows in this table that share this row's port_id. 20,987 rows sit at only 1,286 distinct positions (every row sits exactly on its port's coordinate), so this is what the default map style's circle radius reads: a bigger circle marks more vessels recorded at that one position. Equal to the matching row's vessel_count in gur-ports. Computed by this catalog for the map style."
+      "description": "Derived. Count of rows in this table that share this row's port_id. 20,987 rows sit at only 1,286 distinct positions (every row sits exactly on its port's coordinate), so this is what the default map style's circle radius reads. A bigger circle marks more vessels recorded at that one position. Equal to the matching row's vessel_count in gur-ports. Computed by this catalog for the map style."
     }
   ],
   "table:primary_geometry": "geometry",

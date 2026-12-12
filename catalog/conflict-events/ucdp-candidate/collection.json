@@ -61,7 +61,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T18:51:19Z",
+  "updated": "2026-12-12T07:20:18Z",
   "assets": {
     "data": {
       "href": "./ucdp-candidate.parquet",
@@ -93,7 +93,7 @@
       "href": "./styles/recency.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Recency",
-      "description": "Colour by how long ago the event happened, from the oldest month in this release (pale) to the newest (dark). Computed from `event_date`; see AGENTS.md. This style separates few rows, and it is not the default for that reason. 2,389 of the 2,418 rows in this release fall in October 2026, which is 98.8%. UCDP revises a candidate month and moves it into the annual GED, so this provisional feed holds mostly the newest month. The release spans 2026-04-19 to 2026-10-31, and that span hides the spike.",
+      "description": "Colour by how long ago the event happened, from the oldest month in this release (pale) to the newest (dark). Computed from `event_date`. See AGENTS.md. This style separates few rows, and it is not the default for that reason. 2,389 of 2,418 rows in this release fall in the newest month, 98.8% of the total. UCDP revises a candidate month and moves it into the annual GED, so this provisional feed holds mostly the newest month. The release spans 2026-04-19 to 2026-10-31, and that span hides the spike.",
       "roles": [
         "style"
       ],
@@ -104,7 +104,7 @@
       "href": "./styles/violence-type.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Type of violence",
-      "description": "Colour by `type_of_violence_desc`: state-based conflict, non-state conflict or one-sided violence. The default, because it is the one reading that separates this release. The counts are 1,440, 715 and 263. Recency does not separate it, because 98.8% of the rows fall in 1 month.",
+      "description": "Colour by `type_of_violence_desc`: state-based conflict, non-state conflict or one-sided violence. The default, because it is the one reading that separates this release. The counts are state-based conflict 1,440, non-state conflict 715, one-sided violence 263. Recency does not separate it, because 98.8% of the rows fall in 1 month.",
       "roles": [
         "style",
         "default"
@@ -524,7 +524,7 @@
     {
       "name": "type_of_violence_desc",
       "type": "varchar",
-      "description": "Derived. The short label for this row's type_of_violence code, which is one of 'state-based conflict', 'non-state conflict' or 'one-sided violence'. A legend and a popup show this label. UCDP's own definitions follow, from GED Codebook v26.1 Appendix 1 (https://ucdp.uu.se/downloads/ged/ged261.pdf). Code 1: UCDP defines state-based armed conflict as \"a contested incompatibility that concerns government and/or territory where the use of armed force between two parties, of which at least one is the government of a state, results in at least 25 battle-related deaths in a calendar year.\" Code 2: UCDP defines a non-state conflict as \"the use of armed force between two organized armed groups, neither of which is the government of a state, which results in at least 25 battle-related deaths in a year.\" Code 3: UCDP defines one-sided violence as \"the use of armed force by the government of a state or by a formally organized group against civilians\" which results in at least 25 deaths. Extrajudicial killings in custody are excluded."
+      "description": "Derived. The short label for this row's type_of_violence code, which is one of 'state-based conflict', 'non-state conflict' or 'one-sided violence'. A legend and a popup show this label. UCDP's own definitions follow, from GED Codebook v26.1 Appendix 1 (https://ucdp.uu.se/downloads/ged/ged261.pdf). Code 1: UCDP defines state-based armed conflict as \"a contested incompatibility that concerns government and/or territory where the use of armed force between two parties, of which at least one is the government of a state, results in at least 25 battle-related deaths in a calendar year.\" Code 2: UCDP defines a non-state conflict as \"the use of armed force between two organized armed groups, neither of which is the government of a state, which results in at least 25 battle-related deaths in a year.\" Code 3: UCDP defines one-sided violence as \"the use of armed force by the government of a state or by a formally organized group against civilians\" which results in at least 25 deaths. Extrajudicial killings in custody are excluded. Code 4: UCDP defines a violent political protest as \"a contested incompatibility that concerns government and/or territory where the use of armed force in civil protest between two parties, of which one is the government of a state and the other an informally organized protest group, results in at least 25 deaths in one calendar year.\" (UCDP VPP Dataset Codebook v.20.1, section 2.) Civil protest is \"a manifestation of active opposition that is non-military organized, including demonstrations, riots, boycotts, sit-ins, strikes, looting etc.\"; an informally organized protest group is \"any group without a formally organized structure, which uses force in civil protest and that is organized around a common goal.\" VPP cases are mutually exclusive with UCDP's other 3 categories: not state-based (the protest group is not a formally organized armed actor), and not one-sided violence (the non-state actor here is armed, unlike a one-sided perpetrator-on-unarmed-civilians case)."
     },
     {
       "name": "event_clarity_desc",

@@ -10,8 +10,9 @@ License: [Mixed: UN/LOCODE itself CC BY 4.0, most coordinates ODbL via OpenStree
 is the sibling catalog this catalog's own tooling and gates were copied
 from (AGENTS.md "Siblings to copy"). This collection carries no data of
 its own: it names maritime-data-catalog's
-[`ports/un-locode`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json) collection, 116,095 UN/LOCODE
-locations of which 17,531 are recorded as maritime ports.
+[`ports/un-locode`](https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json) collection, `116,095` UN/LOCODE
+locations of which `17,531` are recorded as maritime ports
+(maritime-data-catalog, verified by DuckDB query 2026-12-12).
 
 ## Why UN/LOCODE, not the EEZ collection
 
@@ -30,7 +31,7 @@ shadow-fleet data: a port identifier, independent of GUR's own naming.
 ## What the recipe found
 
 The nearest UN/LOCODE port to each of this catalog's 126
-Russian `shadow-fleet-sanctions/gur-ports` rows, in 5.3
+Russian `shadow-fleet-sanctions/gur-ports` rows, in 7.0
 seconds:
 
 | GUR port | UN/LOCODE | LOCODE name | Distance (m) |

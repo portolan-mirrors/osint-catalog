@@ -462,7 +462,8 @@ published Parquet. See AGENTS.md for the queries.
   latitude 0, longitude 0 as of this build.
 - **This mirror covers the `SUW_Incidents` layer only.** CIR's Data Hub also
   publishes a separate `Fires_Sudan` fire-detection layer with its own,
-  different schema (confirmed live 2026-12-11, 1,351 points). It is not
+  different schema. CIR's own service reported `1,351` points on that
+  layer, confirmed live 2026-12-11. It is not
   included in this collection; a future collection could mirror it
   separately once a maintainer reviews its fields.
 

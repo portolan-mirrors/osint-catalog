@@ -54,13 +54,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T19:57:36Z",
+          "2026-12-12T07:28:56Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T19:57:36Z",
+  "updated": "2026-12-12T07:28:56Z",
   "assets": {
     "data": {
       "href": "./bellingcat-ukraine-civilian-harm.parquet",
@@ -298,7 +298,7 @@
     {
       "name": "weapon_primary",
       "type": "varchar",
-      "description": "*Derived.* The first weapon in `weapon_system`, so a style and a legend show one weapon a row. 1,295 of 2,517 rows report Unknown and 625 report none, so this column separates few rows. Read `weapon_system` for every weapon the record carries."
+      "description": "*Derived.* The first weapon in `weapon_system`, so a style and a legend show one weapon a row. 1,300 of 2,517 rows report Unknown and 625 report none, so this column separates few rows. Read `weapon_system` for every weapon the record carries."
     },
     {
       "name": "year",
@@ -326,6 +326,5 @@
       "description": "Point in WGS84 at latitude/longitude, as geolocated by Bellingcat."
     }
   ],
-  "table:primary_geometry": "geometry",
-  "osint:mode": "mirror"
+  "table:primary_geometry": "geometry"
 }

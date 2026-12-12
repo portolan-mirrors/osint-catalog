@@ -61,7 +61,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T22:48:26Z",
+  "updated": "2026-12-12T07:19:48Z",
   "assets": {
     "data": {
       "href": "./views-forecasts.parquet",
@@ -249,7 +249,7 @@
     {
       "name": "priogrid_gid",
       "type": "bigint",
-      "description": "The PRIO-GRID cell this forecast is for. Renamed from VIEWS' own `pg_id` column to `priogrid_gid` so it joins directly to `conflict-events/priogrid-cells`'s `gid`, and matches the column name UCDP's own GED, Candidate and VPP rows already carry (tools/collections/ucdp_columns.py). Every one of the 13,110 distinct `pg_id` values in VIEWS' CSV joined a `priogrid-cells` `gid` (verified by this builder at build time; see AGENTS.md for the join-rate query)."
+      "description": "The PRIO-GRID cell this forecast is for. Renamed from VIEWS' own `pg_id` column to `priogrid_gid` so it joins directly to `conflict-events/priogrid-cells`'s `gid`, and matches the column name UCDP's own GED, Candidate and VPP rows already carry (tools/collections/ucdp_columns.py). Every distinct `pg_id` value in VIEWS' CSV joined a `priogrid-cells` `gid` (verified by this builder at build time. See AGENTS.md for the join-rate query)."
     },
     {
       "name": "month_id",
@@ -264,7 +264,7 @@
     {
       "name": "main_mean",
       "type": "double",
-      "description": "Predicted number of fatalities in state-based armed conflict. “Point prediction of the number of fatalities in state-based armed conflict.” (VIEWS' own codebook for this exact run, https://api.viewsforecasting.org/fatalities003_2026_10_t01/codebook, fetched 2026-12-11, field `main_mean`; original model column `pred_ln_ged_sb_dep`). Not total conflict fatalities: VIEWS' `fatalities003` model is specifically for UCDP's state-based category (`type_of_violence` 1), not one-sided or non-state violence. Range 0 and up; median across this run's 471,960 rows is a small fraction of 1, because most grid-cell-months see no state-based fighting at all."
+      "description": "Predicted number of fatalities in state-based armed conflict. “Point prediction of the number of fatalities in state-based armed conflict.” (VIEWS' own codebook for this exact run, https://api.viewsforecasting.org/fatalities003_2026_10_t01/codebook, fetched 2026-12-11, field `main_mean`; original model column `pred_ln_ged_sb_dep`). Not total conflict fatalities: VIEWS' `fatalities003` model is specifically for UCDP's state-based category (`type_of_violence` 1), not one-sided or non-state violence. Range 0 and up. The median across this run's rows is a small fraction of 1. Most grid-cell-months see no state-based fighting at all."
     },
     {
       "name": "main_mean_ln",

@@ -42,7 +42,7 @@ This collection instead mirrors the real PRIO-GRID v2.0 cell shapefile
 that PRIO's own GitHub repository carries, publicly, with no login:
 [github.com/prio-data/priogrid](https://github.com/prio-data/priogrid),
 `legacy` branch, `Extensions/priogrid_cellshp.zip`. Opening it confirms it
-holds the **full** 259,200-cell global grid (not just the 64,818
+holds the **full** `259,200`-cell global grid (not just the `64,818`
 terrestrial cells the [PRIO-GRID v.2.0 Codebook](https://grid.prio.org/extensions/PRIO-GRID-Codebook.pdf) (p.3) says
 PRIO's own portal releases), with `gid` 1 to 259200, `col` 1 to 720 and
 `row` 1 to 360 -- an exact match for the codebook's documented grid
@@ -54,7 +54,7 @@ a cell to join against.
 ## Quirks
 
 - **This is the full grid, not PRIO's own released subset.** PRIO's own
-  portal releases only the 64,818 terrestrial cells. This collection keeps
+  portal releases only the `64,818` terrestrial cells. This collection keeps
   all 259,200, so every valid PRIO-GRID `gid` (including ocean cells)
   resolves to a polygon here.
 - **No PRIO-GRID variable tables.** Land area, accessibility,
@@ -126,7 +126,7 @@ Original files:
 
 - [PRIO-GRID v2.0 cell shapefile (full global grid)](https://raw.githubusercontent.com/prio-data/priogrid/legacy/Extensions/priogrid_cellshp.zip)
 
-Mirrored release: **2.0 (full global grid, 259,200 cells; join-key geometry only)**.
+Mirrored release: **2.0 (full global grid, `259,200` cells; join-key geometry only)**.
 
 License: [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). Confirmed 2026-12-11 on github.com/prio-data/priogrid LICENSE.md: the code is MIT, and 'the PRIO-GRID dataset innovations' are ODC-By v.1.0; source variables keep their own licenses. grid.prio.org (the data portal: Map, Download, API, Codebook, Extensions) states no license text itself in the portion read; it is a JS app and did not fully render for an automated fetch, so this is confirmed from the GitHub LICENSE.md, not the portal page directly.
 

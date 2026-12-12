@@ -9,7 +9,7 @@
   ],
   "id": "investigations/cir-sudan-witness",
   "title": "CIR Sudan Witness incidents",
-  "description": "**No license is granted.** All rights remain with Centre for Information Resilience (CIR). This catalog publishes the data for research, journalism and sanctions-compliance use, with the producer's attribution. The producer publishes no license and no terms of use for this data. See the producer's own page: https://sudanwitness.info-res.org/datasets. Takedown on request: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\nOne row per incident that the Centre for Information Resilience (CIR) records on its [Sudan Witness Data Hub](https://sudanwitness.info-res.org/datasets), drawn from open-source reporting and satellite imagery and verified and geolocated by CIR analysts. 2162 incidents from 2020-12-01 to 2026-10-28, every one carrying a latitude and longitude. Damage (1185), Conflict activity (656), Harm to persons (250), Other (71) by `map_category`. 279 are recorded airstrikes. Almost every row is in Sudan; a few fall just across a neighbouring border: Chad (6), Ethiopia (3), Rwanda (1), Saudi Arabia (1), Kenya (1), Egypt (1), Central African Republic (1). `description` is CIR's free-text account of the incident and may name individual people; this catalog carries it exactly as published and does not parse, enrich, geocode, cross-reference or index it, and adds no derived column about anyone it names. Positions are as CIR geolocated them and this catalog has not verified them.",
+  "description": "**No license is granted.** All rights remain with Centre for Information Resilience (CIR). This catalog publishes the data for research, journalism and sanctions-compliance use, with the producer's attribution. The producer publishes no license and no terms of use for this data. See the producer's own page: https://sudanwitness.info-res.org/datasets. Takedown on request: [open an issue](https://github.com/portolan-mirrors/osint-catalog/issues).\n\nOne row per incident that the Centre for Information Resilience (CIR) records on its [Sudan Witness Data Hub](https://sudanwitness.info-res.org/datasets), drawn from open-source reporting and satellite imagery and verified and geolocated by CIR analysts. 2162 incidents from 2020-12-01 to 2026-10-28, every one carrying a latitude and longitude. Damage (1185), Conflict activity (656), Harm to persons (250), Other (71) by `map_category`. 279 are recorded airstrikes. Almost every row is in Sudan; a few fall just across a neighbouring border: Chad (6), Ethiopia (3), Saudi Arabia (1), Rwanda (1), Kenya (1), Egypt (1), Central African Republic (1). `description` is CIR's free-text account of the incident and may name individual people; this catalog carries it exactly as published and does not parse, enrich, geocode, cross-reference or index it, and adds no derived column about anyone it names. Positions are as CIR geolocated them and this catalog has not verified them.",
   "license": "other",
   "keywords": [
     "Sudan",
@@ -55,13 +55,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T21:08:37Z",
+          "2026-12-12T07:20:04Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T21:08:37Z",
+  "updated": "2026-12-12T07:20:04Z",
   "assets": {
     "data": {
       "href": "./cir-sudan-witness.parquet",
@@ -132,7 +132,7 @@
         "style"
       ],
       "file:size": 2026,
-      "file:checksum": "122072a31eef6deee6ecf30b6a48ff5a73dec88a5aa650d95b78400b94b1e8ebe890"
+      "file:checksum": "1220e1936bfb02b5a12d4d7224e00df77f6d712a7d3d668b2780c0ba156dcd1dadf0"
     },
     "style-single": {
       "href": "./styles/single.json",
@@ -168,22 +168,22 @@
     "featureserver": {
       "href": "https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/SUW_Incidents/FeatureServer/0",
       "type": "application/json",
-      "title": "SUW_Incidents ArcGIS FeatureServer layer 0 (incidents, point, 2,162 features)",
+      "title": "SUW_Incidents ArcGIS FeatureServer layer 0 (incidents, point, `2,162` features, CIR, verified 2026-12-11)",
       "roles": [
         "source",
         "external"
       ],
-      "description": "SUW_Incidents ArcGIS FeatureServer layer 0 (incidents, point, 2,162 features). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+      "description": "SUW_Incidents ArcGIS FeatureServer layer 0 (incidents, point, `2,162` features, CIR, verified 2026-12-11). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     },
     "fires-featureserver": {
       "href": "https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/Fires_Sudan/FeatureServer/0",
       "type": "application/json",
-      "title": "Fires_Sudan ArcGIS FeatureServer layer 0 (fires, point, 1,351 features)",
+      "title": "Fires_Sudan ArcGIS FeatureServer layer 0 (fires, point, `1,351` features, CIR, verified 2026-12-11)",
       "roles": [
         "source",
         "external"
       ],
-      "description": "Fires_Sudan ArcGIS FeatureServer layer 0 (fires, point, 1,351 features). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
+      "description": "Fires_Sudan ArcGIS FeatureServer layer 0 (fires, point, `1,351` features, CIR, verified 2026-12-11). The producer's own file, at the producer's own URL. This catalog converted it and does not host a copy of it at this path."
     },
     "geojson-download": {
       "href": "https://sudanwitness.info-res.org/api/download/v1/items/a6ddabdbfd6c4bd582cc03efb6976608/geojson?layers=0",

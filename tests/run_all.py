@@ -23,6 +23,7 @@ TESTS = [
     "test_styles.py",      # legend classes vs data; values skip without staged data
     "test_queries.py",     # documented SQL; skips under CI_LIGHT unless OSINT_QUERY_REMOTE=1
     "test_raster_samples.py",  # documented Python/rasterio recipes for the COG collections
+    "test_readme_counts_match.py",  # a README count disagrees with table:row_count
 ]
 
 # These report, and they do not fail the run yet.

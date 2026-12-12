@@ -57,16 +57,17 @@ def add_style_columns(path: Path) -> None:
     unsorted.unlink(missing_ok=True)
 
 
-def _derived_style_columns() -> list[dict]:
+def _derived_style_columns(p: dict) -> list[dict]:
     return [{
         "name": "sanctioning_bodies", "type": "bigint",
         "description": (
             "Derived. Count of sanctioned_eu, sanctioned_us, sanctioned_uk, "
             "sanctioned_ua, sanctioned_ch and sanctioned_ca that are true "
-            "for this vessel, from 0 to 6. 1,049 of 1,488 vessels score 0, "
-            "433 score 1, and 6 score 2; no vessel scores higher. Computed "
-            "by this catalog for the map style. GUR publishes no single "
-            "sanctioning-bodies count.")}]
+            f"for this vessel, from 0 to 6. {p['bodies_0']:,} of {p['n']:,} "
+            f"vessels score 0, {p['bodies_1']:,} score 1, and "
+            f"{p['bodies_2']:,} score 2 or more. Computed by this catalog "
+            "for the map style. GUR publishes no single sanctioning-bodies "
+            "count.")}]
 
 
 def profile(path: Path) -> dict:
@@ -90,7 +91,10 @@ def profile(path: Path) -> dict:
                sum(CASE WHEN ais_shutdown THEN 1 ELSE 0 END) AS ais_shutdown,
                sum(CASE WHEN calling_at_russian_ports THEN 1 ELSE 0 END) AS calling_russian,
                min(build_year) AS min_year,
-               max(build_year) AS max_year
+               max(build_year) AS max_year,
+               sum(CASE WHEN sanctioning_bodies = 0 THEN 1 ELSE 0 END) AS bodies_0,
+               sum(CASE WHEN sanctioning_bodies = 1 THEN 1 ELSE 0 END) AS bodies_1,
+               sum(CASE WHEN sanctioning_bodies >= 2 THEN 1 ELSE 0 END) AS bodies_2
         FROM ({q})""").fetchone()
     bbox = con.execute(f"""
         SELECT min(ST_XMin(geometry)), min(ST_YMin(geometry)),
@@ -109,6 +113,7 @@ def profile(path: Path) -> dict:
             "eu": row[3], "us": row[4], "uk": row[5], "ua": row[6], "ch": row[7],
             "ca": row[8], "sanctioned_any": row[9], "ais_shutdown": row[10],
             "calling_russian": row[11], "min_year": row[12], "max_year": row[13],
+            "bodies_0": row[14], "bodies_1": row[15], "bodies_2": row[16],
             "bbox": list(bbox), "types": types, "flags": flags}
 
 
@@ -126,12 +131,12 @@ def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
     geometry"), so a vessel with several ports draws as several points under
     one feature. Passing a bare `--point-thinning` would also drop
     `osintcommon.tylertoo`'s whole "point" flags block, since it checks for
-    that flag name before adding its defaults: the first build of this
+    that flag name before adding its defaults. The first build of this
     tileset did that by accident, and the per-level density budget it left
-    on dropped all but 256 of 1,468 positioned vessels at z0. The flags
-    below spell out the full point block, with the smaller cell
-    (`--point-thinning 0.25`) osintcommon.TILING_DEFAULTS' comment asks for
-    on a small GUR collection, so every vessel stays visible at z0.
+    on dropped most positioned vessels at z0. The flags below spell out
+    the full point block, with the smaller cell (`--point-thinning 0.25`)
+    osintcommon.TILING_DEFAULTS' comment asks for on a small GUR
+    collection, so every vessel stays visible at z0.
     """
     t = mc.tylertoo(
         parquet, pmtiles, layer=CID,
@@ -149,7 +154,7 @@ def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
     return t
 
 
-def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+def write_styles(parquet: Path, pmtiles: Path, p: dict) -> list[dict]:
     """5 styles. Every class list and every band comes from the built file."""
     cdir = mc.catalog_dir(CID)
     attribution = mc.entry(CID).get("attribution") or "GUR"
@@ -165,7 +170,8 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
     bodies_step = mc.step("sanctioning_bodies", st.hues(CID)[2],
                           list(zip(bodies_edges, bodies_colours)))
 
-    # Vessel type. Crude Oil Tanker is the largest class, 629 vessels.
+    # Vessel type. Crude Oil Tanker is the largest class; see p['types']
+    # for the exact count.
     types = st.classes(parquet, "vessel_type", limit=10)
     type_pairs = list(zip([v for v, _ in types], st.ramp(CID, len(types))))
 
@@ -183,7 +189,7 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
     flags = st.classes(parquet, "flag_current", limit=10)
     flag_pairs = list(zip([v for v, _ in flags], st.ramp(CID, len(flags))))
 
-    # AIS shutdown. 1,297 true against 191 false: a weak driver, kept as a
+    # AIS shutdown. Most vessels score true, a weak driver, kept as a
     # style and not the default because it separates little. The colour
     # for each value is picked by the value itself, not classes()'s
     # count-sorted order, so this stays correct however the counts move.
@@ -218,21 +224,24 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
             "Colour by `sanctioning_bodies`, the count of the six "
             "per-authority flags that are true (0 to 2). Red marks a "
             "sanctioned vessel. The default, because it is the question "
-            "this collection exists to answer. Weak: 1,049 of 1,488 "
-            "vessels score 0, so most of the map reads as one colour."),
+            f"this collection exists to answer. Weak: {p['bodies_0']:,} of "
+            f"{p['n']:,} vessels score 0, so most of the map reads as one "
+            "colour."),
         "vessel-type.json": ("Vessel type", False,
-            "Colour by `vessel_type`. Crude Oil Tanker is the largest "
-            "class, 629 of 1,488 vessels."),
+            "Colour by `vessel_type`. "
+            f"{p['types'][0][0]} is the largest class, "
+            f"{p['types'][0][1]:,} of {p['n']:,} vessels."),
         "build-year.json": ("Build year", False,
             "Colour by `build_year` band. GUR gives several years for a "
             "rebuilt vessel; this column holds the first one."),
         "flag.json": ("Current flag", False,
             "Colour by `flag_current`. GUR's own spellings mix case: "
-            "'russian federation' (653 vessels) sits beside 'Sierra "
-            "Leone' (97) and 'unknown' (295). Shown as published."),
+            "'russian federation' sits beside 'Sierra Leone' and "
+            "'unknown'. Shown as published."),
         "ais-shutdown.json": ("AIS shutdown recorded", False,
-            "Red where `ais_shutdown` is true. Weak: 1,297 of 1,488 "
-            "vessels score true, so this style separates little."),
+            "Red where `ais_shutdown` is true. Weak: "
+            f"{p['ais_shutdown']:,} of {p['n']:,} vessels score true, "
+            "so this style separates little."),
     }
     return [{"file": fn, "title": ttl, "default": dflt, "description": desc}
             for fn, (ttl, dflt, desc) in titles.items()]
@@ -253,7 +262,7 @@ def main() -> int:
 
     pmtiles = built["path"].with_suffix(".pmtiles")
     tiles = tile(built["path"], pmtiles, p)
-    styles = write_styles(built["path"], pmtiles)
+    styles = write_styles(built["path"], pmtiles, p)
 
     mc.write_collection(
         collection_id=CID,
@@ -283,7 +292,7 @@ def main() -> int:
         bbox=p["bbox"],
         temporal=(mc.now_iso(), None),
         row_count=p["n"],
-        columns=gc.COLUMNS[TABLE] + _derived_style_columns(),
+        columns=gc.COLUMNS[TABLE] + _derived_style_columns(p),
         data_path=built["path"],
         data_title=f"GUR vessels ({p['n']} rows)",
         pmtiles_path=pmtiles,

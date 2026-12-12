@@ -23,7 +23,7 @@ https://api.viewsforecasting.org/fatalities003_2026_10_t01/codebook
 
 Row grain (builder decision, stated here because the registry and dossier
 do not fix it): **one row per PRIO-GRID cell per forecast month**, i.e. the
-same grain as VIEWS' own `pgm` file (471,960 = 13,110 cells x 36 months).
+same grain as VIEWS' own `pgm` file (rows = cells x forecast months).
 This is not "one row per cell" (that would silently average or drop 35 of
 every 36 forecast months) and not "one row per cell per step" (VIEWS' own
 `month_id` already is that step index; there is no separate "step" column
@@ -79,11 +79,11 @@ COLUMNS: list[dict] = [
                       "joins directly to `conflict-events/priogrid-cells`'s "
                       "`gid`, and matches the column name UCDP's own GED, "
                       "Candidate and VPP rows already carry "
-                      "(tools/collections/ucdp_columns.py). Every one of "
-                      "the 13,110 distinct `pg_id` values in VIEWS' CSV "
-                      "joined a `priogrid-cells` `gid` (verified by this "
-                      "builder at build time; see AGENTS.md for the "
-                      "join-rate query).")},
+                      "(tools/collections/ucdp_columns.py). Every distinct "
+                      "`pg_id` value in VIEWS' CSV joined a "
+                      "`priogrid-cells` `gid` (verified by this builder at "
+                      "build time. See AGENTS.md for the join-rate "
+                      "query).")},
     {"name": "month_id", "type": "bigint",
      "description": ("VIEWS' own sequential month index: months elapsed "
                       "since January 1980, with January 1980 = 1 (VIEWS' "
@@ -110,10 +110,10 @@ COLUMNS: list[dict] = [
                       "Not total conflict fatalities: VIEWS' `fatalities003` "
                       "model is specifically for UCDP's state-based "
                       "category (`type_of_violence` 1), not one-sided or "
-                      "non-state violence. Range 0 and up; median across "
-                      "this run's 471,960 rows is a small fraction of 1, "
-                      "because most grid-cell-months see no state-based "
-                      "fighting at all.")},
+                      "non-state violence. Range 0 and up. The median "
+                      "across this run's rows is a small fraction of 1. "
+                      "Most grid-cell-months see no state-based fighting "
+                      "at all.")},
     {"name": "main_mean_ln", "type": "double",
      "description": ("Predicted log number of fatalities in state-based "
                       "armed conflict. “Point prediction of the log "
@@ -432,7 +432,7 @@ forecast month: {p['n_cells']:,} cells x {p['n_months']} months =
 | Model | VIEWS `fatalities003` (ensemble; state-based armed conflict only) |
 | Run | `fatalities003_2026_10_t01` |
 | Forecast window | {p['min_date']} to {p['max_date']} ({p['n_months']} months) |
-| Cells | {p['n_cells']:,} (of PRIO-GRID's full 259,200-cell global grid; VIEWS forecasts only the subset it models) |
+| Cells | {p['n_cells']:,} (of PRIO-GRID's full `259,200`-cell global grid; VIEWS forecasts only the subset it models) |
 | Grain | one row per cell per forecast month |
 
 ## Coverage
@@ -449,9 +449,10 @@ ranges {p['min_dich']:.4f} to {p['max_dich']:.4f}.
 This collection carries no geometry of its own: every polygon is joined
 from this catalog's own [conflict-events/priogrid-cells](../priogrid-cells/README.md)
 on PRIO-GRID's own cell id (VIEWS' `pg_id`, renamed `priogrid_gid` here, to
-`priogrid-cells`' `gid`). At build time, every one of VIEWS' 13,110
-distinct cell ids in this run matched a `priogrid-cells` cell
-(see AGENTS.md for the exact query and its result). UCDP's GED, Candidate
+`priogrid-cells`' `gid`). At build time, every one of VIEWS'
+{built['join_total']:,} distinct cell ids in this run matched a
+`priogrid-cells` cell ({join_pct}% join rate; see AGENTS.md for the exact
+query and its result). UCDP's GED, Candidate
 and VPP collections already carry the same `priogrid_gid`-style key, so
 this collection, the grid and the UCDP event collections all join on one
 id.

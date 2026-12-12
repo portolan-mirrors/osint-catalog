@@ -28,7 +28,7 @@ Tested 2026-12-11, in order of what this builder tried first:
    joining to ucdp-ged by `ST_Within` took 95-191 seconds across repeated
    runs. Fetching just those 27 polygons without any join, selecting only
    `names.primary` and vertex count, took about 30 seconds on its own;
-   several of them have 10,000-24,000 vertices.
+   several of them have `10,000` to `24,000` vertices.
 3. `division` (points, **one** global part file, `population` column
    included): the nearest-point join below runs in under 10 seconds.
 

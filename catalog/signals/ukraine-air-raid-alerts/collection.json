@@ -59,7 +59,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T20:55:03Z",
+  "updated": "2026-12-12T07:17:51Z",
   "assets": {
     "data": {
       "href": "./ukraine-air-raid-alerts.parquet",
@@ -69,7 +69,7 @@
         "data"
       ],
       "file:size": 3759312,
-      "file:checksum": "122026de362445abc4df540afeaaa3f37c96bf8cc80ebecaa322866dbafec7f477b6",
+      "file:checksum": "12205f12dc1f6bafa6195d728af55b8dccc2eb94e614dbfc904608194a7eb7d5463c",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 25 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 25
@@ -81,8 +81,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 23380,
-      "file:checksum": "1220392522aa72ace87c21a18344001ff694c9498b38020edc0d9107d91eb767025d",
+      "file:size": 23382,
+      "file:checksum": "1220c181ac8c25c1982d8bca256897712ca89e472ea3601073d4682729755be889f6",
       "pmtiles:layers": [
         "ukraine-air-raid-alerts"
       ]
@@ -330,6 +330,6 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "processing_notes": "Mirror of the official dataset's English CSV (https://raw.githubusercontent.com/Vadimkin/ukrainian-air-raid-sirens-dataset/main/datasets/official_data_en.csv), read 2026-12-11T20:55:03Z. 3 Parquet assets: (1) this `data` asset, 1 row per oblast, all-time totals, with the Fieldmaps Ukraine ADM1 polygon (https://data.source.coop/fieldmaps/subnational/iso3/ukr/adm1_polygons.parquet) joined by name (' oblast' suffix stripped; 'Kyiv City' -> 'Kyiv'; 0 unmatched name(s) at this build); (2) `monthly-alerts`, the same measures broken out by oblast and calendar month, no geometry; (3) `raw-alerts`, every alert interval exactly as published, no geometry. See tools/sources.d/signals.json `design_decision` for the full reasoning and tools/collections/build_ukraine-air-raid-alerts.py for the queries.",
+  "processing_notes": "Mirror of the official dataset's English CSV (https://raw.githubusercontent.com/Vadimkin/ukrainian-air-raid-sirens-dataset/main/datasets/official_data_en.csv), read 2026-12-12T07:17:51Z. 3 Parquet assets: (1) this `data` asset, 1 row per oblast, all-time totals, with the Fieldmaps Ukraine ADM1 polygon (https://data.source.coop/fieldmaps/subnational/iso3/ukr/adm1_polygons.parquet) joined by name (' oblast' suffix stripped; 'Kyiv City' -> 'Kyiv'; 0 unmatched name(s) at this build); (2) `monthly-alerts`, the same measures broken out by oblast and calendar month, no geometry; (3) `raw-alerts`, every alert interval exactly as published, no geometry. See tools/sources.d/signals.json `design_decision` for the full reasoning and tools/collections/build_ukraine-air-raid-alerts.py for the queries.",
   "osint:mode": "mirror"
 }

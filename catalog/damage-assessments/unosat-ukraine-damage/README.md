@@ -156,7 +156,7 @@ Original source: [UNOSAT damage assessments: Ukraine](https://data.humdata.org/o
 
 Mirrored release: **see collection.json `updated`**.
 
-License: [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/). Every row in this slice carries its own `license` column, copied unchanged from the upstream combined table: 10,720 rows are CC-BY-SA and 5,034 are CC-BY-IGO-3.0. The upstream's combined/damage-sites table otherwise mixes CC-BY-SA, CC-BY-4.0 and CC-BY-IGO-3.0 rows catalog-wide (confirmed by direct DuckDB query 2026-12-11) and always leaves out CC-BY-NC-SA rows, so `share-alike` is this catalog's correct class for every row this slice carries.
+License: [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/). Every row in this slice carries its own `license` column, copied unchanged from the upstream combined table. This slice mixes CC-BY-SA and CC-BY-IGO-3.0 rows. See the README's 'Rows by license' table for the exact split, not this note. The upstream's combined/damage-sites table otherwise mixes CC-BY-SA, CC-BY-4.0 and CC-BY-IGO-3.0 rows catalog-wide (confirmed by direct DuckDB query 2026-12-11) and always leaves out CC-BY-NC-SA rows, so `share-alike` is this catalog's correct class for every row this slice carries.
 
 Attribution: *UNITAR-UNOSAT, satellite damage assessment for Ukraine*
 

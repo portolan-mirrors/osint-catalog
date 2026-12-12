@@ -150,7 +150,7 @@ Original source: [UNOSAT damage assessments: Syria](https://data.humdata.org/org
 
 Mirrored release: **see collection.json `updated`**.
 
-License: [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/). Every row in this slice carries its own `license` column, copied unchanged from the upstream combined table: all 315,025 rows in this slice are CC-BY-SA. The upstream's combined/damage-sites table otherwise mixes CC-BY-SA, CC-BY-4.0 and CC-BY-IGO-3.0 rows catalog-wide (confirmed by direct DuckDB query 2026-12-11) and always leaves out CC-BY-NC-SA rows, so `share-alike` is this catalog's correct class for every row this slice carries.
+License: [CC BY-SA (as the source HDX datasets state it, no version)](https://opendefinition.org/licenses/cc-by-sa/). Every row in this slice carries its own `license` column, copied unchanged from the upstream combined table. Every row in this slice is CC-BY-SA. See the collection's own `table:row_count` for the current row count, not this note. The upstream's combined/damage-sites table otherwise mixes CC-BY-SA, CC-BY-4.0 and CC-BY-IGO-3.0 rows catalog-wide (confirmed by direct DuckDB query 2026-12-11) and always leaves out CC-BY-NC-SA rows, so `share-alike` is this catalog's correct class for every row this slice carries.
 
 Attribution: *UNITAR-UNOSAT, satellite damage assessment for Syria*
 

@@ -133,8 +133,8 @@ Column meanings: `table:columns` in the same file, and the
 
 | Style | What it shows |
 |---|---|
-| Recency | Colour by how long ago the event happened, from the oldest month in this release (pale) to the newest (dark). Computed from `event_date`; see AGENTS.md. This style separates few rows, and it is not the default for that reason. 2,389 of the 2,418 rows in this release fall in October 2026, which is 98.8%. UCDP revises a candidate month and moves it into the annual GED, so this provisional feed holds mostly the newest month. The release spans 2026-04-19 to 2026-10-31, and that span hides the spike. |
-| Type of violence (default) | Colour by `type_of_violence_desc`: state-based conflict, non-state conflict or one-sided violence. The default, because it is the one reading that separates this release. The counts are 1,440, 715 and 263. Recency does not separate it, because 98.8% of the rows fall in 1 month. |
+| Recency | Colour by how long ago the event happened, from the oldest month in this release (pale) to the newest (dark). Computed from `event_date`. See AGENTS.md. This style separates few rows, and it is not the default for that reason. 2,389 of 2,418 rows in this release fall in the newest month, 98.8% of the total. UCDP revises a candidate month and moves it into the annual GED, so this provisional feed holds mostly the newest month. The release spans 2026-04-19 to 2026-10-31, and that span hides the spike. |
+| Type of violence (default) | Colour by `type_of_violence_desc`: state-based conflict, non-state conflict or one-sided violence. The default, because it is the one reading that separates this release. The counts are state-based conflict 1,440, non-state conflict 715, one-sided violence 263. Recency does not separate it, because 98.8% of the rows fall in 1 month. |
 | Fatalities | Colour and radius by `fatalities`, square-root scaled, the same ramp `ucdp-ged` uses. |
 | Location precision | Colour by `geo_precision`. Gray marks a `country` row or a NULL row (where_prec 5 or 7): neither is a located point. |
 | Region | Colour by UCDP's own `region`. |

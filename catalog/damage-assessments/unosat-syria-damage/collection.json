@@ -68,7 +68,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T20:47:35Z",
+  "updated": "2026-12-12T07:19:43Z",
   "assets": {
     "data": {
       "href": "./unosat-syria-damage.parquet",
@@ -77,8 +77,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 4026389,
-      "file:checksum": "122083e2fcf435774db40d17e258b40408361952ea36db23faeb4f154c4c2b14ddcc",
+      "file:size": 4026749,
+      "file:checksum": "1220bccc8c199a179a5ad90245037cca8d36b81bbf86e39ef97a5d2532785cf92248",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 315,025 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 315025
@@ -90,8 +90,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 1959543,
-      "file:checksum": "122033d0dfcaf1f4e9c023fc4a6e1b94850a2894d94abdf06b6e1f3e80a686a4f651",
+      "file:size": 1959665,
+      "file:checksum": "122063dbf2bbabc9e9feeef286ec15d6c31bb40a9f08bd567b9cef6f6c5ab943e0b5",
       "pmtiles:layers": [
         "unosat-syria-damage"
       ]

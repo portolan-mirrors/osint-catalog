@@ -122,8 +122,9 @@ def main() -> int:
 is the sibling catalog this catalog's own tooling and gates were copied
 from (AGENTS.md "Siblings to copy"). This collection carries no data of
 its own: it names maritime-data-catalog's
-[`ports/un-locode`]({UPSTREAM_COLLECTION}) collection, 116,095 UN/LOCODE
-locations of which 17,531 are recorded as maritime ports.
+[`ports/un-locode`]({UPSTREAM_COLLECTION}) collection, `116,095` UN/LOCODE
+locations of which `17,531` are recorded as maritime ports
+(maritime-data-catalog, verified by DuckDB query 2026-12-12).
 
 ## Why UN/LOCODE, not the EEZ collection
 
@@ -177,7 +178,8 @@ UN/LOCODE file; this catalog hosts no copy of it.
 [maritime-data-catalog: ports/un-locode]({UPSTREAM_COLLECTION})
 (mixed licence: UN/LOCODE itself CC BY 4.0, most coordinates ODbL via
 OpenStreetMap/Nominatim; `coordinate_source` on every row records which
-applies). 116,095 rows, 17,531 with `is_port = true`. Columns include
+applies). `116,095` rows, `17,531` with `is_port = true` (maritime-data-catalog,
+verified by DuckDB query 2026-12-12). Columns include
 `locode`, `name`, `country`, `iso3`, `is_port`, `longitude`, `latitude`,
 `coordinate_source`, `geometry`.
 

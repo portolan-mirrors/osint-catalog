@@ -61,7 +61,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T18:52:02Z",
+  "updated": "2026-12-12T07:22:03Z",
   "assets": {
     "data": {
       "href": "./ucdp-ged.parquet",
@@ -70,8 +70,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 37026788,
-      "file:checksum": "12202a5e1b1b4e505162adaca1e861e0cc79e6bddde9248940b5cebff2f3c25d50ce",
+      "file:size": 37023308,
+      "file:checksum": "1220cfdad066e64542fbda9c838fe99a5196d8935ef3237dd3e10672c9b182209baa",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 417,968 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 417968
@@ -83,8 +83,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 15971340,
-      "file:checksum": "12202d076b80ad9f3086ad325c779dc22cbad8e29090fc29e3fe28d83ce19157c408",
+      "file:size": 15976114,
+      "file:checksum": "12208f60d0b82c8f85c32ba36a396be65b8ac723981f844e0fc8842e842f1ec236bc",
       "pmtiles:layers": [
         "ucdp-ged"
       ]
@@ -535,7 +535,7 @@
     {
       "name": "type_of_violence_desc",
       "type": "varchar",
-      "description": "Derived. The short label for this row's type_of_violence code, which is one of 'state-based conflict', 'non-state conflict' or 'one-sided violence'. A legend and a popup show this label. UCDP's own definitions follow, from GED Codebook v26.1 Appendix 1 (https://ucdp.uu.se/downloads/ged/ged261.pdf). Code 1: UCDP defines state-based armed conflict as \"a contested incompatibility that concerns government and/or territory where the use of armed force between two parties, of which at least one is the government of a state, results in at least 25 battle-related deaths in a calendar year.\" Code 2: UCDP defines a non-state conflict as \"the use of armed force between two organized armed groups, neither of which is the government of a state, which results in at least 25 battle-related deaths in a year.\" Code 3: UCDP defines one-sided violence as \"the use of armed force by the government of a state or by a formally organized group against civilians\" which results in at least 25 deaths. Extrajudicial killings in custody are excluded."
+      "description": "Derived. The short label for this row's type_of_violence code, which is one of 'state-based conflict', 'non-state conflict' or 'one-sided violence'. A legend and a popup show this label. UCDP's own definitions follow, from GED Codebook v26.1 Appendix 1 (https://ucdp.uu.se/downloads/ged/ged261.pdf). Code 1: UCDP defines state-based armed conflict as \"a contested incompatibility that concerns government and/or territory where the use of armed force between two parties, of which at least one is the government of a state, results in at least 25 battle-related deaths in a calendar year.\" Code 2: UCDP defines a non-state conflict as \"the use of armed force between two organized armed groups, neither of which is the government of a state, which results in at least 25 battle-related deaths in a year.\" Code 3: UCDP defines one-sided violence as \"the use of armed force by the government of a state or by a formally organized group against civilians\" which results in at least 25 deaths. Extrajudicial killings in custody are excluded. Code 4: UCDP defines a violent political protest as \"a contested incompatibility that concerns government and/or territory where the use of armed force in civil protest between two parties, of which one is the government of a state and the other an informally organized protest group, results in at least 25 deaths in one calendar year.\" (UCDP VPP Dataset Codebook v.20.1, section 2.) Civil protest is \"a manifestation of active opposition that is non-military organized, including demonstrations, riots, boycotts, sit-ins, strikes, looting etc.\"; an informally organized protest group is \"any group without a formally organized structure, which uses force in civil protest and that is organized around a common goal.\" VPP cases are mutually exclusive with UCDP's other 3 categories: not state-based (the protest group is not a formally organized armed actor), and not one-sided violence (the non-state actor here is armed, unlike a one-sided perpetrator-on-unarmed-civilians case)."
     },
     {
       "name": "event_clarity_desc",

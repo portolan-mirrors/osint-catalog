@@ -95,7 +95,7 @@ Column meanings: `table:columns` in the same file, and the
 | Sanctioning bodies (default) | Colour by `sanctioning_bodies`, the count of the six per-authority flags that are true (0 to 2). Red marks a sanctioned vessel. The default, because it is the question this collection exists to answer. Weak: 1,049 of 1,488 vessels score 0, so most of the map reads as one colour. |
 | Vessel type | Colour by `vessel_type`. Crude Oil Tanker is the largest class, 629 of 1,488 vessels. |
 | Build year | Colour by `build_year` band. GUR gives several years for a rebuilt vessel; this column holds the first one. |
-| Current flag | Colour by `flag_current`. GUR's own spellings mix case: 'russian federation' (653 vessels) sits beside 'Sierra Leone' (97) and 'unknown' (295). Shown as published. |
+| Current flag | Colour by `flag_current`. GUR's own spellings mix case: 'russian federation' sits beside 'Sierra Leone' and 'unknown'. Shown as published. |
 | AIS shutdown recorded | Red where `ais_shutdown` is true. Weak: 1,297 of 1,488 vessels score true, so this style separates little. |
 
 ## Source and license

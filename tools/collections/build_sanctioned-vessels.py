@@ -43,10 +43,10 @@ single reported position -- see gur-vessels' own README "Quirks"). A
 vessel is not a place, and no sanctions list here publishes one; this
 collection does not invent a "most recent visit" point and does not pick
 one visit. Geometry is present only for the subset of rows that are
-named by GUR and have at least one geocoded visited port (1,468 of
-2,377 rows in this release); every OFAC-only and UK-only row carries a
-NULL geometry, per AGENTS.md "Data rules" ("Keep every source row, with
-NULL geometry where the source has none").
+named by GUR and have at least one geocoded visited port. See the
+README's coverage table for the current count. Every OFAC-only and
+UK-only row carries a NULL geometry, per AGENTS.md "Data rules" ("Keep
+every source row, with NULL geometry where the source has none").
 
 License: rights-reserved (derived; computed by tools/derived_common.py
 from the registry, not asserted here). GUR grants no license at all;
@@ -263,7 +263,7 @@ def profile(path: Path) -> dict:
 
 
 def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
-    """Small collection (2,377 points, well under 50,000): go down to
+    """Small collection, well under 50,000 points. Go down to
     `--point-thinning 0.25`, the small-collection setting AGENTS.md / the
     builder brief asks for (same as build_gur-vessels.py), and verify
     every geocoded vessel survives at z0.
@@ -278,16 +278,16 @@ def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
         extra=["--point-thinning", "0.25"])
     mc.log(CID, f"pmtiles {pmtiles.stat().st_size:,} bytes "
                 f"z{t['zmin']}-{t['zmax']}, largest tile {t['max_tile_bytes']:,} bytes")
-    # dc.zoom_features decodes the z0 tile back to GeoParquet and counts rows;
-    # this is distinct geometries, not distinct vessels, because several
+    # dc.zoom_features decodes the z0 tile back to GeoParquet and counts rows.
+    # This is distinct geometries, not distinct vessels, because several
     # vessels in a MultiPoint source share an exact-duplicate port
     # coordinate (the same Black Sea or Baltic terminal). gur-vessels' own
-    # pmtiles has the identical gap (checked directly against the published
-    # file: 1,323 of 1,468), with the identical tiling flags, so this is a
-    # property of the shared port geometry, not a flag this builder chose
-    # badly. AGENTS.md's "keeps every point at z0" is not met bit-for-bit
-    # here; it is logged, not asserted, so the build does not fail on a
-    # ceiling this catalog's own upstream geometry already has.
+    # pmtiles has the identical gap, checked directly against the published
+    # file, with the identical tiling flags. So this is a property of the
+    # shared port geometry, not a flag this builder chose badly.
+    # AGENTS.md's "keeps every point at z0" is not met bit-for-bit here. It
+    # is logged, not asserted, so the build does not fail on a ceiling this
+    # catalog's own upstream geometry already has.
     z0 = dc.zoom_features(CID, pmtiles, 0)
     mc.log(CID, f"z0 features: {z0} of {p['with_geom']} geocoded vessels "
                 "(some positions are exact duplicates: several vessels share 1 port)")
@@ -385,93 +385,99 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
             for fn, (ttl, dflt, desc) in titles.items()]
 
 
-COLUMNS: list[dict] = [
-    {"name": "imo", "type": "varchar",
-     "description": ("Derived. This collection's join key: a bare 7-digit IMO "
-                      "number, cleaned the same way from each of the 3 lists "
-                      "(see the module docstring `IMO_RE`). NULL for the rows "
-                      "where no input published a parseable IMO; those rows "
-                      "are kept, not dropped, with only their own source's "
-                      "fields populated.")},
-    {"name": "name", "type": "varchar",
-     "description": ("Derived. COALESCE(gur_name, ofac_name, uk_name): GUR's "
-                      "own name first, then OFAC's primary name, then the UK "
-                      "Sanctions List's ship name. This precedence is this "
-                      "catalog's own choice, not a quality judgment about any "
-                      "one list; see `gur_name`/`ofac_name`/`uk_name` for each "
-                      "list's own value verbatim.")},
-    {"name": "vessel_type", "type": "varchar",
-     "description": ("Derived. COALESCE(gur-vessels.vessel_type, "
-                      "ofac-sdn-vessels-aircraft.vessel_type, "
-                      "uk-sanctions-list.ship_type), same precedence as "
-                      "`name`.")},
-    {"name": "flag", "type": "varchar",
-     "description": ("Derived. COALESCE(gur-vessels.flag_current, "
-                      "ofac-sdn-vessels-aircraft.flag, "
-                      "uk-sanctions-list.current_flag), same precedence as "
-                      "`name`.")},
-    {"name": "build_year", "type": "bigint",
-     "description": ("Derived. COALESCE(gur-vessels.build_year, "
-                      "ofac-sdn-vessels-aircraft.year_built, "
-                      "uk-sanctions-list.year_built), same precedence as "
-                      "`name`.")},
-    {"name": "named_by_gur", "type": "boolean",
-     "description": "Derived. True when this vessel is a row in shadow-fleet-sanctions/gur-vessels."},
-    {"name": "named_by_ofac", "type": "boolean",
-     "description": ("Derived. True when this vessel is a vessel-subtype row "
-                      "in shadow-fleet-sanctions/ofac-sdn-vessels-aircraft "
-                      "(OFAC's aircraft rows are excluded from this "
-                      "collection entirely: they are not vessels and carry "
-                      "no IMO).")},
-    {"name": "named_by_uk", "type": "boolean",
-     "description": "Derived. True when this vessel is a row in shadow-fleet-sanctions/uk-sanctions-list."},
-    {"name": "list_count", "type": "bigint",
-     "description": ("Derived. Count of named_by_gur, named_by_ofac and "
-                      "named_by_uk that are true, 1 to 3. Never 0: every row "
-                      "comes from at least 1 of the 3 lists.")},
-    {"name": "list_combo", "type": "varchar",
-     "description": ("Derived. Which combination of the 3 lists names this "
-                      "vessel: one of 'gur', 'ofac', 'uk', 'gur+ofac', "
-                      "'gur+uk', 'ofac+uk', 'gur+ofac+uk'.")},
-    {"name": "gur_id", "type": "varchar",
-     "description": "GUR's own internal vessel id, from gur-vessels.gur_id. NULL when named_by_gur is false."},
-    {"name": "gur_name", "type": "varchar",
-     "description": "GUR's own vessel name, verbatim, from gur-vessels.name. NULL when named_by_gur is false."},
-    {"name": "gur_shadow_fleet", "type": "boolean",
-     "description": ("From gur-vessels.shadow_fleet: whether GUR's own "
-                      "separate shadow-fleet listing section also names "
-                      "this vessel. NULL (not false) for a vessel "
-                      "named_by_gur is false for.")},
-    {"name": "gur_sanctioned_by", "type": "varchar",
-     "description": ("GUR's own free-text sanctioned_by field, from "
-                      "gur-vessels.sanctioned_by, kept verbatim for "
-                      "cross-reference. NULL when named_by_gur is false.")},
-    {"name": "ofac_party_id", "type": "varchar",
-     "description": "OFAC's own identifier, from ofac-sdn-vessels-aircraft.party_id. NULL when named_by_ofac is false."},
-    {"name": "ofac_name", "type": "varchar",
-     "description": "OFAC's own primary name, from ofac-sdn-vessels-aircraft.name. NULL when named_by_ofac is false."},
-    {"name": "ofac_sanctions_programs", "type": "varchar",
-     "description": "From ofac-sdn-vessels-aircraft.sanctions_programs. NULL when named_by_ofac is false."},
-    {"name": "ofac_list_date", "type": "varchar",
-     "description": "From ofac-sdn-vessels-aircraft.list_date. NULL when named_by_ofac is false."},
-    {"name": "uk_unique_id", "type": "varchar",
-     "description": "The FCDO's own Unique ID, from uk-sanctions-list.unique_id. NULL when named_by_uk is false."},
-    {"name": "uk_name", "type": "varchar",
-     "description": "The UK Sanctions List's own ship name, from uk-sanctions-list.name. NULL when named_by_uk is false."},
-    {"name": "uk_regime_name", "type": "varchar",
-     "description": "From uk-sanctions-list.regime_name. NULL when named_by_uk is false."},
-    {"name": "uk_date_designated", "type": "varchar",
-     "description": "From uk-sanctions-list.date_designated. NULL when named_by_uk is false."},
-    {"name": "geometry", "type": "geometry",
-     "description": ("Derived. Alias, unchanged, of gur-vessels.geometry: a "
-                      "MultiPoint of the ports GUR recorded this vessel "
-                      "calling at, not a single reported position (see "
-                      "gur-vessels' own README). Present only when "
-                      "named_by_gur is true and that vessel has at least 1 "
-                      "geocoded visited port (1,468 of 2,377 rows in this "
-                      "release); NULL for every OFAC-only and UK-only row, "
-                      "because neither list publishes a vessel position.")},
-]
+def columns(p: dict) -> list[dict]:
+    """table:columns entries. The `geometry` entry's coverage count is the
+    one description here that depends on the built data, so this is a
+    function of `p`, not a module-level constant.
+    """
+    return [
+        {"name": "imo", "type": "varchar",
+         "description": ("Derived. This collection's join key: a bare 7-digit IMO "
+                          "number, cleaned the same way from each of the 3 lists "
+                          "(see the module docstring `IMO_RE`). NULL for the rows "
+                          "where no input published a parseable IMO; those rows "
+                          "are kept, not dropped, with only their own source's "
+                          "fields populated.")},
+        {"name": "name", "type": "varchar",
+         "description": ("Derived. COALESCE(gur_name, ofac_name, uk_name): GUR's "
+                          "own name first, then OFAC's primary name, then the UK "
+                          "Sanctions List's ship name. This precedence is this "
+                          "catalog's own choice, not a quality judgment about any "
+                          "one list; see `gur_name`/`ofac_name`/`uk_name` for each "
+                          "list's own value verbatim.")},
+        {"name": "vessel_type", "type": "varchar",
+         "description": ("Derived. COALESCE(gur-vessels.vessel_type, "
+                          "ofac-sdn-vessels-aircraft.vessel_type, "
+                          "uk-sanctions-list.ship_type), same precedence as "
+                          "`name`.")},
+        {"name": "flag", "type": "varchar",
+         "description": ("Derived. COALESCE(gur-vessels.flag_current, "
+                          "ofac-sdn-vessels-aircraft.flag, "
+                          "uk-sanctions-list.current_flag), same precedence as "
+                          "`name`.")},
+        {"name": "build_year", "type": "bigint",
+         "description": ("Derived. COALESCE(gur-vessels.build_year, "
+                          "ofac-sdn-vessels-aircraft.year_built, "
+                          "uk-sanctions-list.year_built), same precedence as "
+                          "`name`.")},
+        {"name": "named_by_gur", "type": "boolean",
+         "description": "Derived. True when this vessel is a row in shadow-fleet-sanctions/gur-vessels."},
+        {"name": "named_by_ofac", "type": "boolean",
+         "description": ("Derived. True when this vessel is a vessel-subtype row "
+                          "in shadow-fleet-sanctions/ofac-sdn-vessels-aircraft "
+                          "(OFAC's aircraft rows are excluded from this "
+                          "collection entirely: they are not vessels and carry "
+                          "no IMO).")},
+        {"name": "named_by_uk", "type": "boolean",
+         "description": "Derived. True when this vessel is a row in shadow-fleet-sanctions/uk-sanctions-list."},
+        {"name": "list_count", "type": "bigint",
+         "description": ("Derived. Count of named_by_gur, named_by_ofac and "
+                          "named_by_uk that are true, 1 to 3. Never 0: every row "
+                          "comes from at least 1 of the 3 lists.")},
+        {"name": "list_combo", "type": "varchar",
+         "description": ("Derived. Which combination of the 3 lists names this "
+                          "vessel: one of 'gur', 'ofac', 'uk', 'gur+ofac', "
+                          "'gur+uk', 'ofac+uk', 'gur+ofac+uk'.")},
+        {"name": "gur_id", "type": "varchar",
+         "description": "GUR's own internal vessel id, from gur-vessels.gur_id. NULL when named_by_gur is false."},
+        {"name": "gur_name", "type": "varchar",
+         "description": "GUR's own vessel name, verbatim, from gur-vessels.name. NULL when named_by_gur is false."},
+        {"name": "gur_shadow_fleet", "type": "boolean",
+         "description": ("From gur-vessels.shadow_fleet: whether GUR's own "
+                          "separate shadow-fleet listing section also names "
+                          "this vessel. NULL (not false) for a vessel "
+                          "named_by_gur is false for.")},
+        {"name": "gur_sanctioned_by", "type": "varchar",
+         "description": ("GUR's own free-text sanctioned_by field, from "
+                          "gur-vessels.sanctioned_by, kept verbatim for "
+                          "cross-reference. NULL when named_by_gur is false.")},
+        {"name": "ofac_party_id", "type": "varchar",
+         "description": "OFAC's own identifier, from ofac-sdn-vessels-aircraft.party_id. NULL when named_by_ofac is false."},
+        {"name": "ofac_name", "type": "varchar",
+         "description": "OFAC's own primary name, from ofac-sdn-vessels-aircraft.name. NULL when named_by_ofac is false."},
+        {"name": "ofac_sanctions_programs", "type": "varchar",
+         "description": "From ofac-sdn-vessels-aircraft.sanctions_programs. NULL when named_by_ofac is false."},
+        {"name": "ofac_list_date", "type": "varchar",
+         "description": "From ofac-sdn-vessels-aircraft.list_date. NULL when named_by_ofac is false."},
+        {"name": "uk_unique_id", "type": "varchar",
+         "description": "The FCDO's own Unique ID, from uk-sanctions-list.unique_id. NULL when named_by_uk is false."},
+        {"name": "uk_name", "type": "varchar",
+         "description": "The UK Sanctions List's own ship name, from uk-sanctions-list.name. NULL when named_by_uk is false."},
+        {"name": "uk_regime_name", "type": "varchar",
+         "description": "From uk-sanctions-list.regime_name. NULL when named_by_uk is false."},
+        {"name": "uk_date_designated", "type": "varchar",
+         "description": "From uk-sanctions-list.date_designated. NULL when named_by_uk is false."},
+        {"name": "geometry", "type": "geometry",
+         "description": ("Derived. Alias, unchanged, of gur-vessels.geometry: a "
+                          "MultiPoint of the ports GUR recorded this vessel "
+                          "calling at, not a single reported position (see "
+                          "gur-vessels' own README). Present only when "
+                          "named_by_gur is true and that vessel has at least 1 "
+                          f"geocoded visited port ({p['with_geom']:,} of "
+                          f"{p['n']:,} rows in this release); NULL for every "
+                          "OFAC-only and UK-only row, because neither list "
+                          "publishes a vessel position.")},
+    ]
 
 
 def main() -> int:
@@ -536,7 +542,7 @@ def main() -> int:
         bbox=p["bbox"],
         temporal=(mc.now_iso(), None),
         row_count=p["n"],
-        columns=COLUMNS,
+        columns=columns(p),
         data_path=built["path"],
         data_title=f"Sanctioned vessels crosswalk ({p['n']:,} rows)",
         pmtiles_path=pmtiles,

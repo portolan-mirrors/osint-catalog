@@ -78,7 +78,7 @@
       ]
     }
   },
-  "updated": "2026-12-11T22:31:24Z",
+  "updated": "2026-12-12T07:24:24Z",
   "assets": {
     "data": {
       "href": "./all-conflict-events.parquet",
@@ -87,8 +87,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 18694243,
-      "file:checksum": "1220ccc409596ae71dbf93ca55063128de4e41e129a6571c3fea7f94f65011fe9471",
+      "file:size": 18697670,
+      "file:checksum": "1220abea183c9f2657555263653e55105822dcbb70a9b90cb981cecbad0109216618",
       "description": "GeoParquet 2.0, CRS84 longitude and latitude. 952,348 rows. Hilbert-sorted, with a bbox covering column for a reader that does not know GeoParquet 2.0, and zstd compression. Query it in place with DuckDB over HTTP range requests.",
       "table:primary_geometry": "geometry",
       "table:row_count": 952348
@@ -100,8 +100,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 31530266,
-      "file:checksum": "1220005fd7c933b94f5bb08d72dad1d7fcb82214b8271e63e2bc28f43b55537dd1e4",
+      "file:size": 31534545,
+      "file:checksum": "1220a2d4dc5f7e829016aee72b6e7a4dbbedc3c30c2068c5fec615a0d57ea56e13bb",
       "pmtiles:layers": [
         "all-conflict-events"
       ]
@@ -339,6 +339,6 @@
     "gdelt/gdelt-conflict-events": "",
     "conflict-events/crowd-counting-consortium": "Phase 3, 2025-"
   },
-  "derived_at": "2026-12-11T22:31:24Z",
+  "derived_at": "2026-12-12T07:24:24Z",
   "osint:mode": "mirror"
 }

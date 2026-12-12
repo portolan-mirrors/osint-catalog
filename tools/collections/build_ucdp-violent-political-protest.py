@@ -59,8 +59,9 @@ def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
         description=(f"{p['n']:,} violent-political-protest events, "
                       f"{p['min_date']} to {p['max_date']}"),
         attribution=mc.entry(CID).get("attribution") or "UCDP",
-        # 1,429 rows: the small-collection flags ucdp-candidate and the
-        # GUR builders use, so every row is kept at every zoom.
+        # A small collection: use the same point-thinning flags as
+        # ucdp-candidate and the GUR builders, so every row is kept at
+        # every zoom.
         extra=["--point-thinning", "0.25"],
         include=TILE_PROPS)
     mc.log(CID, f"pmtiles {pmtiles.stat().st_size:,} bytes "

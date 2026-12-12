@@ -23,8 +23,8 @@ covering column.
 
 ## Quirks that change a query
 
-- This collection carries the full 259,200-cell grid, not PRIO's own
-  64,818-cell terrestrial-only release. A query that expects "every row is
+- This collection carries the full `259,200`-cell grid, not PRIO's own
+  `64,818`-cell terrestrial-only release. A query that expects "every row is
   on land" will be wrong; many `gid` values here are open ocean.
 - There is no attribute to join PRIO-GRID's own variable tables against
   (they are not included); a reader who needs one of those joins PRIO's

@@ -59,7 +59,7 @@ def tile(parquet: Path, pmtiles: Path, p: dict, version: str) -> dict:
     return t
 
 
-def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+def write_styles(parquet: Path, pmtiles: Path, p: dict) -> list[dict]:
     """5 styles. Every class list and every band comes from the built file.
 
     docs/style-checkpoint.md names the set: months since event (default),
@@ -78,7 +78,7 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
     # feed adds over the annual release: how fresh a row is. This is an
     # `interpolate`, not a `match` or a `step`, because "months since the
     # event" is a continuous reading of event_date, which has no classes
-    # to check against the data; see ucdp_styles.month_index_expr.
+    # to check against the data. See ucdp_styles.month_index_expr.
     import duckdb
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial;")
@@ -86,13 +86,19 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
         f"SELECT min(year(event_date) * 12 + month(event_date)), "
         f"max(year(event_date) * 12 + month(event_date)) "
         f"FROM read_parquet('{parquet}')").fetchone()
+    newest_n = con.execute(
+        f"SELECT count(*) FROM read_parquet('{parquet}') "
+        f"WHERE year(event_date) * 12 + month(event_date) = {max_idx}"
+    ).fetchone()[0]
     con.close()
+    newest_pct = round(100 * newest_n / p["n"], 1) if p["n"] else 0
     recency_stops = us.recency_stops(min_idx, max_idx, CID)
 
     # Violence type. 3 classes, the short label this catalog derived
     # (docs/style-checkpoint.md blocker 2).
     violence = st.classes(parquet, "type_of_violence_desc")
     violence_pairs = list(zip([v for v, _ in violence], st.ramp(CID, len(violence))))
+    violence_counts_md = ", ".join(f"{v} {n:,}" for v, n in violence)
 
     # Fatalities. Same red ramp and square-root radius as ucdp-ged, so a
     # reader who has seen one collection reads the other the same way.
@@ -139,22 +145,23 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
         "recency.json": ("Recency", False,
                           "Colour by how long ago the event happened, from the "
                           "oldest month in this release (pale) to the newest "
-                          "(dark). Computed from `event_date`; see AGENTS.md. "
+                          "(dark). Computed from `event_date`. See AGENTS.md. "
                           "This style separates few rows, and it is not the "
-                          "default for that reason. 2,389 of the 2,418 rows "
-                          "in this release fall in October 2026, which is "
-                          "98.8%. UCDP revises a candidate month and moves it "
-                          "into the annual GED, so this provisional feed holds "
-                          "mostly the newest month. The release spans "
-                          "2026-04-19 to 2026-10-31, and that span hides the "
-                          "spike."),
+                          f"default for that reason. {newest_n:,} of {p['n']:,} "
+                          "rows in this release fall in the newest month, "
+                          f"{newest_pct}% of the total. UCDP revises a "
+                          "candidate month and moves it into the annual GED, "
+                          "so this provisional feed holds mostly the newest "
+                          f"month. The release spans {p['min_date']} to "
+                          f"{p['max_date']}, and that span hides the spike."),
         "violence-type.json": ("Type of violence", True,
                                 "Colour by `type_of_violence_desc`: state-based conflict, "
                                 "non-state conflict or one-sided violence. The "
                                 "default, because it is the one reading that "
-                                "separates this release. The counts are 1,440, "
-                                "715 and 263. Recency does not separate it, "
-                                "because 98.8% of the rows fall in 1 month."),
+                                f"separates this release. The counts are "
+                                f"{violence_counts_md}. Recency does not "
+                                f"separate it, because {newest_pct}% of the "
+                                "rows fall in 1 month."),
         "fatalities.json": ("Fatalities", False,
                              "Colour and radius by `fatalities`, square-root scaled, "
                              "the same ramp `ucdp-ged` uses."),
@@ -199,7 +206,7 @@ def main() -> int:
 
     pmtiles = built["path"].with_suffix(".pmtiles")
     tiles = tile(built["path"], pmtiles, p, version)
-    styles = write_styles(built["path"], pmtiles)
+    styles = write_styles(built["path"], pmtiles, p)
 
     mc.write_collection(
         collection_id=CID,

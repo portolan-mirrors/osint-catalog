@@ -136,7 +136,8 @@ collection's recipe could read quickly:
   running after an estimated 7 minutes and was killed (tested 2026-12-11).
 - `division_area` (the polygon version of this collection, administrative
   *boundaries* rather than points) has only 8 part files, but its polygons
-  are extremely detailed (10,000+ vertices for a single Ukrainian oblast).
+  are extremely detailed (`10,000`+ vertices for a single Ukrainian
+  oblast, measured on Overture's data, 2026-12-11).
   Fetching all 27 Ukrainian oblast polygons and joining them to UCDP events
   by `ST_Within` took 95-191 seconds across repeated tests, win or lose on
   how many polygons or points were involved; even one polygon against 500
@@ -202,7 +203,7 @@ Tested 2026-12-11, in order of what this builder tried first:
    joining to ucdp-ged by `ST_Within` took 95-191 seconds across repeated
    runs. Fetching just those 27 polygons without any join, selecting only
    `names.primary` and vertex count, took about 30 seconds on its own;
-   several of them have 10,000-24,000 vertices.
+   several of them have `10,000` to `24,000` vertices.
 3. `division` (points, **one** global part file, `population` column
    included): the nearest-point join below runs in under 10 seconds.
 

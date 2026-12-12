@@ -31,7 +31,7 @@ forecast month: 13,110 cells x 36 months =
 | Model | VIEWS `fatalities003` (ensemble; state-based armed conflict only) |
 | Run | `fatalities003_2026_10_t01` |
 | Forecast window | 2026-11-01 to 2029-10-01 (36 months) |
-| Cells | 13,110 (of PRIO-GRID's full 259,200-cell global grid; VIEWS forecasts only the subset it models) |
+| Cells | 13,110 (of PRIO-GRID's full `259,200`-cell global grid; VIEWS forecasts only the subset it models) |
 | Grain | one row per cell per forecast month |
 
 ## Coverage
@@ -48,9 +48,10 @@ ranges 0.0000 to 1.0000.
 This collection carries no geometry of its own: every polygon is joined
 from this catalog's own [conflict-events/priogrid-cells](../priogrid-cells/README.md)
 on PRIO-GRID's own cell id (VIEWS' `pg_id`, renamed `priogrid_gid` here, to
-`priogrid-cells`' `gid`). At build time, every one of VIEWS' 13,110
-distinct cell ids in this run matched a `priogrid-cells` cell
-(see AGENTS.md for the exact query and its result). UCDP's GED, Candidate
+`priogrid-cells`' `gid`). At build time, every one of VIEWS'
+13,110 distinct cell ids in this run matched a
+`priogrid-cells` cell (100.0% join rate; see AGENTS.md for the exact
+query and its result). UCDP's GED, Candidate
 and VPP collections already carry the same `priogrid_gid`-style key, so
 this collection, the grid and the UCDP event collections all join on one
 id.

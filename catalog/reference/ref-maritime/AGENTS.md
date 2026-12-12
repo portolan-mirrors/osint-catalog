@@ -11,7 +11,8 @@ UN/LOCODE file; this catalog hosts no copy of it.
 [maritime-data-catalog: ports/un-locode](https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/collection.json)
 (mixed licence: UN/LOCODE itself CC BY 4.0, most coordinates ODbL via
 OpenStreetMap/Nominatim; `coordinate_source` on every row records which
-applies). 116,095 rows, 17,531 with `is_port = true`. Columns include
+applies). `116,095` rows, `17,531` with `is_port = true` (maritime-data-catalog,
+verified by DuckDB query 2026-12-12). Columns include
 `locode`, `name`, `country`, `iso3`, `is_port`, `longitude`, `latitude`,
 `coordinate_source`, `geometry`.
 

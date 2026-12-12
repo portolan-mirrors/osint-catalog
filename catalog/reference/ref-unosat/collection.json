@@ -7,7 +7,7 @@
   ],
   "id": "reference/ref-unosat",
   "title": "Reference: UNOSAT Rapid Mapping Archive, combined damage sites",
-  "description": "License: [CC BY-SA (as the source states it; the archive mixes CC BY-SA, CC BY 4.0 and CC BY IGO 3.0 rows, and always excludes CC BY-NC-SA rows)](https://opendefinition.org/licenses/cc-by-sa/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nNo data is mirrored here. This collection points at UNOSAT's [`combined/damage-sites`](https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json) table, 5,916,005 rows across 114 crisis events worldwide, already published as a Portolan catalog, the same table this catalog's own `damage-assessments/unosat-gaza-damage` and `unosat-ukraine-damage` slices are filtered from. The recipe below lists the other events in the archive this catalog has not sliced, in 11.5 seconds against the live upstream file.",
+  "description": "License: [CC BY-SA (as the source states it; the archive mixes CC BY-SA, CC BY 4.0 and CC BY IGO 3.0 rows, and always excludes CC BY-NC-SA rows)](https://opendefinition.org/licenses/cc-by-sa/). Share-alike: attribution is required, and a database derived from this one must be released under the same terms.\n\nNo data is mirrored here. This collection points at UNOSAT's [`combined/damage-sites`](https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/collection.json) table, 5,916,005 rows across 114 crisis events worldwide, already published as a Portolan catalog, the same table this catalog's own `damage-assessments/unosat-gaza-damage` and `unosat-ukraine-damage` slices are filtered from. The recipe below lists the other events in the archive this catalog has not sliced, in 10.0 seconds against the live upstream file.",
   "license": "other",
   "keywords": [
     "reference",
@@ -57,13 +57,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T20:19:25Z",
+          "2026-12-12T07:19:54Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T20:19:25Z",
+  "updated": "2026-12-12T07:19:54Z",
   "assets": {
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -78,13 +78,13 @@
     "upstream-data": {
       "href": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/damage-sites.parquet",
       "type": "application/vnd.apache.parquet",
-      "title": "UNOSAT combined damage sites, all events (5,916,005 rows)",
+      "title": "UNOSAT combined damage sites, all events (`5,916,005` rows, UNOSAT/Portolan mirrors, verified 2026-12-12)",
       "roles": [
         "source",
         "data",
         "external"
       ],
-      "description": "UNOSAT combined damage sites, all events (5,916,005 rows). Hosted by the upstream Portolan catalog, not by this catalog. This collection holds no data of its own: it points at the upstream and gives a tested query that joins it to this catalog's collections."
+      "description": "UNOSAT combined damage sites, all events (`5,916,005` rows, UNOSAT/Portolan mirrors, verified 2026-12-12). Hosted by the upstream Portolan catalog, not by this catalog. This collection holds no data of its own: it points at the upstream and gives a tested query that joins it to this catalog's collections."
     }
   },
   "links": [

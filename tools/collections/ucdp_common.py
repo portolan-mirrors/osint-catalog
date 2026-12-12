@@ -405,6 +405,7 @@ def common_profile(path: Path) -> dict:
                CAST(min(event_date) AS DATE) AS min_date,
                CAST(max(event_date) AS DATE) AS max_date,
                sum(fatalities) AS total_fatalities,
+               max(fatalities) AS max_fatalities,
                count(DISTINCT conflict_new_id) AS conflicts
         FROM ({q})""").fetchone()
     bbox = con.execute(f"""
@@ -427,7 +428,8 @@ def common_profile(path: Path) -> dict:
     return {
         "n": row[0], "with_geom": row[1], "countries": row[2],
         "min_date": row[3], "max_date": row[4],
-        "total_fatalities": row[5], "conflicts": row[6],
+        "total_fatalities": row[5], "max_fatalities": row[6],
+        "conflicts": row[7],
         "bbox": list(bbox), "type_of_violence": tov, "where_prec": where_prec,
         "top_countries": top_countries, "code_status": code_status,
     }

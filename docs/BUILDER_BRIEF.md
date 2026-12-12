@@ -213,7 +213,39 @@ minimum-compliant ones:
 - AGENTS.md: keys, CRS, quirks, and a DuckDB recipe that joins the
   collection to at least one other collection in this catalog. Every SQL
   fence must run against the local file.
-- No hand-typed numbers in prose.
+- No hand-typed numbers in prose. See "Numbers in the documentation" below.
+
+## Numbers in the documentation
+
+A number in a README is correct only while it matches the data. This
+catalog keeps them correct by one rule.
+
+**Compute every number about this catalog's own data in the builder, and
+format it into the README.** `tools/refresh.py` runs the builder as a
+subprocess when a source changes, and the builder rewrites
+`collection.json`, `README.md` and `AGENTS.md` from the new data. A
+computed number is rewritten with the data, so it never goes stale.
+
+**Never write a number about this catalog's own data as a literal.** A
+literal in a builder, or in a `tools/sources.d/*.json` note, is copied
+into the README and stays there after the next refresh changes the data.
+This is the one way a number in this catalog goes wrong.
+
+3 kinds of number are not measurements of this catalog's data, and they
+stay as literals. Write each one in backticks, so
+`tests/test_no_data_numbers.py` reads it as a value and not as a claim:
+
+- A constant of an external definition. PRIO-GRID has `259,200` cells by
+  construction.
+- A category boundary. The Crowd Counting Consortium size classes are
+  `1,000` to `9,999` and `10,000` and above.
+- A fact about an upstream service or an earlier version, with the date it
+  was measured. These describe something outside this catalog, so a
+  refresh of this catalog does not change them.
+
+State a count once. A group README and the root README get their counts
+from `tools/make_catalog.py`, which reads `table:row_count`. Do not repeat
+a collection's count in a registry note.
 
 ## link-only and reference collections
 

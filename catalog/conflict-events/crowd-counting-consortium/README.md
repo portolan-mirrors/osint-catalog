@@ -24,7 +24,7 @@ does not read.
 
 By political valence: left-wing (44,086), other/neither (17,782), right-wing (1,279).
 
-By crowd-size category: unknown (43,948), 1-99 (8,019), 100-999 (8,526), 1,000-9,999 (2,489), 10,000+ (165).
+By crowd-size category: `unknown` (43,948), `1-99` (8,019), `100-999` (8,526), `1,000-9,999` (2,489), `10,000+` (165).
 
 States and territories with the most events: CA (9,495), NY (5,583), MA (4,050), WA (2,701), WI (2,674), FL (2,409), IN (1,849), TX (1,786).
 

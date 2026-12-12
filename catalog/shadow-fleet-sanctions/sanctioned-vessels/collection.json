@@ -74,13 +74,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T22:41:54Z",
+          "2026-12-12T07:21:09Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T22:41:54Z",
+  "updated": "2026-12-12T07:21:09Z",
   "assets": {
     "data": {
       "href": "./sanctioned-vessels.parquet",
@@ -390,6 +390,6 @@
     "shadow-fleet-sanctions/ofac-sdn-vessels-aircraft": "",
     "shadow-fleet-sanctions/uk-sanctions-list": ""
   },
-  "derived_at": "2026-12-11T22:41:54Z",
+  "derived_at": "2026-12-12T07:21:09Z",
   "osint:mode": "mirror"
 }

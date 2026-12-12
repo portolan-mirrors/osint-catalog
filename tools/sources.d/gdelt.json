@@ -38,7 +38,7 @@
      "key": "event_codebook",
      "href": "https://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf",
      "type": "application/pdf",
-     "title": "GDELT Event Database Data Format Codebook V2.0 (confirms 61 fields: resolves 200, 381,630 bytes)"
+     "title": "GDELT Event Database Data Format Codebook V2.0 (confirms 61 fields: resolves 200, `381,630` bytes, GDELT, verified 2026-12-11)"
     },
     {
      "key": "cameo_eventcodes",
@@ -50,7 +50,7 @@
      "key": "cameo_goldsteinscale",
      "href": "https://www.gdeltproject.org/data/lookups/CAMEO.goldsteinscale.txt",
      "type": "text/plain",
-     "title": "CAMEO event code to Goldstein scale lookup (resolves 200, 3,165 bytes)"
+     "title": "CAMEO event code to Goldstein scale lookup (resolves 200, `3,165` bytes, GDELT, verified 2026-12-11)"
     },
     {
      "key": "fips_iso_crosswalk",
@@ -92,7 +92,7 @@
      "key": "event_codebook",
      "href": "https://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf",
      "type": "application/pdf",
-     "title": "GDELT Event Database Data Format Codebook V2.0 (field order, QuadClass and ActionGeo_Type definitions; resolves 200, 381,630 bytes)"
+     "title": "GDELT Event Database Data Format Codebook V2.0 (field order, QuadClass and ActionGeo_Type definitions; resolves 200, `381,630` bytes, GDELT, verified 2026-12-11)"
     },
     {
      "key": "cameo_eventcodes",
@@ -104,7 +104,7 @@
      "key": "cameo_goldsteinscale",
      "href": "https://www.gdeltproject.org/data/lookups/CAMEO.goldsteinscale.txt",
      "type": "text/plain",
-     "title": "CAMEO event code to Goldstein scale lookup, documents the per-code constant in goldstein_scale (resolves 200, 3,165 bytes)"
+     "title": "CAMEO event code to Goldstein scale lookup, documents the per-code constant in goldstein_scale (resolves 200, `3,165` bytes, GDELT, verified 2026-12-11)"
     },
     {
      "key": "fips_iso_crosswalk",
@@ -177,7 +177,7 @@
      "key": "event_codebook",
      "href": "https://data.gdeltproject.org/documentation/GDELT-Event_Codebook-V2.0.pdf",
      "type": "application/pdf",
-     "title": "Mentions table is documented in the same Event Codebook V2.0 as the Event table (confirms 16 fields: resolves 200, 381,630 bytes)"
+     "title": "Mentions table is documented in the same Event Codebook V2.0 as the Event table (confirms 16 fields: resolves 200, `381,630` bytes, GDELT, verified 2026-12-11)"
     }
    ],
    "heavy": true,

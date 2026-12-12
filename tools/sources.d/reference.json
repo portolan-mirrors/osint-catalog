@@ -219,7 +219,7 @@
     "key": "upstream-data",
     "href": "https://data.source.coop/portolan-mirrors/unosat/combined/damage-sites/damage-sites.parquet",
     "type": "application/vnd.apache.parquet",
-    "title": "UNOSAT combined damage sites, all events (5,916,005 rows)"
+    "title": "UNOSAT combined damage sites, all events (`5,916,005` rows, UNOSAT/Portolan mirrors, verified 2026-12-12)"
    },
    "verified": "2026-12-11",
    "why": "the full archive that unosat-gaza-damage and unosat-ukraine-damage slice from. The recipe lists every other crisis event in the archive this catalog has not sliced (Somalia and Kenya floods, the 2023 Syria/Turkiye earthquake area, the 2025 Myanmar earthquake, Chad and Libya floods and more), so a reader can see what else is available without this catalog mirroring it"
@@ -307,7 +307,7 @@
     "key": "upstream-data",
     "href": "https://data.source.coop/portolan-mirrors/maritime-data-catalog/ports/un-locode/un-locode.parquet",
     "type": "application/vnd.apache.parquet",
-    "title": "UN/LOCODE locations, 116,095 rows, 17,531 recorded as maritime ports"
+    "title": "UN/LOCODE locations, `116,095` rows, `17,531` recorded as maritime ports (maritime-data-catalog, verified 2026-12-12)"
    },
    "verified": "2026-12-11",
    "why": "resolves a GUR shadow-fleet port to a UN/LOCODE identifier and an independently sourced position, so a reader can cross-check GUR's own coordinate. maritime-data-catalog's Exclusive Economic Zone collection (which would answer 'which jurisdiction is this port call in') is metadata-only as of 2026-12-11: its own collection.json states the GeoParquet is built but not yet published pending a licensing question with the source, so un-locode is the maritime-data-catalog collection this reference actually points at and queries"

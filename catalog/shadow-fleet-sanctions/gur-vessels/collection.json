@@ -56,13 +56,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-11T18:52:37Z",
+          "2026-12-12T07:20:51Z",
           null
         ]
       ]
     }
   },
-  "updated": "2026-12-11T18:52:37Z",
+  "updated": "2026-12-12T07:20:51Z",
   "assets": {
     "data": {
       "href": "./gur-vessels.parquet",
@@ -128,7 +128,7 @@
       "href": "./styles/flag.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Current flag",
-      "description": "Colour by `flag_current`. GUR's own spellings mix case: 'russian federation' (653 vessels) sits beside 'Sierra Leone' (97) and 'unknown' (295). Shown as published.",
+      "description": "Colour by `flag_current`. GUR's own spellings mix case: 'russian federation' sits beside 'Sierra Leone' and 'unknown'. Shown as published.",
       "roles": [
         "style"
       ],
@@ -450,7 +450,7 @@
     {
       "name": "sanctioning_bodies",
       "type": "bigint",
-      "description": "Derived. Count of sanctioned_eu, sanctioned_us, sanctioned_uk, sanctioned_ua, sanctioned_ch and sanctioned_ca that are true for this vessel, from 0 to 6. 1,049 of 1,488 vessels score 0, 433 score 1, and 6 score 2; no vessel scores higher. Computed by this catalog for the map style. GUR publishes no single sanctioning-bodies count."
+      "description": "Derived. Count of sanctioned_eu, sanctioned_us, sanctioned_uk, sanctioned_ua, sanctioned_ch and sanctioned_ca that are true for this vessel, from 0 to 6. 1,049 of 1,488 vessels score 0, 433 score 1, and 6 score 2 or more. Computed by this catalog for the map style. GUR publishes no single sanctioning-bodies count."
     }
   ],
   "table:primary_geometry": "geometry",

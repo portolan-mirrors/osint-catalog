@@ -586,7 +586,7 @@ def main() -> int:
                 f"{p['states']} states/territories")
 
     valence_md = ", ".join(f"{v} ({n:,})" for v, n in p["valence"])
-    size_md = ", ".join(f"{lbl} ({n:,})" for lbl, _code, n in p["size_cat"])
+    size_md = ", ".join(f"`{lbl}` ({n:,})" for lbl, _code, n in p["size_cat"])
     top_states_md = ", ".join(f"{s} ({n:,})" for s, n in p["top_states"])
 
     pmtiles = built["path"].with_suffix(".pmtiles")

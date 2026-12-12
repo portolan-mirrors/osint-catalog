@@ -7,7 +7,7 @@
   "id": "shadow-fleet-sanctions",
   "title": "Shadow fleet and sanctions",
   "description": "Vessels, companies, masters and aircraft under sanction or suspected of evading it, and the ports they called at. The core is the [Defence Intelligence of Ukraine (GUR) War & Sanctions portal](https://war-sanctions.gur.gov.ua), which lists shadow-fleet vessels, the ports they visited, their owners and operators, and their masters. GUR grants no license, so these collections carry the `rights-reserved` class: published with attribution for research and sanctions-compliance use, with a takedown contact, and `gur-masters` drops personal fields the sanctions designation does not need. The [OFAC Sanctions List](https://sanctionslist.ofac.treas.gov/) and the [UK Sanctions List](https://www.gov.uk/government/publications/the-uk-sanctions-list) add designated vessels and aircraft under open terms, and a crosswalk joins all three lists by IMO number. A reader asks this group: which sanctioned ship called at this port, and who owns it.",
-  "updated": "2026-12-11T23:19:54Z",
+  "updated": "2026-12-12T07:24:24Z",
   "links": [
     {
       "rel": "root",

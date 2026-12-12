@@ -72,13 +72,13 @@ def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
     """Tile the port points. Small collection: keep every point at z0.
 
     `--point-thinning 0.25` follows osintcommon.TILING_DEFAULTS' note for
-    small GUR collections: a finer cell keeps more of 1,286 ports apart at
-    the world view than the catalog's 0.5 default. The rest of the flags
-    below spell out `osintcommon.tylertoo`'s "point" block in full:
-    passing a bare `--point-thinning` makes that function skip adding its
+    small GUR collections. A finer cell keeps more ports apart at the
+    world view than the catalog's 0.5 default. The rest of the flags
+    below spell out `osintcommon.tylertoo`'s "point" block in full.
+    Passing a bare `--point-thinning` makes that function skip adding its
     own defaults (it checks for the flag name first), which left the
-    per-level density budget on and dropped all but 256 of 1,286 ports at
-    z0 in this tileset's first build.
+    per-level density budget on and dropped most ports at z0 in this
+    tileset's first build.
     """
     t = mc.tylertoo(
         parquet, pmtiles, layer=CID,
@@ -95,7 +95,7 @@ def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
     return t
 
 
-def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+def write_styles(parquet: Path, pmtiles: Path, p: dict) -> list[dict]:
     """5 styles. Every class list and every band comes from the built file.
 
     `latest visit year`, which docs/style-checkpoint.md names for this
@@ -167,8 +167,9 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
             "GUR connects to the port, from 1 to 506. The default, "
             "because it is the question this collection exists to answer."),
         "russian.json": ("Russian or foreign", False,
-            "Dark where `is_russian` is true (126 of 1,286 ports), light "
-            "where it is false."),
+            "Dark where `is_russian` is true "
+            f"({p['russian']:,} of {p['n']:,} ports), light where it is "
+            "false."),
         "distinct-vessels.json": ("Distinct vessels, by size", False,
             "One colour. Circle radius scales with the square root of "
             "`vessel_count`, the same field as the default style, read "
@@ -202,7 +203,7 @@ def main() -> int:
 
     pmtiles = built["path"].with_suffix(".pmtiles")
     tiles = tile(built["path"], pmtiles, p)
-    styles = write_styles(built["path"], pmtiles)
+    styles = write_styles(built["path"], pmtiles, p)
 
     mc.write_collection(
         collection_id=CID,

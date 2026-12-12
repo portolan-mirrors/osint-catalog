@@ -44,7 +44,9 @@ CID = "bellingcat-ukraine-civilian-harm"
 # tools/collections/gur_common.py makes for GUR's own list fields.
 JSON_LIST_COLUMNS = ["impact", "weapon_system", "sources"]
 
-COLUMNS = [
+def columns(p: dict) -> list[dict]:
+    """Column docs. weapon_primary's counts come from profile(), not a literal."""
+    return [
     {"name": "id", "type": "varchar",
      "description": ("Bellingcat's own record id for this incident, from the TimeMap "
                       "export's `id` field. Not a reliable unique key on its own: a "
@@ -81,11 +83,12 @@ COLUMNS = [
                       "for every category the record carries. Null where the "
                       "record names no impact.")},
     {"name": "weapon_primary", "type": "varchar",
-     "description": ("*Derived.* The first weapon in `weapon_system`, so a "
-                      "style and a legend show one weapon a row. 1,295 of "
-                      "2,517 rows report Unknown and 625 report none, so this "
-                      "column separates few rows. Read `weapon_system` for "
-                      "every weapon the record carries.")},
+     "description": (f"*Derived.* The first weapon in `weapon_system`, so a "
+                      f"style and a legend show one weapon a row. "
+                      f"{p['weapon_unknown']:,} of {p['n']:,} rows report Unknown "
+                      f"and {p['weapon_none']:,} report none, so this "
+                      f"column separates few rows. Read `weapon_system` for "
+                      f"every weapon the record carries.")},
     {"name": "year", "type": "integer",
      "description": ("*Derived.* The calendar year of `date`. A map style "
                       "paints by a property, and a property must be a real "
@@ -107,7 +110,7 @@ COLUMNS = [
                       "graphic content, from the export's `graphic` field.")},
     {"name": "geometry", "type": "geometry",
      "description": "Point in WGS84 at latitude/longitude, as geolocated by Bellingcat."},
-]
+    ]
 
 
 def source_url() -> str:
@@ -304,7 +307,9 @@ def profile(path: Path) -> dict:
                sum(CASE WHEN graphic THEN 1 ELSE 0 END) AS graphic_n,
                sum(CASE WHEN sources = '[]' THEN 1 ELSE 0 END) AS no_sources,
                sum(CASE WHEN location IS NULL THEN 1 ELSE 0 END) AS no_location,
-               sum(CASE WHEN latitude = 0 AND longitude = 0 THEN 1 ELSE 0 END) AS null_island
+               sum(CASE WHEN latitude = 0 AND longitude = 0 THEN 1 ELSE 0 END) AS null_island,
+               sum(CASE WHEN weapon_primary = 'Unknown' THEN 1 ELSE 0 END) AS weapon_unknown,
+               sum(CASE WHEN weapon_primary IS NULL THEN 1 ELSE 0 END) AS weapon_none
         FROM ({q})""").fetchone()
     bbox = con.execute(f"""
         SELECT min(ST_X(geometry)), min(ST_Y(geometry)),
@@ -322,6 +327,7 @@ def profile(path: Path) -> dict:
     return {"n": row[0], "with_geom": row[1], "distinct_ids": row[2],
             "min_date": row[3], "max_date": row[4], "graphic_n": row[5],
             "no_sources": row[6], "no_location": row[7], "null_island": row[8],
+            "weapon_unknown": row[9], "weapon_none": row[10],
             "bbox": list(bbox), "impact": impact, "weapon": weapon}
 
 
@@ -368,7 +374,7 @@ def main() -> int:
         bbox=p["bbox"],
         temporal=(mc.now_iso(), None),
         row_count=p["n"],
-        columns=COLUMNS,
+        columns=columns(p),
         data_path=built["path"],
         data_title=f"Bellingcat civilian harm, Ukraine ({p['n']} rows)",
         pmtiles_path=pmtiles,

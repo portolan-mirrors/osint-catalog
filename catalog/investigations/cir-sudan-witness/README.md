@@ -23,7 +23,7 @@ of a reported incident, not an independent verification by this catalog.
 | Recorded airstrikes | 279 |
 | At latitude 0, longitude 0 | 0 |
 | No description recorded | 0 |
-| Countries recorded | 8 (almost all Sudan; Chad (6), Ethiopia (3), Rwanda (1), Saudi Arabia (1), Kenya (1), Egypt (1), Central African Republic (1) elsewhere) |
+| Countries recorded | 8 (almost all Sudan; Chad (6), Ethiopia (3), Saudi Arabia (1), Rwanda (1), Kenya (1), Egypt (1), Central African Republic (1) elsewhere) |
 
 By `map_category`: Damage (1185), Conflict activity (656), Harm to persons (250), Other (71).
 
@@ -44,7 +44,7 @@ published Parquet. See AGENTS.md for the queries.
   punctuation (e.g. `Bombing Explosion & Gunfire`), so a naive split on comma
   is the right approach but the result is CIR's own free-text category
   names, not a fixed code list.
-- **A few rows record a country other than Sudan** (Chad (6), Ethiopia (3), Rwanda (1), Saudi Arabia (1), Kenya (1), Egypt (1), Central African Republic (1)): CIR's
+- **A few rows record a country other than Sudan** (Chad (6), Ethiopia (3), Saudi Arabia (1), Rwanda (1), Kenya (1), Egypt (1), Central African Republic (1)): CIR's
   Sudan coverage area extends slightly across the border where reported
   activity was near it.
 - **`location_status` can carry more than one value**, comma-joined (a
@@ -56,7 +56,8 @@ published Parquet. See AGENTS.md for the queries.
   latitude 0, longitude 0 as of this build.
 - **This mirror covers the `SUW_Incidents` layer only.** CIR's Data Hub also
   publishes a separate `Fires_Sudan` fire-detection layer with its own,
-  different schema (confirmed live 2026-12-11, 1,351 points). It is not
+  different schema. CIR's own service reported `1,351` points on that
+  layer, confirmed live 2026-12-11. It is not
   included in this collection; a future collection could mirror it
   separately once a maintainer reviews its fields.
 
@@ -108,8 +109,8 @@ Original source: [CIR Sudan Witness incidents](https://sudanwitness.info-res.org
 Original files:
 
 - [SUW_Incidents WFS GetCapabilities (verified HTTP 200, 2026-12-11)](https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/SUW_Incidents/FeatureServer/WFSServer?service=wfs&request=getcapabilities)
-- [SUW_Incidents ArcGIS FeatureServer layer 0 (incidents, point, 2,162 features)](https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/SUW_Incidents/FeatureServer/0)
-- [Fires_Sudan ArcGIS FeatureServer layer 0 (fires, point, 1,351 features)](https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/Fires_Sudan/FeatureServer/0)
+- [SUW_Incidents ArcGIS FeatureServer layer 0 (incidents, point, `2,162` features, CIR, verified 2026-12-11)](https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/SUW_Incidents/FeatureServer/0)
+- [Fires_Sudan ArcGIS FeatureServer layer 0 (fires, point, `1,351` features, CIR, verified 2026-12-11)](https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/Fires_Sudan/FeatureServer/0)
 - [SUW_Incidents GeoJSON export (ArcGIS Hub async download job; verified HTTP 202 accepted, 2026-12-11)](https://sudanwitness.info-res.org/api/download/v1/items/a6ddabdbfd6c4bd582cc03efb6976608/geojson?layers=0)
 
 Mirrored release: **see collection.json `updated`**.

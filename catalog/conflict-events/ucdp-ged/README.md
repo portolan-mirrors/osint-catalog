@@ -140,7 +140,7 @@ Original files:
 
 Mirrored release: **26.1 (1989-2025)**.
 
-License: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). 'All datasets are free of charge and licensed under CC BY 4.0 — you are free to use and redistribute them provided you cite the relevant publications listed with each dataset.' (https://ucdp.uu.se/downloads/, read and HTTP-verified 2026-12-11). ged261-csv.zip resolves (200, 39,122,522 bytes, last-modified 2026-06-08), confirming 26.1 is still the current GED release.
+License: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). 'All datasets are free of charge and licensed under CC BY 4.0 — you are free to use and redistribute them provided you cite the relevant publications listed with each dataset.' (https://ucdp.uu.se/downloads/, read and HTTP-verified 2026-12-11). ged261-csv.zip resolves (200, `39,122,522` bytes, last-modified 2026-06-08), confirming 26.1 is still the current GED release. (UCDP's own published file size, checked 2026-12-11; not a count of this catalog's own data.)
 
 Attribution: *Source: Uppsala Conflict Data Program (UCDP), Department of Peace and Conflict Research, Uppsala University, ucdp.uu.se*
 

@@ -60,7 +60,7 @@ def tile(parquet: Path, pmtiles: Path, p: dict) -> dict:
     return t
 
 
-def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
+def write_styles(parquet: Path, pmtiles: Path, p: dict) -> list[dict]:
     """6 styles. Every class list and every band comes from the built file.
 
     docs/style-checkpoint.md names the set: fatalities (default), violence
@@ -76,12 +76,12 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
 
     # Fatalities. The default: the first question a reader asks of a
     # conflict-events collection. Red is reserved for fatalities and
-    # destruction (AGENTS.md palette), and the range (0 to 121,848) needs a
-    # square-root radius, not a linear one.
+    # destruction (AGENTS.md palette), and the range (0 to the measured
+    # max) needs a square-root radius, not a linear one.
     fat_edges = st.nonempty_bands(parquet, "fatalities", [1, 10, 100, 1000])
     fat_colours = us.red_steps(len(fat_edges) + 1)
     fat_radius = st.sqrt_radius("fatalities", [
-        (0, 2), (10, 4), (100, 7), (1000, 12), (121_848, 22)])
+        (0, 2), (10, 4), (100, 7), (1000, 12), (p["max_fatalities"], 22)])
 
     # Violence type. 3 classes, the short label this catalog derived
     # (docs/style-checkpoint.md blocker 2); UCDP's own definition is in the
@@ -144,9 +144,10 @@ def write_styles(parquet: Path, pmtiles: Path) -> list[dict]:
     titles = {
         "fatalities.json": ("Fatalities", True,
                              "Colour and radius by `fatalities` (UCDP's `best` estimate), "
-                             "square-root scaled: the range runs from 0 to 121,848, so a "
-                             "linear radius would be unreadable. The default, because "
-                             "fatalities is the first question a reader asks."),
+                             f"square-root scaled: the range runs from 0 to "
+                             f"{p['max_fatalities']:,}, so a linear radius would be "
+                             "unreadable. The default, because fatalities is the "
+                             "first question a reader asks."),
         "violence-type.json": ("Type of violence", False,
                                 "Colour by `type_of_violence_desc`: state-based conflict, "
                                 "non-state conflict or one-sided violence. UCDP's full "
@@ -198,7 +199,7 @@ def main() -> int:
 
     pmtiles = built["path"].with_suffix(".pmtiles")
     tiles = tile(built["path"], pmtiles, p)
-    styles = write_styles(built["path"], pmtiles)
+    styles = write_styles(built["path"], pmtiles, p)
 
     mc.write_collection(
         collection_id=CID,

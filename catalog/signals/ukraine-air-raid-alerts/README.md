@@ -28,12 +28,12 @@ gives no shape for it.
 collection as polygons with alert hours and counts per admin area per month,
 plus the raw alert table. This build keeps that 3-way split, but ties the
 map geometry to the oblast total rather than to the oblast-month pair:
-tiling roughly 1,400 near-duplicate monthly polygons per oblast would stack
-almost-identical shapes at the same place with no time filter in a static
-style, so only the last one written would ever render. `monthly-alerts`
-carries the oblast x month breakdown instead, joinable to this layer by
-`oblast` or `adm1_pcode`, for anyone building a time series or their own
-month-by-month map.
+tiling the `monthly-alerts` asset's 1,363 oblast x month rows as
+polygons would stack near-duplicate shapes at the same place with no time
+filter in a static style, so only the last one written would ever render.
+`monthly-alerts` carries the oblast x month breakdown instead, joinable to
+this layer by `oblast` or `adm1_pcode`, for anyone building a time series or
+their own month-by-month map.
 
 ## Geometry: oblast only, never finer
 
@@ -46,8 +46,8 @@ that 2 permanent, undocumented alerts (Luhansk oblast since 2022-04-04,
 Crimea since 2022-12-10) are excluded as discrete intervals, so there is
 nothing for either to join to inside most of the dataset's span.
 
-Raion (139 units) and hromada (1,769 units) geometry was not attempted.
-Fieldmaps' own hromada names (e.g. "Ordzhonikidzevska") do not share a
+Raion (139 units) and hromada (`1,769` units per Fieldmaps) geometry was
+not attempted. Fieldmaps' own hromada names (e.g. "Ordzhonikidzevska") do not share a
 format with the source's hromada names (e.g. "Umanska terytorialna
 hromada"), and matching them without a reliable crosswalk risks attaching
 the wrong polygon to a row. AGENTS.md says not to geocode more precisely

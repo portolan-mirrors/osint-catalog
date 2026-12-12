@@ -68,13 +68,13 @@
      "key": "featureserver",
      "href": "https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/SUW_Incidents/FeatureServer/0",
      "type": "application/json",
-     "title": "SUW_Incidents ArcGIS FeatureServer layer 0 (incidents, point, 2,162 features)"
+     "title": "SUW_Incidents ArcGIS FeatureServer layer 0 (incidents, point, `2,162` features, CIR, verified 2026-12-11)"
     },
     {
      "key": "fires-featureserver",
      "href": "https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/Fires_Sudan/FeatureServer/0",
      "type": "application/json",
-     "title": "Fires_Sudan ArcGIS FeatureServer layer 0 (fires, point, 1,351 features)"
+     "title": "Fires_Sudan ArcGIS FeatureServer layer 0 (fires, point, `1,351` features, CIR, verified 2026-12-11)"
     },
     {
      "key": "geojson-download",

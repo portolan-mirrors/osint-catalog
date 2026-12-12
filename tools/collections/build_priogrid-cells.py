@@ -58,10 +58,10 @@ COLUMNS: list[dict] = [
                       "south-western corner (180W, 90S) and increases by 1 "
                       "for each column to the east, until reaching 720 "
                       "(column 720, row 1); the next row starts again at "
-                      "721. The full grid holds 259,200 cells (720 columns "
+                      "721. The full grid holds `259,200` cells (720 columns "
                       "x 360 rows) and this collection carries every one of "
                       "them. PRIO's own public release instead keeps only "
-                      "the 64,818 terrestrial cells (PRIO-GRID v.2.0 "
+                      "the `64,818` terrestrial cells (PRIO-GRID v.2.0 "
                       f"Codebook, {CODEBOOK}, p.3, 5); this collection "
                       "carries the full grid so that a sea or coastal "
                       "`priogrid_gid` in another collection (for example a "
@@ -350,9 +350,9 @@ This collection instead mirrors the real PRIO-GRID v2.0 cell shapefile
 that PRIO's own GitHub repository carries, publicly, with no login:
 [github.com/prio-data/priogrid](https://github.com/prio-data/priogrid),
 `legacy` branch, `Extensions/priogrid_cellshp.zip`. Opening it confirms it
-holds the **full** 259,200-cell global grid (not just the 64,818
+holds the **full** `259,200`-cell global grid (not just the `64,818`
 terrestrial cells the [PRIO-GRID v.2.0 Codebook]({CODEBOOK}) (p.3) says
-PRIO's own portal releases), with `gid` 1 to 259200, `col` 1 to 720 and
+PRIO's own portal releases), with `gid` 1 to {p['max_gid']}, `col` 1 to 720 and
 `row` 1 to 360 -- an exact match for the codebook's documented grid
 structure (p.3, 5-6). The full grid is kept rather than filtered to land,
 so that a sea or coastal `priogrid_gid` in another collection (for
@@ -362,7 +362,7 @@ a cell to join against.
 ## Quirks
 
 - **This is the full grid, not PRIO's own released subset.** PRIO's own
-  portal releases only the 64,818 terrestrial cells. This collection keeps
+  portal releases only the `64,818` terrestrial cells. This collection keeps
   all {p['n']:,}, so every valid PRIO-GRID `gid` (including ocean cells)
   resolves to a polygon here.
 - **No PRIO-GRID variable tables.** Land area, accessibility,
@@ -434,8 +434,8 @@ covering column.
 
 ## Quirks that change a query
 
-- This collection carries the full 259,200-cell grid, not PRIO's own
-  64,818-cell terrestrial-only release. A query that expects "every row is
+- This collection carries the full `259,200`-cell grid, not PRIO's own
+  `64,818`-cell terrestrial-only release. A query that expects "every row is
   on land" will be wrong; many `gid` values here are open ocean.
 - There is no attribute to join PRIO-GRID's own variable tables against
   (they are not included); a reader who needs one of those joins PRIO's
