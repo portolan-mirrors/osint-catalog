@@ -33,7 +33,7 @@ SENSOR_DATE = "2023-11-26"
 def run_recipe() -> dict:
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;")
-    gaza = mc.publish_dir("unosat-gaza-damage") / "unosat-gaza-damage.parquet"
+    gaza = mc.sibling_parquet("unosat-gaza-damage")
     t0 = time.monotonic()
     rows = con.execute(f"""
         WITH damage AS (

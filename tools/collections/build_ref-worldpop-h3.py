@@ -33,7 +33,7 @@ def run_recipe() -> dict:
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs; "
                 "INSTALL h3 FROM community; LOAD h3;")
-    ged = mc.publish_dir("ucdp-ged") / "ucdp-ged.parquet"
+    ged = mc.sibling_parquet("ucdp-ged")
     t0 = time.monotonic()
     rows = con.execute(f"""
         WITH events AS (

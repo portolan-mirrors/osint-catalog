@@ -38,7 +38,7 @@ UKR_BBOX = [22.0, 44.3, 40.3, 52.5]
 def run_recipe() -> dict:
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs; SET geometry_always_xy = true;")
-    ged = mc.publish_dir("ucdp-ged") / "ucdp-ged.parquet"
+    ged = mc.sibling_parquet("ucdp-ged")
     t0 = time.monotonic()
     rows = con.execute(f"""
         WITH oblasts AS (

@@ -466,7 +466,24 @@ def run_make_catalog() -> bool:
 
 
 def run_gate() -> bool:
-    result = subprocess.run([sys.executable, str(ROOT / "tests" / "run_all.py")], cwd=ROOT)
+    """Run the gate the way the CI and Publish workflows run it.
+
+    CI_LIGHT=1 states that the data bytes are not in git. test_links.py then
+    exempts an asset href with a data suffix, test_boundary.py skips the data
+    checksums, and test_queries.py skips. A refresh runs on a fresh runner,
+    which stages only the collection it just built, so without CI_LIGHT the
+    gate fails on the other 36 collections. It failed that way for 7
+    collections in run 52755552822.
+
+    The new data is still checked. refresh.yml runs test_queries.py with
+    OSINT_QUERY_REMOTE=1 against the bucket after the publish.
+    """
+    import os
+
+    env = os.environ.copy()
+    env["CI_LIGHT"] = "1"
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "tests" / "run_all.py")], cwd=ROOT, env=env)
     return result.returncode == 0
 
 

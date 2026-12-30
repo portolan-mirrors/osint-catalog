@@ -38,7 +38,7 @@ def run_recipe() -> dict:
     """The tested recipe, run live against both files, for real numbers."""
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;")
-    ged = mc.publish_dir("ucdp-ged") / "ucdp-ged.parquet"
+    ged = mc.sibling_parquet("ucdp-ged")
     t0 = time.monotonic()
     rows = con.execute(f"""
         WITH oblasts AS (

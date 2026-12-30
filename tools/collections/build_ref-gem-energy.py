@@ -33,7 +33,7 @@ NEAR_KM = 150
 def run_recipe() -> dict:
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs; SET geometry_always_xy = true;")
-    ports = mc.publish_dir("gur-ports") / "gur-ports.parquet"
+    ports = mc.sibling_parquet("gur-ports")
     t0 = time.monotonic()
     rows = con.execute(f"""
         WITH ports AS (

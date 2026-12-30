@@ -61,9 +61,9 @@ def json_text(df, cols: list[str]):
     return df
 
 
-def gur_vessels_path() -> Path:
+def gur_vessels_path() -> str:
     import osintcommon as mc
-    return mc.publish_dir("gur-vessels") / "gur-vessels.parquet"
+    return mc.sibling_parquet("gur-vessels")
 
 
 def imo_overlap(parquet_path: Path, imo_col: str = "imo") -> dict:
@@ -75,6 +75,8 @@ def imo_overlap(parquet_path: Path, imo_col: str = "imo") -> dict:
     """
     gv = gur_vessels_path()
     con = duckdb.connect()
+    # gv may be a published URL. See mc.sibling_parquet.
+    con.execute("INSTALL httpfs; LOAD httpfs;")
     row = con.execute(f"""
         SELECT count(DISTINCT {imo_col}) AS with_imo,
                count(DISTINCT CASE WHEN {imo_col} IN

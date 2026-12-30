@@ -37,7 +37,7 @@ UPSTREAM_DATA = "https://data.source.coop/nlebovits/ghsl/pop-2025/items.parquet"
 def run_recipe() -> dict:
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;")
-    gaza = mc.publish_dir("unosat-gaza-damage") / "unosat-gaza-damage.parquet"
+    gaza = mc.sibling_parquet("unosat-gaza-damage")
     bbox = con.execute(f"""
         SELECT min(ST_XMin(geometry)), min(ST_YMin(geometry)),
                max(ST_XMax(geometry)), max(ST_YMax(geometry))

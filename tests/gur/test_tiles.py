@@ -11,8 +11,11 @@ def test_style(tmp_path):
     assert style["version"] == 8
     assert any(l["type"] == "circle" for l in style["layers"])
 
-@pytest.mark.skipif(not shutil.which("gpio") and not shutil.which("tippecanoe"),
-                    reason="needs gpio or tippecanoe")
+# Both paths in tools/gur/tiles.py build_pmtiles() need tippecanoe. `gpio
+# pmtiles` runs tippecanoe itself and reports "tippecanoe not found in PATH"
+# without it, and the fallback runs tippecanoe directly. gpio alone is not
+# enough, and this test failed that way in run 52755552822.
+@pytest.mark.skipif(not shutil.which("tippecanoe"), reason="needs tippecanoe")
 def test_pmtiles(fixtures, tmp_path):
     vs = [parse_vessel((fixtures / "vessel_starlight_1547.html").read_text("utf-8"), "1547")]
     vs[0]["shadow_fleet"] = True
@@ -20,8 +23,11 @@ def test_pmtiles(fixtures, tmp_path):
     out = build_pmtiles(paths["ports"], tmp_path / "ports.pmtiles", "ports")
     assert out.exists() and out.stat().st_size > 0
 
-@pytest.mark.skipif(not shutil.which("gpio") and not shutil.which("tippecanoe"),
-                    reason="needs gpio or tippecanoe")
+# Both paths in tools/gur/tiles.py build_pmtiles() need tippecanoe. `gpio
+# pmtiles` runs tippecanoe itself and reports "tippecanoe not found in PATH"
+# without it, and the fallback runs tippecanoe directly. gpio alone is not
+# enough, and this test failed that way in run 52755552822.
+@pytest.mark.skipif(not shutil.which("tippecanoe"), reason="needs tippecanoe")
 def test_pmtiles_idempotent(fixtures, tmp_path):
     """build_pmtiles must succeed on a second call to the same output path."""
     vs = [parse_vessel((fixtures / "vessel_starlight_1547.html").read_text("utf-8"), "1547")]

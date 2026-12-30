@@ -95,15 +95,16 @@ def _derived_style_columns(p: dict) -> list[dict]:
             "gur-ports. Computed by this catalog for the map style.")}]
 
 
-def enrich(visits_path: Path, vessels_path: Path) -> str:
+def enrich(visits_path: Path, vessels_path: str) -> str:
     """Copy four vessel fields onto each visit row, add a style column, and
     overwrite visits_path.
 
     Reads the vessel's gur_id, vessel_type, ais_shutdown, sanctioned_by and
     build_year from the built gur-vessels Parquet, left-joins them onto
     every visit row on vessel_gur_id = gur_id, and re-sorts and rewrites the
-    file at its existing path. Raises with a clear message if gur-vessels
-    has not been built yet.
+    file at its existing path. mc.sibling_parquet() gives the staged
+    gur-vessels file, or its published URL when staging holds nothing, and
+    it raises when the collection is neither staged nor published.
 
     Also adds `port_visit_count`, the number of rows in this table that
     share a row's port_id. Every row sits exactly on its port's coordinate
@@ -112,17 +113,13 @@ def enrich(visits_path: Path, vessels_path: Path) -> str:
     circle radius reads, so a reader sees the stacking instead of
     overlapping identical dots.
     """
-    if not vessels_path.exists():
-        raise SystemExit(
-            f"{CID}: gur-vessels must be built before gur-port-visits. "
-            f"Expected its Parquet at {vessels_path}, and it is not there. "
-            f"Run build_gur-vessels.py first.")
-
     import geopandas as gpd
     import pandas as pd
 
     gdf = gpd.read_parquet(visits_path)
     con = duckdb.connect()
+    # vessels_path may be a published URL. See mc.sibling_parquet.
+    con.execute("INSTALL httpfs; LOAD httpfs;")
     vessel_cols = con.execute(f"""
         SELECT gur_id, vessel_type,
                ais_shutdown AS vessel_ais_shutdown,
@@ -320,7 +317,7 @@ def write_styles(parquet: Path, pmtiles: Path, p: dict) -> list[dict]:
 
 
 def main() -> int:
-    vessels_path = mc.publish_dir("gur-vessels") / "gur-vessels.parquet"
+    vessels_path = mc.sibling_parquet("gur-vessels")
     if not vessels_path.exists():
         raise SystemExit(
             f"{CID}: gur-vessels must be built first. Expected its Parquet "

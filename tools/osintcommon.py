@@ -238,6 +238,8 @@ def coll_url(collection_id: str) -> str:
 def sibling_parquet(collection_path: str) -> str:
     """A read_parquet() source for another collection of this catalog.
 
+    Takes a collection id or a published path, `<group>/<id>`.
+
     Prefers the staged file. A builder earlier in the same run may have just
     rewritten it, and a local file is faster than the network.
 
@@ -248,6 +250,9 @@ def sibling_parquet(collection_path: str) -> str:
     A caller that may get a URL must load httpfs.
     """
     cid = collection_path.split("/")[-1]
+    if "/" not in collection_path:
+        # A bare id, as publish_dir() takes. Resolve its group.
+        collection_path = coll_path(cid)
     local = PUBLISH / collection_path / f"{cid}.parquet"
     if local.exists():
         return local.as_posix()
