@@ -82,16 +82,30 @@ jobs:
       # own environment, because geoparquet-io holds duckdb and botocore
       # below the versions the libraries above ask for. tools/osintcommon.py
       # cli() takes the first copy on PATH. See requirements-cli.txt.
+      #
+      # Link the 2 tools into a separate directory, and put that directory on
+      # PATH. Never the environment's own bin/. GITHUB_PATH prepends, and that
+      # bin/ holds a python too, so PATH would hand every later step an
+      # interpreter that has the tools and none of the libraries. 14 of 25
+      # collections failed that way in run 52750159042.
       - name: Install the command-line tools
         run: |
           python -m venv "$RUNNER_TEMP/clienv"
           "$RUNNER_TEMP/clienv/bin/python" -m pip install -r requirements-cli.txt
-          echo "$RUNNER_TEMP/clienv/bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/clibin"
+          for tool in gpio tylertoo; do
+            ln -s "$RUNNER_TEMP/clienv/bin/$tool" "$RUNNER_TEMP/clibin/$tool"
+          done
+          echo "$RUNNER_TEMP/clibin" >> "$GITHUB_PATH"
 
-      - name: Check that every tool a builder runs is present
+      # Check the tools and the libraries together, with the interpreter that
+      # tools/refresh.py passes to every builder as sys.executable.
+      - name: Check that every tool and library a builder needs is present
         run: |
           gpio --version
           tylertoo --version
+          python -c "import bs4, lxml, requests, pandas, geopandas, pyarrow, duckdb, boto3, matplotlib, PIL; print('libraries ok')"
+          python -c "import sys, shutil; assert shutil.which('gpio'), 'gpio not on PATH'; print('interpreter:', sys.executable)"
 
       # No cloud credentials exist yet at this point in the job. Every due
       # collection is probed, extracted, row-hashed, archived and gated here,
