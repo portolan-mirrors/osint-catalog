@@ -109,10 +109,10 @@
   "last_version_date": "2026-12-11T16:10:37Z"
  },
  "ukraine-air-raid-alerts": {
-  "last_checked": "2026-12-12T11:00:52Z",
-  "last_probe_value": "9161062d8cfb89850a72368c861044276dde5f16@2026-12-11T15:40:08Z",
-  "last_row_hash": "173435018016019173177:25",
-  "last_version_date": "2026-12-12T07:17:51Z"
+  "last_checked": "2026-12-30T12:28:59Z",
+  "last_probe_value": "e6a48b17eb65d6ef66df62c09ee7addec6a8bb41@2026-12-30T07:05:22Z",
+  "last_row_hash": "228964606397984633975:25",
+  "last_version_date": "2026-12-30T12:25:15Z"
  },
  "unosat-gaza-damage": {
   "last_checked": "2026-12-12T11:00:55Z",

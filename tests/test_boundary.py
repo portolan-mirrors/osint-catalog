@@ -98,6 +98,33 @@ print(f"OK: {len(REGISTRY)} registry entr{'y' if len(REGISTRY) == 1 else 'ies'} 
 # run. No collection is "nothing built yet", not a failure; every check below
 # needs a built collection to read.
 collections = sorted(CAT.rglob("collection.json")) if CAT.exists() else []
+
+# Every built collection carries `osint:mode`, and it must agree with the
+# registry. tools/make_catalog.py writes the field, and a builder does not, so
+# a collection rebuilt without make_catalog.py loses it. The scheduled refresh
+# runs a builder, and it published a collection with no `osint:mode` until
+# tools/refresh.py ran make_catalog.py too.
+mode_problems: list[str] = []
+for coll in collections:
+    data = json.loads(coll.read_text())
+    cid = str(coll.parent.name)
+    if cid not in REGISTRY:
+        continue
+    found = data.get("osint:mode")
+    wanted = osintcommon.mode(cid)
+    if found is None:
+        mode_problems.append(
+            f"{coll.relative_to(ROOT)}: no `osint:mode`. Run tools/make_catalog.py")
+    elif found != wanted:
+        mode_problems.append(
+            f"{coll.relative_to(ROOT)}: `osint:mode` is '{found}', "
+            f"and the registry says '{wanted}'")
+
+if mode_problems:
+    print("\n".join(f"error  {p}" for p in mode_problems))
+    raise SystemExit(1)
+if collections:
+    print(f"OK: {len(collections)} collection(s) carry the registry's osint:mode")
 if not collections:
     print("skip: no catalog/<group>/<id>/collection.json yet; nothing built")
     raise SystemExit(0)

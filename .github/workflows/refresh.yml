@@ -73,8 +73,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install the gates, the probes and the publisher
-        run: python -m pip install 'rashid>=0.4.0,<0.5.0' stac-check duckdb boto3 pytest
+      # The builders run here, so this installs more than the gates need.
+      # See requirements-build.txt.
+      - name: Install the gates, the probes, the builders and the publisher
+        run: python -m pip install -r requirements-build.txt
+
+      # The builders run gpio and tylertoo as subprocesses. These go in their
+      # own environment, because geoparquet-io holds duckdb and botocore
+      # below the versions the libraries above ask for. tools/osintcommon.py
+      # cli() takes the first copy on PATH. See requirements-cli.txt.
+      - name: Install the command-line tools
+        run: |
+          python -m venv "$RUNNER_TEMP/clienv"
+          "$RUNNER_TEMP/clienv/bin/python" -m pip install -r requirements-cli.txt
+          echo "$RUNNER_TEMP/clienv/bin" >> "$GITHUB_PATH"
+
+      - name: Check that every tool a builder runs is present
+        run: |
+          gpio --version
+          tylertoo --version
 
       # No cloud credentials exist yet at this point in the job. Every due
       # collection is probed, extracted, row-hashed, archived and gated here,

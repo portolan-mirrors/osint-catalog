@@ -452,6 +452,19 @@ def record_version(cid: str, archived: Path | None, label: str, new_hash: str) -
 # --------------------------------------------------------------------------
 # Gate (skill step 8: "the same checks CI runs on a pull request")
 # --------------------------------------------------------------------------
+def run_make_catalog() -> bool:
+    """Rebuild the root catalog, the group catalogs and the root README.
+
+    A builder writes only its own collection. tools/make_catalog.py writes
+    everything above it, and it adds the `osint:mode` field to each
+    collection.json. Without this step a refresh publishes a collection with
+    no `osint:mode`, and a root catalog whose row counts and license table
+    describe the data from before the refresh.
+    """
+    result = subprocess.run([sys.executable, str(TOOLS / "make_catalog.py")], cwd=ROOT)
+    return result.returncode == 0
+
+
 def run_gate() -> bool:
     result = subprocess.run([sys.executable, str(ROOT / "tests" / "run_all.py")], cwd=ROOT)
     return result.returncode == 0
@@ -559,6 +572,10 @@ def process(cid: str, cfg: dict, state: dict, *, force: bool, dry_run: bool, do_
             record_version(cid, archived, label, old_hash)
         else:
             label = version_label(state, cid)
+
+        # Before the gate, so the gate sees the catalog a publish would upload.
+        if not run_make_catalog():
+            raise RuntimeError("tools/make_catalog.py failed on the new version")
 
         if not run_gate():
             raise RuntimeError("gate (tests/run_all.py) failed on the new version")

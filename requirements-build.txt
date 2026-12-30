@@ -1,0 +1,20 @@
+# What the Refresh workflow installs for its libraries. It runs the builders,
+# so it needs everything the gates need and more.
+#
+# Keep the gate list in requirements-ci.txt and add only builder needs here.
+# The command-line tools go in requirements-cli.txt, in their own
+# environment. Read that file before you move one of them here.
+#
+# Before these files existed, refresh.yml carried its own inline list. That
+# list named 5 packages and the builders need more, so every scheduled run
+# from 2026-12-13 to 2026-12-30 failed. The run on 2026-12-30 failed 15 of
+# 25 collections, for 4 separate missing pieces.
+
+-r requirements-ci.txt
+
+# tools/thumbnail.py and tools/style_sheet.py import matplotlib at module
+# level. tools/eunat.py imports thumbnail, and 3 builders import eunat.
+matplotlib
+
+# tools/icons.py imports PIL at module level.
+pillow

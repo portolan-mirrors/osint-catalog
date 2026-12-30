@@ -235,6 +235,29 @@ def coll_url(collection_id: str) -> str:
     return f"{PUBLIC_BASE}/{coll_path(collection_id)}"
 
 
+def sibling_parquet(collection_path: str) -> str:
+    """A read_parquet() source for another collection of this catalog.
+
+    Prefers the staged file. A builder earlier in the same run may have just
+    rewritten it, and a local file is faster than the network.
+
+    Falls back to the published URL. staging/ holds no data in a fresh
+    checkout, so a builder that reads only the staged file cannot run on a
+    CI runner. The scheduled refresh runs on a fresh runner every time.
+
+    A caller that may get a URL must load httpfs.
+    """
+    cid = collection_path.split("/")[-1]
+    local = PUBLISH / collection_path / f"{cid}.parquet"
+    if local.exists():
+        return local.as_posix()
+    if (CATALOG / collection_path / "collection.json").exists():
+        return f"{PUBLIC_BASE}/{collection_path}/{cid}.parquet"
+    raise SystemExit(
+        f"{collection_path} is neither staged at {local} nor published. "
+        f"Build it first.")
+
+
 def json_url(rel: str) -> str:
     return f"{PUBLIC_BASE}/{rel}"
 
@@ -395,7 +418,7 @@ def tylertoo(parquet: Path, pmtiles: Path, *, layer: str, name: str, description
     spill = parquet.parent.parent / "spill"
     spill = TMP / "spill"
     spill.mkdir(parents=True, exist_ok=True)
-    cmd = [BIN / "tylertoo", "tiles", parquet, pmtiles, "--layer-name", layer,
+    cmd = [cli("tylertoo"), "tiles", parquet, pmtiles, "--layer-name", layer,
            "--max-zoom", max_zoom, "--name", name, "--description", description,
            "--attribution", attribution, "--spill-dir", spill, "--memory-limit", memory, "-f"]
     extra = list(extra or [])
@@ -426,11 +449,14 @@ def tylertoo(parquet: Path, pmtiles: Path, *, layer: str, name: str, description
     for p in include:
         cmd += ["--include-property", p]
     run(cmd)
-    stats = json.loads(run([BIN / "tylertoo", "stats", "--json", pmtiles]).stdout)
+    stats = json.loads(run([cli("tylertoo"), "stats", "--json", pmtiles]).stdout)
     zooms = [z["z"] for z in stats["per_zoom"]]
     by = {z["z"]: z for z in stats["per_zoom"]}
     shown = " ".join(str(c) if " " not in str(c) else f'"{c}"' for c in cmd)
-    shown = (shown.replace(str(parquet), parquet.name).replace(str(pmtiles), pmtiles.name)
+    # cmd[0] is an absolute path, and its directory differs by machine. Show
+    # the tool's name alone, so a published document names no local path.
+    shown = (shown.replace(str(cmd[0]), Path(cmd[0]).name)
+             .replace(str(parquet), parquet.name).replace(str(pmtiles), pmtiles.name)
              .replace(str(BIN) + "/", "").replace(str(spill), "<tmp dir>"))
     return {"zmin": min(zooms), "zmax": max(zooms), "command": shown,
             "z0_bytes": by[min(zooms)]["max_bytes"],
@@ -445,9 +471,9 @@ def gpio_sort(unsorted: Path, out: Path, row_group_size: int = 16384) -> str:
     covering column stays for 1.x readers. Row groups of ~10k rows let a
     reader skip most of a file on a bbox filter.
     """
-    run([BIN / "gpio", "sort", "hilbert", "--add-bbox", "--geoparquet-version", "2.0",
+    run([cli("gpio"), "sort", "hilbert", "--add-bbox", "--geoparquet-version", "2.0",
          "--compression", "zstd", "--row-group-size", str(row_group_size), "--overwrite", unsorted, out])
-    chk = subprocess.run([str(BIN / "gpio"), "check", "all", str(out)], capture_output=True, text=True)
+    chk = subprocess.run([str(cli("gpio")), "check", "all", str(out)], capture_output=True, text=True)
     return " | ".join(line.strip() for line in chk.stdout.splitlines() if line.strip())[:600]
 
 
@@ -521,6 +547,27 @@ def have(tool: str) -> bool:
     return bool(shutil.which(tool) or shutil.which(str(BIN / tool)))
 
 
+def cli(tool: str) -> Path:
+    """Path to a command-line tool that a builder runs.
+
+    Prefers the copy beside the interpreter, which is where a local
+    environment installs it. Falls back to PATH, so a job can install a CLI
+    in a separate environment and keep the library environment clean. have()
+    already accepts either place, and every call site used to accept only the
+    first, so have(tool) could report true while the call failed.
+    """
+    import shutil
+
+    beside = BIN / tool
+    if beside.exists():
+        return beside
+    found = shutil.which(tool)
+    if found:
+        return Path(found)
+    raise SystemExit(
+        f"{tool} is not beside the interpreter ({beside}) and not on PATH.")
+
+
 def cog(src: Path, out: Path, *, overwrite: bool = True, extra: list[str] | None = None) -> str:
     """Convert a GeoTIFF to a Cloud-Optimized GeoTIFF. Returns the command that was run.
 
@@ -535,7 +582,7 @@ def cog(src: Path, out: Path, *, overwrite: bool = True, extra: list[str] | None
     extra = list(extra or [])
     env = None
     if have("rio"):
-        cmd = [BIN / "rio", "cogeo", "create", src, out, "--cog-profile", "deflate",
+        cmd = [cli("rio"), "cogeo", "create", src, out, "--cog-profile", "deflate",
                "--overview-resampling", "average", *extra]
         env = rasterio_env()  # rio needs its own PROJ database; see _bundled_proj_data
     elif have("gdal_translate"):

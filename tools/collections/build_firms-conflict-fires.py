@@ -205,11 +205,9 @@ def anchor_sql() -> str:
     parts = []
     for cpath, date_col, where in ANCHORS:
         cid = cpath.split("/")[-1]
-        src = mc.PUBLISH / cpath / f"{cid}.parquet"
-        if not src.exists():
-            raise SystemExit(
-                f"{CID}: this collection now filters by nearness to a reported "
-                f"event, so it needs {cpath}. Build that first. Missing: {src}")
+        # Staged file when one exists, else the published URL. The scheduled
+        # refresh runs on a fresh runner, where staging/ holds no data.
+        src = mc.sibling_parquet(cpath)
         parts.append(
             f"SELECT '{cid}' AS anchor_collection, {date_col} AS anchor_date, "
             f"ST_X(geometry) AS alon, ST_Y(geometry) AS alat "
@@ -556,7 +554,10 @@ def main() -> int:
     # from this setting. This catalog stores longitude first. Without the
     # setting the function assumes latitude first and selects the wrong
     # fires. See tests/test_spatial_axis_order.py.
-    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
+    # httpfs: anchor_sql may read a sibling collection over HTTPS when it is
+    # not staged. See mc.sibling_parquet.
+    con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs; "
+                "SET geometry_always_xy = true;")
     file_list = ", ".join(f"'{p}'" for p in year_outputs)
     # acq_year is added here, in the one pass that already merges the cached
     # year files, rather than as a separate pass over 7.2 million rows. A map

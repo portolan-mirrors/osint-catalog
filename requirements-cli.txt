@@ -1,0 +1,23 @@
+# Command-line tools that the builders run as subprocesses.
+#
+# Install these in their own environment, not beside the libraries.
+# geoparquet-io requires duckdb<1.6 and pulls aiobotocore, which holds
+# botocore below the version boto3 asks for. Installed together with
+# requirements-ci.txt, pip either fails to resolve or walks back to
+# geoparquet-io 0.7.0, which does not accept the flags gpio_sort() passes.
+#
+# tools/osintcommon.py finds each tool with cli(), which takes the copy
+# beside the interpreter or the first one on PATH. A CI job installs this
+# file into a separate virtual environment and adds its bin/ to PATH.
+
+# gpio, run by tools/osintcommon.py gpio_sort().
+# gpio_sort() passes `sort hilbert --add-bbox --geoparquet-version 2.0`,
+# which an older release does not accept.
+geoparquet-io>=1.8.0,<2
+
+# tylertoo, run by tools/osintcommon.py pmtiles() and by
+# tools/derived_common.py. It has no dependencies of its own.
+tylertoo>=0.9.2,<1
+
+# rio (rasterio) stays out. Only a raster collection needs it, and no
+# collection in tools/refresh.json publishes a raster.

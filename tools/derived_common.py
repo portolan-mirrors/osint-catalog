@@ -205,7 +205,7 @@ def zoom_features(cid: str, pmtiles: Path, zoom: int, key: str = "*") -> int:
     import duckdb
 
     out = mc.tmp_dir(cid) / f"{pmtiles.stem}-z{zoom}.parquet"
-    mc.run([mc.BIN / "tylertoo", "decode", "--zoom", str(zoom), pmtiles, out, "-f", "-q"])
+    mc.run([mc.cli("tylertoo"), "decode", "--zoom", str(zoom), pmtiles, out, "-f", "-q"])
     expr = "count(*)" if key == "*" else f"count(DISTINCT {key})"
     n = duckdb.connect().execute(f"SELECT {expr} FROM '{out.as_posix()}'").fetchone()[0]
     out.unlink()
