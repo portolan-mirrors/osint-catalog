@@ -64,6 +64,7 @@ jobs:
       id-token: write
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
+      published: ${{ steps.publish.outputs.ok }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -110,12 +111,23 @@ jobs:
       # No cloud credentials exist yet at this point in the job. Every due
       # collection is probed, extracted, row-hashed, archived and gated here,
       # entirely on the runner's disk (catalog/ and staging/publish/).
+      # Exit 3 means the loop completed and some collections failed after a
+      # clean rollback. The staged collections are complete, so the publish
+      # steps still run, and the last step fails the job. Any other nonzero
+      # exit stops the job here.
       - name: Probe, extract and gate every due collection
+        id: extract
         run: |
+          set +e
           python3 tools/refresh.py \
             ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '--no-publish' }} \
             ${{ github.event.inputs.collections != '' && format('--collections {0}', github.event.inputs.collections) || '' }} \
             ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then
+            exit "$code"
+          fi
 
       - name: Check whether anything was staged
         id: diff
@@ -154,6 +166,7 @@ jobs:
       # tools/upload_data.py then tools/publish.py, the same order and the
       # same scripts publish.yml already uses for a human-triggered publish.
       - name: Publish the staged data and metadata
+        id: publish
         if: steps.diff.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
         # The write prefix and the endpoint come from catalog.publish.yaml.
         # The runner has no named AWS profile, so this step clears it.
@@ -164,6 +177,7 @@ jobs:
         run: |
           python tools/upload_data.py --confirm
           python tools/publish.py --confirm
+          echo "ok=true" >> "$GITHUB_OUTPUT"
 
       - name: Check the published catalog
         if: steps.diff.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
@@ -173,13 +187,28 @@ jobs:
           python tools/check_sync.py
           python tests/test_queries.py
 
+      # Last on purpose: the staged collections are published and checked
+      # above, and the commit job below still runs because it keys on the
+      # `published` output, not on this job's result.
+      - name: Fail the run when a collection failed
+        if: steps.extract.outputs.exit_code == '3'
+        run: |
+          echo "one or more collections failed and rolled back; see the extract step"
+          exit 1
+
   # A separate job: contents: write, and no cloud credentials anywhere in
   # it (the skill's "Separate the commit" -- a run that published and then
   # failed to commit would otherwise leave the bucket ahead of git with the
   # same job that holds the AWS role).
   commit:
     needs: refresh
-    if: needs.refresh.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+    # !cancelled(): the refresh job fails on purpose when a collection
+    # failed, after it published the staged ones. The bucket is then ahead
+    # of git until this job commits, so it must run on that failure too. It
+    # keys on `published`, which the publish step sets only after
+    # tools/publish.py succeeds, so a run that died before or during the
+    # publish commits nothing.
+    if: ${{ !cancelled() && needs.refresh.outputs.published == 'true' && github.event.inputs.dry_run != 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

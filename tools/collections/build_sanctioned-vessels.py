@@ -90,8 +90,10 @@ def _sql_str(s: str) -> str:
     return "'" + str(s).replace("'", "''") + "'"
 
 
-def _input_path(cid: str) -> Path:
-    return mc.publish_dir(cid) / f"{cid}.parquet"
+def _input_path(cid: str) -> str:
+    # The staged file, or the published URL on a runner that stages
+    # nothing but the collection it just built. See mc.sibling_parquet.
+    return mc.sibling_parquet(cid)
 
 
 def build() -> dict:
@@ -103,12 +105,13 @@ def build() -> dict:
     import geopandas as gpd
 
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    # An input may be a published URL. See mc.sibling_parquet.
+    con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;")
 
-    gur_path = _input_path("gur-vessels").as_posix()
-    visits_path = _input_path("gur-port-visits").as_posix()
-    ofac_path = _input_path("ofac-sdn-vessels-aircraft").as_posix()
-    uk_path = _input_path("uk-sanctions-list").as_posix()
+    gur_path = _input_path("gur-vessels")
+    visits_path = _input_path("gur-port-visits")
+    ofac_path = _input_path("ofac-sdn-vessels-aircraft")
+    uk_path = _input_path("uk-sanctions-list")
 
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE g AS

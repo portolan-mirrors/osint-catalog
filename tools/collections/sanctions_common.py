@@ -39,7 +39,16 @@ def clean_imo(raw: str | None) -> str | None:
     including none). What is left must be exactly 7 digits, or this
     returns None rather than keeping a non-IMO registry number.
     """
-    if not raw:
+    if raw is None:
+        return None
+    if isinstance(raw, float):
+        # The source column parsed as numeric. NaN is an empty cell, and
+        # an integral float is the number itself. This happened in run
+        # 52953104313 on the UK list's "IMO number" column.
+        if raw != raw or raw != int(raw):
+            return None
+        raw = str(int(raw))
+    if not isinstance(raw, str) or not raw:
         return None
     s = IMO_PREFIX.sub("", raw.strip()).strip()
     return s if re.fullmatch(r"\d{7}", s) else None

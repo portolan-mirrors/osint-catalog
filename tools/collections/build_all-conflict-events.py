@@ -118,8 +118,10 @@ def _case(column: str, mapping: dict) -> str:
     return f"CASE {column} {whens} END"
 
 
-def _input_path(cid: str) -> Path:
-    return mc.publish_dir(cid) / f"{cid}.parquet"
+def _input_path(cid: str) -> str:
+    # The staged file, or the published URL on a runner that stages
+    # nothing but the collection it just built. See mc.sibling_parquet.
+    return mc.sibling_parquet(cid)
 
 
 def build() -> dict:
@@ -130,12 +132,13 @@ def build() -> dict:
     import geopandas as gpd
 
     con = duckdb.connect()
-    con.execute("INSTALL spatial; LOAD spatial;")
+    # An input may be a published URL. See mc.sibling_parquet.
+    con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;")
 
-    ged_path = _input_path("ucdp-ged").as_posix()
-    cand_path = _input_path("ucdp-candidate").as_posix()
-    gdelt_path = _input_path("gdelt-conflict-events").as_posix()
-    ccc_path = _input_path("crowd-counting-consortium").as_posix()
+    ged_path = _input_path("ucdp-ged")
+    cand_path = _input_path("ucdp-candidate")
+    gdelt_path = _input_path("gdelt-conflict-events")
+    ccc_path = _input_path("crowd-counting-consortium")
 
     def ucdp_branch(path: str, source: str) -> str:
         return f"""

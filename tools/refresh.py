@@ -673,7 +673,12 @@ def main() -> int:
     if failed:
         for cid, r in failed.items():
             print(f"  FAILED  {cid}: {r}", file=sys.stderr)
-        return 1
+        # 3 states that the loop completed and every failed collection rolled
+        # back, so what is staged is complete and safe to publish. Run
+        # 52953104313 staged 8 good versions and published none, because the
+        # workflow read the old exit 1 as fatal. Any other nonzero exit means
+        # the run died before the loop completed.
+        return 3
     return 0
 
 
